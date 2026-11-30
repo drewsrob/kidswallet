@@ -89,6 +89,7 @@ export default class AdminView {
         if (target === 'settings') location.hash = '#/admin/settings';
         if (target === 'appearance') location.hash = '#/admin/appearance';
         if (target === 'backup') location.hash = '#/admin/backup';
+        if (target === 'about') location.hash = '#/admin/about';
       };
       nav.addEventListener('click', h);
       this._handlers.push({ el: nav, type: 'click', fn: h });

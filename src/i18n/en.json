@@ -92,6 +92,7 @@
     "reload": "Reload",
     "loading": "Loading …",
     "appDescription": "Pocket money manager for kids",
+    "back": "Back",
     "hints": "Notes",
     "manage": "Manage"
   },
@@ -407,9 +408,23 @@
     "settingsDesc": "Security and currency",
     "appearanceDesc": "Colour scheme, accent colour and language",
     "backupDesc": "Create and restore backups",
+    "aboutDesc": "About this application",
     "childrenIntro": "Editing, allowance and transactions are handled directly in the child's wallet.",
     "childBalance": "Balance: {{amount}}",
     "deleteChildLabel": "Delete {{name}}"
+  },
+  "about": {
+    "title": "About KidsWallet",
+    "description": "KidsWallet helps families manage pocket money, savings goals, advances and obligations simply and comprehensibly.\n\nThe application originated as a private family project and has been continuously expanded with new features.",
+    "technicalInfo": "Technical Information",
+    "version": "Version",
+    "build": "Build",
+    "dataFormatVersion": "Data Format Version",
+    "installDate": "Installation Date",
+    "moreInfo": "More Information",
+    "releaseNotes": "Release Notes",
+    "privacy": "Privacy Policy",
+    "licenses": "Licenses"
   },
   "settings": {
     "currencySaved": "Currency symbol saved.",

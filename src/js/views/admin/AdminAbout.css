@@ -1,0 +1,233 @@
+/* views/admin/AdminAbout.css – Über KidsWallet */
+
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+.view-admin-about {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.about-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Wasserzeichen ───────────────────────────────────────────────────────── */
+.about-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 320px;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-watermark svg {
+  width: 100%;
+  height: 100%;
+  color: var(--child-primary);
+}
+
+/* ── Inhaltsbereich ──────────────────────────────────────────────────────── */
+.about-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ── Hero Card ───────────────────────────────────────────────────────────── */
+.about-hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+}
+
+.about-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  color: var(--child-primary);
+}
+
+.about-logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.about-app-name {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--color-text);
+  margin: var(--space-xs) 0;
+}
+
+.about-tagline {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ── Beschreibung ────────────────────────────────────────────────────────── */
+.about-description {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.about-description p {
+  margin: 0;
+  font-size: var(--text-base);
+}
+
+/* ── Info-Sektion ────────────────────────────────────────────────────────── */
+.about-info-section,
+.about-links-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.about-section-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semi-bold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-md) 0;
+}
+
+/* ── Info-Liste ──────────────────────────────────────────────────────────– */
+.about-info-list {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-info-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  align-items: baseline;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-background);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.about-info-label {
+  font-weight: var(--font-medium);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.about-info-value {
+  font-family: 'Courier New', monospace;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semi-bold);
+  color: var(--child-primary);
+  margin: 0;
+  word-break: break-all;
+  text-align: right;
+}
+
+/* ── Links-Liste ─────────────────────────────────────────────────────────– */
+.about-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: var(--touch-min);
+  padding: var(--space-md);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--child-text);
+  text-decoration: none;
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+  transition: all var(--transition-fast);
+}
+
+.about-link:hover {
+  background: var(--child-light);
+  border-color: var(--child-primary);
+  transform: translateX(2px);
+}
+
+.about-link:focus-visible {
+  outline: 2px solid var(--child-primary);
+  outline-offset: 2px;
+}
+
+.about-link:active {
+  transform: translateX(0);
+}
+
+.about-link-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--child-primary);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (min-width: 480px) {
+  .about-info-item {
+    grid-template-columns: 150px 1fr;
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .about-info-value {
+    text-align: left;
+  }
+}
+
+@media (max-width: 240px) {
+  .about-watermark {
+    width: 240px;
+    height: 240px;
+  }
+
+  .about-hero {
+    padding: var(--space-lg);
+  }
+
+  .about-info-item {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+  }
+
+  .about-info-value {
+    text-align: left;
+  }
+}

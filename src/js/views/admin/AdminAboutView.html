@@ -1,0 +1,91 @@
+<!-- @block: layout -->
+<section class="view-admin-about view-section" aria-labelledby="about-title">
+  <header class="section-header section-header--h1">
+    <div class="section-header__row">
+      <h1 class="section-header__title" id="about-title">
+        ${icon('info', { size: 24, className: 'inline-icon' })}<span>${t('about.title')}</span>
+      </h1>
+    </div>
+    <div class="section-header__actions">
+      <a href="#/admin" class="btn btn-ghost btn-sm section-header__action" aria-label="${t('common.back')}">
+        ${icon('arrow-left', { size: 16 })}<span>${t('common.back')}</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="about-container">
+    <!-- Wasserzeichen im Hintergrund -->
+    <div class="about-watermark" aria-hidden="true">
+      ${icon('finney-kids', { size: 320 })}
+    </div>
+
+    <!-- Hauptinhalt -->
+    <div class="about-content">
+      <!-- App-Präsentation -->
+      <div class="card about-hero">
+        <div class="about-logo">
+          ${icon('finney-kids', { size: 48 })}
+        </div>
+        <h2 class="about-app-name">${t('common.appName')}</h2>
+        <p class="about-tagline">${t('common.appDescription')}</p>
+      </div>
+
+      <!-- Beschreibung -->
+      <div class="card">
+        <div class="about-description">
+          ${t('about.description').split('\n').map(line => `<p>${line}</p>`).join('')}
+        </div>
+      </div>
+
+      <!-- Versionsinformationen -->
+      <div class="card">
+        <div class="about-info-section">
+          <h3 class="about-section-title">${t('about.technicalInfo')}</h3>
+          <dl class="about-info-list">
+            <div class="about-info-item">
+              <dt class="about-info-label">${t('about.version')}</dt>
+              <dd class="about-info-value">${version}</dd>
+            </div>
+            ${build ? `
+            <div class="about-info-item">
+              <dt class="about-info-label">${t('about.build')}</dt>
+              <dd class="about-info-value">${build}</dd>
+            </div>
+            ` : ''}
+            <div class="about-info-item">
+              <dt class="about-info-label">${t('about.dataFormatVersion')}</dt>
+              <dd class="about-info-value">${dataFormatVersion}</dd>
+            </div>
+            ${installDate ? `
+            <div class="about-info-item">
+              <dt class="about-info-label">${t('about.installDate')}</dt>
+              <dd class="about-info-value">${installDate}</dd>
+            </div>
+            ` : ''}
+          </dl>
+        </div>
+      </div>
+
+      <!-- Weiterführende Links -->
+      <div class="card">
+        <div class="about-links-section">
+          <h3 class="about-section-title">${t('about.moreInfo')}</h3>
+          <nav class="about-links-list" aria-label="${t('about.moreInfo')}">
+            <a href="#/about/release-notes" class="about-link">
+              <span>${t('about.releaseNotes')}</span>
+              <span class="about-link-icon" aria-hidden="true">${icon('arrow-right', { size: 20 })}</span>
+            </a>
+            <a href="#/about/privacy" class="about-link">
+              <span>${t('about.privacy')}</span>
+              <span class="about-link-icon" aria-hidden="true">${icon('arrow-right', { size: 20 })}</span>
+            </a>
+            <a href="#/about/licenses" class="about-link">
+              <span>${t('about.licenses')}</span>
+              <span class="about-link-icon" aria-hidden="true">${icon('arrow-right', { size: 20 })}</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

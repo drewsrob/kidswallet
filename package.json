@@ -17,7 +17,8 @@
     "android:install": "node scripts/android.mjs install",
     "android:run": "node scripts/android.mjs run",
     "preview": "vite preview",
-    "start": "node server.js"
+    "start": "node server.js",
+    "sample:child": "node scripts/sample-child.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.3.0",

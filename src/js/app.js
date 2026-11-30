@@ -112,6 +112,13 @@ const routes = [
     titleKey: 'navigation.backup',
     help: 'backup',
   },
+  {
+    pattern: /^#\/admin\/about$/,
+    load: () => import('./views/admin/AdminAboutView.js'),
+    params: () => [],
+    showHeader: true,
+    titleKey: 'about.title',
+  },
 ];
 
 // Routentitel erst beim Anzeigen übersetzen (aktuelle Sprache)

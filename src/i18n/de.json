@@ -92,6 +92,7 @@
     "reload": "Neu laden",
     "loading": "Wird geladen …",
     "appDescription": "Taschengeld-Verwaltung für Kinder",
+    "back": "Zurück",
     "hints": "Hinweise",
     "manage": "Verwalten"
   },
@@ -407,9 +408,23 @@
     "settingsDesc": "Sicherheit und Währung",
     "appearanceDesc": "Farbschema, Akzentfarbe und Sprache",
     "backupDesc": "Backup erstellen und wiederherstellen",
+    "aboutDesc": "Über diese Anwendung",
     "childrenIntro": "Bearbeiten, Taschengeld und Buchungen erfolgen direkt in der Wallet des Kindes.",
     "childBalance": "Guthaben: {{amount}}",
     "deleteChildLabel": "{{name}} löschen"
+  },
+  "about": {
+    "title": "Über KidsWallet",
+    "description": "KidsWallet unterstützt Familien dabei, Taschengeld, Sparziele, Vorschüsse und Verpflichtungen einfach und nachvollziehbar zu verwalten.\n\nDie Anwendung entstand ursprünglich als privates Familienprojekt und wurde kontinuierlich um neue Funktionen erweitert.",
+    "technicalInfo": "Technische Informationen",
+    "version": "Version",
+    "build": "Build",
+    "dataFormatVersion": "Datenformat-Version",
+    "installDate": "Installationsdatum",
+    "moreInfo": "Weiterführende Informationen",
+    "releaseNotes": "Release Notes",
+    "privacy": "Datenschutzerklärung",
+    "licenses": "Lizenzen"
   },
   "settings": {
     "currencySaved": "Währungssymbol gespeichert.",
