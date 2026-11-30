@@ -1,4 +1,4 @@
-import{D as e,F as t,G as n,S as r,_ as i,b as a,g as o,l as s,m as c,t as l,v as u,x as d,y as f}from"./errors-k5mgcYCV.js";import{t as p}from"./api-7vhJwe_w.js";import{t as m}from"./Modal-DTH46258.js";import{a as h,l as g,n as _,t as v,u as y}from"./template-CVA3-sYq.js";function b(t,n){let r=t.id===n,i=e(d(t.id));return`
+import{D as e,F as t,G as n,S as r,_ as i,b as a,g as o,l as s,m as c,t as l,v as u,x as d,y as f}from"./errors-CavPf0s2.js";import{t as p}from"./api-DhtJlb8i.js";import{t as m}from"./Modal-CTGLyq4Q.js";import{a as h,l as g,n as _,t as v,u as y}from"./template-BoUnm5Q1.js";function b(t,n){let r=t.id===n,i=e(d(t.id));return`
     <button type="button" class="symbol-option${r?` selected`:``}" data-symbol="${t.id}"
       aria-pressed="${r}" aria-label="${i}" title="${i}">
       ${c(t.id,{size:24})}

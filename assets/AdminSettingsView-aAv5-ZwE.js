@@ -1,4 +1,4 @@
-import{F as e,G as t,I as n,l as r,n as i,r as a,t as o}from"./errors-k5mgcYCV.js";import{t as s}from"./api-7vhJwe_w.js";import{n as c,o as l}from"./Modal-DTH46258.js";import{c as u,s as d}from"./index-AIWkCBb7.js";import{n as f,t as p}from"./template-CVA3-sYq.js";/* empty css              */var m=p(`<!-- @block: main -->\r
+import{F as e,G as t,I as n,l as r,n as i,r as a,t as o}from"./errors-CavPf0s2.js";import{t as s}from"./api-DhtJlb8i.js";import{n as c,o as l}from"./Modal-CTGLyq4Q.js";import{c as u,s as d}from"./index-DEexxZsB.js";import{n as f,t as p}from"./template-BoUnm5Q1.js";/* empty css              */var m=p(`<!-- @block: main -->\r
 <section class="view-section" aria-label="\${t('navigation.settings')}">\r
   \${sectionHeader({ level: 1, title: t('navigation.settings') })}\r
 \r

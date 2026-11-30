@@ -1,4 +1,4 @@
-import{D as e,F as t,G as n,I as r,k as i,l as a,t as o}from"./errors-k5mgcYCV.js";import{t as s}from"./api-7vhJwe_w.js";import{t as c}from"./Modal-DTH46258.js";import{o as l}from"./index-AIWkCBb7.js";import{i as u,n as d,r as f,t as p}from"./template-CVA3-sYq.js";var m=p(`<!-- @block: childForm -->\r
+import{D as e,F as t,G as n,I as r,k as i,l as a,t as o}from"./errors-CavPf0s2.js";import{t as s}from"./api-DhtJlb8i.js";import{t as c}from"./Modal-CTGLyq4Q.js";import{o as l}from"./index-DEexxZsB.js";import{i as u,n as d,r as f,t as p}from"./template-BoUnm5Q1.js";var m=p(`<!-- @block: childForm -->\r
 <div class="form-group">\r
   <label class="form-label" for="child-name">\${t('child.nameLabel')}</label>\r
   <input class="form-input" id="child-name" type="text"\r
