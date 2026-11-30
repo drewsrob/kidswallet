@@ -47,7 +47,9 @@ export async function openTransactionForm(childId, kind) {
         </div>
         ${isSpend
           ? `<p class="form-hint" id="tx-amount-hint">${t('transaction.available', { amount: `<strong>${formatCurrency(child.balance, currency)}</strong>` })}
-              ${t('finance.borrowingAvailable', { amount: formatCurrency(finance.remainingAdvance, currency) })}</p>`
+              ${finance.allowAdvances && finance.advancesBlocked
+                ? t('finance.blockedByObligations')
+                : t('finance.borrowingAvailable', { amount: formatCurrency(finance.remainingAdvance, currency) })}</p>`
           : ''}
       </div>
       <div class="form-group">

@@ -6,7 +6,7 @@ import { DomainError } from './domain-error.js';
 import {
   DEFAULT_FINANCIAL_RULES, validateFinancialRules, migrateChildFinance,
   getFinancialStatus, bookFinanceTransaction, bookExpense, bookRepayment, bookAllowance, toCents,
-  editManualTransaction,
+  editManualTransaction, validateObligation, getOpenObligations,
 } from './finance.js';
 
 const STORAGE_KEY = 'kidswallet-data';
@@ -20,12 +20,18 @@ function defaultData() {
     allowances: [],
     transactions: [],
     goals: [],
+    obligations: [],
     settings: {
       currency: '€',
       adminPinHash: null,
       pinConfigured: true,
     },
   };
+}
+
+function childWithStatus(data, child) {
+  const openObligations = getOpenObligations(data, child.id);
+  return { ...child, openObligations, financialStatus: getFinancialStatus(child, openObligations) };
 }
 
 function loadData() {
@@ -39,6 +45,7 @@ function loadData() {
     data.allowances  ??= [];
     data.transactions ??= [];
     data.goals       ??= [];
+    data.obligations ??= [];
     data.settings    ??= { currency: '€' };
     data.settings.adminPinHash ??= null;
   } catch {
@@ -237,8 +244,7 @@ export const api = {
     }
     return Promise.resolve({
       children: data.children.map(c => ({
-        ...c,
-        financialStatus: getFinancialStatus(c),
+        ...childWithStatus(data, c),
         goals: (activeGoalsByChild[c.id] ?? []).map(g => ({
           id: g.id,
           name: g.name,
@@ -305,7 +311,8 @@ export const api = {
   // ── Kinder ────────────────────────────────────────────────────────────────
 
   getChildren() {
-    return Promise.resolve(loadData().children.map(c => ({ ...c, financialStatus: getFinancialStatus(c) })));
+    const data = loadData();
+    return Promise.resolve(data.children.map(c => childWithStatus(data, c)));
   },
 
   createChild(body) {
@@ -387,12 +394,35 @@ export const api = {
     data.allowances   = data.allowances.filter(a => a.childId !== id);
     data.transactions = data.transactions.filter(t => t.childId !== id);
     data.goals        = data.goals.filter(g => g.childId !== id);
+    data.obligations  = data.obligations.filter(o => o.childId !== id);
 
     saveData(data);
     return Promise.resolve({ success: true });
   },
 
   // ── Transaktionen ──────────────────────────────────────────────────────────
+
+  getObligations(childId) {
+    const data = loadData();
+    if (!data.children.some(c => c.id === childId)) throw new DomainError('childNotFound');
+    return Promise.resolve(data.obligations.filter(o => o.childId === childId)
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)));
+  },
+
+  createObligation(childId, body) {
+    const validated = validateObligation(body);
+    const data = loadData();
+    if (!data.children.some(c => c.id === childId)) throw new DomainError('childNotFound');
+    // Verpasste Zahltage gehören noch zum Zustand vor der neuen Vereinbarung.
+    runProcessAllowances(data);
+    const obligation = {
+      ...validated, id: crypto.randomUUID(), childId,
+      openAmount: validated.originalAmount, createdAt: new Date().toISOString(), completedAt: null,
+    };
+    data.obligations.push(obligation);
+    saveData(data);
+    return Promise.resolve(obligation);
+  },
 
   updateFinancialRules(childId, rules) {
     const validated = validateFinancialRules(rules);
@@ -405,7 +435,7 @@ export const api = {
     }
     child.financialRules = validated;
     saveData(data);
-    return Promise.resolve({ ...child, financialStatus: getFinancialStatus(child) });
+    return Promise.resolve(childWithStatus(data, child));
   },
 
   repayDebt(childId, body) {
@@ -419,7 +449,7 @@ export const api = {
     runProcessAllowances(data);
     const transaction = bookRepayment(data, child, amount);
     saveData(data);
-    return Promise.resolve({ transaction, child: { ...child, financialStatus: getFinancialStatus(child) } });
+    return Promise.resolve({ transaction, child: childWithStatus(data, child) });
   },
 
   getTransactions(childId) {
@@ -453,7 +483,7 @@ export const api = {
     saveData(data);
     return Promise.resolve({
       transaction: tx, newBalance: child.balance,
-      child: { ...child, financialStatus: getFinancialStatus(child) },
+      child: childWithStatus(data, child),
     });
   },
 
@@ -481,7 +511,7 @@ export const api = {
     saveData(data);
     return Promise.resolve({
       transaction: tx, newBalance: child.balance,
-      child: { ...child, financialStatus: getFinancialStatus(child) },
+      child: childWithStatus(data, child),
     });
   },
 
@@ -629,7 +659,7 @@ export const api = {
     const child = data.children.find(c => c.id === goal.childId);
     return Promise.resolve({
       goal, newBalance: child?.balance,
-      child: child ? { ...child, financialStatus: getFinancialStatus(child) } : null,
+      child: child ? childWithStatus(data, child) : null,
     });
   },
 

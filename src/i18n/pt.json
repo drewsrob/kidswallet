@@ -1,49 +1,79 @@
 {
+  "obligations": {
+    "title": "Obrigações",
+    "empty": "Atualmente não há obrigações pendentes.",
+    "create": "Criar obrigação",
+    "titleLabel": "Título",
+    "titlePlaceholder": "p. ex. Brinquedo partido",
+    "titleRequired": "Introduz um título.",
+    "descriptionLabel": "Descrição",
+    "damageAmount": "Dano total",
+    "share": "Participação da criança",
+    "custom": "Personalizado",
+    "customShare": "Participação personalizada",
+    "shareHint": "0–100 % com no máximo duas casas decimais.",
+    "invalidShare": "Introduz 0–100 % com no máximo duas casas decimais.",
+    "amountToReplace": "Montante a repor",
+    "resultHint": "Introduz o dano total e a participação. O montante a repor é calculado automaticamente.",
+    "nothingToReplace": "Com esta participação não há nada a repor. Escolhe uma participação maior.",
+    "openCount": "Obrigações em aberto",
+    "totalOpen": "Montante total",
+    "listLabel": "Obrigações em aberto, a mais antiga primeiro",
+    "openShort": "{{amount}} em aberto",
+    "replacedAmount": "{{amount}} reposto",
+    "createdOn": "Criada a {{date}}",
+    "created": "Obrigação criada.",
+    "saveFailed": "Não foi possível guardar a obrigação.",
+    "progress": "Progresso do reembolso: {{title}}",
+    "bookingLabel": "Obrigação",
+    "completedBooking": "Obrigação concluída",
+    "detailOriginal": "Valor original",
+    "detailOpen": "Em aberto",
+    "detailCreated": "Criada em"
+  },
   "finance": {
-    "title": "Adiantamentos e dívidas",
+    "title": "Adiantamentos",
     "allowAdvances": "Permitir adiantamentos",
-    "disabledHint": "Sem adiantamentos, só é possível gastar o saldo disponível. As dívidas existentes mantêm-se.",
+    "disabledHint": "Sem adiantamentos, só é possível gastar o saldo disponível. Um valor já adiantado mantém-se até ser devolvido.",
     "maxDebt": "Adiantamento máximo",
-    "limitHint": "O limite inclui toda a dívida pendente e as taxas de empréstimo.",
+    "limitHint": "O limite inclui todo o adiantamento pendente e as taxas de adiantamento.",
     "feeModel": "Taxas e reembolso",
     "models": {
       "none": "Sem taxas",
       "fixed": "Taxa fixa",
-      "interest": "Amortização automática"
+      "interest": "Devolução parcial automática"
     },
-    "fixedFee": "Taxa de empréstimo",
-    "feeHint": "Uma vez no início do adiantamento. Só pode ser cobrada novamente após o pagamento integral.",
-    "repaymentPercent": "Parte da mesada para amortizar",
-    "interestHint": "Uma parte de cada mesada automática é usada para pagar a dívida pendente. A dívida não aumenta.",
-    "repaymentHint": "Sem amortização automática, a mesada automática é usada por completo para pagar a dívida até estar liquidada. Os rendimentos manuais ficam disponíveis; podes usá-los explicitamente para pagar. As taxas são pagas primeiro.",
+    "fixedFee": "Taxa de adiantamento",
+    "feeHint": "Uma vez no início do adiantamento. Só pode ser cobrada novamente após a devolução integral.",
+    "repaymentPercent": "Parte da mesada para devolver",
+    "interestHint": "Uma parte de cada mesada automática é usada para devolver o adiantamento pendente. O adiantamento não aumenta.",
+    "repaymentHint": "Sem devolução parcial automática, a mesada automática é usada por completo para devolver o adiantamento até estar acertado. Os rendimentos manuais ficam disponíveis; podes usá-los explicitamente para devolver. As taxas são devolvidas primeiro.",
     "invalidValue": "Introduz um valor válido até {{max}}, com no máximo duas casas decimais (limite superior a 0).",
     "pinReason": "Alterar regras financeiras",
     "saveFailed": "Não foi possível guardar as regras financeiras.",
     "saved": "Regras financeiras guardadas.",
     "availableBalance": "Saldo disponível",
-    "totalDebt": "Dívida total",
-    "fees": "Taxas de empréstimo",
-    "netBalance": "Saldo líquido",
-    "noDebt": "Nenhuma",
-    "repay": "Pagar dívida",
+    "totalDebt": "Adiantamento original",
+    "blockedByObligations": "Enquanto houver obrigações em aberto, não podem ser usados novos adiantamentos.",
+    "noDebt": "Nenhum",
+    "repay": "Devolver adiantamento",
     "repayHint": "É possível até {{amount}}.",
-    "repaid": "Reembolso registado.",
+    "repaid": "Devolução do adiantamento registada.",
     "borrowingAvailable": "Adiantamento adicional disponível após taxas: {{amount}}.",
     "legacyAdvance": "Adiantamento – saldo negativo anterior transferido",
     "types": {
       "advance": "Adiantamento",
-      "loan_fee": "Taxa de empréstimo",
-      "debt_repayment": "Reembolso de dívida"
+      "loan_fee": "Taxa de adiantamento",
+      "debt_repayment": "Devolução de adiantamento"
     },
-    "debtAfter": "Em dívida depois: {{amount}}",
+    "debtAfter": "Por devolver depois: {{amount}}",
     "notAllowed": "Não permitidos",
-    "openDebt": "Dívida pendente",
-    "repaidSoFar": "Já reembolsado",
-    "debtLimit": "Limite de dívida",
-    "repaidOf": "{{repaid}} de {{total}} pago",
+    "openDebt": "Adiantamento pendente",
+    "debtLimit": "Limite de adiantamento",
+    "repaidOf": "{{repaid}} de {{total}} devolvido",
     "repayFull": "Tudo",
     "repayQuick": "Seleção rápida",
-    "manage": "Gerir adiantamentos e dívidas"
+    "manage": "Gerir adiantamentos"
   },
   "common": {
     "appName": "KidsWallet",
@@ -330,7 +360,9 @@
     "countFor_many": "{{count}} movimentos de {{name}}",
     "countFor_other": "{{count}} movimentos de {{name}}",
     "totalTitle": "Total",
-    "totalSince": "Desde {{date}}"
+    "totalSince": "Desde {{date}}",
+    "details": "Detalhes",
+    "openLabel": "Em aberto atualmente"
   },
   "wallet": {
     "income": "Receita",
@@ -340,7 +372,10 @@
     "statusLabel": "Avisos atuais",
     "actionsLabel": "Ações",
     "allowanceRuleWeekly": "{{amount}} cada {{day}}",
-    "allowanceRuleMonthly": "{{amount}} mensalmente, dia {{day}}"
+    "allowanceRuleMonthly": "{{amount}} mensalmente, dia {{day}}",
+    "chipsLabel": "Estado atual",
+    "chipAdvance": "Adiantamento: {{amount}}",
+    "chipObligations": "Obrigações: {{amount}}"
   },
   "dialog": {
     "discardTitle": "Descartar alterações?",
@@ -475,10 +510,12 @@
   },
   "errors": {
     "invalidFinancialRules": "Introduz regras financeiras válidas",
+    "invalidObligation": "Introduz um título (máximo 60 caracteres), uma descrição de até 500 caracteres, um dano total de 0,01–99999 e uma participação de 0–100 % com no máximo duas casas decimais. O montante a repor tem de ser maior que 0.",
+    "advancesBlockedByObligations": "Enquanto houver obrigações em aberto, não podem ser usados novos adiantamentos.",
     "advancesDisabled": "Saldo insuficiente – não são permitidos adiantamentos para esta criança",
-    "debtLimitExceeded": "Esta despesa ultrapassaria o limite de dívida, incluindo taxas",
-    "debtLimitBelowOutstanding": "O limite não pode ser inferior à dívida total pendente",
-    "invalidRepayment": "O reembolso não pode ultrapassar o saldo disponível nem a dívida pendente",
+    "debtLimitExceeded": "Esta despesa ultrapassaria o limite de adiantamento, incluindo taxas",
+    "debtLimitBelowOutstanding": "O limite não pode ser inferior ao adiantamento pendente",
+    "invalidRepayment": "A devolução não pode ultrapassar o saldo disponível nem o adiantamento pendente",
     "saveFailed": "Não foi possível guardar as alterações.",
     "loadFailed": "Não foi possível carregar os dados.",
     "storageFull": "O armazenamento do dispositivo está cheio.",
@@ -514,31 +551,43 @@
     "invalidDate": "Data inválida"
   },
   "help": {
-    "finance": {
-      "title": "Adiantamentos e dívidas",
+    "obligations": {
+      "title": "Obrigações",
       "paragraphs": [
-        "Os adiantamentos permitem que a criança compre algo mesmo quando o saldo ainda não chega. Se isso é possível, qual o limite e que taxas e regras de reembolso se aplicam decides para cada criança em «Gerir».",
-        "O cartão mostra apenas o estado atual: dívida em aberto, dívida total e limite de dívida. A dívida total é tudo o que foi emprestado desde o início do adiantamento atual, incluindo taxas. A barra mostra quanto já foi pago.",
-        "O saldo líquido é o saldo disponível menos a dívida em aberto – o que realmente sobra. Se for negativo, a conta está na verdade no vermelho.",
-        "Tudo fica transparente: adiantamentos, taxas, mesada e cada reembolso aparecem como movimentos separados. Nas estatísticas, adiantamentos e reembolsos não contam como rendimentos nem despesas; as taxas contam como despesa.",
-        "Se os adiantamentos forem desativados, não surgem novas dívidas; as existentes mantêm-se até serem pagas. Com «Pagar dívida» usas o saldo disponível para isso, em parte ou na totalidade."
+        "As obrigações usam-se quando uma criança deve participar num dano ocorrido – por exemplo um objeto danificado ou perdido.",
+        "A participação é definida uma única vez: os pais introduzem o dano total e escolhem que parte a criança assume – 5 %, 10 %, 25 %, 50 %, 100 % ou personalizada de 0 a 100 %. A app calcula o montante a repor, arredondado ao cêntimo. Exemplo: 50 % de um dano de 20 € dão 10 €.",
+        "Depois, a mesada é usada automaticamente até o montante acordado estar totalmente reposto. Cada mesada automática vai inteiramente para a obrigação, no máximo até ao montante em aberto. Os rendimentos manuais ficam disponíveis.",
+        "São possíveis várias obrigações. São repostas uma após a outra, a mais antiga primeiro. Quando uma está totalmente reposta, é fechada automaticamente e continua visível no histórico.",
+        "As obrigações são muito diferentes dos adiantamentos: um adiantamento é usado voluntariamente; uma obrigação resulta de uma compensação acordada. As obrigações têm prioridade – só quando todas estão repostas é que a mesada é usada para devolver um adiantamento. Enquanto houver obrigações em aberto, não podem ser usados novos adiantamentos. Não há juros nem taxas."
+      ]
+    },
+    "finance": {
+      "title": "Adiantamentos",
+      "paragraphs": [
+        "Os adiantamentos ajudam a cobrir um pequeno valor em falta até à próxima mesada: se o saldo não chega bem, um dos pais adianta o resto. O valor adiantado é devolvido mais tarde, de forma automática ou manual.",
+        "Se os adiantamentos são possíveis, qual o limite de adiantamento e que taxas e regras de devolução se aplicam decides para cada criança em «Gerir».",
+        "O cartão mostra o estado atual: adiantamento pendente, adiantamento original e limite de adiantamento. O adiantamento original é tudo o que foi adiantado desde o início do adiantamento atual, incluindo taxas. A barra mostra quanto já foi devolvido.",
+        "No topo da carteira aparece sempre o saldo disponível. Uma pequena etiqueta «Adiantamento: …» indica apenas que há um valor adiantado; todos os detalhes estão neste cartão.",
+        "Tudo fica transparente: adiantamentos, taxas, mesada e cada devolução de adiantamento aparecem como movimentos separados. Nas estatísticas, os adiantamentos e a sua devolução não contam como rendimentos nem despesas; as taxas contam como despesa.",
+        "Se os adiantamentos forem desativados, não surgem novos; um adiantamento pendente mantém-se até ser devolvido. Com «Devolver adiantamento» usas o saldo disponível para isso, em parte ou na totalidade.",
+        "As obrigações em aberto têm prioridade: a mesada repõe primeiro as obrigações e só depois é devolvido um adiantamento. Enquanto houver obrigações em aberto, não podem ser usados novos adiantamentos."
       ],
       "terms": [
         {
           "term": "Adiantamento",
-          "text": "Permite gastar além do saldo disponível. O montante em falta fica registado como dívida."
+          "text": "Um dos pais adianta um pequeno valor em falta para permitir gastar além do saldo disponível. O valor adiantado é devolvido mais tarde."
         },
         {
-          "term": "Limite de dívida",
-          "text": "Define a dívida total máxima, incluindo taxas. Uma despesa que ultrapasse o limite não é possível."
+          "term": "Limite de adiantamento",
+          "text": "Define o adiantamento pendente máximo, incluindo taxas. Uma despesa que ultrapasse o limite não é possível."
         },
         {
-          "term": "Taxa de empréstimo",
-          "text": "Montante extra único quando começa um adiantamento. Só depois de tudo pago pode voltar a ser cobrada num novo adiantamento."
+          "term": "Taxa de adiantamento",
+          "text": "Montante extra único quando começa um adiantamento. Só depois de tudo devolvido pode voltar a ser cobrada num novo adiantamento."
         },
         {
-          "term": "Amortização automática",
-          "text": "Uma parte fixa de cada mesada futura é usada para pagar até a dívida estar liquidada. A dívida não aumenta. Sem amortização automática, é usada a mesada completa."
+          "term": "Devolução parcial automática",
+          "text": "Uma parte fixa de cada mesada futura é usada para devolver até o adiantamento estar acertado. O adiantamento não aumenta. Sem devolução parcial automática, é usada a mesada completa."
         }
       ]
     },

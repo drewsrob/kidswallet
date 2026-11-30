@@ -1,7 +1,7 @@
 <!-- @block: transactionList -->
 <ul class="${className}" aria-label="${label}">
   ${items.map((tx, i) => `
-    <li class="transaction-item" data-transaction-id="${escapeHtml(String(tx.transactionId))}" data-group-id="${escapeHtml(tx.groupId)}" style="animation-delay: ${Math.min(i, 10) * 45}ms">
+    <li class="transaction-item${tx.milestone ? ' transaction-item--completed' : ''}" data-transaction-id="${escapeHtml(String(tx.transactionId))}" data-group-id="${escapeHtml(tx.groupId)}" style="animation-delay: ${Math.min(i, 10) * 45}ms">
       <div class="transaction-icon transaction-icon--${tx.tone}" aria-hidden="true">${icon(tx.icon, { size: 20 })}</div>
       <div class="transaction-meta">
         <div class="transaction-desc">${escapeHtml(tx.title)}</div>
@@ -13,6 +13,13 @@
       </div>
       <div class="transaction-amount ${tx.amountClass}">${tx.amountText}</div>
       ${tx.editLabel ? `<button class="btn btn-ghost btn-icon btn-sm transaction-edit" type="button" data-action="edit-transaction" data-transaction-id="${escapeHtml(String(tx.transactionId))}" aria-label="${escapeHtml(tx.editLabel)}">${icon('edit', { size: 18 })}</button>` : ''}
+      ${tx.details.length > 0 ? `
+        <details class="transaction-details">
+          <summary>${t('transaction.details')}</summary>
+          <dl>
+            ${tx.details.map(d => `<div><dt>${escapeHtml(d.label)}</dt><dd>${escapeHtml(d.value)}</dd></div>`).join('')}
+          </dl>
+        </details>` : ''}
     </li>
   `).join('')}
 </ul>

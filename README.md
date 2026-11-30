@@ -11,54 +11,108 @@ npm run build      # Web-Build (PWA) nach dist/
 npm test          # Finanzregeln, Buchungen, Migration und Backups
 ```
 
-## Vorschuss & Schulden
+## Vorschüsse
 
-Im Kinderkonto lassen sich unter **Vorschuss & Schulden** pro Kind Vorschüsse freigeben,
-ein hartes Gesamtlimit und ein Gebührenmodell festlegen. Standardmäßig sind neue Vorschüsse
-deaktiviert. Das Limit umfasst Vorschussschuld und offene Leihgebühren gemeinsam. Reicht es
+Ein Vorschuss bildet den Familienalltag ab: Dem Kind fehlt für einen Kauf ein kleiner Betrag,
+ein Elternteil streckt ihn vor, und der vorgestreckte Betrag wird später aus dem Taschengeld
+ausgeglichen. Es handelt sich bewusst nicht um ein Kredit- oder Schuldenmodell. Die internen
+Bezeichner (`debt`, `debt_repayment`, `maxDebt` …) bleiben aus Kompatibilitätsgründen
+(Datenformat, Backups) unverändert; sichtbar ist ausschließlich die Vorschuss-Sprache.
+
+Im Kinderkonto lassen sich unter **Vorschüsse** pro Kind Vorschüsse freigeben,
+ein hartes Vorschusslimit und ein Gebührenmodell festlegen. Standardmäßig sind neue Vorschüsse
+deaktiviert. Das Limit umfasst den offenen Vorschuss und offene Vorschussgebühren gemeinsam. Reicht es
 einschließlich der einmaligen Gebühr nicht, wird die gesamte Ausgabe ohne Teilbuchung abgelehnt.
-Eine neue Leihgebühr entsteht erst wieder, nachdem die gesamte vorherige Schuld getilgt wurde.
+Eine neue Vorschussgebühr entsteht erst wieder, nachdem der vorherige Vorschuss vollständig ausgeglichen wurde.
 
-Guthaben (`child.balance`, nie negativ) und Schuld (`child.debt.principal` / `fees`) sind getrennt.
-Der Netto-Saldo ist Guthaben minus Gesamtschuld. Bei einer Ausgabe wird nur der fehlende Betrag
-als Vorschuss aufgenommen. Ein vorhandener negativer Alt-Saldo wird einmalig durch eine sichtbare
-Vorschussbuchung übernommen; der Netto-Saldo bleibt unverändert. Bestehende Schulden bleiben
-auch nach dem Abschalten neuer Vorschüsse bestehen. Ein aktives Limit kann nicht unter die
-offene Gesamtschuld abgesenkt werden.
+Guthaben (`child.balance`, nie negativ) und offener Vorschuss (`child.debt.principal` / `fees`) sind getrennt.
+„Guthaben nach Ausgleich“ (intern Netto-Saldo) ist Guthaben minus offener Vorschuss. Bei einer Ausgabe
+wird nur der fehlende Betrag als Vorschuss aufgenommen. Ein vorhandener negativer Alt-Saldo wird einmalig
+durch eine sichtbare Vorschussbuchung übernommen; der Netto-Saldo bleibt unverändert. Ein offener Vorschuss
+bleibt auch nach dem Abschalten neuer Vorschüsse bestehen. Ein aktives Limit kann nicht unter den
+offenen Vorschuss abgesenkt werden.
 
-Automatisches Taschengeld wird vollständig als Einnahme gebucht. Im Modell **Automatische Tilgung**
-(intern weiterhin `feeModel: 'interest'`) tilgt der konfigurierte Anteil (0–100 %, centgenau gerundet)
-die echte Schuld; die Schuld wächst nicht. Beispiel: 5 € Schuld, 2,50 € Taschengeld, 10 % Tilgung ergeben
-4,75 € Restschuld und 2,25 € neues Guthaben. Bei den Modellen **Keine Gebühren** und **Feste Gebühr**
-werden bis zu 100 % des Taschengelds zur Tilgung eingesetzt. Jede Tilgung ist auf die offene Schuld
-begrenzt; Gebühren werden zuerst getilgt. Manuelle Einnahmen bleiben Guthaben und können mit
-**Schulden zurückzahlen** ausdrücklich eingesetzt werden.
+Automatisches Taschengeld wird vollständig als Einnahme gebucht. Im Modell **Automatischer Teilausgleich**
+(intern weiterhin `feeModel: 'interest'`) gleicht der konfigurierte Anteil (0–100 %, centgenau gerundet)
+den offenen Vorschuss aus; der Vorschuss wächst nicht. Beispiel: 5 € Vorschuss, 2,50 € Taschengeld,
+10 % Ausgleichsanteil ergeben 4,75 € noch auszugleichen und 2,25 € neues Guthaben. Bei den Modellen **Keine Gebühren**
+und **Feste Gebühr** werden bis zu 100 % des Taschengelds zum Ausgleich eingesetzt. Jeder Ausgleich ist auf
+den offenen Vorschuss begrenzt; Gebühren werden zuerst ausgeglichen. Manuelle Einnahmen bleiben Guthaben
+und können mit **Vorschuss ausgleichen** ausdrücklich eingesetzt werden.
 
-Vorschuss (`advance`), Leihgebühr (`loan_fee`), Tilgung (`debt_repayment`) und Taschengeld
+Vorschuss (`advance`), Vorschussgebühr (`loan_fee`), Vorschussausgleich (`debt_repayment`) und Taschengeld
 (`allowance`) bleiben eigene Buchungen. `groupId` verknüpft zusammengehörige Vorgänge;
 `cashChange`, `principalChange`, `feeChange`, `balanceAfter` und `debtAfter` dokumentieren
-die jeweiligen Auswirkungen. Tilgungen zum Taschengeld referenzieren zusätzlich dessen
+die jeweiligen Auswirkungen. Ausgleichsbuchungen zum Taschengeld referenzieren zusätzlich dessen
 `sourceTransactionId` und den angewendeten Prozentsatz. `financialStatus` in der lokalen API
-liefert verfügbare Mittel, Schuldkomponenten, Netto-Saldo, Regeln und Tilgungsart
+liefert verfügbare Mittel, Vorschusskomponenten, Netto-Saldo, Regeln und Ausgleichsart
 (`repaymentMode`: `percent` oder `full`) auch für eine spätere Kinderansicht.
 `previewAllowanceRepayment(child, betrag)` berechnet mit derselben Logik wie die Buchung, wie
-viel einer Taschengeldzahlung tilgt und gutgeschrieben wird. `getDebtProgress(buchungen)` liefert
-für den aktuellen Vorschussvorgang (seit die Schuld zuletzt bei 0 lag) den insgesamt geliehenen
-und den bereits zurückgezahlten Betrag. `getRepaymentProgress(kind, buchungen)` fasst das als
-`{open, repaid, total, percent}` zusammen (Gesamtschuld = offen + getilgt, inkl. Leihgebühren).
+viel einer Taschengeldzahlung ausgleicht und gutgeschrieben wird. `getDebtProgress(buchungen)` liefert
+für den aktuellen Vorschussvorgang (seit der offene Vorschuss zuletzt bei 0 lag) den insgesamt
+vorgestreckten und den bereits ausgeglichenen Betrag. `getRepaymentProgress(kind, buchungen)` fasst das als
+`{open, repaid, total, percent}` zusammen (ursprünglicher Vorschuss = offen + ausgeglichen, inkl. Vorschussgebühren).
 Eine Kinderansicht wird noch nicht eingeblendet.
 
-Übersichtsseiten zeigen nur den Zustand: Die Vorschuss-Karte nennt offene Schulden, Gesamtschuld
-und Schuldenlimit sowie einen Tilgungsbalken („1,80 € von 8,00 € getilgt“); die Hero-Karte zeigt
-offene Schulden und den Nettostand. Regeln und Berechnungslogik stehen ausschließlich im
-Einstellungsdialog und in der Kontext-Hilfe. Der Rückzahlungsdialog bietet eine Schnellauswahl
-(1, 2, 5 €, „Vollständig“ = min(Guthaben, offene Schulden)); freie Eingabe bleibt möglich.
+Übersichtsseiten zeigen nur den Zustand: Die Karte **Vorschüsse** nennt offenen Vorschuss, ursprünglichen
+Vorschuss und Vorschusslimit sowie einen Fortschrittsbalken („1,80 € von 8,00 € ausgeglichen“); die Hero-Karte
+zeigt nur Name und verfügbares Guthaben, offene Vorschüsse und Verpflichtungen erscheinen dort lediglich als
+kleine Status-Chips („Vorschuss: 4,48 €“, „Verpflichtungen: 13,50 €“). Regeln und
+Berechnungslogik stehen ausschließlich im Einstellungsdialog und in der Kontext-Hilfe. Der Dialog
+**Vorschuss ausgleichen** bietet eine Schnellauswahl (1, 2, 5 €, „Vollständig“ = min(Guthaben, offener Vorschuss));
+freie Eingabe bleibt möglich.
 
-Auswertungen zählen Vorschuss und Tilgung separat als Finanzierungstransfers, nicht erneut als
+Auswertungen zählen Vorschuss und Ausgleich separat als Finanzierungstransfers, nicht erneut als
 Einnahmen bzw. Ausgaben. Gebühren sind Ausgaben. Backups der Version 2 erhalten Regeln,
-Schuldkomponenten und Buchungsverknüpfungen; Version 1 kann weiterhin importiert werden.
+Vorschusskomponenten und Buchungsverknüpfungen; Version 1 kann weiterhin importiert werden.
 Die Anwendung nutzt die lokale Datenschicht (Browser und Android), nicht die historische
 Server-API.
+
+## Verpflichtungen / Ersatzleistungen
+
+Die eigene Wallet-Karte **Verpflichtungen** erfasst Beteiligungen eines Kindes an einem
+entstandenen Schaden, etwa einem beschädigten oder verlorenen Gegenstand. Eine Verpflichtung ist
+weder ein Vorschuss noch ein Darlehen. Eltern beantworten mit dem bestehenden optionalen
+PIN-Schutz nur zwei Fragen: Wie hoch war der **Gesamtschaden**, und welche **Beteiligung des
+Kindes** gilt? Zur Auswahl stehen 5 %, 10 %, 25 %, 50 %, 100 % oder individuell 0–100 %
+(höchstens zwei Nachkommastellen). Dazu kommen ein Titel und eine optionale Beschreibung.
+
+Der **zu ersetzende Betrag** = Gesamtschaden × Beteiligung wird bei jeder Eingabe live
+berechnet und kaufmännisch auf Cent gerundet (50 % von 20 € = 10 €). Ergibt sich 0 € (z. B. 0 %),
+wird keine Verpflichtung angelegt. Ein Tilgungssatz ist nicht konfigurierbar.
+
+Verpflichtungen werden in `obligations` gespeichert (`id`, `childId`, `title`, `description`,
+`damageAmount`, `sharePercent`, `originalAmount`, `openAmount`, `createdAt`, `completedAt`).
+Mehrere offene Verpflichtungen pro Kind sind erlaubt. Die Karte zeigt die Anzahl offener
+Verpflichtungen, den offenen Gesamtbetrag und eine kompakte Liste (älteste zuerst) mit Titel,
+offenem Betrag, Erstelldatum und Fortschrittsbalken; „… ausgeglichen“ erscheint erst nach der
+ersten Tilgung. Beschreibung, Schaden und Beteiligung bleiben gespeichert, erscheinen aber nicht
+in der Übersicht. Regeln wie Vorrang und Vorschuss-Sperre erklärt die Kontext-Hilfe. Das Anlegen verändert weder Guthaben
+noch Vorschüsse. Verpasste Taschengeldzahlungen werden vor dem Anlegen abgerechnet und nicht
+rückwirkend angerechnet.
+
+Jede automatische Auszahlung läuft in dieser Reihenfolge:
+1. Vollständiges Taschengeld als `allowance` buchen.
+2. **100 % des Taschengelds** tilgen die offenen Verpflichtungen nach FIFO (älteste zuerst),
+   jeweils höchstens bis zum offenen Betrag. Pro getilgter Verpflichtung entsteht eine eigene
+   `obligation_repayment`-Buchung mit Reststand.
+3. Erst ein danach verbleibender Rest gleicht nach den Vorschussregeln einen offenen Vorschuss aus.
+4. Was übrig bleibt, wird dem Guthaben gutgeschrieben.
+
+Solange mindestens eine Verpflichtung offen ist, sind **keine neuen Vorschüsse** möglich
+(`advancesBlockedByObligations`); ein bestehender Vorschuss bleibt unverändert. Manuelle
+Einnahmen lösen keine Tilgung aus. Verpflichtungsbuchungen sind nicht editierbar. Bei 0 € wird eine
+Verpflichtung automatisch abgeschlossen. Die Wallet-Karte zeigt nur offene Verpflichtungen (ohne
+offene den Empty State). Abgeschlossene bleiben gespeichert und sind über „Alle Buchungen“
+nachvollziehbar: Tilgungen erscheinen dort kompakt als „Verpflichtung −2,50 €“; aufklappbare Details
+nennen Titel, ursprünglichen Betrag, noch offenen Betrag und Erstellungsdatum. Für jede abgeschlossene
+Verpflichtung erscheint ein grüner Eintrag „Verpflichtung
+abgeschlossen“. Dieser Eintrag wird aus `completedAt` abgeleitet, ist keine Buchung und fließt nicht in
+Summen ein. Die Gesamtübersicht unter „Alle Buchungen“ zeigt Einnahmen, Ausgaben und Saldo sowie – falls
+vorhanden – offenen Vorschuss und offene Verpflichtungen. Backups enthalten Verpflichtungen und
+Tilgungsbuchungen. Verpflichtungen aus dem früheren Tilgungssatz-Modell (ohne `damageAmount`/
+`sharePercent`) bleiben importierbar und werden ab sofort ebenfalls mit dem vollen Taschengeld
+getilgt. Ersatzleistungen zählen in den Auswertungen als Ausgaben.
 
 ## Web-Veröffentlichung
 

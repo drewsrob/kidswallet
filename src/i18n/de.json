@@ -1,49 +1,79 @@
 {
+  "obligations": {
+    "title": "Verpflichtungen",
+    "empty": "Aktuell keine offenen Verpflichtungen.",
+    "create": "Verpflichtung erstellen",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "z. B. Kaputtes Spielzeug",
+    "titleRequired": "Bitte einen Titel eingeben.",
+    "descriptionLabel": "Beschreibung",
+    "damageAmount": "Gesamtschaden",
+    "share": "Beteiligung des Kindes",
+    "custom": "Individuell",
+    "customShare": "Individuelle Beteiligung",
+    "shareHint": "0–100 % mit höchstens zwei Nachkommastellen.",
+    "invalidShare": "Bitte 0–100 % mit höchstens zwei Nachkommastellen eingeben.",
+    "amountToReplace": "Zu ersetzender Betrag",
+    "resultHint": "Gesamtschaden und Beteiligung eingeben. Der zu ersetzende Betrag wird automatisch berechnet.",
+    "nothingToReplace": "Bei dieser Beteiligung ist nichts zu ersetzen. Bitte eine höhere Beteiligung wählen.",
+    "openCount": "Offene Verpflichtungen",
+    "totalOpen": "Gesamtbetrag",
+    "listLabel": "Offene Verpflichtungen, älteste zuerst",
+    "openShort": "{{amount}} offen",
+    "replacedAmount": "{{amount}} ersetzt",
+    "createdOn": "Erstellt am {{date}}",
+    "created": "Verpflichtung erstellt.",
+    "saveFailed": "Die Verpflichtung konnte nicht gespeichert werden.",
+    "progress": "Tilgungsfortschritt: {{title}}",
+    "bookingLabel": "Verpflichtung",
+    "completedBooking": "Verpflichtung abgeschlossen",
+    "detailOriginal": "Ursprünglicher Betrag",
+    "detailOpen": "Noch offen",
+    "detailCreated": "Erstellt am"
+  },
   "finance": {
-    "title": "Vorschuss & Schulden",
+    "title": "Vorschüsse",
     "allowAdvances": "Vorschüsse erlauben",
-    "disabledHint": "Ohne Vorschüsse sind nur Ausgaben aus vorhandenem Guthaben möglich. Bestehende Schulden bleiben erhalten.",
+    "disabledHint": "Ohne Vorschüsse sind nur Ausgaben aus vorhandenem Guthaben möglich. Ein bereits vorgestreckter Betrag bleibt bestehen, bis er ausgeglichen ist.",
     "maxDebt": "Maximaler Vorschuss",
-    "limitHint": "Das Limit umfasst die gesamte offene Schuld einschließlich aller Leihgebühren.",
+    "limitHint": "Das Limit umfasst den gesamten offenen Vorschuss einschließlich aller Vorschussgebühren.",
     "feeModel": "Gebühren & Rückzahlung",
     "models": {
       "none": "Keine Gebühren",
       "fixed": "Feste Gebühr",
-      "interest": "Automatische Tilgung"
+      "interest": "Automatischer Teilausgleich"
     },
-    "fixedFee": "Leihgebühr",
-    "feeHint": "Einmal beim Beginn eines Vorschusses. Erst nach vollständiger Tilgung kann erneut eine Gebühr entstehen.",
-    "repaymentPercent": "Tilgungsanteil vom Taschengeld",
-    "interestHint": "Ein Teil jeder automatischen Taschengeldzahlung wird zur Rückzahlung offener Schulden verwendet. Die Schuld wächst dadurch nicht.",
-    "repaymentHint": "Ohne automatische Tilgung wird das automatische Taschengeld vollständig zur Rückzahlung verwendet, bis alle Schulden beglichen sind. Manuelle Einnahmen bleiben Guthaben; du kannst sie ausdrücklich zur Rückzahlung verwenden. Leihgebühren werden zuerst getilgt.",
+    "fixedFee": "Vorschussgebühr",
+    "feeHint": "Einmal beim Beginn eines Vorschusses. Erst nach vollständigem Ausgleich kann erneut eine Gebühr entstehen.",
+    "repaymentPercent": "Ausgleichsanteil vom Taschengeld",
+    "interestHint": "Ein Teil jeder automatischen Taschengeldzahlung wird zum Ausgleich des offenen Vorschusses verwendet. Der Vorschuss wächst dadurch nicht.",
+    "repaymentHint": "Ohne automatischen Teilausgleich wird das automatische Taschengeld vollständig zum Ausgleich verwendet, bis der Vorschuss ausgeglichen ist. Manuelle Einnahmen bleiben Guthaben; du kannst sie ausdrücklich zum Ausgleich verwenden. Vorschussgebühren werden zuerst ausgeglichen.",
     "invalidValue": "Bitte einen gültigen Betrag bis {{max}} mit höchstens zwei Nachkommastellen eingeben (Limit größer als 0).",
     "pinReason": "Finanzregeln ändern",
     "saveFailed": "Die Finanzregeln konnten nicht gespeichert werden.",
     "saved": "Finanzregeln gespeichert.",
     "availableBalance": "Verfügbares Guthaben",
-    "totalDebt": "Gesamtschuld",
-    "fees": "Leihgebühren",
-    "netBalance": "Nettostand",
-    "noDebt": "Keine",
-    "repay": "Schulden zurückzahlen",
+    "totalDebt": "Ursprünglicher Vorschuss",
+    "blockedByObligations": "Solange offene Verpflichtungen bestehen, können keine neuen Vorschüsse genutzt werden.",
+    "noDebt": "Keiner",
+    "repay": "Vorschuss ausgleichen",
     "repayHint": "Möglich sind bis zu {{amount}}.",
-    "repaid": "Schuldenrückzahlung gebucht.",
+    "repaid": "Vorschussausgleich gebucht.",
     "borrowingAvailable": "Zusätzlich nutzbarer Vorschuss nach Gebühren: {{amount}}.",
     "legacyAdvance": "Vorschuss – übernommener negativer Saldo",
     "types": {
       "advance": "Vorschuss",
-      "loan_fee": "Leihgebühr",
-      "debt_repayment": "Schuldenrückzahlung"
+      "loan_fee": "Vorschussgebühr",
+      "debt_repayment": "Vorschussausgleich"
     },
-    "debtAfter": "Danach offen: {{amount}}",
+    "debtAfter": "Danach noch auszugleichen: {{amount}}",
     "notAllowed": "Nicht erlaubt",
-    "openDebt": "Offene Schulden",
-    "repaidSoFar": "Bereits zurückgezahlt",
-    "debtLimit": "Schuldenlimit",
-    "repaidOf": "{{repaid}} von {{total}} getilgt",
+    "openDebt": "Offener Vorschuss",
+    "debtLimit": "Vorschusslimit",
+    "repaidOf": "{{repaid}} von {{total}} ausgeglichen",
     "repayFull": "Vollständig",
     "repayQuick": "Schnellauswahl",
-    "manage": "Vorschuss & Schulden verwalten"
+    "manage": "Vorschüsse verwalten"
   },
   "common": {
     "appName": "KidsWallet",
@@ -230,7 +260,7 @@
     "notEnoughFunds": "Für diesen Kauf reicht das verfügbare Guthaben nicht aus.",
     "adjustGoal": "Ziel anpassen",
     "purchaseAdvance": "Davon {{amount}} als Vorschuss.",
-    "purchaseAdvanceFee": "Davon {{amount}} als Vorschuss, zzgl. {{fee}} Leihgebühr.",
+    "purchaseAdvanceFee": "Davon {{amount}} als Vorschuss, zzgl. {{fee}} Vorschussgebühr.",
     "plannedPriceDetail": "Geplant: {{amount}}"
   },
   "dashboard": {
@@ -322,7 +352,9 @@
     "countFor_one": "{{count}} Buchung für {{name}}",
     "countFor_other": "{{count}} Buchungen für {{name}}",
     "totalTitle": "Gesamt",
-    "totalSince": "Seit {{date}}"
+    "totalSince": "Seit {{date}}",
+    "details": "Details",
+    "openLabel": "Aktuell offen"
   },
   "wallet": {
     "income": "Einnahme",
@@ -332,7 +364,10 @@
     "statusLabel": "Aktuelle Hinweise",
     "actionsLabel": "Aktionen",
     "allowanceRuleWeekly": "{{amount}} jeden {{day}}",
-    "allowanceRuleMonthly": "{{amount}} monatlich am {{day}}."
+    "allowanceRuleMonthly": "{{amount}} monatlich am {{day}}.",
+    "chipsLabel": "Aktueller Status",
+    "chipAdvance": "Vorschuss: {{amount}}",
+    "chipObligations": "Verpflichtungen: {{amount}}"
   },
   "dialog": {
     "discardTitle": "Eingaben verwerfen?",
@@ -465,10 +500,12 @@
   },
   "errors": {
     "invalidFinancialRules": "Bitte gültige Finanzregeln eingeben",
+    "invalidObligation": "Bitte einen Titel (max. 60 Zeichen), eine Beschreibung mit höchstens 500 Zeichen, einen Gesamtschaden von 0,01–99999 und eine Beteiligung von 0–100 % mit höchstens zwei Nachkommastellen eingeben. Der zu ersetzende Betrag muss größer als 0 sein.",
+    "advancesBlockedByObligations": "Solange offene Verpflichtungen bestehen, können keine neuen Vorschüsse genutzt werden.",
     "advancesDisabled": "Nicht genug Guthaben – Vorschüsse sind für dieses Kind nicht erlaubt",
-    "debtLimitExceeded": "Die Ausgabe würde das Schuldenlimit einschließlich Leihgebühren überschreiten",
-    "debtLimitBelowOutstanding": "Das Limit darf nicht unter der offenen Gesamtschuld liegen",
-    "invalidRepayment": "Die Rückzahlung muss innerhalb des Guthabens und der offenen Schuld liegen",
+    "debtLimitExceeded": "Die Ausgabe würde das Vorschusslimit einschließlich Vorschussgebühren überschreiten",
+    "debtLimitBelowOutstanding": "Das Limit darf nicht unter dem offenen Vorschuss liegen",
+    "invalidRepayment": "Der Ausgleich muss innerhalb des Guthabens und des offenen Vorschusses liegen",
     "saveFailed": "Die Änderungen konnten nicht gespeichert werden.",
     "loadFailed": "Die Daten konnten nicht geladen werden.",
     "storageFull": "Der Gerätespeicher ist voll.",
@@ -504,31 +541,43 @@
     "invalidDate": "Ungültiges Datum"
   },
   "help": {
-    "finance": {
-      "title": "Vorschuss & Schulden",
+    "obligations": {
+      "title": "Verpflichtungen",
       "paragraphs": [
-        "Mit Vorschüssen kann dein Kind etwas kaufen, auch wenn das Guthaben gerade nicht reicht. Ob das möglich ist, wie hoch das Limit ist und welche Gebühren und Rückzahlungsregeln gelten, legst du für jedes Kind einzeln unter „Verwalten“ fest.",
-        "Die Karte zeigt nur den aktuellen Stand: offene Schulden, Gesamtschuld und Schuldenlimit. Die Gesamtschuld ist alles, was seit Beginn des aktuellen Vorschusses geliehen wurde – Leihgebühren eingeschlossen. Der Balken zeigt, wie viel davon bereits getilgt ist.",
-        "Der Nettostand ist das verfügbare Guthaben abzüglich der offenen Schulden – also das, was wirklich übrig ist. Ist er negativ, liegt das Konto eigentlich im Minus.",
-        "Alles bleibt nachvollziehbar: Vorschuss, Leihgebühr, Taschengeld und jede Schuldenrückzahlung erscheinen als eigene Buchung. In den Auswertungen zählen Vorschüsse und Rückzahlungen nicht als Einnahmen oder Ausgaben; Leihgebühren zählen als Ausgabe.",
-        "Werden Vorschüsse abgeschaltet, entstehen keine neuen Schulden – bestehende bleiben, bis sie zurückgezahlt sind. Mit „Schulden zurückzahlen“ setzt du vorhandenes Guthaben gezielt dafür ein, als Teilbetrag oder vollständig."
+        "Verpflichtungen werden verwendet, wenn sich ein Kind an einem entstandenen Schaden beteiligen soll – etwa an einem beschädigten oder verlorenen Gegenstand.",
+        "Die Beteiligung wird einmalig festgelegt: Eltern erfassen den Gesamtschaden und wählen, wie viel davon das Kind übernimmt – 5 %, 10 %, 25 %, 50 %, 100 % oder individuell 0–100 %. Die App berechnet daraus den zu ersetzenden Betrag, auf Cent gerundet. Beispiel: 50 % von 20 € Schaden ergeben 10 €.",
+        "Anschließend wird das Taschengeld automatisch verwendet, bis der vereinbarte Betrag vollständig ersetzt wurde. Jede automatische Taschengeldzahlung geht dabei vollständig an die Verpflichtung, höchstens bis zum offenen Betrag. Manuelle Einnahmen bleiben Guthaben.",
+        "Mehrere Verpflichtungen sind möglich. Sie werden nacheinander ersetzt, die älteste zuerst. Ist eine vollständig ersetzt, wird sie automatisch abgeschlossen und bleibt unter „Alle Buchungen“ nachvollziehbar.",
+        "Verpflichtungen unterscheiden sich grundlegend von Vorschüssen: Ein Vorschuss wird freiwillig genutzt, eine Verpflichtung entsteht durch eine vereinbarte Ersatzleistung. Verpflichtungen haben Vorrang – erst wenn alle ersetzt sind, wird Taschengeld zum Ausgleich eines Vorschusses verwendet. Solange Verpflichtungen offen sind, können keine neuen Vorschüsse genutzt werden. Es gibt keine Zinsen oder Gebühren."
+      ]
+    },
+    "finance": {
+      "title": "Vorschüsse",
+      "paragraphs": [
+        "Vorschüsse helfen dabei, einen kleinen fehlenden Betrag bis zum nächsten Taschengeld zu überbrücken: Reicht das Guthaben gerade nicht, streckt ein Elternteil den Rest vor. Der vorgestreckte Betrag wird später automatisch oder manuell ausgeglichen.",
+        "Ob Vorschüsse möglich sind, wie hoch das Vorschusslimit ist und welche Gebühren und Ausgleichsregeln gelten, legst du für jedes Kind einzeln unter „Verwalten“ fest.",
+        "Die Karte zeigt den aktuellen Stand: offener Vorschuss, ursprünglicher Vorschuss und Vorschusslimit. Der ursprüngliche Vorschuss ist alles, was seit Beginn des aktuellen Vorschusses vorgestreckt wurde – Vorschussgebühren eingeschlossen. Der Balken zeigt, wie viel davon bereits ausgeglichen ist.",
+        "Oben in der Wallet steht immer das verfügbare Guthaben. Ein kleiner Hinweis „Vorschuss: …“ zeigt dort nur, dass gerade ein Betrag vorgestreckt ist – alle Details findest du in dieser Karte.",
+        "Alles bleibt nachvollziehbar: Vorschuss, Vorschussgebühr, Taschengeld und jeder Vorschussausgleich erscheinen als eigene Buchung. In den Auswertungen zählen Vorschüsse und ihr Ausgleich nicht als Einnahmen oder Ausgaben; Vorschussgebühren zählen als Ausgabe.",
+        "Werden Vorschüsse abgeschaltet, kommen keine neuen hinzu – ein offener Vorschuss bleibt, bis er ausgeglichen ist. Mit „Vorschuss ausgleichen“ setzt du vorhandenes Guthaben gezielt dafür ein, als Teilbetrag oder vollständig.",
+        "Offene Verpflichtungen haben Vorrang: Das Taschengeld ersetzt zuerst die Verpflichtungen, erst danach wird ein Vorschuss ausgeglichen. Solange offene Verpflichtungen bestehen, können keine neuen Vorschüsse genutzt werden."
       ],
       "terms": [
         {
           "term": "Vorschuss",
-          "text": "Ermöglicht Ausgaben über das vorhandene Guthaben hinaus. Der fehlende Betrag wird als Schuld festgehalten."
+          "text": "Ein Elternteil streckt einen kleinen fehlenden Betrag vor, damit eine Ausgabe über das vorhandene Guthaben hinaus möglich ist. Der vorgestreckte Betrag wird später ausgeglichen."
         },
         {
-          "term": "Schuldenlimit",
-          "text": "Bestimmt die maximale Gesamtverschuldung – Leihgebühren eingeschlossen. Eine Ausgabe, die das Limit überschreiten würde, ist nicht möglich."
+          "term": "Vorschusslimit",
+          "text": "Bestimmt den maximalen offenen Vorschuss – Vorschussgebühren eingeschlossen. Eine Ausgabe, die das Limit überschreiten würde, ist nicht möglich."
         },
         {
-          "term": "Leihgebühr",
-          "text": "Einmaliger Zusatzbetrag, wenn ein Vorschuss entsteht. Erst wenn alles zurückgezahlt ist, kann beim nächsten Vorschuss wieder eine Gebühr anfallen."
+          "term": "Vorschussgebühr",
+          "text": "Einmaliger Zusatzbetrag, wenn ein Vorschuss entsteht. Erst wenn alles ausgeglichen ist, kann beim nächsten Vorschuss wieder eine Gebühr anfallen."
         },
         {
-          "term": "Automatische Tilgung",
-          "text": "Ein fester Teil jeder künftigen Taschengeldzahlung wird zur Rückzahlung genutzt, bis die Schulden beglichen sind. Die Schuld wächst dabei nicht. Ohne automatische Tilgung wird das Taschengeld vollständig zur Rückzahlung verwendet."
+          "term": "Automatischer Teilausgleich",
+          "text": "Ein fester Anteil jeder künftigen Taschengeldzahlung wird automatisch zum Ausgleich genutzt, bis der Vorschuss ausgeglichen ist. Der Rest des Taschengeldes bleibt Guthaben, und der Vorschuss wächst dabei nicht. Ohne automatischen Teilausgleich wird das Taschengeld vollständig zum Ausgleich verwendet."
         }
       ]
     },

@@ -122,7 +122,7 @@ export default class GoalsView {
     const currency = settings.currency ?? '€';
     const finance = getFinancialStatus(this.child);
     const availableCents = toCents(finance.availableBalance);
-    // Deckung wie bei bookExpense: Guthaben + noch möglicher Vorschuss (abzgl. einer anfallenden Leihgebühr)
+    // Deckung wie bei bookExpense: Guthaben + noch möglicher Vorschuss (abzgl. einer anfallenden Vorschussgebühr)
     const coverCents = availableCents + toCents(finance.remainingAdvance);
     const openingFee = finance.advanceActive ? 0 : finance.fixedFee;
     const readPrice = (root) => parseAmount(root.querySelector('#goal-purchase-price')?.value);
@@ -150,6 +150,7 @@ export default class GoalsView {
         </div>
         <div class="goal-purchase-shortfall" id="goal-purchase-shortfall" role="alert" hidden>
           <p>${t('goal.notEnoughFunds')}</p>
+          ${finance.allowAdvances && finance.advancesBlocked ? `<p>${t('finance.blockedByObligations')}</p>` : ''}
           <button type="button" class="btn btn-secondary btn-sm" data-value="adjust">
             ${icon('edit', { size: 16 })} ${t('goal.adjustGoal')}
           </button>

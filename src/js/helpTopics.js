@@ -23,6 +23,7 @@ export const HELP_TOPICS = {
   language: { icon: 'globe' },
   backup: { icon: 'shield' },
   finance: { icon: 'shield' },
+  obligations: { icon: 'list' },
 };
 
 /**

@@ -1,49 +1,79 @@
 {
+  "obligations": {
+    "title": "Obligaciones",
+    "empty": "Actualmente no hay obligaciones pendientes.",
+    "create": "Crear obligación",
+    "titleLabel": "Título",
+    "titlePlaceholder": "p. ej. Juguete roto",
+    "titleRequired": "Introduce un título.",
+    "descriptionLabel": "Descripción",
+    "damageAmount": "Daño total",
+    "share": "Participación del niño",
+    "custom": "Personalizado",
+    "customShare": "Participación personalizada",
+    "shareHint": "0–100 % con un máximo de dos decimales.",
+    "invalidShare": "Introduce 0–100 % con un máximo de dos decimales.",
+    "amountToReplace": "Importe a reponer",
+    "resultHint": "Introduce el daño total y la participación. El importe a reponer se calcula automáticamente.",
+    "nothingToReplace": "Con esta participación no hay nada que reponer. Elige una participación mayor.",
+    "openCount": "Obligaciones abiertas",
+    "totalOpen": "Importe total",
+    "listLabel": "Obligaciones abiertas, primero la más antigua",
+    "openShort": "{{amount}} pendiente",
+    "replacedAmount": "{{amount}} repuesto",
+    "createdOn": "Creada el {{date}}",
+    "created": "Obligación creada.",
+    "saveFailed": "No se pudo guardar la obligación.",
+    "progress": "Progreso de devolución: {{title}}",
+    "bookingLabel": "Obligación",
+    "completedBooking": "Obligación finalizada",
+    "detailOriginal": "Importe original",
+    "detailOpen": "Pendiente",
+    "detailCreated": "Creada el"
+  },
   "finance": {
-    "title": "Anticipos y deudas",
+    "title": "Anticipos",
     "allowAdvances": "Permitir anticipos",
-    "disabledHint": "Sin anticipos, solo se puede gastar el saldo disponible. Las deudas existentes se mantienen.",
+    "disabledHint": "Sin anticipos, solo se puede gastar el saldo disponible. Un importe ya adelantado se mantiene hasta devolverlo.",
     "maxDebt": "Anticipo máximo",
-    "limitHint": "El límite incluye toda la deuda pendiente y las comisiones.",
+    "limitHint": "El límite incluye todo el anticipo pendiente y las comisiones.",
     "feeModel": "Comisiones y devolución",
     "models": {
       "none": "Sin comisiones",
       "fixed": "Comisión fija",
-      "interest": "Amortización automática"
+      "interest": "Devolución parcial automática"
     },
-    "fixedFee": "Comisión del préstamo",
-    "feeHint": "Una sola vez al iniciar un anticipo. Solo se puede cobrar de nuevo tras devolver toda la deuda.",
-    "repaymentPercent": "Parte de la paga para amortizar",
-    "interestHint": "Una parte de cada paga automática se destina a devolver la deuda pendiente. La deuda no crece.",
-    "repaymentHint": "Sin amortización automática, la paga automática se usa por completo para devolver la deuda hasta saldarla. Los ingresos manuales quedan disponibles; puedes usarlos expresamente para devolver. Las comisiones se devuelven primero.",
+    "fixedFee": "Comisión del anticipo",
+    "feeHint": "Una sola vez al iniciar un anticipo. Solo se puede cobrar de nuevo tras devolverlo todo.",
+    "repaymentPercent": "Parte de la paga para devolver",
+    "interestHint": "Una parte de cada paga automática se destina a devolver el anticipo pendiente. El anticipo no crece.",
+    "repaymentHint": "Sin devolución parcial automática, la paga automática se usa por completo para devolver el anticipo hasta saldarlo. Los ingresos manuales quedan disponibles; puedes usarlos expresamente para devolver. Las comisiones se devuelven primero.",
     "invalidValue": "Introduce un importe válido hasta {{max}} con dos decimales como máximo (límite mayor que 0).",
     "pinReason": "Cambiar reglas financieras",
     "saveFailed": "No se pudieron guardar las reglas financieras.",
     "saved": "Reglas financieras guardadas.",
     "availableBalance": "Saldo disponible",
-    "totalDebt": "Deuda total",
-    "fees": "Comisiones",
-    "netBalance": "Saldo neto",
-    "noDebt": "Ninguna",
-    "repay": "Devolver deuda",
+    "totalDebt": "Anticipo original",
+    "blockedByObligations": "Mientras haya obligaciones abiertas, no se pueden usar nuevos anticipos.",
+    "noDebt": "Ninguno",
+    "repay": "Devolver anticipo",
     "repayHint": "Se puede devolver hasta {{amount}}.",
-    "repaid": "Devolución de deuda registrada.",
+    "repaid": "Devolución del anticipo registrada.",
     "borrowingAvailable": "Anticipo adicional disponible tras comisiones: {{amount}}.",
     "legacyAdvance": "Anticipo – saldo negativo anterior trasladado",
     "types": {
       "advance": "Anticipo",
-      "loan_fee": "Comisión del préstamo",
-      "debt_repayment": "Devolución de deuda"
+      "loan_fee": "Comisión del anticipo",
+      "debt_repayment": "Devolución de anticipo"
     },
-    "debtAfter": "Pendiente después: {{amount}}",
+    "debtAfter": "Por devolver después: {{amount}}",
     "notAllowed": "No permitidos",
-    "openDebt": "Deuda pendiente",
-    "repaidSoFar": "Ya devuelto",
-    "debtLimit": "Límite de deuda",
+    "openDebt": "Anticipo pendiente",
+    "debtLimit": "Límite de anticipo",
     "repaidOf": "{{repaid}} de {{total}} devuelto",
     "repayFull": "Completo",
     "repayQuick": "Selección rápida",
-    "manage": "Gestionar anticipos y deudas"
+    "manage": "Gestionar anticipos"
   },
   "common": {
     "appName": "KidsWallet",
@@ -330,7 +360,9 @@
     "countFor_many": "{{count}} movimientos de {{name}}",
     "countFor_other": "{{count}} movimientos de {{name}}",
     "totalTitle": "Total",
-    "totalSince": "Desde {{date}}"
+    "totalSince": "Desde {{date}}",
+    "details": "Detalles",
+    "openLabel": "Pendiente actualmente"
   },
   "wallet": {
     "income": "Ingreso",
@@ -340,7 +372,10 @@
     "statusLabel": "Avisos actuales",
     "actionsLabel": "Acciones",
     "allowanceRuleWeekly": "{{amount}} cada {{day}}",
-    "allowanceRuleMonthly": "{{amount}} al mes, el día {{day}}"
+    "allowanceRuleMonthly": "{{amount}} al mes, el día {{day}}",
+    "chipsLabel": "Estado actual",
+    "chipAdvance": "Adelanto: {{amount}}",
+    "chipObligations": "Obligaciones: {{amount}}"
   },
   "dialog": {
     "discardTitle": "¿Descartar cambios?",
@@ -475,10 +510,12 @@
   },
   "errors": {
     "invalidFinancialRules": "Introduce reglas financieras válidas",
+    "invalidObligation": "Introduce un título (máximo 60 caracteres), una descripción de hasta 500 caracteres, un daño total de 0,01–99999 y una participación de 0–100 % con un máximo de dos decimales. El importe a reponer debe ser mayor que 0.",
+    "advancesBlockedByObligations": "Mientras haya obligaciones abiertas, no se pueden usar nuevos anticipos.",
     "advancesDisabled": "Saldo insuficiente – no se permiten anticipos para este niño",
-    "debtLimitExceeded": "Este gasto superaría el límite de deuda, incluidas las comisiones",
-    "debtLimitBelowOutstanding": "El límite no puede ser menor que la deuda total pendiente",
-    "invalidRepayment": "La devolución no puede superar el saldo disponible ni la deuda pendiente",
+    "debtLimitExceeded": "Este gasto superaría el límite de anticipo, incluidas las comisiones",
+    "debtLimitBelowOutstanding": "El límite no puede ser menor que el anticipo pendiente",
+    "invalidRepayment": "La devolución no puede superar el saldo disponible ni el anticipo pendiente",
     "saveFailed": "No se pudieron guardar los cambios.",
     "loadFailed": "No se pudieron cargar los datos.",
     "storageFull": "El almacenamiento del dispositivo está lleno.",
@@ -514,31 +551,43 @@
     "invalidDate": "Fecha no válida"
   },
   "help": {
-    "finance": {
-      "title": "Anticipos y deudas",
+    "obligations": {
+      "title": "Obligaciones",
       "paragraphs": [
-        "Los anticipos permiten que tu hijo compre algo aunque el saldo no alcance en ese momento. Si es posible, cuál es el límite y qué comisiones y reglas de devolución se aplican lo decides para cada niño en «Gestionar».",
-        "La tarjeta solo muestra el estado actual: deuda pendiente, deuda total y límite de deuda. La deuda total es todo lo prestado desde el inicio del anticipo actual, incluidas las comisiones. La barra muestra cuánto se ha devuelto ya.",
-        "El saldo neto es el saldo disponible menos la deuda pendiente: lo que realmente queda. Si es negativo, la cuenta está en realidad en números rojos.",
-        "Todo es transparente: anticipos, comisiones, paga y cada devolución aparecen como operaciones separadas. En las estadísticas, anticipos y devoluciones no cuentan como ingresos ni gastos; las comisiones cuentan como gasto.",
-        "Si se desactivan los anticipos, no se generan nuevas deudas; las existentes se mantienen hasta devolverlas. Con «Devolver deuda» usas saldo disponible para ello, en parte o por completo."
+        "Las obligaciones se usan cuando un niño debe participar en un daño ocurrido, por ejemplo un objeto dañado o perdido.",
+        "La participación se fija una sola vez: los padres introducen el daño total y eligen qué parte asume el niño: 5 %, 10 %, 25 %, 50 %, 100 % o personalizada de 0 a 100 %. La app calcula el importe a reponer, redondeado al céntimo. Ejemplo: el 50 % de un daño de 20 € son 10 €.",
+        "Después, la paga se usa automáticamente hasta reponer por completo el importe acordado. Cada paga automática va íntegramente a la obligación, como máximo hasta el importe pendiente. Los ingresos manuales quedan disponibles.",
+        "Puede haber varias obligaciones. Se reponen una tras otra, primero la más antigua. Cuando una se ha repuesto por completo, se cierra automáticamente y sigue visible en el historial.",
+        "Las obligaciones son muy distintas de los anticipos: un anticipo se usa de forma voluntaria; una obligación surge de una compensación acordada. Las obligaciones tienen prioridad: solo cuando todas están repuestas se usa la paga para devolver un anticipo. Mientras haya obligaciones abiertas, no se pueden usar nuevos anticipos. No hay intereses ni comisiones."
+      ]
+    },
+    "finance": {
+      "title": "Anticipos",
+      "paragraphs": [
+        "Los anticipos ayudan a cubrir una pequeña cantidad que falta hasta la próxima paga: si el saldo no alcanza del todo, un padre o una madre adelanta el resto. El importe adelantado se devuelve más tarde, de forma automática o manual.",
+        "Si los anticipos son posibles, cuál es el límite de anticipo y qué comisiones y reglas de devolución se aplican lo decides para cada niño en «Gestionar».",
+        "La tarjeta muestra el estado actual: anticipo pendiente, anticipo original y límite de anticipo. El anticipo original es todo lo adelantado desde el inicio del anticipo actual, incluidas las comisiones. La barra muestra cuánto se ha devuelto ya.",
+        "En la parte superior de la cartera siempre aparece el saldo disponible. Una pequeña etiqueta «Adelanto: …» solo indica que hay un importe adelantado; todos los detalles están en esta tarjeta.",
+        "Todo es transparente: anticipos, comisiones, paga y cada devolución de anticipo aparecen como operaciones separadas. En las estadísticas, los anticipos y su devolución no cuentan como ingresos ni gastos; las comisiones cuentan como gasto.",
+        "Si se desactivan los anticipos, no se añaden nuevos; un anticipo pendiente se mantiene hasta devolverlo. Con «Devolver anticipo» usas saldo disponible para ello, en parte o por completo.",
+        "Las obligaciones abiertas tienen prioridad: la paga repone primero las obligaciones y solo después se devuelve un anticipo. Mientras haya obligaciones abiertas, no se pueden usar nuevos anticipos."
       ],
       "terms": [
         {
           "term": "Anticipo",
-          "text": "Permite gastar más allá del saldo disponible. La cantidad que falta queda registrada como deuda."
+          "text": "Un padre o una madre adelanta una pequeña cantidad que falta para poder gastar más allá del saldo disponible. El importe adelantado se devuelve más tarde."
         },
         {
-          "term": "Límite de deuda",
-          "text": "Fija la deuda total máxima, comisiones incluidas. No se permite un gasto que supere el límite."
+          "term": "Límite de anticipo",
+          "text": "Fija el anticipo pendiente máximo, comisiones incluidas. No se permite un gasto que supere el límite."
         },
         {
           "term": "Comisión",
           "text": "Importe adicional único al comenzar un anticipo. Solo cuando todo está devuelto puede volver a cobrarse en un nuevo anticipo."
         },
         {
-          "term": "Amortización automática",
-          "text": "Una parte fija de cada paga futura se destina a la devolución hasta saldar la deuda. La deuda no crece. Sin amortización automática, se usa la paga completa."
+          "term": "Devolución parcial automática",
+          "text": "Una parte fija de cada paga futura se destina a la devolución hasta saldar el anticipo. El anticipo no crece. Sin devolución parcial automática, se usa la paga completa."
         }
       ]
     },

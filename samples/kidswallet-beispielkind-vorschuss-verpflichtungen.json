@@ -1,0 +1,610 @@
+{
+  "version": 2,
+  "createdAt": "2026-11-30T06:30:00.000Z",
+  "app": "KidsWallet",
+  "data": {
+    "children": [
+      {
+        "id": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "name": "Paul",
+        "avatar": "rocket",
+        "colorPaletteIndex": 5,
+        "balance": 2,
+        "createdAt": "2026-09-21T07:00:00.000Z",
+        "financialRules": {
+          "allowAdvances": true,
+          "maxDebt": 15,
+          "feeModel": "fixed",
+          "fixedFee": 0.5,
+          "repaymentPercent": 10
+        },
+        "debt": {
+          "principal": 4.48,
+          "fees": 0
+        }
+      }
+    ],
+    "allowances": [
+      {
+        "id": "13221202-a7a5-432d-b39a-cc99718d24a3",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "amount": 2.5,
+        "frequency": "weekly",
+        "dayOfWeek": 6,
+        "dayOfMonth": null,
+        "lastExecuted": "2026-11-28",
+        "activeSince": "2026-09-21",
+        "createdAt": "2026-09-21T07:00:00.000Z",
+        "isActive": true
+      }
+    ],
+    "transactions": [
+      {
+        "id": "b14fba1c-ff22-4ae0-9468-a62cbfc1ce4a",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "amount": 4,
+        "type": "initial",
+        "description": "",
+        "date": "2026-09-21T07:00:00.000Z"
+      },
+      {
+        "description": "Eis",
+        "id": "dba70b1a-481b-45aa-b48b-c0452801d9a0",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "manual",
+        "amount": -1.5,
+        "date": "2026-09-25T14:20:00.000Z",
+        "groupId": "1dd071ce-b1c9-4121-90c6-bc58c3ab2b4b",
+        "cashChange": -1.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-09-25T14:20:00.000Z",
+        "updatedAt": "2026-09-25T14:20:00.000Z",
+        "balanceAfter": 2.5,
+        "debtAfter": {
+          "principal": 0,
+          "fees": 0
+        }
+      },
+      {
+        "description": "",
+        "schedule": {
+          "frequency": "weekly",
+          "dayOfWeek": 6
+        },
+        "allowanceId": "13221202-a7a5-432d-b39a-cc99718d24a3",
+        "id": "35777921-2139-4a24-9716-769afd042609",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "allowance",
+        "amount": 2.5,
+        "date": "2026-09-26T06:00:00.000Z",
+        "groupId": "106decce-242c-4d78-b888-4806bb6e45b7",
+        "cashChange": 2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-10-01T16:00:00.000Z",
+        "updatedAt": "2026-10-01T16:00:00.000Z",
+        "balanceAfter": 5,
+        "debtAfter": {
+          "principal": 0,
+          "fees": 0
+        }
+      },
+      {
+        "description": "",
+        "schedule": {
+          "frequency": "weekly",
+          "dayOfWeek": 6
+        },
+        "allowanceId": "13221202-a7a5-432d-b39a-cc99718d24a3",
+        "id": "9d1e26d3-1928-4a34-8e46-0fc62c37d340",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "allowance",
+        "amount": 2.5,
+        "date": "2026-10-03T06:00:00.000Z",
+        "groupId": "3cc32bca-0b10-4b6f-897c-0e0097cdde6f",
+        "cashChange": 2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-10-13T13:10:00.000Z",
+        "updatedAt": "2026-10-13T13:10:00.000Z",
+        "balanceAfter": 7.5,
+        "debtAfter": {
+          "principal": 0,
+          "fees": 0
+        }
+      },
+      {
+        "obligationId": "77f8a89e-afdb-4abb-afc5-9f3c58dcedae",
+        "obligationTitle": "Kaputter Fußball",
+        "obligationAfter": 1.5,
+        "sourceTransactionId": "9d1e26d3-1928-4a34-8e46-0fc62c37d340",
+        "id": "b758df56-7bfd-426c-97d6-7da30e03a524",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "obligation_repayment",
+        "amount": -2.5,
+        "description": "",
+        "date": "2026-10-03T06:00:00.000Z",
+        "groupId": "3cc32bca-0b10-4b6f-897c-0e0097cdde6f",
+        "cashChange": -2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-10-13T13:10:00.000Z",
+        "updatedAt": "2026-10-13T13:10:00.000Z",
+        "balanceAfter": 5,
+        "debtAfter": {
+          "principal": 0,
+          "fees": 0
+        }
+      },
+      {
+        "description": "",
+        "schedule": {
+          "frequency": "weekly",
+          "dayOfWeek": 6
+        },
+        "allowanceId": "13221202-a7a5-432d-b39a-cc99718d24a3",
+        "id": "8131b7db-5224-43a4-aa1a-afdd048ae11d",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "allowance",
+        "amount": 2.5,
+        "date": "2026-10-10T06:00:00.000Z",
+        "groupId": "339790d2-33d4-463d-96e7-01a8a356e952",
+        "cashChange": 2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-10-13T13:10:00.000Z",
+        "updatedAt": "2026-10-13T13:10:00.000Z",
+        "balanceAfter": 7.5,
+        "debtAfter": {
+          "principal": 0,
+          "fees": 0
+        }
+      },
+      {
+        "obligationId": "77f8a89e-afdb-4abb-afc5-9f3c58dcedae",
+        "obligationTitle": "Kaputter Fußball",
+        "obligationAfter": 0,
+        "sourceTransactionId": "8131b7db-5224-43a4-aa1a-afdd048ae11d",
+        "id": "cf7e2960-02d3-4e75-9f73-c653f90abff4",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "obligation_repayment",
+        "amount": -1.5,
+        "description": "",
+        "date": "2026-10-10T06:00:00.000Z",
+        "groupId": "339790d2-33d4-463d-96e7-01a8a356e952",
+        "cashChange": -1.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-10-13T13:10:00.000Z",
+        "updatedAt": "2026-10-13T13:10:00.000Z",
+        "balanceAfter": 6,
+        "debtAfter": {
+          "principal": 0,
+          "fees": 0
+        }
+      },
+      {
+        "description": "Oma zu Besuch",
+        "id": "e08c9277-86c5-45e7-96e7-c3921d59027a",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "manual",
+        "amount": 3,
+        "date": "2026-10-13T13:10:00.000Z",
+        "groupId": "3a45605b-5adb-48b3-aa36-f2a6dab5bffa",
+        "cashChange": 3,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-10-13T13:10:00.000Z",
+        "updatedAt": "2026-10-13T13:10:00.000Z",
+        "balanceAfter": 9,
+        "debtAfter": {
+          "principal": 0,
+          "fees": 0
+        }
+      },
+      {
+        "description": "",
+        "schedule": {
+          "frequency": "weekly",
+          "dayOfWeek": 6
+        },
+        "allowanceId": "13221202-a7a5-432d-b39a-cc99718d24a3",
+        "id": "d8b62564-4151-45df-bab7-ff69d6a5a787",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "allowance",
+        "amount": 2.5,
+        "date": "2026-10-17T06:00:00.000Z",
+        "groupId": "df1e5cf8-d2f6-4a84-8f04-dd752abd874c",
+        "cashChange": 2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-10-21T14:45:00.000Z",
+        "updatedAt": "2026-10-21T14:45:00.000Z",
+        "balanceAfter": 11.5,
+        "debtAfter": {
+          "principal": 0,
+          "fees": 0
+        }
+      },
+      {
+        "description": "Sticker",
+        "id": "ca909819-ad4c-410e-a246-46449421d3fb",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "manual",
+        "amount": -2.99,
+        "date": "2026-10-21T14:45:00.000Z",
+        "groupId": "9787961c-1b42-42c8-a989-33346764ea3a",
+        "cashChange": -2.99,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-10-21T14:45:00.000Z",
+        "updatedAt": "2026-10-21T14:45:00.000Z",
+        "balanceAfter": 8.51,
+        "debtAfter": {
+          "principal": 0,
+          "fees": 0
+        }
+      },
+      {
+        "description": "",
+        "schedule": {
+          "frequency": "weekly",
+          "dayOfWeek": 6
+        },
+        "allowanceId": "13221202-a7a5-432d-b39a-cc99718d24a3",
+        "id": "53d14e70-616c-4315-974f-5cb1d9e8bd59",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "allowance",
+        "amount": 2.5,
+        "date": "2026-10-24T06:00:00.000Z",
+        "groupId": "ef99d2ff-7727-43b9-a32b-8a557aa11ef4",
+        "cashChange": 2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-11-03T16:30:00.000Z",
+        "updatedAt": "2026-11-03T16:30:00.000Z",
+        "balanceAfter": 11.01,
+        "debtAfter": {
+          "principal": 0,
+          "fees": 0
+        }
+      },
+      {
+        "description": "",
+        "schedule": {
+          "frequency": "weekly",
+          "dayOfWeek": 6
+        },
+        "allowanceId": "13221202-a7a5-432d-b39a-cc99718d24a3",
+        "id": "9ebce970-80c6-4f84-9088-054cec2bd9f6",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "allowance",
+        "amount": 2.5,
+        "date": "2026-10-31T07:00:00.000Z",
+        "groupId": "b7ac7c8a-4685-403c-91d6-326094dfc1d4",
+        "cashChange": 2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-11-03T16:30:00.000Z",
+        "updatedAt": "2026-11-03T16:30:00.000Z",
+        "balanceAfter": 13.51,
+        "debtAfter": {
+          "principal": 0,
+          "fees": 0
+        }
+      },
+      {
+        "id": "cd0eafb0-f642-4ca0-96c9-64c1b1c1adb6",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "advance",
+        "amount": 6.48,
+        "description": "",
+        "date": "2026-11-03T16:30:00.000Z",
+        "groupId": "b47b035b-a98c-4615-a7ad-bf66fc1591d3",
+        "cashChange": 6.48,
+        "principalChange": 6.48,
+        "feeChange": 0,
+        "createdAt": "2026-11-03T16:30:00.000Z",
+        "updatedAt": "2026-11-03T16:30:00.000Z",
+        "balanceAfter": 19.99,
+        "debtAfter": {
+          "principal": 6.48,
+          "fees": 0
+        }
+      },
+      {
+        "id": "171503df-3d75-44eb-9cdc-30f207fedf78",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "loan_fee",
+        "amount": -0.5,
+        "description": "",
+        "date": "2026-11-03T16:30:00.000Z",
+        "groupId": "b47b035b-a98c-4615-a7ad-bf66fc1591d3",
+        "cashChange": 0,
+        "principalChange": 0,
+        "feeChange": 0.5,
+        "createdAt": "2026-11-03T16:30:00.000Z",
+        "updatedAt": "2026-11-03T16:30:00.000Z",
+        "balanceAfter": 19.99,
+        "debtAfter": {
+          "principal": 6.48,
+          "fees": 0.5
+        }
+      },
+      {
+        "description": "Lego-Set",
+        "id": "859a0688-a466-4c4d-a789-387ed87c92ea",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "manual",
+        "amount": -19.99,
+        "date": "2026-11-03T16:30:00.000Z",
+        "groupId": "b47b035b-a98c-4615-a7ad-bf66fc1591d3",
+        "cashChange": -19.99,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-11-03T16:30:00.000Z",
+        "updatedAt": "2026-11-03T16:30:00.000Z",
+        "balanceAfter": 0,
+        "debtAfter": {
+          "principal": 6.48,
+          "fees": 0.5
+        }
+      },
+      {
+        "description": "",
+        "schedule": {
+          "frequency": "weekly",
+          "dayOfWeek": 6
+        },
+        "allowanceId": "13221202-a7a5-432d-b39a-cc99718d24a3",
+        "id": "6b3b9128-1a3b-44b6-8c69-ac10527b0ed9",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "allowance",
+        "amount": 2.5,
+        "date": "2026-11-07T18:15:00.000Z",
+        "groupId": "47d8cc18-1fca-41be-ac5f-e1641b018a5b",
+        "cashChange": 2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-11-07T18:15:00.000Z",
+        "updatedAt": "2026-11-07T18:15:00.000Z",
+        "balanceAfter": 2.5,
+        "debtAfter": {
+          "principal": 6.48,
+          "fees": 0.5
+        }
+      },
+      {
+        "sourceTransactionId": "6b3b9128-1a3b-44b6-8c69-ac10527b0ed9",
+        "repaymentPercent": 100,
+        "id": "e7d1f3be-bf0b-4e21-9122-2646b27c13ac",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "debt_repayment",
+        "amount": -2.5,
+        "description": "",
+        "date": "2026-11-07T18:15:00.000Z",
+        "groupId": "47d8cc18-1fca-41be-ac5f-e1641b018a5b",
+        "cashChange": -2.5,
+        "principalChange": -2,
+        "feeChange": -0.5,
+        "createdAt": "2026-11-07T18:15:00.000Z",
+        "updatedAt": "2026-11-07T18:15:00.000Z",
+        "balanceAfter": 0,
+        "debtAfter": {
+          "principal": 4.48,
+          "fees": 0
+        }
+      },
+      {
+        "description": "",
+        "schedule": {
+          "frequency": "weekly",
+          "dayOfWeek": 6
+        },
+        "allowanceId": "13221202-a7a5-432d-b39a-cc99718d24a3",
+        "id": "179883ff-06f2-4632-868a-afed25380d1f",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "allowance",
+        "amount": 2.5,
+        "date": "2026-11-14T07:00:00.000Z",
+        "groupId": "ff238fb9-e529-4951-a213-f27c288b2cd0",
+        "cashChange": 2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-11-21T12:40:00.000Z",
+        "updatedAt": "2026-11-21T12:40:00.000Z",
+        "balanceAfter": 2.5,
+        "debtAfter": {
+          "principal": 4.48,
+          "fees": 0
+        }
+      },
+      {
+        "obligationId": "30c43b36-e222-418d-aa70-c4a95c15944c",
+        "obligationTitle": "Beschädigtes Tablet-Display",
+        "obligationAfter": 12.5,
+        "sourceTransactionId": "179883ff-06f2-4632-868a-afed25380d1f",
+        "id": "82d01154-8f37-4114-8eb2-7e10e89db333",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "obligation_repayment",
+        "amount": -2.5,
+        "description": "",
+        "date": "2026-11-14T07:00:00.000Z",
+        "groupId": "ff238fb9-e529-4951-a213-f27c288b2cd0",
+        "cashChange": -2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-11-21T12:40:00.000Z",
+        "updatedAt": "2026-11-21T12:40:00.000Z",
+        "balanceAfter": 0,
+        "debtAfter": {
+          "principal": 4.48,
+          "fees": 0
+        }
+      },
+      {
+        "description": "",
+        "schedule": {
+          "frequency": "weekly",
+          "dayOfWeek": 6
+        },
+        "allowanceId": "13221202-a7a5-432d-b39a-cc99718d24a3",
+        "id": "36a0999f-3c85-4bb6-bbef-214b530576b8",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "allowance",
+        "amount": 2.5,
+        "date": "2026-11-21T12:40:00.000Z",
+        "groupId": "4d095c87-b8b6-4e7f-85f7-f564adaf9258",
+        "cashChange": 2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-11-21T12:40:00.000Z",
+        "updatedAt": "2026-11-21T12:40:00.000Z",
+        "balanceAfter": 2.5,
+        "debtAfter": {
+          "principal": 4.48,
+          "fees": 0
+        }
+      },
+      {
+        "obligationId": "30c43b36-e222-418d-aa70-c4a95c15944c",
+        "obligationTitle": "Beschädigtes Tablet-Display",
+        "obligationAfter": 10,
+        "sourceTransactionId": "36a0999f-3c85-4bb6-bbef-214b530576b8",
+        "id": "860717b9-1114-4532-a75a-0c89bbcbd933",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "obligation_repayment",
+        "amount": -2.5,
+        "description": "",
+        "date": "2026-11-21T12:40:00.000Z",
+        "groupId": "4d095c87-b8b6-4e7f-85f7-f564adaf9258",
+        "cashChange": -2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-11-21T12:40:00.000Z",
+        "updatedAt": "2026-11-21T12:40:00.000Z",
+        "balanceAfter": 0,
+        "debtAfter": {
+          "principal": 4.48,
+          "fees": 0
+        }
+      },
+      {
+        "description": "Pfandflaschen",
+        "id": "30b672cb-a952-440f-8700-b7e43461578d",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "manual",
+        "amount": 2,
+        "date": "2026-11-25T13:00:00.000Z",
+        "groupId": "32e70679-352b-43c0-9ae0-5438a2f34eac",
+        "cashChange": 2,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-11-25T13:00:00.000Z",
+        "updatedAt": "2026-11-25T13:00:00.000Z",
+        "balanceAfter": 2,
+        "debtAfter": {
+          "principal": 4.48,
+          "fees": 0
+        }
+      },
+      {
+        "description": "",
+        "schedule": {
+          "frequency": "weekly",
+          "dayOfWeek": 6
+        },
+        "allowanceId": "13221202-a7a5-432d-b39a-cc99718d24a3",
+        "id": "1a6304d3-d0aa-41a6-a29f-d7d9e4624d59",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "allowance",
+        "amount": 2.5,
+        "date": "2026-11-28T07:00:00.000Z",
+        "groupId": "276f3575-ea57-46e5-b042-b8385e141632",
+        "cashChange": 2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-11-30T06:30:00.000Z",
+        "updatedAt": "2026-11-30T06:30:00.000Z",
+        "balanceAfter": 4.5,
+        "debtAfter": {
+          "principal": 4.48,
+          "fees": 0
+        }
+      },
+      {
+        "obligationId": "30c43b36-e222-418d-aa70-c4a95c15944c",
+        "obligationTitle": "Beschädigtes Tablet-Display",
+        "obligationAfter": 7.5,
+        "sourceTransactionId": "1a6304d3-d0aa-41a6-a29f-d7d9e4624d59",
+        "id": "db15904c-9db3-4269-8134-488cdda84693",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "type": "obligation_repayment",
+        "amount": -2.5,
+        "description": "",
+        "date": "2026-11-28T07:00:00.000Z",
+        "groupId": "276f3575-ea57-46e5-b042-b8385e141632",
+        "cashChange": -2.5,
+        "principalChange": 0,
+        "feeChange": 0,
+        "createdAt": "2026-11-30T06:30:00.000Z",
+        "updatedAt": "2026-11-30T06:30:00.000Z",
+        "balanceAfter": 2,
+        "debtAfter": {
+          "principal": 4.48,
+          "fees": 0
+        }
+      }
+    ],
+    "goals": [],
+    "obligations": [
+      {
+        "title": "Kaputter Fußball",
+        "description": "Beim Spielen im Garten gegen den Zaun geschossen.",
+        "damageAmount": 8,
+        "sharePercent": 50,
+        "originalAmount": 4,
+        "id": "77f8a89e-afdb-4abb-afc5-9f3c58dcedae",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "openAmount": 0,
+        "createdAt": "2026-10-01T16:00:00.000Z",
+        "completedAt": "2026-10-10T06:00:00.000Z"
+      },
+      {
+        "title": "Beschädigtes Tablet-Display",
+        "description": "Tablet beim Toben vom Sofa gefallen.",
+        "damageAmount": 60,
+        "sharePercent": 25,
+        "originalAmount": 15,
+        "id": "30c43b36-e222-418d-aa70-c4a95c15944c",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "openAmount": 7.5,
+        "createdAt": "2026-11-07T18:15:00.000Z",
+        "completedAt": null
+      },
+      {
+        "title": "Verlorene Trinkflasche",
+        "description": "Im Schulbus liegen gelassen.",
+        "damageAmount": 12,
+        "sharePercent": 50,
+        "originalAmount": 6,
+        "id": "d53d18d9-9eeb-43e6-8341-71aabaaca1a4",
+        "childId": "112a325b-23a5-45bf-8897-49dd51d48fce",
+        "openAmount": 6,
+        "createdAt": "2026-11-21T12:40:00.000Z",
+        "completedAt": null
+      }
+    ],
+    "settings": {
+      "currency": "€",
+      "adminPinHash": null,
+      "pinConfigured": true
+    },
+    "preferences": {
+      "theme": null,
+      "accent": null,
+      "language": null
+    }
+  }
+}

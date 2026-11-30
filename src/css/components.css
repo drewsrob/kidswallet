@@ -857,7 +857,7 @@ html.modal-open body {
   transform: translateX(20px);
 }
 
-/* Kompakte Kennzahlen (Bezeichnung links, Wert rechts) – Wallet-Schuldenkarte und Auswertungen */
+/* Kompakte Kennzahlen (Bezeichnung links, Wert rechts) – Wallet-Vorschusskarte und Auswertungen */
 .finance-facts {
   display: grid;
   gap: var(--space-xs, 0.25rem);

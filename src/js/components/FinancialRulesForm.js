@@ -39,6 +39,7 @@ export async function openFinancialRulesForm(childId) {
           ${t('finance.allowAdvances')}
         </label>
         <p class="form-hint">${t('finance.disabledHint')}</p>
+        ${getFinancialStatus(child).advancesBlocked ? `<p class="form-hint">${t('finance.blockedByObligations')}</p>` : ''}
       </div>
       <fieldset id="finance-options" class="finance-options" ${rules.allowAdvances ? '' : 'disabled'}>
         <legend class="sr-only">${t('finance.title')}</legend>

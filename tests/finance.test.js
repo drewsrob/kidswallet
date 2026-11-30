@@ -1,7 +1,7 @@
 import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { api } from '../src/js/api-local.js';
-import { DEFAULT_FINANCIAL_RULES, bookAllowance, getDebtProgress, getFinancialStatus, getRepaymentProgress, previewAllowanceRepayment, toCents } from '../src/js/finance.js';
+import { DEFAULT_FINANCIAL_RULES, bookAllowance, getDebtProgress, getFinancialStatus, getRepaymentProgress, previewAllowanceRepayment, toCents, calculateObligationAmount, getOpenObligations } from '../src/js/finance.js';
 import { getTotals, groupByMonth, getActivitySeries } from '../src/js/stats.js';
 import { createBackup, parseBackup, restoreBackup } from '../src/js/services/BackupService.js';
 import { readFileSync } from 'node:fs';
@@ -165,7 +165,8 @@ test('child-view data: status explains debt and the allowance preview matches th
   assert.equal(status.repaymentPercent, 10);
   const child = make();
   const preview = previewAllowanceRepayment(child, 2.5);
-  assert.deepEqual(preview, { allowance: 2.5, repayment: 0.25, feesRepaid: 0.25, principalRepaid: 0, credited: 2.25, debtAfter: 5.25 });
+  assert.deepEqual(preview, { allowance: 2.5, repayment: 0.25, feesRepaid: 0.25, principalRepaid: 0, credited: 2.25, debtAfter: 5.25,
+    obligationRepayment: 0, obligationsAfter: 0, obligations: [] });
   bookAllowance({ transactions: [] }, child, 2.5, {});
   assert.equal(child.balance, 2.25 + preview.credited);
   assert.equal(getFinancialStatus(child).totalDebt, preview.debtAfter);
@@ -361,6 +362,8 @@ test('all supported languages provide every new finance, help, and error key', (
   for (const language of ['en', 'fr', 'es', 'pt']) {
     const translation = read(language);
     assert.deepEqual(keys(translation.finance).sort(), keys(de.finance).sort());
+    assert.deepEqual(keys(translation.obligations).sort(), keys(de.obligations).sort());
+    assert.ok(translation.help.obligations.paragraphs.length >= 2);
     for (const k of ['adjust', 'adjustLabel', 'titleAdjust', 'plannedPrice', 'actualPrice', 'notEnoughFunds', 'adjustGoal', 'purchaseAdvance', 'purchaseAdvanceFee', 'plannedPriceDetail']) {
       assert.equal(typeof translation.goal[k], 'string', `${language}: goal.${k}`);
     }
@@ -368,9 +371,217 @@ test('all supported languages provide every new finance, help, and error key', (
     assert.equal(translation.help.finance.terms.length, de.help.finance.terms.length);
     assert.ok(translation.help.finance.terms.every(({ term, text }) => term && text));
     assert.doesNotMatch(translation.finance.models.interest, /interest|zins|inter[eé]s|juro/i);
-    for (const code of ['invalidFinancialRules', 'advancesDisabled', 'debtLimitExceeded', 'debtLimitBelowOutstanding', 'invalidRepayment']) {
+    for (const code of ['invalidFinancialRules', 'advancesDisabled', 'debtLimitExceeded', 'debtLimitBelowOutstanding', 'invalidRepayment', 'invalidObligation', 'advancesBlockedByObligations']) {
       assert.equal(typeof translation.errors[code], 'string');
     }
+  }
+});
+
+test('advance wording: visible texts use family-friendly advance language instead of debt terms', () => {
+  const read = language => JSON.parse(readFileSync(new URL(`../src/i18n/${language}.json`, import.meta.url), 'utf8'));
+  const debtTerms = {
+    de: /schuld|leihgeb|geliehen|nettostand/i, en: /debt|borrow|loan/i, fr: /dette|emprunt/i,
+    es: /deuda|préstamo/i, pt: /dívida|empréstimo|emprestad/i,
+  };
+  const values = value => typeof value === 'string' ? [value] : Object.values(value).flatMap(values);
+  for (const [language, pattern] of Object.entries(debtTerms)) {
+    const { finance, errors, goal, help } = read(language);
+    for (const text of values([finance, errors, goal, help.finance, help.obligations])) {
+      assert.doesNotMatch(text, pattern, language);
+    }
+  }
+  // "Tilgung" is reserved for obligations; advances are "ausgeglichen".
+  const de = read('de');
+  for (const text of values([de.finance, de.help.finance])) assert.doesNotMatch(text, /tilg/i);
+});
+
+test('obligation: 50 % of 20 euros damage becomes 10 euros, repaid with the full allowance', async () => {
+  const mila = await createMila(0);
+  const obligation = await api.createObligation(mila.id, {
+    title: 'Kaputtes Spielzeug', description: 'Ersatzleistung', damageAmount: 20, sharePercent: 50,
+  });
+  assert.deepEqual([obligation.damageAmount, obligation.sharePercent, obligation.originalAmount, obligation.openAmount],
+    [20, 50, 10, 10]);
+  assert.equal(obligation.repaymentPercent, undefined, 'no configurable repayment rate');
+  assert.equal(persistedChild(mila.id).balance, 0, 'creating an obligation does not move money');
+  assert.deepEqual(persistedChild(mila.id).debt, { principal: 0, fees: 0 });
+  assert.deepEqual((await api.getState()).children[0].openObligations.map(o => o.id), [obligation.id]);
+  await api.createAllowance(mila.id, { amount: 2.5, frequency: 'weekly', dayOfWeek: new Date().getDay() });
+  assert.equal(persistedChild(mila.id).balance, 0, 'the child receives nothing while the obligation is open');
+  assert.equal((await api.getObligations(mila.id))[0].openAmount, 7.5);
+  const txs = await api.getTransactions(mila.id);
+  const allowance = txs.find(t => t.type === 'allowance');
+  const repayment = txs.find(t => t.type === 'obligation_repayment');
+  assert.equal(allowance.amount, 2.5);
+  assert.equal(repayment.amount, -2.5);
+  assert.equal(repayment.obligationId, obligation.id);
+  assert.equal(repayment.obligationAfter, 7.5);
+  assert.equal(repayment.sourceTransactionId, allowance.id);
+  assert.equal(repayment.groupId, allowance.groupId);
+  assert.equal(repayment.date, allowance.date);
+  assert.deepEqual([repayment.principalChange, repayment.feeChange], [0, 0]);
+  assert.equal(getTotals(txs).expense, 2.5);
+  const before = localStorage.getItem(key);
+  assert.equal((await api.processAllowances()).processed, 0);
+  assert.equal(localStorage.getItem(key), before);
+  expectCode(() => api.updateTransaction(mila.id, repayment.id, {
+    amount: -0.1, description: '', date: localDate(new Date()),
+  }), 'transactionNotEditable');
+});
+
+test('several obligations are repaid oldest first, one booking per obligation, then completed', () => {
+  const child = { id: 'mila', balance: 0, debt: { principal: 0, fees: 0 }, financialRules: { ...DEFAULT_FINANCIAL_RULES } };
+  const obligation = (id, amount, createdAt) => ({ id, childId: child.id, title: id, damageAmount: amount,
+    sharePercent: 100, originalAmount: amount, openAmount: amount, createdAt, completedAt: null });
+  // Bewusst nicht in Erstellungsreihenfolge gespeichert.
+  const toy = obligation('Spielzeug', 10, '2024-02-01T00:00:00.000Z');
+  const bottle = obligation('Trinkflasche', 5, '2024-01-01T00:00:00.000Z');
+  const book = obligation('Buch', 3, '2024-03-01T00:00:00.000Z');
+  const data = { transactions: [], obligations: [toy, bottle, book] };
+  assert.deepEqual(getOpenObligations(data, child.id).map(o => o.id), ['Trinkflasche', 'Spielzeug', 'Buch']);
+
+  const preview = previewAllowanceRepayment(child, 7, getOpenObligations(data, child.id));
+  assert.deepEqual(preview.obligations, [
+    { id: 'Trinkflasche', repayment: 5, after: 0 }, { id: 'Spielzeug', repayment: 2, after: 8 }]);
+  assert.deepEqual([preview.obligationRepayment, preview.obligationsAfter, preview.credited], [7, 11, 0]);
+  bookAllowance(data, child, 7, {});
+  assert.deepEqual(data.transactions.filter(t => t.type === 'obligation_repayment')
+    .map(t => [t.obligationId, t.amount, t.obligationAfter]), [['Trinkflasche', -5, 0], ['Spielzeug', -2, 8]]);
+  assert.ok(bottle.completedAt);
+  assert.equal(toy.completedAt, null);
+
+  bookAllowance(data, child, 10, {});
+  assert.deepEqual([toy.openAmount, book.openAmount], [0, 1]);
+  assert.ok(toy.completedAt);
+  bookAllowance(data, child, 2.5, {});
+  assert.equal(book.openAmount, 0);
+  assert.ok(book.completedAt);
+  assert.equal(child.balance, 1.5, 'only the rest after the last obligation is credited');
+  assert.deepEqual(getOpenObligations(data, child.id), []);
+  assert.equal(data.transactions.filter(t => t.type === 'obligation_repayment').length, 5);
+  bookAllowance(data, child, 2.5, {});
+  assert.equal(child.balance, 4, 'later allowances remain untouched');
+});
+
+test('allowance order: obligations first, then the advance, then the balance', () => {
+  for (const [model, credited] of [['none', 0], ['fixed', 0], ['interest', 1.35]]) {
+    const child = { id: 'mila', balance: 0, debt: { principal: 5, fees: model === 'fixed' ? 0.5 : 0 },
+      financialRules: rules({ feeModel: model }) };
+    const obligation = { id: 'bottle', childId: child.id, title: 'Flasche', damageAmount: 1, sharePercent: 100,
+      originalAmount: 1, openAmount: 1, createdAt: '2024-01-01T00:00:00.000Z', completedAt: null };
+    const data = { transactions: [], obligations: [obligation] };
+    const preview = previewAllowanceRepayment(child, 2.5, [obligation]);
+    bookAllowance(data, child, 2.5, {});
+    assert.equal(obligation.openAmount, 0, model);
+    assert.deepEqual(data.transactions.map(t => t.type), ['allowance', 'obligation_repayment', 'debt_repayment']);
+    assert.equal(data.transactions[2].amount, model === 'interest' ? -0.15 : -1.5, model);
+    assert.equal(child.balance, credited, model);
+    assert.equal(preview.credited, credited, model);
+    assert.equal(getFinancialStatus(child, []).totalDebt, preview.debtAfter, model);
+  }
+});
+
+test('open obligations block new advances but keep the existing advance', async () => {
+  const mila = await createMila(0);
+  await api.updateFinancialRules(mila.id, rules({}));
+  await api.addTransaction(mila.id, { amount: -2 });
+  await api.createObligation(mila.id, { title: 'Buch', damageAmount: 2, sharePercent: 50 });
+  const { financialStatus } = (await api.getState()).children[0];
+  assert.deepEqual([financialStatus.advancesBlocked, financialStatus.remainingAdvance, financialStatus.totalDebt],
+    [true, 0, 2]);
+  const before = localStorage.getItem(key);
+  expectCode(() => api.addTransaction(mila.id, { amount: -1 }), 'advancesBlockedByObligations');
+  assert.equal(localStorage.getItem(key), before);
+
+  await api.createAllowance(mila.id, { amount: 2.5, frequency: 'weekly', dayOfWeek: new Date().getDay() });
+  assert.equal((await api.getObligations(mila.id))[0].openAmount, 0);
+  assert.deepEqual(persistedChild(mila.id).debt, { principal: 0.5, fees: 0 });
+  assert.equal((await api.getState()).children[0].financialStatus.advancesBlocked, false);
+  await api.addTransaction(mila.id, { amount: -1 });
+  assert.deepEqual(persistedChild(mila.id).debt, { principal: 1.5, fees: 0 });
+});
+
+test('obligation amount calculation, validation and several obligations per child', async () => {
+  for (const [damage, share, expected] of [[20, 50, 10], [8, 12.5, 1], [20, 100, 20], [19.99, 33.33, 6.66], [0.05, 50, 0.03], [20, 0, 0]]) {
+    assert.equal(calculateObligationAmount(damage, share), expected, `${damage} × ${share} %`);
+  }
+  const mila = await createMila(0);
+  const other = await createMila(0);
+  const valid = { title: 'Spielzeug', damageAmount: 8, sharePercent: 25 };
+  const before = localStorage.getItem(key);
+  for (const invalid of [
+    { title: '' }, { title: 'x'.repeat(61) }, { description: 'x'.repeat(501) },
+    ...[0, -1, NaN, Infinity, 0.001, 100000, '8'].map(damageAmount => ({ damageAmount })),
+    ...[0, -1, NaN, Infinity, 100.01, 0.001, '25'].map(sharePercent => ({ sharePercent })),
+    { damageAmount: 0.01, sharePercent: 10 },
+  ]) {
+    expectCode(() => api.createObligation(mila.id, { ...valid, ...invalid }), 'invalidObligation');
+  }
+  assert.equal(localStorage.getItem(key), before);
+  await api.createObligation(mila.id, valid);
+  await api.createObligation(mila.id, { title: 'Trinkflasche', damageAmount: 5, sharePercent: 100 });
+  await api.createObligation(other.id, valid);
+  assert.deepEqual((await api.getObligations(mila.id)).map(o => o.openAmount).sort(), [2, 5]);
+  assert.equal((await api.getObligations(other.id)).length, 1);
+});
+
+test('obligation creation settles overdue allowances before the new agreement', async () => {
+  const mila = await createMila(0);
+  const data = stored();
+  const now = new Date();
+  const lastWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7);
+  data.allowances.push({ id: 'weekly', childId: mila.id, amount: 2.5, frequency: 'weekly',
+    dayOfWeek: now.getDay(), isActive: true, createdAt: lastWeek.toISOString(),
+    activeSince: localDate(lastWeek), lastExecuted: localDate(lastWeek) });
+  localStorage.setItem(key, JSON.stringify(data));
+  await api.createObligation(mila.id, { title: 'Flasche', damageAmount: 20, sharePercent: 100 });
+  assert.equal(persistedChild(mila.id).balance, 2.5);
+  assert.equal((await api.getObligations(mila.id))[0].openAmount, 20);
+  assert.equal((await api.processAllowances()).processed, 0);
+});
+
+test('obligation backup round-trip retains open and completed history and rejects corrupt entries', async () => {
+  const mila = await createMila(0);
+  await api.createObligation(mila.id, { title: 'Flasche', damageAmount: 0.2, sharePercent: 50 });
+  await api.createAllowance(mila.id, { amount: 2.5, frequency: 'weekly', dayOfWeek: new Date().getDay() });
+  await api.createObligation(mila.id, { title: 'Spielzeug', damageAmount: 16, sharePercent: 50 });
+  await api.createObligation(mila.id, { title: 'Buch', damageAmount: 3, sharePercent: 100 });
+  const backup = createBackup();
+  await api.deleteChild(mila.id);
+  assert.deepEqual(stored().obligations, []);
+  restoreBackup(parseBackup(JSON.stringify(backup)));
+  assert.deepEqual(stored().obligations, backup.data.obligations);
+  assert.deepEqual(stored().transactions, backup.data.transactions);
+  for (const corrupt of [
+    b => { b.data.obligations[1].openAmount = 8.01; },
+    b => { b.data.obligations[0].completedAt = null; },
+    b => { b.data.obligations[1].originalAmount = 9; },
+    b => { b.data.obligations[1].sharePercent = 101; },
+    b => { b.data.transactions.find(t => t.type === 'obligation_repayment').obligationId = 'missing'; },
+    b => { b.data.transactions.find(t => t.type === 'obligation_repayment').principalChange = -0.1; },
+  ]) {
+    const invalid = structuredClone(backup);
+    corrupt(invalid);
+    expectCode(() => parseBackup(JSON.stringify(invalid)), 'corrupt');
+  }
+  // Verpflichtungen aus dem früheren Tilgungssatz-Modell werden jetzt mit dem vollen Taschengeld getilgt.
+  const legacy = structuredClone(backup);
+  for (const o of legacy.data.obligations) {
+    delete o.damageAmount;
+    delete o.sharePercent;
+    o.repaymentPercent = 10;
+  }
+  restoreBackup(parseBackup(JSON.stringify(legacy)));
+  const data = stored();
+  bookAllowance(data, data.children[0], 2.5, {});
+  assert.deepEqual(data.obligations.map(o => o.openAmount), [0, 5.5, 3]);
+  for (const version of [1, 2]) {
+    const old = structuredClone(backup);
+    old.version = version;
+    delete old.data.obligations;
+    old.data.transactions = old.data.transactions.filter(t => t.type !== 'obligation_repayment');
+    restoreBackup(parseBackup(JSON.stringify(old)));
+    assert.deepEqual(await api.getObligations(mila.id), []);
   }
 });
 

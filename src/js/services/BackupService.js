@@ -18,7 +18,7 @@
 // }
 
 export const BACKUP_APP = 'KidsWallet';
-import { validateFinancialRules, toCents } from '../finance.js';
+import { validateFinancialRules, validateObligation, toCents } from '../finance.js';
 import { DomainError } from '../domain-error.js';
 
 export const BACKUP_VERSION = 2;
@@ -51,6 +51,7 @@ export const localStorageAdapter = {
     try { stored = JSON.parse(localStorage.getItem(LS_KEYS.data) ?? '{}') ?? {}; } catch { stored = {}; }
     const data = { ...stored };
     for (const key of ENTITY_KEYS) data[key] = Array.isArray(stored[key]) ? stored[key] : [];
+    data.obligations = stored.obligations ?? [];
     data.settings = isPlainObject(stored.settings) ? stored.settings : {};
     data.preferences = {
       theme: localStorage.getItem(LS_KEYS.theme),
@@ -178,6 +179,32 @@ export function validateBackup(backup) {
   check(data.allowances, 'allowances', { childId: isId, amount: isNumber });
   check(data.transactions, 'transactions', { childId: isId, amount: isNumber });
   check(data.goals, 'goals', { childId: isId, name: isString, targetAmount: isNumber });
+  if (data.obligations !== undefined && !Array.isArray(data.obligations)) {
+    throw new BackupError('corrupt', 'obligations');
+  }
+  const obligations = data.obligations ?? [];
+  check(obligations, 'obligations', { childId: isId });
+  for (const obligation of obligations) {
+    try {
+      // Ältere Verpflichtungen (vor dem Beteiligungsmodell) kennen nur den zu ersetzenden Betrag.
+      const legacy = obligation.damageAmount === undefined && obligation.sharePercent === undefined;
+      const validated = validateObligation(legacy
+        ? { ...obligation, damageAmount: obligation.originalAmount, sharePercent: 100 } : obligation);
+      if (validated.originalAmount !== obligation.originalAmount) throw new DomainError('invalidObligation');
+    } catch (error) {
+      if (!(error instanceof DomainError)) throw error;
+      throw new BackupError('corrupt', 'obligations');
+    }
+    if (!data.children.some(c => c.id === obligation.childId)
+      || !isMoney(obligation.openAmount) || obligation.openAmount < 0
+      || obligation.openAmount > obligation.originalAmount
+      || !isString(obligation.createdAt) || Number.isNaN(Date.parse(obligation.createdAt))
+      || !(obligation.completedAt === null
+        || (isString(obligation.completedAt) && !Number.isNaN(Date.parse(obligation.completedAt))))
+      || (obligation.openAmount === 0) !== (obligation.completedAt !== null)) {
+      throw new BackupError('corrupt', 'obligations');
+    }
+  }
   for (const child of data.children) {
     if (child.financialRules === undefined && child.debt === undefined) continue;
     try {
@@ -193,6 +220,19 @@ export function validateBackup(backup) {
     }
   }
   for (const tx of data.transactions) {
+    if (tx.type === 'obligation_repayment') {
+      const obligation = obligations.find(o => o.id === tx.obligationId && o.childId === tx.childId);
+      const source = data.transactions.find(t => t.id === tx.sourceTransactionId && t.type === 'allowance'
+        && t.childId === tx.childId && t.groupId === tx.groupId && t.date === tx.date);
+      if (!obligation || !source
+        || ![tx.amount, tx.cashChange, tx.balanceAfter, tx.obligationAfter].every(isMoney)
+        || tx.amount >= 0 || tx.cashChange !== tx.amount || tx.balanceAfter < 0
+        || tx.obligationAfter < 0 || tx.obligationAfter > obligation.originalAmount
+        || tx.principalChange !== 0 || tx.feeChange !== 0 || !isDebt(tx.debtAfter) || !isId(tx.groupId)) {
+        throw new BackupError('corrupt', 'transactions.obligation');
+      }
+      continue;
+    }
     if (!['advance', 'loan_fee', 'debt_repayment'].includes(tx.type)) continue;
     if (![tx.amount, tx.cashChange, tx.principalChange, tx.feeChange, tx.balanceAfter].every(isMoney)
       || !isDebt(tx.debtAfter) || tx.balanceAfter < 0 || !isId(tx.groupId)) {

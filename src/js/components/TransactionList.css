@@ -98,3 +98,48 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+
+/* Abgeschlossene Verpflichtung: Verlaufseintrag ohne Geldbewegung, grün hervorgehoben */
+.transaction-item--completed {
+  box-shadow: inset 3px 0 0 var(--color-success), var(--shadow-sm);
+}
+.transactions-list--rows .transaction-item--completed {
+  box-shadow: none;
+}
+.transaction-item--completed .transaction-finance-detail,
+.transaction-item--completed .transaction-type {
+  color: var(--color-success-text);
+  font-weight: var(--font-medium);
+}
+
+/* Aufklappbare Details (z. B. Verpflichtungstilgung): unter Titel und Betrag, standardmäßig zu */
+.transaction-details {
+  grid-column: 2 / -1;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.transaction-details summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: var(--font-medium);
+}
+.transaction-details dl {
+  display: grid;
+  gap: 0.15rem;
+  margin: var(--space-xs) 0 0;
+}
+.transaction-details dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.transaction-details dt,
+.transaction-details dd {
+  margin: 0;
+}
+.transaction-details dd {
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}

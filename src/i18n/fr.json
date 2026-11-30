@@ -1,49 +1,79 @@
 {
+  "obligations": {
+    "title": "Obligations",
+    "empty": "Aucune obligation en cours.",
+    "create": "Créer une obligation",
+    "titleLabel": "Titre",
+    "titlePlaceholder": "p. ex. Jouet cassé",
+    "titleRequired": "Veuillez saisir un titre.",
+    "descriptionLabel": "Description",
+    "damageAmount": "Dommage total",
+    "share": "Participation de l'enfant",
+    "custom": "Personnalisé",
+    "customShare": "Participation personnalisée",
+    "shareHint": "0–100 % avec deux décimales au maximum.",
+    "invalidShare": "Saisissez 0–100 % avec deux décimales au maximum.",
+    "amountToReplace": "Montant à rembourser",
+    "resultHint": "Saisissez le dommage total et la participation. Le montant à rembourser est calculé automatiquement.",
+    "nothingToReplace": "Rien à rembourser avec cette participation. Choisissez une participation plus élevée.",
+    "openCount": "Obligations ouvertes",
+    "totalOpen": "Montant total",
+    "listLabel": "Obligations ouvertes, la plus ancienne d'abord",
+    "openShort": "{{amount}} restant",
+    "replacedAmount": "{{amount}} remboursé",
+    "createdOn": "Créée le {{date}}",
+    "created": "Obligation créée.",
+    "saveFailed": "L'obligation n'a pas pu être enregistrée.",
+    "progress": "Progression du remboursement : {{title}}",
+    "bookingLabel": "Obligation",
+    "completedBooking": "Obligation terminée",
+    "detailOriginal": "Montant initial",
+    "detailOpen": "Reste à rembourser",
+    "detailCreated": "Créée le"
+  },
   "finance": {
-    "title": "Avances et dettes",
+    "title": "Avances",
     "allowAdvances": "Autoriser les avances",
-    "disabledHint": "Sans avance, seules les dépenses couvertes par le solde sont possibles. Les dettes existantes restent dues.",
+    "disabledHint": "Sans avance, seules les dépenses couvertes par le solde sont possibles. Un montant déjà avancé reste à régler.",
     "maxDebt": "Avance maximale",
-    "limitHint": "Le plafond comprend la totalité des dettes et des frais d'emprunt.",
+    "limitHint": "Le plafond comprend la totalité de l'avance en cours et des frais d'avance.",
     "feeModel": "Frais et remboursement",
     "models": {
       "none": "Sans frais",
       "fixed": "Frais fixes",
-      "interest": "Remboursement automatique"
+      "interest": "Règlement partiel automatique"
     },
-    "fixedFee": "Frais d'emprunt",
-    "feeHint": "Une seule fois au début d'une avance. De nouveaux frais ne sont possibles qu'après remboursement intégral.",
-    "repaymentPercent": "Part de l'argent de poche pour rembourser",
-    "interestHint": "Une partie de chaque versement automatique d'argent de poche sert à rembourser la dette. La dette n'augmente pas.",
-    "repaymentHint": "Sans remboursement automatique, l'argent de poche automatique sert entièrement à rembourser jusqu'à ce que tout soit réglé. Les revenus manuels restent disponibles ; tu peux les utiliser explicitement pour rembourser. Les frais sont remboursés en premier.",
+    "fixedFee": "Frais d'avance",
+    "feeHint": "Une seule fois au début d'une avance. De nouveaux frais ne sont possibles qu'après règlement complet.",
+    "repaymentPercent": "Part de l'argent de poche pour régler l'avance",
+    "interestHint": "Une partie de chaque versement automatique d'argent de poche sert à régler l'avance en cours. L'avance n'augmente pas.",
+    "repaymentHint": "Sans règlement partiel automatique, l'argent de poche automatique sert entièrement à régler l'avance jusqu'à ce que tout soit réglé. Les revenus manuels restent disponibles ; tu peux les utiliser explicitement pour régler l'avance. Les frais d'avance sont réglés en premier.",
     "invalidValue": "Saisis un montant valide jusqu'à {{max}}, avec deux décimales maximum (plafond supérieur à 0).",
     "pinReason": "Modifier les règles financières",
     "saveFailed": "Impossible d'enregistrer les règles financières.",
     "saved": "Règles financières enregistrées.",
     "availableBalance": "Solde disponible",
-    "totalDebt": "Dette totale",
-    "fees": "Frais d'emprunt",
-    "netBalance": "Solde net",
+    "totalDebt": "Avance initiale",
+    "blockedByObligations": "Tant que des obligations sont ouvertes, aucune nouvelle avance ne peut être utilisée.",
     "noDebt": "Aucune",
-    "repay": "Rembourser la dette",
+    "repay": "Régler l'avance",
     "repayHint": "Jusqu’à {{amount}} possible.",
-    "repaid": "Remboursement enregistré.",
+    "repaid": "Règlement de l'avance enregistré.",
     "borrowingAvailable": "Avance supplémentaire disponible après frais : {{amount}}.",
     "legacyAdvance": "Avance – ancien solde négatif repris",
     "types": {
       "advance": "Avance",
-      "loan_fee": "Frais d'emprunt",
-      "debt_repayment": "Remboursement de dette"
+      "loan_fee": "Frais d'avance",
+      "debt_repayment": "Règlement d'avance"
     },
-    "debtAfter": "Reste d? ensuite : {{amount}}",
+    "debtAfter": "Reste à régler ensuite : {{amount}}",
     "notAllowed": "Non autorisées",
-    "openDebt": "Dette restante",
-    "repaidSoFar": "Déjà remboursé",
-    "debtLimit": "Plafond de dette",
-    "repaidOf": "{{repaid}} sur {{total}} remboursés",
+    "openDebt": "Avance en cours",
+    "debtLimit": "Plafond d'avance",
+    "repaidOf": "{{repaid}} sur {{total}} réglés",
     "repayFull": "Tout",
     "repayQuick": "Sélection rapide",
-    "manage": "Gérer avances et dettes"
+    "manage": "Gérer les avances"
   },
   "common": {
     "appName": "KidsWallet",
@@ -236,7 +266,7 @@
     "notEnoughFunds": "Le solde disponible ne suffit pas pour cet achat.",
     "adjustGoal": "Ajuster l’objectif",
     "purchaseAdvance": "Dont {{amount}} en avance.",
-    "purchaseAdvanceFee": "Dont {{amount}} en avance, plus {{fee}} de frais d’emprunt.",
+    "purchaseAdvanceFee": "Dont {{amount}} en avance, plus {{fee}} de frais d'avance.",
     "plannedPriceDetail": "Prévu : {{amount}}"
   },
   "dashboard": {
@@ -330,7 +360,9 @@
     "countFor_many": "{{count}} opérations pour {{name}}",
     "countFor_other": "{{count}} opérations pour {{name}}",
     "totalTitle": "Total",
-    "totalSince": "Depuis {{date}}"
+    "totalSince": "Depuis {{date}}",
+    "details": "Détails",
+    "openLabel": "Actuellement en cours"
   },
   "wallet": {
     "income": "Revenu",
@@ -340,7 +372,10 @@
     "statusLabel": "Infos actuelles",
     "actionsLabel": "Actions",
     "allowanceRuleWeekly": "{{amount}} chaque {{day}}",
-    "allowanceRuleMonthly": "{{amount}} le {{day}} de chaque mois"
+    "allowanceRuleMonthly": "{{amount}} le {{day}} de chaque mois",
+    "chipsLabel": "Statut actuel",
+    "chipAdvance": "Avance : {{amount}}",
+    "chipObligations": "Obligations : {{amount}}"
   },
   "dialog": {
     "discardTitle": "Abandonner les saisies ?",
@@ -475,10 +510,12 @@
   },
   "errors": {
     "invalidFinancialRules": "Saisis des règles financières valides",
+    "invalidObligation": "Saisissez un titre (60 caractères maximum), une description de 500 caractères maximum, un dommage total de 0,01–99999 et une participation de 0–100 % avec deux décimales au maximum. Le montant à rembourser doit être supérieur à 0.",
+    "advancesBlockedByObligations": "Tant que des obligations sont ouvertes, aucune nouvelle avance ne peut être utilisée.",
     "advancesDisabled": "Solde insuffisant – les avances ne sont pas autorisées pour cet enfant",
-    "debtLimitExceeded": "Cette dépense dépasserait le plafond de dette, frais compris",
-    "debtLimitBelowOutstanding": "Le plafond ne peut pas être inférieur à la dette totale restante",
-    "invalidRepayment": "Le remboursement ne peut dépasser le solde disponible ni la dette restante",
+    "debtLimitExceeded": "Cette dépense dépasserait le plafond d'avance, frais compris",
+    "debtLimitBelowOutstanding": "Le plafond ne peut pas être inférieur à l'avance en cours",
+    "invalidRepayment": "Le règlement ne peut dépasser ni le solde disponible ni l'avance en cours",
     "saveFailed": "Impossible d'enregistrer les modifications.",
     "loadFailed": "Impossible de charger les données.",
     "storageFull": "La mémoire de l'appareil est pleine.",
@@ -514,31 +551,43 @@
     "invalidDate": "Date non valide"
   },
   "help": {
-    "finance": {
-      "title": "Avances et dettes",
+    "obligations": {
+      "title": "Obligations",
       "paragraphs": [
-        "Les avances permettent à ton enfant d'acheter quelque chose même si son solde ne suffit pas encore. Si c'est possible, le plafond et les règles de frais et de remboursement se règlent pour chaque enfant via « Gérer ».",
-        "La carte n’affiche que l’état actuel : dette restante, dette totale et plafond de dette. La dette totale correspond à tout ce qui a été emprunté depuis le début de l’avance en cours, frais inclus. La barre montre la part déjà remboursée.",
-        "Le solde net est le solde disponible moins la dette restante – ce qui reste vraiment. S’il est négatif, le compte est en réalité dans le rouge.",
-        "Tout reste transparent : avances, frais, argent de poche et chaque remboursement apparaissent comme des opérations séparées. Dans les statistiques, avances et remboursements ne comptent ni comme revenus ni comme dépenses ; les frais comptent comme dépense.",
-        "Si les avances sont désactivées, aucune nouvelle dette n’apparaît ; les dettes existantes restent jusqu’à leur remboursement. Avec « Rembourser la dette », tu utilises le solde disponible, en partie ou en totalité."
+        "Les obligations servent lorsqu'un enfant doit participer à un dommage survenu – par exemple un objet abîmé ou perdu.",
+        "La participation est fixée une seule fois : les parents saisissent le dommage total et choisissent la part que l'enfant prend en charge – 5 %, 10 %, 25 %, 50 %, 100 % ou personnalisée de 0 à 100 %. L'application calcule le montant à rembourser, arrondi au centime. Exemple : 50 % d'un dommage de 20 € donnent 10 €.",
+        "Ensuite, l'argent de poche est utilisé automatiquement jusqu'à ce que le montant convenu soit entièrement remboursé. Chaque versement automatique va entièrement à l'obligation, au maximum jusqu'au montant restant. Les revenus manuels restent disponibles.",
+        "Plusieurs obligations sont possibles. Elles sont remboursées l'une après l'autre, la plus ancienne d'abord. Une fois remboursée, une obligation est clôturée automatiquement et reste consultable dans « Toutes les opérations ».",
+        "Les obligations sont fondamentalement différentes des avances : une avance est utilisée volontairement, une obligation découle d'une indemnisation convenue. Les obligations passent en premier – l'argent de poche ne sert à régler une avance qu'une fois toutes remboursées. Tant que des obligations sont ouvertes, aucune nouvelle avance ne peut être utilisée. Il n'y a ni intérêts ni frais."
+      ]
+    },
+    "finance": {
+      "title": "Avances",
+      "paragraphs": [
+        "Les avances aident à combler un petit montant manquant jusqu'au prochain argent de poche : si le solde ne suffit pas tout à fait, un parent avance le reste. Le montant avancé est réglé plus tard, automatiquement ou manuellement.",
+        "Si les avances sont possibles, le plafond d'avance et les règles de frais et de règlement se définissent pour chaque enfant via « Gérer ».",
+        "La carte affiche l'état actuel : avance en cours, avance initiale et plafond d'avance. L'avance initiale correspond à tout ce qui a été avancé depuis le début de l'avance en cours, frais d'avance inclus. La barre montre la part déjà réglée.",
+        "Le haut du portefeuille affiche toujours le solde disponible. Une petite pastille « Avance : … » y signale seulement qu'un montant est actuellement avancé – tous les détails se trouvent dans cette carte.",
+        "Tout reste transparent : avances, frais d'avance, argent de poche et chaque règlement d'avance apparaissent comme des opérations séparées. Dans les statistiques, les avances et leur règlement ne comptent ni comme revenus ni comme dépenses ; les frais d'avance comptent comme dépense.",
+        "Si les avances sont désactivées, aucune nouvelle avance n'est possible ; une avance en cours reste jusqu'à son règlement. Avec « Régler l'avance », tu utilises le solde disponible, en partie ou en totalité.",
+        "Les obligations ouvertes passent en premier : l'argent de poche rembourse d'abord les obligations, puis seulement une avance. Tant que des obligations sont ouvertes, aucune nouvelle avance ne peut être utilisée."
       ],
       "terms": [
         {
           "term": "Avance",
-          "text": "Permet de dépenser au-delà du solde disponible. Le montant manquant est enregistré comme dette."
+          "text": "Un parent avance un petit montant manquant pour permettre une dépense au-delà du solde disponible. Le montant avancé est réglé plus tard."
         },
         {
-          "term": "Plafond d'endettement",
-          "text": "Fixe la dette totale maximale, frais d'emprunt compris. Une dépense qui dépasserait le plafond n'est pas possible."
+          "term": "Plafond d'avance",
+          "text": "Fixe l'avance en cours maximale, frais d'avance compris. Une dépense qui dépasserait le plafond n'est pas possible."
         },
         {
-          "term": "Frais d'emprunt",
-          "text": "Montant supplémentaire unique au début d'une avance. Ce n'est qu'après remboursement complet qu'une nouvelle avance peut à nouveau entraîner des frais."
+          "term": "Frais d'avance",
+          "text": "Montant supplémentaire unique au début d'une avance. Ce n'est qu'après règlement complet qu'une nouvelle avance peut à nouveau entraîner des frais."
         },
         {
-          "term": "Remboursement automatique",
-          "text": "Une part fixe de chaque futur versement d'argent de poche sert au remboursement jusqu'à extinction de la dette. La dette n'augmente pas. Sans remboursement automatique, tout l'argent de poche est utilisé."
+          "term": "Règlement partiel automatique",
+          "text": "Une part fixe de chaque futur versement d'argent de poche sert au règlement jusqu'à ce que l'avance soit réglée. L'avance n'augmente pas. Sans règlement partiel automatique, tout l'argent de poche est utilisé."
         }
       ]
     },

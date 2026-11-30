@@ -7,7 +7,8 @@ import { applyChildTheme } from '../utils.js';
 import { Toast } from '../components/Toast.js';
 import { rerenderKeepingFocus } from '../components/Modal.js';
 import { t, getLocale } from '../i18n.js';
-import { renderTransactionList } from '../components/TransactionList.js';
+import { renderTransactionList, withObligationMilestones } from '../components/TransactionList.js';
+import { getFinancialStatus, toCents } from '../finance.js';
 import { renderChildNotFound } from '../components/EmptyState.js';
 import { openTransactionForm, bindTransactionEditing } from '../components/TransactionForm.js';
 import { getTotals, groupByMonth } from '../stats.js';
@@ -32,9 +33,12 @@ export default class TransactionsView {
     const currency = settings.currency ?? '€';
 
     let transactions = [];
+    let obligations = [];
     this._loadFailed = false;
     try {
-      transactions = await api.getTransactions(this.childId);
+      [transactions, obligations] = await Promise.all([
+        api.getTransactions(this.childId), api.getObligations(this.childId),
+      ]);
     } catch (e) {
       console.error(e);
       this._loadFailed = true;
@@ -43,17 +47,26 @@ export default class TransactionsView {
 
     const monthFormat = new Intl.DateTimeFormat(getLocale(), { month: 'long', year: 'numeric' });
     const totals = getTotals(transactions);
-    const groups = groupByMonth(transactions).map(g => ({ ...g, label: monthFormat.format(g.date) }));
+    // Abschlüsse von Verpflichtungen erscheinen im Verlauf, fließen aber nicht in die Summen ein
+    const sameMonth = (iso, date) => (d => d.getFullYear() === date.getFullYear() && d.getMonth() === date.getMonth())(new Date(iso));
+    const groups = groupByMonth(transactions).map(g => ({
+      ...g,
+      label: monthFormat.format(g.date),
+      items: withObligationMilestones(g.items, obligations.filter(o => o.completedAt && sameMonth(o.completedAt, g.date))),
+    }));
 
     return render(blocks.main, {
       child,
       transactions,
       totals,
+      finance: getFinancialStatus(child),
+      openObligationsTotal: obligations.filter(o => !o.completedAt)
+        .reduce((sum, o) => sum + toCents(o.openAmount), 0) / 100,
       sinceLabel: totals.since ? monthFormat.format(totals.since) : '',
       groups,
       currency,
       monthSummary: (g) => render(blocks.monthSummary, { g, currency }),
-      transactionList: (items, label) => renderTransactionList(items, currency, label),
+      transactionList: (items, label) => renderTransactionList(items, currency, label, { obligations }),
     });
   }
 

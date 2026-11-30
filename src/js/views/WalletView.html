@@ -10,17 +10,10 @@
     </div>
     <div>${t('finance.availableBalance')}</div>
     <div class="wallet-balance" data-balance="${child.balance}">${formatCurrency(child.balance, currency)}</div>
-    ${finance.advanceActive ? `
-      <dl class="wallet-net">
-        <div class="wallet-net__row wallet-net__row--debt">
-          <dt>${icon('shield', { size: 14 })}${t('finance.openDebt')}</dt>
-          <dd>${formatSignedCurrency(-finance.totalDebt, currency)}</dd>
-        </div>
-        <div class="wallet-net__row">
-          <dt class="wallet-net__label">${t('finance.netBalance')}</dt>
-          <dd class="wallet-net__value">${formatSignedCurrency(finance.netBalance, currency)}</dd>
-        </div>
-      </dl>` : ''}
+    ${heroChips.length > 0 ? `
+      <ul class="wallet-chips" aria-label="${t('wallet.chipsLabel')}">
+        ${heroChips.map(c => `<li class="wallet-chip wallet-chip--${c.tone}"><span class="wallet-chip__dot" aria-hidden="true"></span>${escapeHtml(c.text)}</li>`).join('')}
+      </ul>` : ''}
     ${heroFacts.length > 0 ? `
       <ul class="wallet-hero__facts" aria-label="${t('wallet.factsLabel')}">
         ${heroFacts.map(f => `<li>${icon(f.icon, { size: 14 })}<span>${escapeHtml(f.text)}</span></li>`).join('')}
@@ -68,6 +61,23 @@
     ${manageFooter('btn-financial-rules', t('finance.manage'), finance.advanceActive
       ? footerButton({ id: 'btn-repay-debt', label: t('finance.repay'), icon: 'coin', disabled: !(finance.availableBalance > 0) })
       : '')}
+  </section>
+
+  <section class="card dashboard-card" aria-labelledby="obligations-card-title">
+    ${sectionHeader({ id: 'obligations-card-title', icon: 'list', title: t('obligations.title'), help: 'obligations' })}
+    ${openObligations.length > 0 ? `
+      <dl class="finance-facts">
+        <div class="finance-facts__primary"><dt>${t('obligations.openCount')}</dt><dd>${openObligations.length}</dd></div>
+        <div><dt>${t('obligations.totalOpen')}</dt><dd>${formatCurrency(openObligationsTotal, currency)}</dd></div>
+      </dl>
+      <div class="obligation-list" role="list" aria-label="${t('obligations.listLabel')}">
+        ${openObligations.map(o => `<div role="listitem">${obligationItem(o)}</div>`).join('')}
+      </div>
+      ${cardFooter(footerButton({ id: 'btn-create-obligation', label: t('obligations.create'), icon: 'plus' }))}`
+      : renderEmptyState({
+          variant: 'inline', icon: 'list', text: t('obligations.empty'),
+          actions: [{ id: 'btn-create-obligation', label: t('obligations.create'), icon: 'plus' }],
+        })}
   </section>
 
   <section class="card dashboard-card" aria-labelledby="allowance-card-title">
@@ -152,6 +162,24 @@
   </span>
   ${!allowance.isActive ? `<span class="badge badge-muted">${t('allowance.pausedBadge')}</span>` : ''}
 </li>
+
+<!-- @block: obligationItem -->
+<article class="obligation-item">
+  <h3>${escapeHtml(obligation.title)}</h3>
+  <p class="obligation-amount">${t('obligations.openShort', { amount: formatCurrency(obligation.openAmount, currency) })}</p>
+  <p class="obligation-date">${t('obligations.createdOn', { date: createdDate })}</p>
+  <div class="finance-repaid">
+    <div class="progress-bar">
+      <div class="progress-fill" style="--target-width: ${percent}%;"
+        role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"
+        aria-label="${t('obligations.progress', { title: escapeHtml(obligation.title) })}"></div>
+    </div>
+    ${repaid > 0 ? `<div class="finance-repaid__label">${t('finance.repaidOf', {
+      repaid: formatCurrency(repaid, currency),
+      total: formatCurrency(obligation.originalAmount, currency),
+    })}</div>` : ''}
+  </div>
+</article>
 
 <!-- @block: goalItem -->
 <article class="wallet-goal-card wallet-goal-card--${status.state}">

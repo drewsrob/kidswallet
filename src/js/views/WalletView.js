@@ -3,20 +3,21 @@ import './WalletView.css';
 
 import { api } from '../api.js';
 import { getState } from '../state.js';
-import { applyChildTheme, animateCountUp } from '../utils.js';
+import { applyChildTheme, animateCountUp, formatCurrency } from '../utils.js';
 import { openTransactionForm, bindTransactionEditing } from '../components/TransactionForm.js';
 import { openChildForm } from '../components/ChildForm.js';
 import { openAllowanceForm } from '../components/AllowanceForm.js';
 import { openGoalForm } from '../components/GoalForm.js';
 import { openFinancialRulesForm, openDebtRepaymentForm } from '../components/FinancialRulesForm.js';
-import { getFinancialStatus, getRepaymentProgress } from '../finance.js';
-import { renderTransactionList } from '../components/TransactionList.js';
+import { openObligationForm } from '../components/ObligationForm.js';
+import { getFinancialStatus, getRepaymentProgress, toCents } from '../finance.js';
+import { renderTransactionList, withObligationMilestones } from '../components/TransactionList.js';
 import { renderChildNotFound } from '../components/EmptyState.js';
 import { renderActivityChart, renderActivityRangeControl } from '../components/ActivityChart.js';
 import { bindSegmentedControl } from '../components/SegmentedControl.js';
 import { DEFAULT_RANGE_ID } from '../stats.js';
 import { getDashboardStatuses, getGoalStatus, getHeroFacts, getNextPayout } from '../status.js';
-import { t } from '../i18n.js';
+import { t, getLocale } from '../i18n.js';
 import { Toast } from '../components/Toast.js';
 import { rerenderKeepingFocus } from '../components/Modal.js';
 import { parseBlocks, render } from '../template.js';
@@ -54,10 +55,11 @@ export default class WalletView {
     const currency = settings.currency ?? '€';
     this._loadFailed = false;
     const failed = () => { this._loadFailed = true; };
-    const [transactions, goals, allowances] = await Promise.all([
+    const [transactions, goals, allowances, obligations] = await Promise.all([
       loadOrEmpty(() => api.getTransactions(this.childId), failed),
       loadOrEmpty(() => api.getGoals(this.childId), failed),
       loadOrEmpty(() => api.getAllowances(this.childId), failed),
+      loadOrEmpty(() => api.getObligations(this.childId), failed),
     ]);
 
     const balance = this.child.balance;
@@ -72,8 +74,20 @@ export default class WalletView {
     const goalItem = ({ goal, currency: cur, balance: bal }) =>
       render(blocks.goalItem, { goal, currency: cur, balance: bal, status: getGoalStatus(goal, bal, cur) });
 
+    const formatDate = iso => new Intl.DateTimeFormat(getLocale()).format(new Date(iso));
+    const obligationItem = obligation => render(blocks.obligationItem, {
+      obligation, currency,
+      percent: Math.floor((toCents(obligation.originalAmount) - toCents(obligation.openAmount))
+        / toCents(obligation.originalAmount) * 100),
+      repaid: (toCents(obligation.originalAmount) - toCents(obligation.openAmount)) / 100,
+      createdDate: formatDate(obligation.createdAt),
+    });
+    // Offene Verpflichtungen in Tilgungsreihenfolge (älteste zuerst); abgeschlossene nur im Buchungsverlauf
+    const openObligations = obligations.filter(o => !o.completedAt && o.openAmount > 0)
+      .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+
     const transactionList = ({ transactions: txs, currency: cur }) =>
-      renderTransactionList(txs, cur, t('transaction.recentTitle'), { variant: 'rows' });
+      renderTransactionList(txs, cur, t('transaction.recentTitle'), { variant: 'rows', obligations });
 
     // Card-Fußzeile; aria-label nennt den Bereich, damit gleichlautende Buttons unterscheidbar sind
     const footerButton = ({ id, label, ariaLabel, icon: iconName, disabled = false }) => /* html */`
@@ -92,6 +106,13 @@ export default class WalletView {
 
     const statuses = getDashboardStatuses({ childId: this.childId, allowances, goals, balance });
     const heroFacts = getHeroFacts({ goals, transactions });
+    const finance = getFinancialStatus(this.child);
+    const openObligationsTotal = openObligations.reduce((sum, o) => sum + toCents(o.openAmount), 0) / 100;
+    // Hero zeigt nur das Guthaben; Vorschuss und Verpflichtungen erscheinen als knappe Status-Chips
+    const heroChips = [
+      finance.advanceActive && { tone: 'advance', text: t('wallet.chipAdvance', { amount: formatCurrency(finance.totalDebt, currency) }) },
+      openObligations.length > 0 && { tone: 'obligation', text: t('wallet.chipObligations', { amount: formatCurrency(openObligationsTotal, currency) }) },
+    ].filter(Boolean);
     this._transactions = transactions;
     this._currency = currency;
 
@@ -103,7 +124,10 @@ export default class WalletView {
     return render(blocks.main, {
       child: this.child,
       transactions,
-      recentTransactions: transactions.filter(tx => new Date(tx.date) >= recentSince),
+      recentTransactions: withObligationMilestones(
+        transactions.filter(tx => new Date(tx.date) >= recentSince),
+        obligations.filter(o => o.completedAt && new Date(o.completedAt) >= recentSince),
+      ),
       goals,
       activeGoals,
       allowances,
@@ -114,11 +138,16 @@ export default class WalletView {
       transactionList,
       manageFooter,
       footerButton,
+      cardFooter,
       allowanceStatus,
       statuses,
       heroFacts,
-      finance: getFinancialStatus(this.child),
+      heroChips,
+      finance,
       repayment: getRepaymentProgress(this.child, transactions),
+      openObligations,
+      openObligationsTotal,
+      obligationItem,
       activityRangeControl: renderActivityRangeControl(this._activityRange),
       activityChart: transactions.length > 0 ? renderActivityChart(transactions, this._activityRange, currency) : '',
     });
@@ -149,6 +178,7 @@ export default class WalletView {
       'btn-edit-child': () => this._editChild(),
       'btn-financial-rules': () => this._editFinancialRules(),
       'btn-repay-debt': () => this._repayDebt(),
+      'btn-create-obligation': () => this._createObligation(),
       'btn-manage-allowances': () => this._manageAllowances(),
       'btn-create-allowance': () => this._createAllowance(),
       'btn-manage-goals': () => { location.hash = `#/wallet/${this.childId}/goals`; },
@@ -195,6 +225,10 @@ export default class WalletView {
     if (await openDebtRepaymentForm(this.childId)) await this._refresh();
   }
 
+  async _createObligation() {
+    if (await openObligationForm(this.childId)) await this._refresh();
+  }
+
   _manageAllowances() {
     location.hash = `#/wallet/${this.childId}/allowances`;
   }
@@ -216,6 +250,7 @@ export default class WalletView {
     const fallbacks = {
       '#btn-create-goal': ['#btn-manage-goals'],
       '#btn-create-allowance': ['#btn-manage-allowances'],
+      '#btn-create-obligation': ['#obligations-card-title'],
       '#btn-empty-earn': ['#btn-earn'],
       '#btn-empty-spend': ['#btn-spend'],
     };

@@ -13,6 +13,33 @@ const money = cents => cents / 100;
 const isMoney = value => typeof value === 'number' && Number.isFinite(value)
   && value >= 0 && value <= 99999 && Math.abs(value * 100 - toCents(value)) < 1e-7;
 
+const isPercent = value => typeof value === 'number' && Number.isFinite(value)
+  && value >= 0 && value <= 100 && Math.abs(value * 100 - Math.round(value * 100)) < 1e-7;
+
+/** Zu ersetzender Betrag = Gesamtschaden × Beteiligung des Kindes, kaufmännisch auf Cent gerundet. */
+export const calculateObligationAmount = (damageAmount, sharePercent) =>
+  money(Math.round(toCents(damageAmount) * Math.round(sharePercent * 100) / 10000));
+
+export function validateObligation(body) {
+  const title = String(body.title ?? '').trim();
+  const description = String(body.description ?? '').trim();
+  const { damageAmount, sharePercent } = body;
+  if (!title || title.length > 60 || description.length > 500
+    || !isMoney(damageAmount) || damageAmount <= 0 || !isPercent(sharePercent)
+    || calculateObligationAmount(damageAmount, sharePercent) <= 0) {
+    throw new DomainError('invalidObligation');
+  }
+  return {
+    title, description, damageAmount, sharePercent,
+    originalAmount: calculateObligationAmount(damageAmount, sharePercent),
+  };
+}
+
+/** Offene Verpflichtungen eines Kindes in Tilgungsreihenfolge (FIFO: älteste zuerst). */
+export const getOpenObligations = (data, childId) =>
+  (data.obligations ?? []).filter(o => o.childId === childId && !o.completedAt && o.openAmount > 0)
+    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+
 export function validateFinancialRules(rules) {
   if (!rules || typeof rules.allowAdvances !== 'boolean'
     || !['none', 'fixed', 'interest'].includes(rules.feeModel)
@@ -26,8 +53,10 @@ export function validateFinancialRules(rules) {
   return { ...DEFAULT_FINANCIAL_RULES, ...rules };
 }
 
-export function getFinancialStatus(child) {
+export function getFinancialStatus(child, openObligations = child.openObligations ?? []) {
   const rules = child.financialRules ?? DEFAULT_FINANCIAL_RULES;
+  // Offene Verpflichtungen sperren neue Vorschüsse, ein bestehender Vorschuss bleibt unberührt.
+  const advancesBlocked = openObligations.length > 0;
   const principal = child.debt?.principal ?? Math.max(0, -child.balance);
   const fees = child.debt?.fees ?? 0;
   const totalDebt = money(toCents(principal) + toCents(fees));
@@ -41,39 +70,55 @@ export function getFinancialStatus(child) {
     netBalance: money(toCents(availableBalance) - toCents(totalDebt)),
     advanceActive: totalDebt > 0,
     allowAdvances: rules.allowAdvances,
+    advancesBlocked,
     maxDebt: rules.maxDebt,
     feeModel: rules.feeModel,
     fixedFee: rules.feeModel === 'fixed' ? rules.fixedFee : 0,
     // 'percent': automatische Tilgung mit festem Anteil; 'full': Taschengeld tilgt, soweit es reicht
     repaymentMode: rules.feeModel === 'interest' ? 'percent' : 'full',
     repaymentPercent: rules.feeModel === 'interest' ? rules.repaymentPercent : 100,
-    remainingAdvance: rules.allowAdvances
+    remainingAdvance: rules.allowAdvances && !advancesBlocked
       ? money(Math.max(0, toCents(rules.maxDebt) - toCents(totalDebt) - toCents(openingFee))) : 0,
   };
 }
 
 /**
- * Wirkung einer automatischen Taschengeldzahlung auf Guthaben und Schulden – dieselbe
+ * Wirkung einer automatischen Taschengeldzahlung auf Guthaben und offenen Vorschuss – dieselbe
  * Rechnung wie beim Buchen, damit Vorschau (z. B. Kinderansicht) und Buchung übereinstimmen.
  */
-export function previewAllowanceRepayment(child, amount) {
-  const status = getFinancialStatus(child);
+export function previewAllowanceRepayment(child, amount, openObligations = child.openObligations ?? []) {
+  const status = getFinancialStatus(child, openObligations);
+  // Verpflichtungen erhalten das volle Taschengeld, älteste zuerst; erst der Rest gleicht Vorschüsse aus.
+  let remaining = toCents(amount);
+  const obligations = [];
+  for (const obligation of openObligations) {
+    if (remaining <= 0) break;
+    const open = toCents(obligation.openAmount);
+    const paid = Math.min(remaining, open);
+    obligations.push({ id: obligation.id, repayment: money(paid), after: money(open - paid) });
+    remaining -= paid;
+  }
+  const obligationRepayment = toCents(amount) - remaining;
   const repayment = Math.min(toCents(status.totalDebt),
-    Math.round(toCents(amount) * Math.round(status.repaymentPercent * 100) / 10000));
+    Math.round(remaining * Math.round(status.repaymentPercent * 100) / 10000));
   const feesRepaid = Math.min(repayment, toCents(status.fees));
   return {
     allowance: amount,
     repayment: money(repayment),
     feesRepaid: money(feesRepaid),
     principalRepaid: money(repayment - feesRepaid),
-    credited: money(toCents(amount) - repayment),
+    credited: money(remaining - repayment),
     debtAfter: money(toCents(status.totalDebt) - repayment),
+    obligationRepayment: money(obligationRepayment),
+    obligationsAfter: money(openObligations.reduce((sum, o) => sum + toCents(o.openAmount), 0)
+      - obligationRepayment),
+    obligations,
   };
 }
 
 /**
- * Verlauf des aktuellen Vorschussvorgangs (seit die Schuld zuletzt bei 0 lag):
- * insgesamt geliehen (Vorschüsse + Gebühren) und bereits zurückgezahlt.
+ * Verlauf des aktuellen Vorschussvorgangs (seit der offene Vorschuss zuletzt bei 0 lag):
+ * insgesamt vorgestreckt (Vorschüsse + Gebühren) und bereits ausgeglichen.
  */
 export function getDebtProgress(transactions) {
   const movements = transactions
@@ -191,6 +236,7 @@ export function bookExpense(data, child, amount, details = {}) {
     ? toCents(rules.fixedFee) : 0;
   if (shortfall > 0) {
     if (!rules.allowAdvances) throw new DomainError('advancesDisabled');
+    if (getOpenObligations(data, child.id).length > 0) throw new DomainError('advancesBlockedByObligations');
     if (toCents(status.totalDebt) + shortfall + fee > toCents(rules.maxDebt)) {
       throw new DomainError('debtLimitExceeded');
     }
@@ -224,9 +270,20 @@ export function bookRepayment(data, child, amount, details = {}) {
 }
 
 export function bookAllowance(data, child, amount, details) {
-  const status = getFinancialStatus(child);
-  const { repayment } = previewAllowanceRepayment(child, amount);
+  const openObligations = getOpenObligations(data, child.id);
+  const status = getFinancialStatus(child, openObligations);
+  const { repayment, obligations } = previewAllowanceRepayment(child, amount, openObligations);
   const transaction = bookFinanceTransaction(data, child, { ...details, amount, type: 'allowance' });
+  for (const { id, repayment: paid, after } of obligations) {
+    const obligation = openObligations.find(o => o.id === id);
+    obligation.openAmount = after;
+    if (after === 0) obligation.completedAt = transaction.date;
+    bookFinanceTransaction(data, child, {
+      type: 'obligation_repayment', amount: -paid,
+      obligationId: obligation.id, obligationTitle: obligation.title, obligationAfter: after,
+      groupId: transaction.groupId, date: transaction.date, sourceTransactionId: transaction.id,
+    });
+  }
   if (repayment > 0) {
     bookRepayment(data, child, repayment, {
       groupId: transaction.groupId, date: transaction.date, sourceTransactionId: transaction.id,
