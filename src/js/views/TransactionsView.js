@@ -9,7 +9,7 @@ import { rerenderKeepingFocus } from '../components/Modal.js';
 import { t, getLocale } from '../i18n.js';
 import { renderTransactionList } from '../components/TransactionList.js';
 import { renderChildNotFound } from '../components/EmptyState.js';
-import { openTransactionForm } from '../components/TransactionForm.js';
+import { openTransactionForm, bindTransactionEditing } from '../components/TransactionForm.js';
 import { getTotals, groupByMonth } from '../stats.js';
 import { parseBlocks, render } from '../template.js';
 import transactionsHtml from './TransactionsView.html?raw';
@@ -71,6 +71,9 @@ export default class TransactionsView {
       btn.addEventListener('click', h);
       this._handlers.push({ el: btn, type: 'click', fn: h });
     }
+
+    const section = document.querySelector('.view-transactions');
+    if (section) this._unbindEdit = bindTransactionEditing(section, this.childId, () => this._refresh());
   }
 
   async _book(kind) {
@@ -93,5 +96,7 @@ export default class TransactionsView {
   unmount() {
     this._handlers.forEach(({ el, type, fn }) => el.removeEventListener(type, fn));
     this._handlers = [];
+    this._unbindEdit?.();
+    this._unbindEdit = null;
   }
 }

@@ -6,6 +6,7 @@ import { DomainError } from './domain-error.js';
 import {
   DEFAULT_FINANCIAL_RULES, validateFinancialRules, migrateChildFinance,
   getFinancialStatus, bookFinanceTransaction, bookExpense, bookRepayment, bookAllowance, toCents,
+  editManualTransaction,
 } from './finance.js';
 
 const STORAGE_KEY = 'kidswallet-data';
@@ -124,6 +125,25 @@ function localDateStr(d) {
 function parseLocalDate(s) {
   const [y, m, d] = s.slice(0, 10).split('-').map(Number);
   return new Date(y, m - 1, d);
+}
+
+function resolveEditedDate(input, originalIso) {
+  const value = String(input ?? '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || localDateStr(parseLocalDate(value)) !== value) {
+    throw new DomainError('invalidDate');
+  }
+  const now = new Date();
+  const original = new Date(originalIso);
+  const hasOriginal = !Number.isNaN(original.getTime());
+  if (hasOriginal && localDateStr(original) === value) return originalIso;
+  if (value > localDateStr(now)) throw new DomainError('invalidDate');
+  const day = parseLocalDate(value);
+  if (hasOriginal) {
+    day.setHours(original.getHours(), original.getMinutes(), original.getSeconds(), original.getMilliseconds());
+  } else {
+    day.setHours(12);
+  }
+  return (day > now ? now : day).toISOString();
 }
 
 function addDays(d, n) {
@@ -429,6 +449,34 @@ export const api = {
     const tx = amount < 0
       ? bookExpense(data, child, -amount, { type, description })
       : bookFinanceTransaction(data, child, { amount, type, description });
+
+    saveData(data);
+    return Promise.resolve({
+      transaction: tx, newBalance: child.balance,
+      child: { ...child, financialStatus: getFinancialStatus(child) },
+    });
+  },
+
+  // Datum einer bearbeiteten Buchung: 'YYYY-MM-DD' (Ortszeit) behält die Uhrzeit der Buchung,
+  // der Tag der Buchung selbst bleibt unverändert. Zukünftige Tage sind nicht erlaubt.
+  updateTransaction(childId, transactionId, body) {
+    const data = loadData();
+    const child = data.children.find(c => c.id === childId);
+    if (!child) throw new DomainError('childNotFound');
+
+    const amount = Number(body.amount);
+    if (!Number.isFinite(amount) || toCents(amount) === 0
+      || Math.abs(amount * 100 - toCents(amount)) > 1e-7) throw new DomainError('invalidAmount');
+    if (Math.abs(amount) > 9999.99) throw new DomainError('amountTooLarge');
+
+    const existing = data.transactions.find(t => t.id === transactionId && t.childId === childId);
+    if (!existing) throw new DomainError('transactionNotFound');
+    const date = resolveEditedDate(body.date, existing.date);
+
+    runProcessAllowances(data);
+    const tx = editManualTransaction(data, child, transactionId, {
+      amount, date, description: sanitize(body.description || '').slice(0, 100),
+    });
 
     saveData(data);
     return Promise.resolve({

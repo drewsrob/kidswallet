@@ -285,6 +285,14 @@
     "earnSaved": "Revenu enregistré : +{{amount}}",
     "spendSaved": "Dépense enregistrée : −{{amount}}",
     "bookingFailed": "Impossible d'enregistrer l'opération.",
+    "editTitle": "Modifier l’opération",
+    "editSubtitle": "Corrige l’opération existante de {{name}} – aucune nouvelle opération n’est créée.",
+    "editAction": "Modifier {{title}}",
+    "kindLabel": "Type",
+    "dateLabel": "Date",
+    "amountLocked": "Cette dépense a déclenché une avance : le montant et le type ne peuvent pas être modifiés.",
+    "updated": "Opération enregistrée.",
+    "updateFailed": "Impossible de modifier l’opération.",
     "listLabel": "Opérations",
     "allowanceWeekly": "Argent de poche ({{day}})",
     "allowanceMonthly": "Argent de poche (le {{day}} du mois)",
@@ -348,6 +356,7 @@
     "reasons": {
       "earn": "Enregistrer le revenu",
       "spend": "Enregistrer la dépense",
+      "transactionEdit": "Modifier l’opération",
       "childCreate": "Créer un enfant",
       "childEdit": "Enregistrer les modifications de l'enfant",
       "ruleCreate": "Créer la règle d'argent de poche",
@@ -459,7 +468,10 @@
     "currentPinRequired": "Saisis le PIN actuel.",
     "pinTooShort": "Le nouveau PIN doit comporter 4 à 12 chiffres.",
     "pinMismatch": "Les nouveaux PIN ne correspondent pas.",
-    "currencyRequired": "Saisis un symbole monétaire."
+    "currencyRequired": "Saisis un symbole monétaire.",
+    "dateRequired": "Saisis une date.",
+    "dateInvalid": "Saisis une date valide.",
+    "dateFuture": "La date ne peut pas être dans le futur."
   },
   "errors": {
     "invalidFinancialRules": "Saisis des règles financières valides",
@@ -494,7 +506,12 @@
     "pinLength": "Le PIN doit comporter 4 à 12 chiffres",
     "actionFailed": "Impossible d'effectuer l'action.",
     "pinAlreadyEnabled": "La protection par PIN est déjà active",
-    "pinNotEnabled": "La protection par PIN n’est pas active"
+    "pinNotEnabled": "La protection par PIN n’est pas active",
+    "transactionNotFound": "Opération introuvable",
+    "transactionNotEditable": "Cette opération est générée automatiquement et ne peut pas être modifiée",
+    "transactionAmountLocked": "Le montant et le type de cette opération ne peuvent pas être modifiés car elle est liée à une avance",
+    "editWouldOverdraw": "Cette modification rendrait le solde négatif",
+    "invalidDate": "Date non valide"
   },
   "help": {
     "finance": {

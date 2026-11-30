@@ -3,7 +3,7 @@ import './TransactionList.css';
 import { formatCurrency, formatRelativeDate, getDayNames } from '../utils.js';
 import { parseBlocks, render } from '../template.js';
 import { t } from '../i18n.js';
-import { toCents } from '../finance.js';
+import { toCents, isEditableTransaction } from '../finance.js';
 import html from './TransactionList.html?raw';
 
 const blocks = parseBlocks(html);
@@ -93,6 +93,7 @@ export function describeTransaction(tx, currency) {
       ? t('goal.plannedPriceDetail', { amount: formatCurrency(tx.plannedAmount, currency) }) : '',
     groupId: tx.groupId ?? '',
     transactionId: tx.id,
+    editLabel: isEditableTransaction(tx) ? t('transaction.editAction', { title }) : '',
   };
 }
 

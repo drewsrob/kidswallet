@@ -50,6 +50,18 @@ export function amountRule({ max, currency = '€' }) {
   };
 }
 
+/** Regel: Pflichtdatum (YYYY-MM-DD, wie von <input type="date">), nicht in der Zukunft. */
+export function dateRule({ max } = {}) {
+  return (raw) => {
+    const s = String(raw ?? '').trim();
+    if (!s) return t('validation.dateRequired');
+    const date = new Date(`${s}T00:00:00`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || Number.isNaN(date.getTime())) return t('validation.dateInvalid');
+    if (max && s > max) return t('validation.dateFuture');
+    return '';
+  };
+}
+
 /** Regel: Pflichttext (nicht nur Leerzeichen). */
 export function requiredRule(message) {
   return (raw) => (String(raw ?? '').trim() ? '' : (message ?? t('validation.nameRequired')));

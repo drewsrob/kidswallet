@@ -4,7 +4,7 @@ import './WalletView.css';
 import { api } from '../api.js';
 import { getState } from '../state.js';
 import { applyChildTheme, animateCountUp } from '../utils.js';
-import { openTransactionForm } from '../components/TransactionForm.js';
+import { openTransactionForm, bindTransactionEditing } from '../components/TransactionForm.js';
 import { openChildForm } from '../components/ChildForm.js';
 import { openAllowanceForm } from '../components/AllowanceForm.js';
 import { openGoalForm } from '../components/GoalForm.js';
@@ -162,6 +162,9 @@ export default class WalletView {
       this._handlers.push({ el: btn, type: 'click', fn: h });
     }
 
+    const walletSection = document.querySelector('.view-wallet');
+    if (walletSection) this._unbindEdit = bindTransactionEditing(walletSection, this.childId, () => this._refresh());
+
     // Zeitraumwechsel: nur das Diagramm neu zeichnen, die übrige Ansicht bleibt unverändert
     const rangeEl = document.getElementById('activity-range');
     const chartEl = document.getElementById('activity-chart');
@@ -231,5 +234,7 @@ export default class WalletView {
     this._handlers = [];
     this._unbindRange?.();
     this._unbindRange = null;
+    this._unbindEdit?.();
+    this._unbindEdit = null;
   }
 }

@@ -108,9 +108,11 @@ export function bookFinanceTransaction(data, child, {
   amount, type, date = new Date().toISOString(), groupId = crypto.randomUUID(),
   principalChange = 0, feeChange = 0, cashChange = amount, ...details
 }) {
+  const createdAt = new Date().toISOString();
   const tx = {
     ...details, id: crypto.randomUUID(), childId: child.id, type, amount,
     description: details.description ?? '', date, groupId, cashChange, principalChange, feeChange,
+    createdAt, updatedAt: createdAt,
   };
   child.balance = money(toCents(child.balance) + toCents(cashChange));
   child.debt.principal = money(toCents(child.debt.principal) + toCents(principalChange));
@@ -118,6 +120,46 @@ export function bookFinanceTransaction(data, child, {
   tx.balanceAfter = child.balance;
   tx.debtAfter = { ...child.debt };
   data.transactions.push(tx);
+  return tx;
+}
+
+/** Nur manuell erfasste Einnahmen und Ausgaben sind nachträglich bearbeitbar. */
+export const isEditableTransaction = tx => tx?.type === 'manual' && !tx.migration;
+
+/** Eine Ausgabe, die einen Vorschuss ausgelöst hat, teilt ihre groupId mit den Vorschuss-Buchungen. */
+export const hasLinkedTransactions = (data, tx) =>
+  !!tx.groupId && data.transactions.some(other => other.id !== tx.id && other.groupId === tx.groupId);
+
+/**
+ * Manuelle Buchung korrigieren: dieselbe Buchung wird aktualisiert, es entsteht keine Korrekturbuchung.
+ * Eine Betragsänderung verschiebt Guthaben und Zwischenstände (balanceAfter) aller späteren Buchungen
+ * des Kindes um die Differenz; sie ist nur zulässig, wenn kein Stand dadurch negativ wird.
+ */
+export function editManualTransaction(data, child, transactionId, { amount, description, date }) {
+  const index = data.transactions.findIndex(tx => tx.id === transactionId && tx.childId === child.id);
+  if (index < 0) throw new DomainError('transactionNotFound');
+  const tx = data.transactions[index];
+  if (!isEditableTransaction(tx)) throw new DomainError('transactionNotEditable');
+
+  const delta = toCents(amount) - toCents(tx.amount);
+  if (delta !== 0) {
+    if (hasLinkedTransactions(data, tx)) throw new DomainError('transactionAmountLocked');
+    const later = data.transactions.slice(index + 1).filter(other => other.childId === child.id && other.balanceAfter != null);
+    if (toCents(child.balance) + delta < 0
+      || [tx, ...later].some(other => other.balanceAfter != null && toCents(other.balanceAfter) + delta < 0)) {
+      throw new DomainError('editWouldOverdraw');
+    }
+    child.balance = money(toCents(child.balance) + delta);
+    for (const other of [tx, ...later]) {
+      if (other.balanceAfter != null) other.balanceAfter = money(toCents(other.balanceAfter) + delta);
+    }
+    tx.amount = amount;
+    tx.cashChange = amount;
+  }
+  tx.description = description;
+  tx.createdAt ??= tx.date;
+  tx.date = date;
+  tx.updatedAt = new Date().toISOString();
   return tx;
 }
 

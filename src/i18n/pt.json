@@ -285,6 +285,14 @@
     "earnSaved": "Receita registada: +{{amount}}",
     "spendSaved": "Despesa registada: −{{amount}}",
     "bookingFailed": "Não foi possível guardar o movimento.",
+    "editTitle": "Editar movimento",
+    "editSubtitle": "Corrige o movimento existente de {{name}} – não é criado nenhum movimento novo.",
+    "editAction": "Editar {{title}}",
+    "kindLabel": "Tipo",
+    "dateLabel": "Data",
+    "amountLocked": "Esta despesa gerou um adiantamento – o valor e o tipo não podem ser alterados.",
+    "updated": "Movimento guardado.",
+    "updateFailed": "Não foi possível alterar o movimento.",
     "listLabel": "Movimentos",
     "allowanceWeekly": "Mesada ({{day}})",
     "allowanceMonthly": "Mesada (dia {{day}} do mês)",
@@ -348,6 +356,7 @@
     "reasons": {
       "earn": "Guardar receita",
       "spend": "Guardar despesa",
+      "transactionEdit": "Alterar movimento",
       "childCreate": "Criar criança",
       "childEdit": "Guardar alterações da criança",
       "ruleCreate": "Criar regra de mesada",
@@ -459,7 +468,10 @@
     "currentPinRequired": "Introduz o PIN atual.",
     "pinTooShort": "O novo PIN deve ter 4–12 algarismos.",
     "pinMismatch": "Os novos PIN não coincidem.",
-    "currencyRequired": "Introduz um símbolo de moeda."
+    "currencyRequired": "Introduz um símbolo de moeda.",
+    "dateRequired": "Introduz uma data.",
+    "dateInvalid": "Introduz uma data válida.",
+    "dateFuture": "A data não pode estar no futuro."
   },
   "errors": {
     "invalidFinancialRules": "Introduz regras financeiras válidas",
@@ -494,7 +506,12 @@
     "pinLength": "O PIN deve ter 4–12 algarismos",
     "actionFailed": "Não foi possível executar a ação.",
     "pinAlreadyEnabled": "A proteção por PIN já está ativa",
-    "pinNotEnabled": "A proteção por PIN não está ativa"
+    "pinNotEnabled": "A proteção por PIN não está ativa",
+    "transactionNotFound": "Movimento não encontrado",
+    "transactionNotEditable": "Este movimento é criado automaticamente e não pode ser editado",
+    "transactionAmountLocked": "O valor e o tipo deste movimento não podem ser alterados porque está associado a um adiantamento",
+    "editWouldOverdraw": "A alteração deixaria o saldo negativo",
+    "invalidDate": "Data inválida"
   },
   "help": {
     "finance": {

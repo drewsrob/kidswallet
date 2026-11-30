@@ -285,6 +285,14 @@
     "earnSaved": "Ingreso registrado: +{{amount}}",
     "spendSaved": "Gasto registrado: −{{amount}}",
     "bookingFailed": "No se pudo guardar el movimiento.",
+    "editTitle": "Editar movimiento",
+    "editSubtitle": "Corrige el movimiento existente de {{name}}; no se crea ningún movimiento nuevo.",
+    "editAction": "Editar {{title}}",
+    "kindLabel": "Tipo",
+    "dateLabel": "Fecha",
+    "amountLocked": "Este gasto provocó un adelanto: el importe y el tipo no se pueden cambiar.",
+    "updated": "Movimiento guardado.",
+    "updateFailed": "No se pudo modificar el movimiento.",
     "listLabel": "Movimientos",
     "allowanceWeekly": "Paga ({{day}})",
     "allowanceMonthly": "Paga (día {{day}} del mes)",
@@ -348,6 +356,7 @@
     "reasons": {
       "earn": "Guardar ingreso",
       "spend": "Guardar gasto",
+      "transactionEdit": "Modificar movimiento",
       "childCreate": "Crear niño",
       "childEdit": "Guardar cambios del niño",
       "ruleCreate": "Crear regla de paga",
@@ -459,7 +468,10 @@
     "currentPinRequired": "Introduce el PIN actual.",
     "pinTooShort": "El PIN nuevo debe tener 4–12 dígitos.",
     "pinMismatch": "Los PIN nuevos no coinciden.",
-    "currencyRequired": "Introduce un símbolo de moneda."
+    "currencyRequired": "Introduce un símbolo de moneda.",
+    "dateRequired": "Introduce una fecha.",
+    "dateInvalid": "Introduce una fecha válida.",
+    "dateFuture": "La fecha no puede estar en el futuro."
   },
   "errors": {
     "invalidFinancialRules": "Introduce reglas financieras válidas",
@@ -494,7 +506,12 @@
     "pinLength": "El PIN debe tener 4–12 dígitos",
     "actionFailed": "No se pudo realizar la acción.",
     "pinAlreadyEnabled": "La protección con PIN ya está activada",
-    "pinNotEnabled": "La protección con PIN no está activada"
+    "pinNotEnabled": "La protección con PIN no está activada",
+    "transactionNotFound": "Movimiento no encontrado",
+    "transactionNotEditable": "Este movimiento se genera automáticamente y no se puede editar",
+    "transactionAmountLocked": "El importe y el tipo de este movimiento no se pueden cambiar porque está vinculado a un adelanto",
+    "editWouldOverdraw": "El cambio dejaría el saldo en negativo",
+    "invalidDate": "Fecha no válida"
   },
   "help": {
     "finance": {

@@ -6,7 +6,8 @@
 }
 
 .transaction-item {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) max-content var(--touch-sm);
   align-items: center;
   gap: var(--list-item-gap);
   padding: var(--list-item-padding);
@@ -32,7 +33,6 @@
 }
 
 .transaction-icon {
-  flex-shrink: 0;
   width: 40px;
   height: 40px;
   display: flex;
@@ -56,11 +56,6 @@
 .transaction-icon--accent {
   background: color-mix(in srgb, var(--child-primary, var(--color-primary)) 14%, transparent);
   color: var(--child-text);
-}
-
-.transaction-meta {
-  flex: 1;
-  min-width: 0;
 }
 
 .transaction-desc {
@@ -88,11 +83,14 @@
 .transaction-amount {
   font-size: var(--text-base);
   font-weight: var(--font-bold);
-  flex-shrink: 0;
-  margin-left: auto;
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+.transaction-edit {
+  padding-inline: 0;
+  color: var(--color-text-muted);
 }
 .transaction-finance-detail {
   font-size: 0.8rem;

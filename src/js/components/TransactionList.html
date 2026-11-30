@@ -12,6 +12,7 @@
         </div>
       </div>
       <div class="transaction-amount ${tx.amountClass}">${tx.amountText}</div>
+      ${tx.editLabel ? `<button class="btn btn-ghost btn-icon btn-sm transaction-edit" type="button" data-action="edit-transaction" data-transaction-id="${escapeHtml(String(tx.transactionId))}" aria-label="${escapeHtml(tx.editLabel)}">${icon('edit', { size: 18 })}</button>` : ''}
     </li>
   `).join('')}
 </ul>

@@ -278,6 +278,14 @@
     "earnSaved": "Einnahme erfasst: +{{amount}}",
     "spendSaved": "Ausgabe erfasst: −{{amount}}",
     "bookingFailed": "Die Buchung konnte nicht gespeichert werden.",
+    "editTitle": "Buchung bearbeiten",
+    "editSubtitle": "Korrigiert die bestehende Buchung von {{name}} – es entsteht keine neue Buchung.",
+    "editAction": "{{title}} bearbeiten",
+    "kindLabel": "Art",
+    "dateLabel": "Datum",
+    "amountLocked": "Diese Ausgabe hat einen Vorschuss ausgelöst – Betrag und Art können nicht geändert werden.",
+    "updated": "Buchung gespeichert.",
+    "updateFailed": "Die Buchung konnte nicht geändert werden.",
     "listLabel": "Buchungen",
     "allowanceWeekly": "Taschengeld ({{day}})",
     "allowanceMonthly": "Taschengeld ({{day}}. des Monats)",
@@ -340,6 +348,7 @@
     "reasons": {
       "earn": "Einnahme speichern",
       "spend": "Ausgabe speichern",
+      "transactionEdit": "Buchung ändern",
       "childCreate": "Kind erstellen",
       "childEdit": "Änderungen am Kind speichern",
       "ruleCreate": "Taschengeld-Regel erstellen",
@@ -449,7 +458,10 @@
     "currentPinRequired": "Bitte gib die aktuelle PIN ein.",
     "pinTooShort": "Die neue PIN muss aus 4–12 Ziffern bestehen.",
     "pinMismatch": "Die neuen PINs stimmen nicht überein.",
-    "currencyRequired": "Bitte gib ein Währungssymbol ein."
+    "currencyRequired": "Bitte gib ein Währungssymbol ein.",
+    "dateRequired": "Bitte gib ein Datum ein.",
+    "dateInvalid": "Bitte gib ein gültiges Datum ein.",
+    "dateFuture": "Das Datum darf nicht in der Zukunft liegen."
   },
   "errors": {
     "invalidFinancialRules": "Bitte gültige Finanzregeln eingeben",
@@ -484,7 +496,12 @@
     "pinLength": "Die PIN muss 4–12 Ziffern haben",
     "actionFailed": "Die Aktion konnte nicht ausgeführt werden.",
     "pinAlreadyEnabled": "Der PIN-Schutz ist bereits aktiv",
-    "pinNotEnabled": "Der PIN-Schutz ist nicht aktiv"
+    "pinNotEnabled": "Der PIN-Schutz ist nicht aktiv",
+    "transactionNotFound": "Buchung nicht gefunden",
+    "transactionNotEditable": "Diese Buchung wird automatisch erzeugt und kann nicht bearbeitet werden",
+    "transactionAmountLocked": "Betrag und Art dieser Buchung können nicht geändert werden, weil sie mit einem Vorschuss verbunden ist",
+    "editWouldOverdraw": "Die Änderung würde das Guthaben ins Minus bringen",
+    "invalidDate": "Ungültiges Datum"
   },
   "help": {
     "finance": {

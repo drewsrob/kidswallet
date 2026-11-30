@@ -373,3 +373,50 @@ test('all supported languages provide every new finance, help, and error key', (
     }
   }
 });
+
+test('manual transactions can be edited in place; automatic ones cannot', async () => {
+  const mila = await createMila(10);
+  await api.updateFinancialRules(mila.id, rules({}));
+  await api.addTransaction(mila.id, { amount: 5, type: 'manual', description: 'Oma' });
+  await api.addTransaction(mila.id, { amount: -3, type: 'manual', description: 'Eis' });
+  const [earn, spend] = (await api.getTransactions(mila.id)).filter(tx => tx.type === 'manual')
+    .sort((a, b) => a.amount - b.amount).reverse();
+  assert.ok(earn.createdAt && earn.updatedAt);
+  const count = stored().transactions.length;
+
+  await api.updateTransaction(mila.id, earn.id, { amount: 4.5, description: 'Opa', date: '2020-01-02' });
+  const edited = stored().transactions.find(tx => tx.id === earn.id);
+  assert.equal(stored().transactions.length, count, 'no correction transaction is created');
+  assert.deepEqual([edited.amount, edited.cashChange, edited.description], [4.5, 4.5, 'Opa']);
+  assert.equal(new Date(edited.date).getFullYear(), 2020);
+  assert.equal(edited.createdAt, earn.createdAt);
+  assert.equal(persistedChild(mila.id).balance, 11.5);
+  assert.equal(stored().transactions.find(tx => tx.id === spend.id).balanceAfter, 11.5);
+
+  await api.updateTransaction(mila.id, earn.id, { amount: -1, description: 'Opa', date: '2020-01-02' });
+  assert.equal(persistedChild(mila.id).balance, 6);
+
+  const initial = stored().transactions.find(tx => tx.type === 'initial');
+  expectCode(() => api.updateTransaction(mila.id, initial.id, { amount: 1, date: '2020-01-02' }), 'transactionNotEditable');
+  expectCode(() => api.updateTransaction(mila.id, earn.id, { amount: 0, date: '2020-01-02' }), 'invalidAmount');
+  expectCode(() => api.updateTransaction(mila.id, earn.id, { amount: 1, date: 'gestern' }), 'invalidDate');
+  expectCode(() => api.updateTransaction(mila.id, earn.id, { amount: 1, date: '2999-01-01' }), 'invalidDate');
+  expectCode(() => api.updateTransaction(mila.id, 'missing', { amount: 1, date: '2020-01-02' }), 'transactionNotFound');
+});
+
+test('editing a manual transaction never overdraws the balance or touches advance-linked amounts', async () => {
+  const mila = await createMila(2);
+  await api.updateFinancialRules(mila.id, rules({}));
+  await api.addTransaction(mila.id, { amount: 3, type: 'manual' });
+  await api.addTransaction(mila.id, { amount: -5, type: 'manual' });
+  const earn = stored().transactions.find(tx => tx.type === 'manual' && tx.amount === 3);
+  const before = localStorage.getItem(key);
+  expectCode(() => api.updateTransaction(mila.id, earn.id, { amount: 1, date: '2020-01-02' }), 'editWouldOverdraw');
+  assert.equal(localStorage.getItem(key), before);
+
+  await api.addTransaction(mila.id, { amount: -4, type: 'manual' });
+  const linked = stored().transactions.find(tx => tx.type === 'manual' && tx.amount === -4);
+  expectCode(() => api.updateTransaction(mila.id, linked.id, { amount: -3, date: '2020-01-02' }), 'transactionAmountLocked');
+  await api.updateTransaction(mila.id, linked.id, { amount: -4, description: 'Kino', date: '2020-01-02' });
+  assert.equal(stored().transactions.find(tx => tx.id === linked.id).description, 'Kino');
+});

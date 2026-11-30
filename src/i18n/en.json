@@ -278,6 +278,14 @@
     "earnSaved": "Income recorded: +{{amount}}",
     "spendSaved": "Expense recorded: −{{amount}}",
     "bookingFailed": "The transaction couldn't be saved.",
+    "editTitle": "Edit transaction",
+    "editSubtitle": "Corrects the existing transaction for {{name}} – no new transaction is created.",
+    "editAction": "Edit {{title}}",
+    "kindLabel": "Type",
+    "dateLabel": "Date",
+    "amountLocked": "This expense triggered an advance – amount and type can't be changed.",
+    "updated": "Transaction saved.",
+    "updateFailed": "The transaction couldn't be changed.",
     "listLabel": "Transactions",
     "allowanceWeekly": "Allowance ({{day}})",
     "allowanceMonthly": "Allowance (day {{day}} of the month)",
@@ -340,6 +348,7 @@
     "reasons": {
       "earn": "Save income",
       "spend": "Save expense",
+      "transactionEdit": "Change transaction",
       "childCreate": "Add child",
       "childEdit": "Save changes to child",
       "ruleCreate": "Create allowance rule",
@@ -449,7 +458,10 @@
     "currentPinRequired": "Please enter the current PIN.",
     "pinTooShort": "The new PIN must have 4–12 digits.",
     "pinMismatch": "The new PINs don't match.",
-    "currencyRequired": "Please enter a currency symbol."
+    "currencyRequired": "Please enter a currency symbol.",
+    "dateRequired": "Please enter a date.",
+    "dateInvalid": "Please enter a valid date.",
+    "dateFuture": "The date can't be in the future."
   },
   "errors": {
     "invalidFinancialRules": "Please enter valid financial rules",
@@ -484,7 +496,12 @@
     "pinLength": "The PIN must have 4–12 digits",
     "actionFailed": "The action couldn't be completed.",
     "pinAlreadyEnabled": "PIN protection is already enabled",
-    "pinNotEnabled": "PIN protection is not enabled"
+    "pinNotEnabled": "PIN protection is not enabled",
+    "transactionNotFound": "Transaction not found",
+    "transactionNotEditable": "This transaction is created automatically and can't be edited",
+    "transactionAmountLocked": "Amount and type of this transaction can't be changed because it is linked to an advance",
+    "editWouldOverdraw": "This change would put the balance below zero",
+    "invalidDate": "Invalid date"
   },
   "help": {
     "finance": {
