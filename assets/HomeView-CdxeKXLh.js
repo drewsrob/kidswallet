@@ -1,4 +1,4 @@
-import{C as e,D as t,F as n,I as r,N as i,m as a}from"./errors-BuZJOoV2.js";import{o}from"./finance-BjJUG7Vx.js";import{t as s}from"./api-DyjQjSGb.js";import{n as c,t as l}from"./template-DebUhnZr.js";import{t as u}from"./status-gQimNLBF.js";import{t as d}from"./ChildForm-DeNQ4ckw.js";var f=l(`<!-- @block: main -->\r
+import{C as e,D as t,F as n,I as r,N as i,m as a}from"./errors-k5mgcYCV.js";import{s as o}from"./finance-BwhgNwYk.js";import{t as s}from"./api-7vhJwe_w.js";import{n as c,t as l}from"./template-CVA3-sYq.js";import{t as u}from"./status-C1YJ4rmJ.js";import{t as d}from"./ChildForm-CBHaMCXv.js";var f=l(`<!-- @block: main -->\r
 <section class="view-home view-section" aria-label="\${t('home.label')}">\r
 \r
   \${children.length > 0\r

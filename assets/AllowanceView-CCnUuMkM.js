@@ -1,4 +1,4 @@
-import{F as e,G as t,O as n,d as r,k as i,l as a,t as o,w as s}from"./errors-BuZJOoV2.js";import{t as c}from"./api-DyjQjSGb.js";import{a as l,r as u}from"./Modal-B9ryagiW.js";import{o as d}from"./index-DhmQMiWU.js";import{n as f,t as p}from"./template-DebUhnZr.js";import{t as m}from"./AllowanceForm-CsaMVADE.js";import{a as h}from"./status-gQimNLBF.js";var g=p(`<!-- @block: main -->\r
+import{F as e,G as t,O as n,d as r,k as i,l as a,t as o,w as s}from"./errors-k5mgcYCV.js";import{t as c}from"./api-7vhJwe_w.js";import{a as l,r as u}from"./Modal-DTH46258.js";import{o as d}from"./index-AIWkCBb7.js";import{n as f,t as p}from"./template-CVA3-sYq.js";import{t as m}from"./AllowanceForm-BxUcbjM1.js";import{a as h}from"./status-C1YJ4rmJ.js";var g=p(`<!-- @block: main -->\r
 <section class="view-section" aria-label="\${t('allowance.listTitle')}">\r
   \${sectionHeader({\r
     level: 1, icon: child.avatar, title: child.name, subtitle: t('allowance.listTitle'),\r
