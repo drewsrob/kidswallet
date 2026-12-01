@@ -1,5 +1,9 @@
 # KidsWallet About-Dialog Implementierung
 
+> Historischer Implementierungsstand: Das Wasserzeichen wurde inzwischen entfernt,
+> die Version kommt aus `package.json` und Release Notes sind implementiert.
+> Aktueller Stand: [Projekt-README](./README.md#release-notes-und-neuerungen-nach-updates).
+
 ## Überblick
 
 Ein professioneller "Über KidsWallet"-Dialog wurde erfolgreich in der Verwaltungsansicht implementiert.
@@ -14,7 +18,6 @@ Ein professioneller "Über KidsWallet"-Dialog wurde erfolgreich in der Verwaltun
 - **Funktionalität**:
   - Zeigt App-Informationen
   - Verwaltet Versionsdaten
-  - Speichert und zeigt Installationsdatum
 
 ### 2. **HTML-Template**
 - **Datei**: `src/js/views/admin/AdminAboutView.html`
@@ -22,7 +25,7 @@ Ein professioneller "Über KidsWallet"-Dialog wurde erfolgreich in der Verwaltun
   - Zurück-Navigation zur Verwaltung
   - App-Logo und Name
   - Kurzbeschreibung der Anwendung
-  - Technische Informationen (Version, Build, Datenformat-Version, Installationsdatum)
+  - Technische Informationen (Version, Build, Datenformat-Version)
   - Weiterführende Links (Platzhalter für Release Notes, Datenschutz, Lizenzen)
 
 ### 3. **Styling: AdminAbout.css**
@@ -45,12 +48,11 @@ Ein professioneller "Über KidsWallet"-Dialog wurde erfolgreich in der Verwaltun
 ```json
 "about": {
   "title": "Über KidsWallet",
-  "description": "KidsWallet unterstützt Familien dabei...",
+  "description": "KidsWallet entstand aus dem Wunsch, …",
   "technicalInfo": "Technische Informationen",
   "version": "Version",
   "build": "Build",
   "dataFormatVersion": "Datenformat-Version",
-  "installDate": "Installationsdatum",
   "moreInfo": "Weiterführende Informationen",
   "releaseNotes": "Release Notes",
   "privacy": "Datenschutzerklärung",
@@ -96,7 +98,6 @@ Verwaltung → Über KidsWallet
 │  - Version                      │
 │  - Build                        │
 │  - Datenformat-Version          │
-│  - Installationsdatum           │
 ├─────────────────────────────────┤
 │  Weiterführende Links           │
 │  - Release Notes                │
@@ -136,10 +137,8 @@ const APP_BUILD = import.meta.env.VITE_APP_BUILD || undefined;
 const DATA_FORMAT_VERSION = '1.0';
 ```
 
-**Installationsdatum** (automatisch beim ersten Laden)
-- Speichert das Datum in `localStorage` unter `kidswallet-install-date`
-- Format: Lokalisierte Datumszeichenkette
-- Fallback: Leer, wenn nicht verfügbar
+**Kein Installationsdatum**
+- Browser und PWA liefern kein verlässliches Installationsdatum. Ein beim ersten Start gespeichertes Datum wäre erst ab Einführung der Funktion korrekt und wurde deshalb entfernt.
 
 ---
 

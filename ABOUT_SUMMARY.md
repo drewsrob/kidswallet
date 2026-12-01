@@ -1,5 +1,9 @@
 # 🎉 KidsWallet About-Dialog – Implementation Summary
 
+> Historische Zusammenfassung: Wasserzeichen entfernt; Version zentral in `package.json`;
+> Release Notes und What's-New-Sheet inzwischen implementiert.
+> Siehe [Projekt-README](./README.md#release-notes-und-neuerungen-nach-updates).
+
 ## Was wurde implementiert?
 
 Ein hochwertiger **"Über KidsWallet"-Dialog** in der Verwaltungsansicht mit professionellem Design und vollständiger Funktionalität.
@@ -31,7 +35,7 @@ Taschengeld-Verwaltung für Kinder
 ### Content Structure
 1. **App-Präsentation** – Logo, Name, Beschreibung
 2. **About-Text** – Geschichte und Purpose der App
-3. **Technische Infos** – Version, Build, Datenformat, Installationsdatum
+3. **Technische Infos** – Version, Build, Datenformat
 4. **Weiterführende Links** – Release Notes, Datenschutz, Lizenzen (Platzhalter)
 
 ---
@@ -43,7 +47,6 @@ Taschengeld-Verwaltung für Kinder
 | **Version** | 1.0.0 | ✅ Automatisch aus Code |
 | **Build** | Optional | ✅ Aus Umgebungsvariable |
 | **Datenformat** | 1.0 | ✅ Tracking-Version |
-| **Installationsdatum** | Automatisch | ✅ Beim ersten Laden gespeichert |
 
 ---
 
@@ -58,10 +61,9 @@ Taschengeld-Verwaltung für Kinder
 **Deutsch:**
 ```
 Titel: "Über KidsWallet"
-Beschreibung: "KidsWallet unterstützt Familien dabei, Taschengeld, 
-Sparziele, Vorschüsse und Verpflichtungen einfach und nachvollziehbar 
-zu verwalten. Die Anwendung entstand ursprünglich als privates 
-Familienprojekt und wurde kontinuierlich um neue Funktionen erweitert."
+Beschreibung: "KidsWallet entstand aus dem Wunsch, das Taschengeld unserer
+Kinder einfach und transparent zu verwalten. […] Heute unterstützt KidsWallet
+Familien dabei, Taschengeld nachvollziehbar und altersgerecht zu organisieren."
 ```
 
 **Englisch:**
@@ -79,7 +81,6 @@ with new features."
 
 ✅ **PIN-Schutz**: Seite ist nur in der entsperrten Verwaltung erreichbar  
 ✅ **Fallback**: Bei fehlender Auth → Redirect zu `#/admin`  
-✅ **Sichere Datenspeicherung**: localStorage (Installationsdatum)
 
 ---
 
@@ -138,10 +139,6 @@ with new features."
    - Build aus Umgebungsvariable
    - Datenformat-Version Tracking
 
-✅ **Installationsdatum**
-   - Automatisch beim ersten Laden
-   - Persistent in localStorage
-   - Lokalisierte Datumsformatierung
 
 ✅ **Erweiterbar**
    - Platzhalter für Release Notes

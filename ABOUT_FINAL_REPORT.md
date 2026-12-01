@@ -1,5 +1,9 @@
 # ✅ KidsWallet About-Dialog – Implementierung ABGESCHLOSSEN
 
+> Historischer Bericht: Das Wasserzeichen wurde inzwischen entfernt. Die gemeinsame
+> Versionsquelle und das Release-Notes-System beschreibt das
+> [Projekt-README](./README.md#release-notes-und-neuerungen-nach-updates).
+
 ## 🎯 Ziel erreicht!
 
 Ein hochwertiger **"Über KidsWallet"-Dialog** wurde erfolgreich in der Verwaltungsansicht implementiert.
@@ -69,7 +73,6 @@ Ein hochwertiger **"Über KidsWallet"-Dialog** wurde erfolgreich in der Verwaltu
    - Version: 1.0.0
    - Build: (Optional)
    - Datenformat: 1.0
-   - Installationsdatum: Automatisch
 
 4️⃣  Weiterführende Links (Platzhalter)
    - Release Notes
@@ -85,7 +88,7 @@ Ein hochwertiger **"Über KidsWallet"-Dialog** wurde erfolgreich in der Verwaltu
 
 **Deutsch:**
 - Titel: "Über KidsWallet"
-- Beschreibung: "KidsWallet unterstützt Familien dabei..."
+- Beschreibung: "KidsWallet entstand aus dem Wunsch, …"
 - Alle UI-Elemente lokalisiert
 
 **Englisch:**
@@ -105,7 +108,6 @@ Ein hochwertiger **"Über KidsWallet"-Dialog** wurde erfolgreich in der Verwaltu
 
 ✅ **PIN-Schutz**: Seite nur in entsperrter Verwaltung erreichbar  
 ✅ **Fallback**: Redirect zu `#/admin` bei fehlender Auth  
-✅ **Sichere Speicherung**: localStorage (Installationsdatum)  
 ✅ **Keine sensitiven Daten**: Nur öffentliche Metadaten  
 
 ---
@@ -127,7 +129,6 @@ Ein hochwertiger **"Über KidsWallet"-Dialog** wurde erfolgreich in der Verwaltu
 ✅ Version aus Code
 ✅ Build aus Umgebungsvariable
 ✅ Datenformat-Version Tracking
-✅ Installationsdatum (localStorage)
 ```
 
 ### Erweiterbarkeit

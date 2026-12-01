@@ -1,5 +1,9 @@
 # 🎉 Implementierung abgeschlossen: About KidsWallet Dialog
 
+> Historischer Abschlussbericht: Das Wasserzeichen wurde inzwischen entfernt.
+> About und What's New teilen die Version aus `package.json`; das Release-Notes-Archiv
+> ist implementiert. Siehe [Projekt-README](./README.md#release-notes-und-neuerungen-nach-updates).
+
 ## Zusammenfassung
 
 Ein **professioneller "Über KidsWallet"-Dialog** wurde erfolgreich in der Verwaltungsansicht implementiert. Die Lösung ist produktionsreif, vollständig dokumentiert und verifiziert.
@@ -100,7 +104,6 @@ Production-Ready:  JA ✅
 ✅ **PIN-Schutz**: Seite nur in Verwaltung erreichbar  
 ✅ **Guard-Funktion**: _guardAuth() prüft Authentication  
 ✅ **Fallback**: Redirect zu #/admin bei fehlender Auth  
-✅ **localStorage**: Sichere Speicherung von Installationsdatum  
 ✅ **Keine sensitiven Daten**: Nur öffentliche Metadaten  
 
 ---
@@ -159,7 +162,6 @@ Verwaltung (Admin View)
 ✅ App-Version:          1.0.0 (aus Code)
 ✅ Build-Nummer:         Optional (aus Umgebung)
 ✅ Datenformat-Version:  1.0 (Config)
-✅ Installationsdatum:   Automatisch (localStorage)
 ```
 
 ### Responsive Design

@@ -11,6 +11,70 @@ npm run build      # Web-Build (PWA) nach dist/
 npm test          # Finanzregeln, Buchungen, Migration und Backups
 ```
 
+## Release Notes und Neuerungen nach Updates
+
+Unter **Verwaltung → Über KidsWallet → Release Notes** stehen die Neuerungen,
+neueste Einträge zuerst. Die reine Informationsseite ist auch ohne PIN direkt erreichbar.
+Beim Start erscheint das bestehende Bottom-Sheet mit den Neuerungen der aktuellen Version,
+wenn diese noch nicht bestätigt wurde (auch beim ersten Start).
+**Alles klar** oder **Alle Release Notes anzeigen** speichert die Bestätigung lokal;
+Escape oder Android-Zurück bestätigt nicht. Nach einer Bestätigung erscheint das Sheet
+bei weiteren Starts derselben Version nicht erneut.
+
+Die gemeinsame Versionsquelle für About und Neuerungen ist `package.json` (`version`),
+die Vite beim Build übernimmt. Für eine Veröffentlichung diese Version erhöhen und in
+`src/data/releaseNotes.json` einen Eintrag mit derselben Version, dem Veröffentlichungsdatum
+(`YYYY-MM-DD`), einer hervorgehobenen `headline` (wichtigste Neuerung) und 2–4 kurzen
+`changes` ergänzen – zusammen 3–5 Highlights, formuliert für Eltern statt für Entwickler
+(siehe [docs/VERSIONING.md](docs/VERSIONING.md)). Release Notes und What's New nutzen
+denselben Eintrag. Texte enthalten die Übersetzungen unter `de`, `en`, `fr`, `es` und `pt`; reine Text-Einträge
+werden ebenfalls unterstützt. Fehlende Übersetzungen fallen auf Englisch bzw. Deutsch zurück.
+Alte Einträge bleiben im Archiv; Änderungen am Anwendungscode sind nicht erforderlich.
+
+## Versionierung, Datenschutz und Lizenzen
+
+KidsWallet ist noch nicht offiziell veröffentlicht und nutzt daher Vorabversionen (`0.x`).
+Die Entwicklung begann Ende März 2026. Der erste Build wurde am 01.04.2026 auf dem Branch
+`gh-pages` veröffentlicht (Commits `a004c45` und `1c92dcc`); dessen Hilfeseite dokumentiert
+den damaligen Funktionsumfang. Die Quellcode-Historie auf `main` startet erst mit dem Import
+am 27.11.2026. Die Versionen bis 0.6 sind deshalb eine nachträgliche, lückenlose
+Interpretation: Die belegten Funktionsblöcke wurden plausibel auf einzelne Versionen verteilt.
+
+| Version | Datum | Inhalt | Grundlage |
+|---------|-------|--------|-----------|
+| 0.1.0 | 2026-04-01 | Erste Version: Kinderkonten, Taschengeld-Regeln, Ausgaben, Sparziele, PIN, Hilfe, Web-App | Build auf `gh-pages` |
+| 0.2.0 | 2026-04-02 | Android-App mit App-Icon, Icon-Korrektur, Dunkelmodus, Akzentfarbe, Währungssymbol | `gh-pages`-Build und Android-Projekt im Backup |
+| 0.3.0 | 2026-11-25 | Neues Design: Startseite, Bottom Sheets, Mobile-Optimierung | Überarbeitung vor dem Import |
+| 0.4.0 | 2026-11-25 | Buchungsseite, Sparziel-Symbole, Farbschema hell/dunkel/System | Überarbeitung vor dem Import |
+| 0.5.0 | 2026-11-26 | Kontext-Hilfe, fünf Sprachen, optionaler selbst gewählter PIN | Überarbeitung vor dem Import |
+| 0.6.0 | 2026-11-26 | Datensicherung und Wiederherstellung | Überarbeitung vor dem Import |
+| 0.7.0 | 2026-11-27 | Aktivitätsdiagramm und Monatsübersicht der Buchungen | Git |
+| 0.8.0 | 2026-11-27 | Vorschüsse, Sparziel-Kauf zum tatsächlichen Preis, Statusschalter für Taschengeld | Git |
+| 0.9.0 | 2026-11-30 | Verpflichtungen, bearbeitbare Buchungen, Über KidsWallet mit Release Notes, Datenschutz und Lizenzen | Git |
+
+Mit dem ersten öffentlichen Release folgt 1.0.0. Strategie, Kriterien für 1.0.0 und der
+Ablauf für neue Versionen stehen in [docs/VERSIONING.md](docs/VERSIONING.md).
+Die einzige Versionsquelle ist `package.json`:
+Vite stellt sie der App bereit, und die Android-App leitet `versionName` sowie
+`versionCode` (`major·10000 + minor·100 + patch`) in `android/app/build.gradle` daraus ab.
+Die Build-Nummer ist die Anzahl der Git-Commits und lässt sich über die
+Umgebungsvariable `APP_BUILD` überschreiben.
+
+Unter **Über KidsWallet** finden sich außerdem die Datenschutzerklärung und die Liste der
+verwendeten Open-Source-Komponenten. Die Liste wird beim Build automatisch aus den direkten
+Abhängigkeiten in `package.json` und den installierten Paketen erzeugt
+(`scripts/app-info.mjs`, virtuelles Modul `virtual:licenses`) und muss nicht gepflegt werden.
+Die Seite zeigt zuerst einige „Wichtige Komponenten“ mit kurzer Erklärung; welche das sind,
+legt `KEY_COMPONENTS` in `src/js/views/admin/AdminLicensesView.js` fest (Texte unter
+`licenses.key.*`). Ein Eintrag erscheint nur, wenn das Paket in der erzeugten Liste vorkommt;
+Version und Lizenz kommen immer aus der erzeugten Liste. Die vollständige Liste ist
+standardmäßig eingeklappt. Kurze Erklärungen zu Lizenztypen stehen unter `licenses.types.*`.
+Die Datenschutzerklärung muss angepasst werden, sobald Funktionen Daten übertragen,
+zum Beispiel eine Cloud-Synchronisation. Sie beschreibt das Verhalten der App, nicht den
+Hosting-Anbieter, und bleibt deshalb bei einem Anbieterwechsel gültig. Nach jeder Prüfung
+Version und Datum in `src/data/privacyPolicy.json` aktualisieren (angezeigt als „Stand“).
+Der Kontakt-Link stammt aus `bugs` in `package.json` (`url` und optional `email`).
+
 ## Vorschüsse
 
 Ein Vorschuss bildet den Familienalltag ab: Dem Kind fehlt für einen Kauf ein kleiner Betrag,

@@ -1,5 +1,9 @@
 # 📸 KidsWallet About-Dialog – Visual Demo
 
+> Diese ursprünglichen Mockups sind historisch. Das Wasserzeichen wurde entfernt,
+> Release Notes sind jetzt erreichbar. Aktueller Stand:
+> [Projekt-README](./README.md#release-notes-und-neuerungen-nach-updates).
+
 ## UI-Layout Übersicht
 
 ```
@@ -30,7 +34,6 @@
 │  Version          1.0.0                                    │
 │  Build            [optional]                               │
 │  Datenformat-V.   1.0                                      │
-│  Installationsdatum  30. November 2026                     │
 │                                                             │
 ├───────────────────────────────────────────────────────────┤
 │                                                             │
@@ -71,7 +74,6 @@
 │                                                             │
 │  Version          1.0.0                                    │
 │  Datenformat-V.   1.0                                      │
-│  Installationsdatum  30. November 2026                     │
 │                                                             │
 ├───────────────────────────────────────────────────────────┤
 │  › Release Notes                                           │
@@ -113,7 +115,6 @@
 │  Version                   1.0.0                                     │
 │  Build                     [optional]                                │
 │  Datenformat-Version       1.0                                       │
-│  Installationsdatum        30. November 2026                         │
 │                                                                       │
 ├─────────────────────────────────────────────────────────────────────┤
 │                                                                       │
@@ -163,8 +164,6 @@
 │ Datenformat-V.      │
 │ 1.0                 │
 │                     │
-│ Installationsdatum  │
-│ 30. Nov 2026        │
 │                     │
 ├─────────────────────┤
 │ › Release Notes     │
@@ -418,7 +417,6 @@ Interaktion
 
 Inhalt
   ☐ Versionnummer korrekt
-  ☐ Installationsdatum vorhanden
   ☐ Deutsche Texte korrekt
   ☐ Englische Texte korrekt
 

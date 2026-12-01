@@ -1,5 +1,10 @@
 # 🎉 About KidsWallet Dialog – Vollständige Implementierung
 
+> Aktualisierung: Das Wasserzeichen wurde entfernt. About und das neue What's-New-Sheet
+> verwenden jetzt die Version aus `package.json`. Release Notes sind implementiert.
+> Die folgenden Angaben dokumentieren den ursprünglichen Stand; aktuelle Pflegehinweise
+> stehen im [Projekt-README](./README.md#release-notes-und-neuerungen-nach-updates).
+
 ## ⚡ Quick Start
 
 Die **About KidsWallet** Seite ist jetzt vollständig implementiert und produktionsreif.
@@ -181,7 +186,6 @@ Dokumentation/
 ✅ Version: 1.0.0 (aus Code)
 ✅ Build: Optional (aus Umgebung)
 ✅ Datenformat: 1.0 (manuell festgelegt)
-✅ Installationsdatum: Automatisch
 ```
 
 ### 2. Responsive Design
@@ -287,8 +291,8 @@ const APP_VERSION = '1.0.0'; // ← Hier ändern
 2. Same structure wie `de.json`
 3. `i18n.js` aktualisieren
 
-### F: Warum ist das Installationsdatum leer?
-**A:** Beim ersten Laden wird das Datum automatisch gespeichert. Bei neuem Browser/Tab könnte localStorage leer sein.
+### F: Warum wird kein Installationsdatum angezeigt?
+**A:** Browser und PWA liefern kein verlässliches Installationsdatum. Ein ungenaues Datum wird bewusst nicht angezeigt.
 
 ### F: Kann ich das Wasserzeichen entfernen?
 **A:** Ja, in `AdminAbout.css`:
