@@ -14,16 +14,30 @@ import { openTransactionForm, bindTransactionEditing } from '../../components/tr
 import { getTotals, groupByMonth } from '../../stats.ts';
 import { parseBlocks, render } from '../../template.ts';
 import transactionsHtml from './transactions-view.html?raw';
+import type { Obligation, Transaction } from '../../types.ts';
+import type { TransactionKind } from '../../components/transaction-form/transaction-form.ts';
+import type { TransactionListEntry } from '../../components/transaction-list/transaction-list.ts';
 
 const blocks = parseBlocks(transactionsHtml);
 
+interface BoundHandler {
+  el: Element;
+  type: string;
+  fn: EventListener;
+}
+
 export default class TransactionsView {
-  constructor(childId) {
+  childId: string;
+  _handlers: BoundHandler[];
+  _loadFailed?: boolean;
+  _unbindEdit?: (() => void) | null;
+
+  constructor(childId: string) {
     this.childId = childId;
     this._handlers = [];
   }
 
-  async render() {
+  async render(): Promise<string> {
     const { children, settings } = getState();
     const child = children.find(c => c.id === this.childId);
 
@@ -32,8 +46,8 @@ export default class TransactionsView {
     applyChildTheme(child.colorPaletteIndex);
     const currency = settings.currency ?? '€';
 
-    let transactions = [];
-    let obligations = [];
+    let transactions: Transaction[] = [];
+    let obligations: Obligation[] = [];
     this._loadFailed = false;
     try {
       [transactions, obligations] = await Promise.all([
@@ -43,12 +57,12 @@ export default class TransactionsView {
       console.error(e);
       this._loadFailed = true;
     }
-    transactions = [...transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
+    transactions = [...transactions].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
     const monthFormat = new Intl.DateTimeFormat(getLocale(), { month: 'long', year: 'numeric' });
     const totals = getTotals(transactions);
     // Abschlüsse von Verpflichtungen erscheinen im Verlauf, fließen aber nicht in die Summen ein
-    const sameMonth = (iso, date) => (d => d.getFullYear() === date.getFullYear() && d.getMonth() === date.getMonth())(new Date(iso));
+    const sameMonth = (iso: string, date: Date) => (d => d.getFullYear() === date.getFullYear() && d.getMonth() === date.getMonth())(new Date(iso));
     const groups = groupByMonth(transactions).map(g => ({
       ...g,
       label: monthFormat.format(g.date),
@@ -65,12 +79,12 @@ export default class TransactionsView {
       sinceLabel: totals.since ? monthFormat.format(totals.since) : '',
       groups,
       currency,
-      monthSummary: (g) => render(blocks.monthSummary, { g, currency }),
-      transactionList: (items, label) => renderTransactionList(items, currency, label, { obligations }),
+      monthSummary: (g: (typeof groups)[number]) => render(blocks.monthSummary, { g, currency }),
+      transactionList: (items: TransactionListEntry[], label: string) => renderTransactionList(items, currency, label, { obligations }),
     });
   }
 
-  mount() {
+  mount(): void {
     if (this._loadFailed) {
       Toast.error(t('errors.loadFailed'), { action: { label: t('common.retry'), onClick: () => this._refresh() } });
     }
@@ -85,16 +99,16 @@ export default class TransactionsView {
       this._handlers.push({ el: btn, type: 'click', fn: h });
     }
 
-    const section = document.querySelector('.view-transactions');
+    const section = document.querySelector<HTMLElement>('.view-transactions');
     if (section) this._unbindEdit = bindTransactionEditing(section, this.childId, () => this._refresh());
   }
 
-  async _book(kind) {
+  async _book(kind: TransactionKind): Promise<void> {
     if (!(await openTransactionForm(this.childId, kind))) return;
     await this._refresh();
   }
 
-  async _refresh() {
+  async _refresh(): Promise<void> {
     if (!document.querySelector('.view-transactions')) return;
     await rerenderKeepingFocus(async () => {
       const html = await this.render();
@@ -106,7 +120,7 @@ export default class TransactionsView {
     }, () => ['#transactions-page-title']);
   }
 
-  unmount() {
+  unmount(): void {
     this._handlers.forEach(({ el, type, fn }) => el.removeEventListener(type, fn));
     this._handlers = [];
     this._unbindEdit?.();

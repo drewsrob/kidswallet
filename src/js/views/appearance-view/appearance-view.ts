@@ -25,12 +25,16 @@ const PRESETS = [
 ];
 
 export default class AppearanceView {
+  _current: string;
+  _blocks: Record<string, string>;
+  _blocked?: boolean;
+
   constructor() {
     this._current = (localStorage.getItem(ACCENT_KEY) || DEFAULT_ACCENT).trim();
     this._blocks = parseBlocks(template);
   }
 
-  render() {
+  render(): string {
     // Nur über die entsperrte Verwaltung erreichbar
     if (!isAdminUnlocked()) {
       this._blocked = true;
@@ -47,14 +51,14 @@ export default class AppearanceView {
     });
   }
 
-  mount() {
+  mount(): void {
     if (this._blocked) return;
-    const themeGroup = document.querySelector('.appearance-themes');
+    const themeGroup = document.querySelector<HTMLElement>('.appearance-themes')!;
     themeGroup.addEventListener('change', (e) => {
-      const preference = e.target.closest('input[name="app-theme"]')?.value;
+      const preference = (e.target as HTMLElement).closest<HTMLInputElement>('input[name="app-theme"]')?.value;
       if (!preference) return;
       themeGroup.querySelectorAll('.appearance-choice').forEach(choice => {
-        choice.classList.toggle('active', choice.querySelector('input').value === preference);
+        choice.classList.toggle('active', choice.querySelector('input')!.value === preference);
       });
       // Das Schema wird auch dann übernommen, wenn das Speichern scheitert
       try {
@@ -64,12 +68,12 @@ export default class AppearanceView {
         Toast.error(describeError(err, t('errors.saveFailed')));
       }
     });
-    const input = document.getElementById('appearance-color-input');
-    const swatch = document.getElementById('appearance-wheel-swatch');
-    const previewBadge = document.getElementById('appearance-preview-badge');
-    const view = document.querySelector('.appearance-view');
+    const input = document.getElementById('appearance-color-input') as HTMLInputElement;
+    const swatch = document.getElementById('appearance-wheel-swatch')!;
+    const previewBadge = document.getElementById('appearance-preview-badge')!;
+    const view = document.querySelector<HTMLElement>('.appearance-view')!;
 
-    const updateLive = (hex) => {
+    const updateLive = (hex: string) => {
       this._current = hex;
       // Update CSS custom properties live on the whole app
       document.documentElement.style.setProperty('--color-primary', hex);
@@ -81,8 +85,8 @@ export default class AppearanceView {
       swatch.style.background = hex;
       input.value = hex;
       // Update preset active states
-      view.querySelectorAll('.appearance-preset').forEach(btn => {
-        const isActive = btn.dataset.color.toLowerCase() === hex.toLowerCase();
+      view.querySelectorAll<HTMLElement>('.appearance-preset').forEach(btn => {
+        const isActive = btn.dataset.color!.toLowerCase() === hex.toLowerCase();
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-pressed', String(isActive));
       });
@@ -99,25 +103,25 @@ export default class AppearanceView {
 
     // Preset clicks
     view.addEventListener('click', (e) => {
-      const preset = e.target.closest('.appearance-preset');
-      if (preset) updateLive(preset.dataset.color);
+      const preset = (e.target as HTMLElement).closest<HTMLElement>('.appearance-preset');
+      if (preset) updateLive(preset.dataset.color!);
     });
 
     // Color wheel
-    input.addEventListener('input', (e) => updateLive(e.target.value));
-    input.addEventListener('change', (e) => updateLive(e.target.value));
+    input.addEventListener('input', (e) => updateLive((e.target as HTMLInputElement).value));
+    input.addEventListener('change', (e) => updateLive((e.target as HTMLInputElement).value));
 
     // Sprache: Die Ansicht wird von app.ts nach dem Sprachwechsel neu gerendert
     const languageGroup = view.querySelector('.appearance-languages');
     languageGroup?.addEventListener('change', async (e) => {
-      const code = e.target.closest('input[name="app-language"]')?.value;
+      const code = (e.target as HTMLElement).closest<HTMLInputElement>('input[name="app-language"]')?.value;
       if (!code || code === getLanguage()) return;
       try {
         await setLanguage(code);
         Toast.success(t('appearance.languageSaved'));
       } catch (err) {
         console.error(err);
-        const current = document.getElementById(`appearance-language-${getLanguage()}`);
+        const current = document.getElementById(`appearance-language-${getLanguage()}`) as HTMLInputElement | null;
         if (current) current.checked = true;
         Toast.error(describeError(err, t('errors.saveFailed')));
       }

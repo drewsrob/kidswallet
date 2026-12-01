@@ -17,13 +17,22 @@ import backupHtml from './admin-backup-view.html?raw';
 
 const blocks = parseBlocks(backupHtml);
 
+interface BoundHandler {
+  el: EventTarget;
+  type: string;
+  fn: EventListener;
+}
+
 export default class AdminBackupView {
+  _handlers: BoundHandler[];
+  _busy: boolean;
+
   constructor() {
     this._handlers = [];
     this._busy = false;
   }
 
-  _guardAuth() {
+  _guardAuth(): boolean {
     if (!isAdminUnlocked()) {
       location.hash = '#/admin';
       return false;
@@ -31,7 +40,7 @@ export default class AdminBackupView {
     return true;
   }
 
-  _renderStatus() {
+  _renderStatus(): string {
     const info = getBackupInfo();
     return render(blocks.status, {
       lastBackup: info?.lastBackupAt ? formatDateTime(info.lastBackupAt) : t('backup.never'),
@@ -39,18 +48,18 @@ export default class AdminBackupView {
     });
   }
 
-  async render() {
+  async render(): Promise<string> {
     if (!this._guardAuth()) return '<div></div>';
     return render(blocks.main, { status: this._renderStatus() });
   }
 
-  mount() {
+  mount(): void {
     this._on('btn-backup-export', () => this._export());
     this._on('btn-backup-import', () => this._import());
   }
 
-  _on(id, fn) {
-    const el = document.getElementById(id);
+  _on(id: string, fn: () => Promise<void>): void {
+    const el = document.getElementById(id) as HTMLButtonElement | null;
     if (!el) return;
     const h = async () => {
       if (this._busy) return;
@@ -62,7 +71,7 @@ export default class AdminBackupView {
     this._handlers.push({ el, type: 'click', fn: h });
   }
 
-  async _export() {
+  async _export(): Promise<void> {
     try {
       const backup = createBackup();
       await saveTextFile(backupFileName(new Date(backup.createdAt)), serializeBackup(backup), { title: t('backup.shareTitle') });
@@ -79,7 +88,7 @@ export default class AdminBackupView {
     }
   }
 
-  async _import() {
+  async _import(): Promise<void> {
     let file;
     try {
       file = await pickTextFile({ accept: '.json,application/json,text/plain,application/octet-stream' });
@@ -133,7 +142,7 @@ export default class AdminBackupView {
     location.reload();
   }
 
-  unmount() {
+  unmount(): void {
     this._handlers.forEach(({ el, type, fn }) => el.removeEventListener(type, fn));
     this._handlers = [];
   }

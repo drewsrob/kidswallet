@@ -7,6 +7,13 @@ import subpageHtml from './about-subpage.html?raw';
 
 const blocks = parseBlocks(subpageHtml);
 
-export function aboutSubpage({ id, title, icon: titleIcon = 'info', content }) {
+interface AboutSubpageOptions {
+  id: string;
+  title: string;
+  icon?: string;
+  content: string;
+}
+
+export function aboutSubpage({ id, title, icon: titleIcon = 'info', content }: AboutSubpageOptions): string {
   return render(blocks.subpage, { id, title, titleIcon, content });
 }

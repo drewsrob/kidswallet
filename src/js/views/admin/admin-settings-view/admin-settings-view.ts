@@ -15,22 +15,30 @@ import settingsHtml from './admin-settings-view.html?raw';
 const blocks = parseBlocks(settingsHtml);
 
 // Formular-Submit mit Sperre gegen Doppelklick
-function guardSubmit(form, fn) {
+function guardSubmit(form: HTMLElement, fn: () => Promise<void>): (e: Event) => Promise<void> {
   return async (e) => {
     e.preventDefault();
-    const btn = form.querySelector('button[type="submit"]');
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     if (btn?.disabled) return;
     if (btn) btn.disabled = true;
     try { await fn(); } finally { if (btn) btn.disabled = false; }
   };
 }
 
+interface BoundHandler {
+  el: EventTarget;
+  type: string;
+  fn: EventListener;
+}
+
 export default class AdminSettingsView {
+  _handlers: BoundHandler[];
+
   constructor() {
     this._handlers = [];
   }
 
-  _guardAuth() {
+  _guardAuth(): boolean {
     if (!isAdminUnlocked()) {
       location.hash = '#/admin';
       return false;
@@ -38,13 +46,13 @@ export default class AdminSettingsView {
     return true;
   }
 
-  async render() {
+  async render(): Promise<string> {
     if (!this._guardAuth()) return '<div></div>';
     const { settings } = getState();
     return render(blocks.main, { currency: settings.currency ?? '€', pinEnabled: isPinEnabled() });
   }
 
-  mount() {
+  mount(): void {
     const pinSwitch = document.getElementById('pin-protection-switch');
     if (pinSwitch) {
       const h = () => this._togglePinProtection(pinSwitch);
@@ -52,14 +60,14 @@ export default class AdminSettingsView {
       this._handlers.push({ el: pinSwitch, type: 'click', fn: h });
     }
 
-    const currencyForm = document.getElementById('currency-form');
+    const currencyForm = document.getElementById('currency-form') as HTMLFormElement | null;
     if (currencyForm) {
       const h = guardSubmit(currencyForm, () => this._saveCurrency(currencyForm));
       currencyForm.addEventListener('submit', h);
       this._handlers.push({ el: currencyForm, type: 'submit', fn: h });
     }
 
-    const pinForm = document.getElementById('pin-form');
+    const pinForm = document.getElementById('pin-form') as HTMLFormElement | null;
     if (pinForm) {
       const h = guardSubmit(pinForm, () => this._changePin(pinForm));
       pinForm.addEventListener('submit', h);
@@ -67,7 +75,7 @@ export default class AdminSettingsView {
     }
   }
 
-  async _togglePinProtection(pinSwitch) {
+  async _togglePinProtection(pinSwitch: HTMLElement): Promise<void> {
     if (pinSwitch.getAttribute('aria-busy') === 'true') return;
     pinSwitch.setAttribute('aria-busy', 'true');
     let changed;
@@ -86,8 +94,8 @@ export default class AdminSettingsView {
   }
 
   // „PIN ändern“ erscheint nur bei aktivem Schutz – Seite neu aufbauen, Fokus auf dem Schalter halten
-  async _rerender() {
-    const app = document.getElementById('app');
+  async _rerender(): Promise<void> {
+    const app = document.getElementById('app')!;
     const scrollY = window.scrollY;
     this.unmount();
     app.innerHTML = await this.render();
@@ -96,8 +104,8 @@ export default class AdminSettingsView {
     document.getElementById('pin-protection-switch')?.focus({ preventScroll: true });
   }
 
-  async _saveCurrency(form) {
-    const currency = document.getElementById('currency-input')?.value?.trim();
+  async _saveCurrency(form: HTMLFormElement): Promise<void> {
+    const currency = (document.getElementById('currency-input') as HTMLInputElement | null)?.value?.trim();
     clearFieldError(form, 'currency-input');
     if (!currency) {
       setFieldError(form, 'currency-input', t('validation.currencyRequired'));
@@ -116,16 +124,16 @@ export default class AdminSettingsView {
     }
   }
 
-  async _changePin(form) {
+  async _changePin(form: HTMLFormElement): Promise<void> {
     const fields = ['current-pin', 'new-pin', 'new-pin-confirm'];
     fields.forEach(id => clearFieldError(form, id));
-    const value = id => document.getElementById(id)?.value?.trim() ?? '';
+    const value = (id: string): string => (document.getElementById(id) as HTMLInputElement | null)?.value?.trim() ?? '';
     const currentPin = value('current-pin');
     const newPin = value('new-pin');
     const newPinConfirm = value('new-pin-confirm');
 
-    let firstInvalid = null;
-    const fail = (id, msg) => { setFieldError(form, id, msg); firstInvalid ??= id; };
+    let firstInvalid: string | null = null;
+    const fail = (id: string, msg: string): void => { setFieldError(form, id, msg); firstInvalid ??= id; };
     if (!currentPin) fail('current-pin', t('validation.currentPinRequired'));
     if (!/^\d{4,12}$/.test(newPin)) fail('new-pin', t('validation.pinTooShort'));
     else if (newPin !== newPinConfirm) fail('new-pin-confirm', t('validation.pinMismatch'));
@@ -137,9 +145,9 @@ export default class AdminSettingsView {
       form.reset();
     } catch (e) {
       console.error(e);
-      if (e?.code === 'currentPinWrong') {
+      if ((e as { code?: unknown } | null)?.code === 'currentPinWrong') {
         setFieldError(form, 'current-pin', t('validation.pinWrong'));
-        const input = document.getElementById('current-pin');
+        const input = document.getElementById('current-pin') as HTMLInputElement | null;
         if (input) { input.value = ''; input.focus(); }
         return;
       }
@@ -147,7 +155,7 @@ export default class AdminSettingsView {
     }
   }
 
-  unmount() {
+  unmount(): void {
     this._handlers.forEach(({ el, type, fn }) => el.removeEventListener(type, fn));
     this._handlers = [];
   }

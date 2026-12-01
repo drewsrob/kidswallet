@@ -14,31 +14,44 @@ import { describeError } from '../../errors.ts';
 import { t } from '../../i18n.ts';
 import { parseBlocks, render } from '../../template.ts';
 import allowanceViewHtml from './allowance-view.html?raw';
+import type { Allowance, ChildState } from '../../types.ts';
 
 const blocks = parseBlocks(allowanceViewHtml);
 
-function allowanceStatus(allowance) {
+interface BoundHandler {
+  el: Element;
+  type: string;
+  fn: EventListener;
+}
+
+function allowanceStatus(allowance: Allowance) {
   if (!allowance.isActive) return { tone: 'attention', icon: 'clock', text: t('allowance.paused') };
   const next = getNextPayout([allowance]);
   return next && { tone: 'info', icon: 'clock', text: next.text };
 }
 
 export default class AllowanceView {
-  constructor(childId) {
+  childId: string;
+  child: ChildState | null | undefined;
+  allowances: Allowance[];
+  _handlers: BoundHandler[];
+  _loadFailed?: boolean;
+
+  constructor(childId: string) {
     this.childId = childId;
     this.child = null;
     this.allowances = [];
     this._handlers = [];
   }
 
-  async render() {
+  async render(): Promise<string> {
     const { children, settings } = getState();
     this.child = children.find(c => c.id === this.childId);
 
     if (!this.child) return renderChildNotFound();
 
     applyChildTheme(this.child.colorPaletteIndex);
-    document.getElementById('toolbar-title').textContent = t('allowance.toolbarTitle', { name: this.child.name });
+    document.getElementById('toolbar-title')!.textContent = t('allowance.toolbarTitle', { name: this.child.name });
 
     try {
       this.allowances = await api.getAllowances(this.childId);
@@ -49,13 +62,13 @@ export default class AllowanceView {
     }
 
     const currency = settings.currency ?? '€';
-    const allowanceItem = ({ allowance, currency: cur }) =>
+    const allowanceItem = ({ allowance, currency: cur }: { allowance: Allowance; currency: string }) =>
       render(blocks.allowanceItem, { allowance, currency: cur, status: allowanceStatus(allowance) });
 
     return render(blocks.main, { child: this.child, allowances: this.allowances, currency, allowanceItem });
   }
 
-  mount() {
+  mount(): void {
     if (this._loadFailed) {
       this._loadFailed = false;
       Toast.error(t('errors.loadFailed'), { action: { label: t('common.retry'), onClick: () => this._refreshAllowances() } });
@@ -71,15 +84,15 @@ export default class AllowanceView {
 
     const list = document.getElementById('allowance-list');
     if (list) {
-      const onClick = (e) => {
-        const btn = e.target.closest('button[data-action]');
+      const onClick = (e: Event) => {
+        const btn = (e.target as HTMLElement).closest<HTMLElement>('button[data-action]');
         if (!btn) return;
         const { action, allowanceId } = btn.dataset;
         if (action === 'edit') this._showAllowanceForm(allowanceId);
         if (action === 'delete') this._deleteAllowance(allowanceId);
       };
-      const onChange = (e) => {
-        const input = e.target.closest('input[data-action="toggle"]');
+      const onChange = (e: Event) => {
+        const input = (e.target as HTMLElement).closest<HTMLInputElement>('input[data-action="toggle"]');
         if (input) this._toggleAllowance(input.dataset.allowanceId, input.checked);
       };
       list.addEventListener('click', onClick);
@@ -89,12 +102,12 @@ export default class AllowanceView {
     }
   }
 
-  async _showAllowanceForm(allowanceId = null) {
+  async _showAllowanceForm(allowanceId: string | null | undefined = null): Promise<void> {
     const existing = allowanceId ? this.allowances.find(a => a.id === allowanceId) : null;
     if (await openAllowanceForm(this.childId, existing)) await this._refreshAllowances();
   }
 
-  async _toggleAllowance(allowanceId, isActive) {
+  async _toggleAllowance(allowanceId: string | undefined, isActive: boolean): Promise<void> {
     const allowance = this.allowances.find(a => a.id === allowanceId);
     if (!allowance) return;
     // Bei Abbruch springt der Schalter beim Neu-Rendern auf den gespeicherten Stand zurück
@@ -103,7 +116,7 @@ export default class AllowanceView {
       return;
     }
     try {
-      await api.updateAllowance(allowanceId, {
+      await api.updateAllowance(allowanceId!, {
         amount: allowance.amount,
         frequency: allowance.frequency,
         dayOfWeek: allowance.dayOfWeek,
@@ -123,7 +136,7 @@ export default class AllowanceView {
     await this._refreshAllowances();
   }
 
-  async _deleteAllowance(allowanceId) {
+  async _deleteAllowance(allowanceId: string | undefined): Promise<void> {
     const allowance = this.allowances.find(a => a.id === allowanceId);
     if (!allowance) return;
 
@@ -136,10 +149,10 @@ export default class AllowanceView {
     );
     if (!confirmed) return;
     if (!(await confirmWithPin(t('pin.reasons.ruleDelete')))) return;
-    await this._doDelete(allowanceId);
+    await this._doDelete(allowanceId!);
   }
 
-  async _doDelete(allowanceId) {
+  async _doDelete(allowanceId: string): Promise<void> {
     try {
       await api.deleteAllowance(allowanceId);
       Toast.success(t('allowance.deleted'));
@@ -152,15 +165,15 @@ export default class AllowanceView {
     }
   }
 
-  async _refreshAllowances() {
+  async _refreshAllowances(): Promise<void> {
     await rerenderKeepingFocus(async () => {
       const html = await this.render();
       this.unmount();
-      document.getElementById('app').innerHTML = html;
+      document.getElementById('app')!.innerHTML = html;
       this.mount();
     }, () => ['#btn-add-allowance']);
   }
-  unmount() {
+  unmount(): void {
     this._handlers.forEach(({ el, type, fn }) => el.removeEventListener(type, fn));
     this._handlers = [];
   }

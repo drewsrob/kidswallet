@@ -13,17 +13,25 @@ import adminViewHtml from './admin-view.html?raw';
 const blocks = parseBlocks(adminViewHtml);
 const renderDashboard = () => render(blocks.dashboard, { pinEnabled: isPinEnabled() });
 
+interface BoundHandler {
+  el: EventTarget;
+  type: string;
+  fn: EventListener;
+}
+
 export default class AdminView {
+  _handlers: BoundHandler[];
+
   constructor() {
     this._handlers = [];
   }
 
-  async render() {
+  async render(): Promise<string> {
     // Ohne aktiven PIN-Schutz öffnet sich die Verwaltung direkt
     return isAdminUnlocked() ? renderDashboard() : render(blocks.pinScreen);
   }
 
-  mount() {
+  mount(): void {
     if (!isAdminUnlocked()) {
       this._mountPinForm();
     } else {
@@ -31,18 +39,18 @@ export default class AdminView {
     }
   }
 
-  _mountPinForm() {
+  _mountPinForm(): void {
     const form = document.getElementById('pin-form');
     if (!form) return;
 
-    const handler = async (e) => {
+    const handler = async (e: Event): Promise<void> => {
       e.preventDefault();
-      const pinInput = document.getElementById('pin-input');
-      const pinError = document.getElementById('pin-error');
-      const submitBtn = document.getElementById('btn-pin-submit');
+      const pinInput = document.getElementById('pin-input') as HTMLInputElement;
+      const pinError = document.getElementById('pin-error')!;
+      const submitBtn = document.getElementById('btn-pin-submit') as HTMLButtonElement;
       const pin = pinInput.value.trim();
 
-      const showError = (msg) => {
+      const showError = (msg: string): void => {
         pinError.textContent = msg;
         pinError.hidden = false;
         pinInput.setAttribute('aria-invalid', 'true');
@@ -60,7 +68,7 @@ export default class AdminView {
         if (valid) {
           setState({ adminAuthenticated: true });
           pinError.hidden = true;
-          document.getElementById('app').innerHTML = renderDashboard();
+          document.getElementById('app')!.innerHTML = renderDashboard();
           this._mountDashboard();
         } else {
           showError(t('validation.pinWrong'));
@@ -78,11 +86,11 @@ export default class AdminView {
     this._handlers.push({ el: form, type: 'submit', fn: handler });
   }
 
-  _mountDashboard() {
+  _mountDashboard(): void {
     const nav = document.querySelector('.admin-nav');
     if (nav) {
-      const h = (e) => {
-        const btn = e.target.closest('[data-nav]');
+      const h = (e: Event): void => {
+        const btn = (e.target as Element).closest<HTMLElement>('[data-nav]');
         if (!btn) return;
         const target = btn.dataset.nav;
         if (target === 'children') location.hash = '#/admin/children';
@@ -106,7 +114,7 @@ export default class AdminView {
     }
   }
 
-  unmount() {
+  unmount(): void {
     this._handlers.forEach(({ el, type, fn }) => el.removeEventListener(type, fn));
     this._handlers = [];
   }

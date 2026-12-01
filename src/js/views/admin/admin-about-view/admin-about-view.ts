@@ -9,15 +9,16 @@ import { brandIconSvg } from '../../../brand.ts';
 import { escapeHtml } from '../../../utils.ts';
 import { APP_VERSION, APP_BUILD, RELEASE_STAGE } from '../../../appMetadata.ts';
 import { BACKUP_VERSION } from '../../../services/BackupService.ts';
+import type { ReleaseStage } from '../../../version.ts';
 import aboutHtml from './admin-about-view.html?raw';
 
 const blocks = parseBlocks(aboutHtml);
 
 // Hinweis unter dem App-Namen; finale Versionen ab 1.0.0 zeigen keinen
-const STAGE_NOTES = { 'initial-development': 'about.preRelease', prerelease: 'about.testBuild' };
+const STAGE_NOTES: Partial<Record<ReleaseStage, string>> = { 'initial-development': 'about.preRelease', prerelease: 'about.testBuild' };
 
 export default class AdminAboutView {
-  async render() {
+  async render(): Promise<string> {
     if (!isAdminUnlocked()) {
       location.hash = '#/admin';
       return '<div></div>';
@@ -30,7 +31,7 @@ export default class AdminAboutView {
       escapeHtml,
       version: APP_VERSION,
       build: APP_BUILD,
-      stageNote: STAGE_NOTES[RELEASE_STAGE] ? t(STAGE_NOTES[RELEASE_STAGE], { version: APP_VERSION }) : '',
+      stageNote: STAGE_NOTES[RELEASE_STAGE] ? t(STAGE_NOTES[RELEASE_STAGE]!, { version: APP_VERSION }) : '',
       dataFormatVersion: BACKUP_VERSION,
     });
   }

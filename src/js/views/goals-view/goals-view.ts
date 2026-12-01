@@ -15,22 +15,36 @@ import { getFinancialStatus, toCents } from '../../finance.ts';
 import { amountRule, parseAmount } from '../../validation.ts';
 import { parseBlocks, render } from '../../template.ts';
 import goalsHtml from './goals-view.html?raw';
+import type { ChildState, Goal } from '../../types.ts';
+import type { GoalFormOptions } from '../../components/goal-form/goal-form.ts';
 
 const blocks = parseBlocks(goalsHtml);
+
+interface BoundHandler {
+  el: Element;
+  type: string;
+  fn: EventListener;
+}
 
 // Wie der Zielbetrag im Sparziel-Formular
 const MAX_PRICE = 99999;
 
 export default class GoalsView {
-  constructor(childId) {
+  childId: string;
+  child: ChildState | null | undefined;
+  goals: Goal[];
+  _handlers: BoundHandler[];
+  _loadFailed?: boolean;
+
+  constructor(childId: string) {
     this.childId = childId;
     this.child = null;
     this.goals = [];
     this._handlers = [];
   }
 
-  _makeGoalCard(currency, walletBalance) {
-    return ({ goal, currency: cur = currency }) => {
+  _makeGoalCard(currency: string, walletBalance: number) {
+    return ({ goal, currency: cur = currency }: { goal: Goal; currency?: string }) => {
       const isPurchased = !!goal.purchasedAt;
       const isReachable = !isPurchased && walletBalance >= goal.targetAmount;
       const status = isPurchased ? null : getGoalStatus(goal, walletBalance, cur);
@@ -39,7 +53,7 @@ export default class GoalsView {
     };
   }
 
-  async render() {
+  async render(): Promise<string> {
     const { children, settings } = getState();
     this.child = children.find(c => c.id === this.childId);
 
@@ -67,7 +81,7 @@ export default class GoalsView {
     return render(blocks.main, { child: this.child, activeGoals, doneGoals, currency, goalCard });
   }
 
-  mount() {
+  mount(): void {
     const { settings } = getState();
     const currency = settings.currency ?? '€';
     const balanceEl = document.getElementById('current-balance');
@@ -89,8 +103,8 @@ export default class GoalsView {
     }
 
     // Delegiertes Click-Handling für Ziel-Aktionen
-    const listHandler = (e) => {
-      const btn = e.target.closest('[data-action]');
+    const listHandler = (e: Event) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-action]');
       if (!btn) return;
       const { action, goalId } = btn.dataset;
       if (action === 'create') this._createGoal();
@@ -106,25 +120,25 @@ export default class GoalsView {
     if (await openGoalForm(this.childId)) await this._refresh();
   }
 
-  async _editGoal(goalId, options) {
+  async _editGoal(goalId: string | undefined, options?: GoalFormOptions): Promise<void> {
     const goal = this.goals.find(g => g.id === goalId);
     if (!goal) return;
-    const reached = !goal.purchasedAt && this.child.balance >= goal.targetAmount;
+    const reached = !goal.purchasedAt && this.child!.balance >= goal.targetAmount;
     if (await openGoalForm(this.childId, goal, { adjust: reached, ...options })) await this._refresh();
   }
 
-  async _purchaseGoal(goalId) {
+  async _purchaseGoal(goalId: string | undefined): Promise<void> {
     const goal = this.goals.find(g => g.id === goalId);
     if (!goal) return;
 
     const { settings } = getState();
     const currency = settings.currency ?? '€';
-    const finance = getFinancialStatus(this.child);
+    const finance = getFinancialStatus(this.child!);
     const availableCents = toCents(finance.availableBalance);
     // Deckung wie bei bookExpense: Guthaben + noch möglicher Vorschuss (abzgl. einer anfallenden Vorschussgebühr)
     const coverCents = availableCents + toCents(finance.remainingAdvance);
     const openingFee = finance.advanceActive ? 0 : finance.fixedFee;
-    const readPrice = (root) => parseAmount(root.querySelector('#goal-purchase-price')?.value);
+    const readPrice = (root: ParentNode) => parseAmount(root.querySelector<HTMLInputElement>('#goal-purchase-price')?.value);
 
     const modal = new Modal({
       title: t('goal.purchaseTitle', { name: escapeHtml(goal.name) }),
@@ -148,10 +162,10 @@ export default class GoalsView {
     });
 
     const resultPromise = modal.open();
-    const root = document.getElementById('goal-purchase-price').closest('.modal');
-    const hint = root.querySelector('#goal-purchase-hint');
-    const shortfall = root.querySelector('#goal-purchase-shortfall');
-    const buyButton = root.querySelector('.modal-actions [data-value="buy"]');
+    const root = document.getElementById('goal-purchase-price')!.closest<HTMLElement>('.modal')!;
+    const hint = root.querySelector<HTMLElement>('#goal-purchase-hint')!;
+    const shortfall = root.querySelector<HTMLElement>('#goal-purchase-shortfall')!;
+    const buyButton = root.querySelector<HTMLButtonElement>('.modal-actions [data-value="buy"]')!;
     const update = () => {
       const { value, error, empty } = readPrice(root);
       const valid = !empty && !error && value > 0 && value <= MAX_PRICE;
@@ -177,14 +191,14 @@ export default class GoalsView {
       return;
     }
     if (result !== 'buy') return;
-    const { child } = modal.result;
+    const { child } = modal.result!;
     setState({ children: getState().children.map(c => c.id === this.childId ? { ...c, ...child } : c) });
-    this.child = { ...this.child, ...child };
+    this.child = { ...this.child!, ...child };
     Toast.success(t('goal.purchased', { name: escapeHtml(goal.name) }));
     await this._refresh();
   }
 
-  async _deleteGoal(goalId) {
+  async _deleteGoal(goalId: string | undefined): Promise<void> {
     const goal = this.goals.find(g => g.id === goalId);
     if (!goal) return;
 
@@ -196,7 +210,7 @@ export default class GoalsView {
     await this._doDelete(goal);
   }
 
-  async _doDelete(goal) {
+  async _doDelete(goal: Goal): Promise<void> {
     try {
       await api.deleteGoal(goal.id);
       Toast.success(t('goal.deleted'));
@@ -208,7 +222,7 @@ export default class GoalsView {
       });
     }
   }
-  async _refresh() {
+  async _refresh(): Promise<void> {
     try {
       this.goals = await api.getGoals(this.childId);
     } catch (e) {
@@ -221,7 +235,7 @@ export default class GoalsView {
     this.child = children.find(c => c.id === this.childId) || this.child;
     const currency = settings.currency ?? '€';
 
-    const balance = this.child.balance;
+    const balance = this.child!.balance;
     const activeGoals = this.goals
       .filter(g => !g.purchasedAt)
       .sort((a, b) => (balance / b.targetAmount) - (balance / a.targetAmount));
@@ -240,11 +254,11 @@ export default class GoalsView {
     }, () => ['#btn-new-goal']);
   }
 
-  _showLoadError() {
+  _showLoadError(): void {
     Toast.error(t('errors.loadFailed'), { action: { label: t('common.retry'), onClick: () => this._refresh() } });
   }
 
-  unmount() {
+  unmount(): void {
     this._handlers.forEach(({ el, type, fn }) => el.removeEventListener(type, fn));
     this._handlers = [];
   }

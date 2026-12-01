@@ -19,6 +19,7 @@ import { BRAND_COLORS } from './brand.ts';
 import { icon } from './icons.ts';
 import { renderEmptyState } from './components/empty-state/empty-state.ts';
 import { Toast, FLASH_KEY } from './components/toast/toast.ts';
+import type { ToastType } from './components/toast/toast.ts';
 import { getHelpTopic, helpButtonLabel } from './helpTopics.ts';
 import './components/info-dialog/info-dialog.ts';
 import { dismissTopModal, rerenderKeepingFocus } from './components/modal/modal.ts';
@@ -31,8 +32,27 @@ import appHtml from './app.html?raw';
 
 const blocks = parseBlocks(appHtml);
 
+// Gemeinsame Schnittstelle aller Views (Lifecycle: render → mount → unmount)
+interface View {
+  render(): string | Promise<string>;
+  mount?(): void;
+  unmount?(): void;
+}
+
+type ViewConstructor = new (...params: string[]) => View;
+
+interface Route {
+  pattern: RegExp;
+  load: () => Promise<{ default: ViewConstructor }>;
+  params: (m: RegExpMatchArray) => string[];
+  showHeader: boolean;
+  titleKey?: string;
+  help?: string;
+  skeleton?: () => string;
+}
+
 // ── Router-Tabelle ─────────────────────────────────────────────────────────
-const routes = [
+const routes: Route[] = [
   {
     pattern: /^(#\/?)?$/,
     load: () => import('./views/home-view/home-view.ts'),
@@ -149,26 +169,26 @@ const routes = [
 ];
 
 // Routentitel erst beim Anzeigen übersetzen (aktuelle Sprache)
-const routeTitle = (route) => (route?.titleKey ? t(route.titleKey) : t('common.appName'));
+const routeTitle = (route: Route | null): string => (route?.titleKey ? t(route.titleKey) : t('common.appName'));
 
 // ── State ──────────────────────────────────────────────────────────────────
-let currentView = null;
-let currentRoute = null;
+let currentView: View | null = null;
+let currentRoute: Route | null = null;
 let initialized = false;
 let initFailed = false;
 
-const appEl = document.getElementById('app');
-const toolbarLeftBtn = document.getElementById('toolbar-left-btn');
-const toolbarTitle = document.getElementById('toolbar-title');
-const sidenav = document.getElementById('app-sidenav');
-const sidenavBackdrop = document.getElementById('sidenav-backdrop');
-const sidenavBtnHome = document.getElementById('sidenav-btn-home');
-const sidenavBtnAdmin = document.getElementById('sidenav-btn-admin');
+const appEl = document.getElementById('app')!;
+const toolbarLeftBtn = document.getElementById('toolbar-left-btn')!;
+const toolbarTitle = document.getElementById('toolbar-title')!;
+const sidenav = document.getElementById('app-sidenav')!;
+const sidenavBackdrop = document.getElementById('sidenav-backdrop')!;
+const sidenavBtnHome = document.getElementById('sidenav-btn-home')!;
+const sidenavBtnAdmin = document.getElementById('sidenav-btn-admin')!;
 
 // ── Sidenav ─────────────────────────────────────────────────────────────────
 // Kein eigener Schließen-Button: geschlossen wird über Hintergrund, Escape, Android-Zurück
 // oder einen Menüeintrag. Der Fokus wandert deshalb ins Menü und beim Schließen zurück.
-function openSidenav() {
+function openSidenav(): void {
   sidenav.classList.add('open');
   sidenavBackdrop.classList.add('open');
   sidenav.setAttribute('aria-hidden', 'false');
@@ -178,7 +198,7 @@ function openSidenav() {
   sidenavBtnHome.focus({ preventScroll: true });
 }
 
-function closeSidenav() {
+function closeSidenav(): void {
   const hadFocus = sidenav.contains(document.activeElement);
   sidenav.classList.remove('open');
   sidenavBackdrop.classList.remove('open');
@@ -215,7 +235,7 @@ const ACCENT_KEY = 'kidswallet-accent';
 const htmlEl = document.documentElement;
 
 // Favicon bleibt bewusst das feste Marken-Icon (public/favicon.svg), unabhängig vom Akzent
-function applyAccent(hex) {
+function applyAccent(hex: string): void {
   htmlEl.style.setProperty('--color-primary', hex);
   htmlEl.style.setProperty('--child-primary', hex);
   htmlEl.style.setProperty('--child-light', `color-mix(in srgb, ${hex} 15%, transparent)`);
@@ -234,7 +254,7 @@ else applyColorTokens('accent', BRAND_COLORS.accent);
 const SPLASH_MAX_MS = 450;
 const splashEl = document.getElementById('splash');
 
-function hideSplash() {
+function hideSplash(): void {
   if (!splashEl?.isConnected || splashEl.classList.contains('splash--hidden')) return;
   splashEl.classList.add('splash--hidden');
   const remove = () => splashEl.remove();
@@ -257,7 +277,7 @@ toolbarLeftBtn.addEventListener('click', () => {
 // Hilfe-Button: öffnet die Kontexthilfe der aktuellen Seite (Delegation über data-help, siehe InfoDialog.js)
 const helpBtn = document.getElementById('btn-help');
 
-function updateHelpButton(key) {
+function updateHelpButton(key: string | undefined): void {
   if (!helpBtn) return;
   const help = key && getHelpTopic(key);
   helpBtn.hidden = !help;
@@ -268,19 +288,19 @@ function updateHelpButton(key) {
 }
 
 // Toolbar passend zur Route beschriften (auch nach einem Sprachwechsel)
-function updateToolbar(route) {
+function updateToolbar(route: Route | null): void {
   toolbarLeftBtn.setAttribute('aria-label', t(route?.showHeader ? 'navigation.back' : 'navigation.openMenu'));
   toolbarTitle.textContent = routeTitle(route);
   updateHelpButton(route?.help);
 }
 
 // ── Navigation ─────────────────────────────────────────────────────────────
-async function navigate() {
+async function navigate(): Promise<void> {
   const hash = location.hash || '';
 
   // Route finden
-  let matchedRoute = null;
-  let match = null;
+  let matchedRoute: Route | null = null;
+  let match: RegExpMatchArray | null = null;
 
   for (const route of routes) {
     const m = hash.match(route.pattern);
@@ -333,7 +353,7 @@ async function navigate() {
 
   try {
     const { default: ViewClass } = await matchedRoute.load();
-    const params = matchedRoute.params(match);
+    const params = matchedRoute.params(match!);
     currentView = new ViewClass(...params);
 
     const html = await currentView.render();
@@ -357,7 +377,7 @@ async function navigate() {
   }
 }
 
-function openWidgetWallet(childId) {
+function openWidgetWallet(childId: string): void {
   const child = getState().children.find(c => String(c.id) === childId);
   const target = child ? `#/wallet/${encodeURIComponent(child.id)}` : '#/';
   if (!initialized) {
@@ -371,7 +391,7 @@ function openWidgetWallet(childId) {
 }
 
 // ── App-Initialisierung ───────────────────────────────────────────────────
-async function init() {
+async function init(): Promise<void> {
   try {
     // State laden
     const stateData = await api.getState();
@@ -417,7 +437,7 @@ async function init() {
   }
 }
 
-function renderOfflineState() {
+function renderOfflineState(): void {
   appEl.innerHTML = renderEmptyState({
     icon: 'alert-triangle',
     tone: 'danger',
@@ -431,7 +451,7 @@ function renderOfflineState() {
 // ── Sprachwechsel ──────────────────────────────────────────────────────────
 // Statische Shell neu beschriften und die aktuelle Seite in der neuen Sprache rendern.
 // Seitenmenü und offene Dialoge bleiben bestehen (sie liegen außerhalb von #app).
-async function handleLanguageChange() {
+async function handleLanguageChange(): Promise<void> {
   translateDom(document);
   if (initFailed) { renderOfflineState(); return; }
   if (!initialized) return;
@@ -447,12 +467,12 @@ onLanguageChange(() => {
 });
 
 // ── Einmalige Meldung nach einem Neuladen (z. B. nach dem Wiederherstellen) ──
-function showFlashMessage() {
+function showFlashMessage(): void {
   const raw = sessionStorage.getItem(FLASH_KEY);
   if (!raw) return;
   sessionStorage.removeItem(FLASH_KEY);
   try {
-    const { type, message } = JSON.parse(raw);
+    const { type, message } = JSON.parse(raw) as { type: ToastType; message: string };
     Toast.show(message, type);
   } catch { /* ungültige Meldung ignorieren */ }
 }

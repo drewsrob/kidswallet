@@ -10,9 +10,9 @@ const blocks = parseBlocks(privacyHtml);
 const SUMMARY = ['noAccounts', 'noAds', 'noTracking', 'localStorage'];
 const SECTIONS = ['local', 'noTracking', 'noTransfer', 'backup', 'web', 'changes'];
 
-const paragraphs = text => render(blocks.paragraphs, { text });
+const paragraphs = (text: string): string => render(blocks.paragraphs, { text });
 
-function renderContact() {
+function renderContact(): string {
   const links = [
     APP_CONTACT?.url && { href: APP_CONTACT.url, label: t('privacy.contact.repository'), external: true },
     APP_CONTACT?.email && { href: `mailto:${APP_CONTACT.email}`, label: APP_CONTACT.email, external: true },
@@ -21,7 +21,7 @@ function renderContact() {
 }
 
 export default class AdminPrivacyView {
-  async render() {
+  async render(): Promise<string> {
     const reviewed = new Intl.DateTimeFormat(getLocale(), { dateStyle: 'long', timeZone: 'UTC' })
       .format(new Date(`${policy.reviewedDate}T00:00:00Z`));
 
