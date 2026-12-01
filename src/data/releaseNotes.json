@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.11.0",
+    "date": "2026-12-01",
+    "headline": {
+      "de": "Ruhigere Formulare ohne Layout-Sprünge",
+      "en": "Calmer forms without layout jumps",
+      "fr": "Des formulaires stables, sans sauts",
+      "es": "Formularios estables, sin saltos",
+      "pt": "Formulários estáveis, sem saltos"
+    },
+    "changes": [
+      {
+        "de": "Schalter und Auswahlfelder im einheitlichen Stil",
+        "en": "Toggles and preset buttons in one consistent style",
+        "fr": "Interrupteurs et boutons de choix harmonisés",
+        "es": "Interruptores y botones de selección unificados",
+        "pt": "Interruptores e botões de escolha unificados"
+      },
+      {
+        "de": "Vorschuss-Regeln gesperrt, solange ein Vorschuss offen ist",
+        "en": "Advance rules locked while an advance is open",
+        "fr": "Règles d'avance bloquées tant qu'une avance est ouverte",
+        "es": "Reglas bloqueadas mientras haya un anticipo pendiente",
+        "pt": "Regras bloqueadas enquanto houver um adiantamento"
+      },
+      {
+        "de": "Einheitliche Status-Chips auf Startseite und Wallet",
+        "en": "Matching status chips on home and wallet",
+        "fr": "Mêmes pastilles d'état sur l'accueil et le portefeuille",
+        "es": "Mismas etiquetas de estado en inicio y cartera",
+        "pt": "As mesmas etiquetas de estado no início e na carteira"
+      }
+    ]
+  },
+  {
     "version": "0.10.0",
     "date": "2026-12-01",
     "headline": {
