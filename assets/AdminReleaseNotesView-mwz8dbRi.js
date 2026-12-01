@@ -1,0 +1,1 @@
+import{S as e}from"./utils-DIXslHkT.js";import{o as t}from"./index-Dlkibk_0.js";import{t as n}from"./aboutSubpage-6n1I-93l.js";var r=class{async render(){return n({id:`release-notes`,title:e(`about.releaseNotes`),content:`<div class="release-archive">${t()}</div>`})}};export{r as default};
