@@ -64,7 +64,7 @@ verwendeten Open-Source-Komponenten. Die Liste wird beim Build automatisch aus d
 Abhängigkeiten in `package.json` und den installierten Paketen erzeugt
 (`scripts/app-info.mjs`, virtuelles Modul `virtual:licenses`) und muss nicht gepflegt werden.
 Die Seite zeigt zuerst einige „Wichtige Komponenten“ mit kurzer Erklärung; welche das sind,
-legt `KEY_COMPONENTS` in `src/js/views/admin/AdminLicensesView.js` fest (Texte unter
+legt `KEY_COMPONENTS` in `src/js/views/admin/admin-licenses-view/admin-licenses-view.js` fest (Texte unter
 `licenses.key.*`). Ein Eintrag erscheint nur, wenn das Paket in der erzeugten Liste vorkommt;
 Version und Lizenz kommen immer aus der erzeugten Liste. Die vollständige Liste ist
 standardmäßig eingeklappt. Kurze Erklärungen zu Lizenztypen stehen unter `licenses.types.*`.

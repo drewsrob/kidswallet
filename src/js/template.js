@@ -21,15 +21,15 @@ import {
   formatRelativeDate,
 } from './utils.js';
 import { icon, AVATAR_ICON_KEYS } from './icons.js';
-import { renderAvatarPicker } from './components/AvatarPicker.js';
-import { renderColorPicker } from './components/ColorPicker.js';
-import { renderEmptyState } from './components/EmptyState.js';
-import { renderStatusHint, renderStatusList } from './components/StatusHint.js';
-import { renderStatGroup, renderPeriodStats, formatSignedCurrency } from './components/StatTile.js';
+import { renderAvatarPicker } from './components/avatar-picker/avatar-picker.js';
+import { renderColorPicker } from './components/color-picker/color-picker.js';
+import { renderEmptyState } from './components/empty-state/empty-state.js';
+import { renderStatusHint, renderStatusList } from './components/status-hint/status-hint.js';
+import { renderStatGroup, renderPeriodStats, formatSignedCurrency } from './components/stat-tile/stat-tile.js';
 import { t } from './i18n.js';
 import { formatAmountInput } from './validation.js';
-import { helpButton } from './components/HelpButton.js';
-import { sectionHeader } from './components/SectionHeader.js';
+import { helpButton } from './components/help-button/help-button.js';
+import { sectionHeader } from './components/section-header/section-header.js';
 
 // Alle Hilfsfunktionen, die in Templates ohne expliziten Import verfügbar sind.
 // Sprachabhängige Werte sind Getter, damit sie bei jedem Rendern neu ermittelt werden.

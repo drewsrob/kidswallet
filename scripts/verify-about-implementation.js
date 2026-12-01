@@ -35,20 +35,20 @@ console.log('🔍 Verifikation der About-Dialog Implementierung...\n');
 
 // === DATEIEN ===
 console.log('📁 Dateien:');
-check('AdminAboutView.js', fileExists('src/js/views/admin/AdminAboutView.js'));
-check('AdminAboutView.html', fileExists('src/js/views/admin/AdminAboutView.html'));
-check('AdminAbout.css', fileExists('src/js/views/admin/AdminAbout.css'));
+check('AdminAboutView.js', fileExists('src/js/views/admin/admin-about-view/admin-about-view.js'));
+check('AdminAboutView.html', fileExists('src/js/views/admin/admin-about-view/admin-about-view.html'));
+check('AdminAbout.css', fileExists('src/js/views/admin/admin-about.css'));
 
 // === ROUTING ===
 console.log('\n🔗 Routing:');
-check('Route in app.js registriert', fileContains('src/js/app.js', 'AdminAboutView.js'));
+check('Route in app.js registriert', fileContains('src/js/app.js', 'admin-about-view.js'));
 check('Korrekte Route Pattern', fileContains('src/js/app.js', '/^#\\/admin\\/about$/'));
 
 // === ADMIN VIEW INTEGRATION ===
 console.log('\n🎛️  Admin View Integration:');
-check('About-Button in AdminView.html', fileContains('src/js/views/admin/AdminView.html', 'data-nav="about"'));
-check('About-Navigation in AdminView.js', fileContains('src/js/views/admin/AdminView.js', "if (target === 'about')"));
-check('About-Beschreibung vorhanden', fileContains('src/js/views/admin/AdminView.html', 'aboutDesc'));
+check('About-Button in AdminView.html', fileContains('src/js/views/admin/admin-view/admin-view.html', 'data-nav="about"'));
+check('About-Navigation in AdminView.js', fileContains('src/js/views/admin/admin-view/admin-view.js', "if (target === 'about')"));
+check('About-Beschreibung vorhanden', fileContains('src/js/views/admin/admin-view/admin-view.html', 'aboutDesc'));
 
 // === INTERNATIONALISIERUNG ===
 console.log('\n🌍 Internationalisierung:');
@@ -65,26 +65,26 @@ check('arrow-right Icon hinzugefügt', fileContains('src/js/icons.js', "'arrow-r
 
 // === INHALT DER ABOUT-VIEW ===
 console.log('\n📄 Inhalt der About-View:');
-check('Authentifizierungsprüfung', fileContains('src/js/views/admin/AdminAboutView.js', 'isAdminUnlocked'));
+check('Authentifizierungsprüfung', fileContains('src/js/views/admin/admin-about-view/admin-about-view.js', 'isAdminUnlocked'));
 check('Kein unklares Installationsdatum', !fileContains('src/js/appMetadata.js', 'InstallDate'));
-check('Kein Git-Hash in der Anzeige', !fileContains('src/js/views/admin/AdminAboutView.html', 'commit'));
-check('Version definiert', fileContains('src/js/views/admin/AdminAboutView.js', 'APP_VERSION'));
+check('Kein Git-Hash in der Anzeige', !fileContains('src/js/views/admin/admin-about-view/admin-about-view.html', 'commit'));
+check('Version definiert', fileContains('src/js/views/admin/admin-about-view/admin-about-view.js', 'APP_VERSION'));
 
 // === CSS STYLING ===
 console.log('\n🎨 CSS & Design:');
-check('Kein Wasserzeichen in CSS', !fileContains('src/js/views/admin/AdminAbout.css', '.about-watermark'));
-check('Gemeinsame Versionsquelle', fileContains('src/js/views/admin/AdminAboutView.js', '../../appMetadata.js'));
-check('Info-Liste Styling', fileContains('src/js/views/admin/AdminAbout.css', '.about-info-list'));
-check('Responsive Breakpoints', fileContains('src/js/views/admin/AdminAbout.css', '@media'));
+check('Kein Wasserzeichen in CSS', !fileContains('src/js/views/admin/admin-about.css', '.about-watermark'));
+check('Gemeinsame Versionsquelle', fileContains('src/js/views/admin/admin-about-view/admin-about-view.js', '../../../appMetadata.js'));
+check('Info-Liste Styling', fileContains('src/js/views/admin/admin-about.css', '.about-info-list'));
+check('Responsive Breakpoints', fileContains('src/js/views/admin/admin-about.css', '@media'));
 
 // === HTML TEMPLATE ===
 console.log('\n📝 HTML Template:');
-check('Section Header mit ID', fileContains('src/js/views/admin/AdminAboutView.html', 'aria-labelledby="about-title"'));
-check('Nur Zurück in der Kopfzeile', !fileContains('src/js/views/admin/AdminAboutView.html', 'href="#/admin"'));
-check('Logo wird angezeigt', fileContains('src/js/views/admin/AdminAboutView.html', 'finney-kids'));
-check('Kein Wasserzeichen-Element', !fileContains('src/js/views/admin/AdminAboutView.html', 'about-watermark'));
-check('Info-Sektion', fileContains('src/js/views/admin/AdminAboutView.html', 'class="about-info-section"'));
-check('Links-Sektion', fileContains('src/js/views/admin/AdminAboutView.html', 'class="about-links-section"'));
+check('Section Header mit ID', fileContains('src/js/views/admin/admin-about-view/admin-about-view.html', 'aria-labelledby="about-title"'));
+check('Nur Zurück in der Kopfzeile', !fileContains('src/js/views/admin/admin-about-view/admin-about-view.html', 'href="#/admin"'));
+check('Logo wird angezeigt', fileContains('src/js/views/admin/admin-about-view/admin-about-view.html', 'finney-kids'));
+check('Kein Wasserzeichen-Element', !fileContains('src/js/views/admin/admin-about-view/admin-about-view.html', 'about-watermark'));
+check('Info-Sektion', fileContains('src/js/views/admin/admin-about-view/admin-about-view.html', 'class="about-info-section"'));
+check('Links-Sektion', fileContains('src/js/views/admin/admin-about-view/admin-about-view.html', 'class="about-links-section"'));
 
 // === ERGEBNIS ===
 console.log('\n' + '='.repeat(50));

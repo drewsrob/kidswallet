@@ -21,8 +21,8 @@ aber nicht das Layout springen lassen.
 
 ### 1️⃣ Neue SlideToggle-Komponente
 
-**Datei:** `src/js/components/SlideToggle.js`  
-**CSS:** `src/js/components/SlideToggle.css`
+**Datei:** `src/js/components/slide-toggle/slide-toggle.js`  
+**CSS:** `src/js/components/slide-toggle/slide-toggle.css`
 
 #### Was es ist:
 - Moderner Ein/Aus-Schalter für boolesche Einstellungen
@@ -226,12 +226,12 @@ Diese Komponenten sollten künftig auch für neue Bereiche verwendet werden:
 ## 🔗 Referenzen
 
 **Komponenten:**
-- [SlideToggle.js](../src/js/components/SlideToggle.js)
-- [SegmentedControl.js](../src/js/components/SegmentedControl.js)
+- [SlideToggle.js](../src/js/components/slide-toggle/slide-toggle.js)
+- [SegmentedControl.js](../src/js/components/segmented-control/segmented-control.js)
 
 **Formulare:**
-- [FinancialRulesForm.js](../src/js/components/FinancialRulesForm.js)
-- [ObligationForm.js](../src/js/components/ObligationForm.js)
+- [FinancialRulesForm.js](../src/js/components/financial-rules-form/financial-rules-form.js)
+- [ObligationForm.js](../src/js/components/obligation-form/obligation-form.js)
 
 **CSS:**
 - [components.css](../src/css/components.css)

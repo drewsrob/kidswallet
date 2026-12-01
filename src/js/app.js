@@ -17,13 +17,13 @@ import { restoreTheme } from './theme.js';
 import { resetChildTheme, applyColorTokens } from './utils.js';
 import { BRAND_COLORS } from './brand.js';
 import { icon } from './icons.js';
-import { renderEmptyState } from './components/EmptyState.js';
-import { Toast, FLASH_KEY } from './components/Toast.js';
+import { renderEmptyState } from './components/empty-state/empty-state.js';
+import { Toast, FLASH_KEY } from './components/toast/toast.js';
 import { getHelpTopic, helpButtonLabel } from './helpTopics.js';
-import './components/InfoDialog.js';
-import { dismissTopModal, rerenderKeepingFocus } from './components/Modal.js';
-import { resolvePinMigration } from './components/PinPrompt.js';
-import { showWhatsNew } from './components/ReleaseNotes.js';
+import './components/info-dialog/info-dialog.js';
+import { dismissTopModal, rerenderKeepingFocus } from './components/modal/modal.js';
+import { resolvePinMigration } from './components/pin-prompt/pin-prompt.js';
+import { showWhatsNew } from './components/release-notes/release-notes.js';
 import { Capacitor } from '@capacitor/core';
 import { skeletonHome, skeletonWallet, skeletonGoals, skeletonAdminList } from './skeletons.js';
 
@@ -31,7 +31,7 @@ import { skeletonHome, skeletonWallet, skeletonGoals, skeletonAdminList } from '
 const routes = [
   {
     pattern: /^(#\/?)?$/,
-    load: () => import('./views/HomeView.js'),
+    load: () => import('./views/home-view/home-view.js'),
     params: () => [],
     showHeader: false,
     help: 'home',
@@ -39,7 +39,7 @@ const routes = [
   },
   {
     pattern: /^#\/wallet\/([^/]+)$/,
-    load: () => import('./views/WalletView.js'),
+    load: () => import('./views/wallet-view/wallet-view.js'),
     params: (m) => [getState().children.find(c => String(c.id) === m[1] || encodeURIComponent(c.id) === m[1])?.id ?? m[1]],
     showHeader: true,
     titleKey: 'navigation.wallet',
@@ -48,7 +48,7 @@ const routes = [
   },
   {
     pattern: /^#\/wallet\/([^/]+)\/goals$/,
-    load: () => import('./views/GoalsView.js'),
+    load: () => import('./views/goals-view/goals-view.js'),
     params: (m) => [m[1]],
     showHeader: true,
     titleKey: 'navigation.goals',
@@ -57,7 +57,7 @@ const routes = [
   },
   {
     pattern: /^#\/wallet\/([^/]+)\/transactions$/,
-    load: () => import('./views/TransactionsView.js'),
+    load: () => import('./views/transactions-view/transactions-view.js'),
     params: (m) => [m[1]],
     showHeader: true,
     titleKey: 'navigation.transactions',
@@ -66,7 +66,7 @@ const routes = [
   },
   {
     pattern: /^#\/wallet\/([^/]+)\/allowances$/,
-    load: () => import('./views/AllowanceView.js'),
+    load: () => import('./views/allowance-view/allowance-view.js'),
     params: (m) => [m[1]],
     showHeader: true,
     titleKey: 'navigation.allowances',
@@ -75,7 +75,7 @@ const routes = [
   },
   {
     pattern: /^#\/admin$/,
-    load: () => import('./views/admin/AdminView.js'),
+    load: () => import('./views/admin/admin-view/admin-view.js'),
     params: () => [],
     showHeader: true,
     titleKey: 'navigation.management',
@@ -83,7 +83,7 @@ const routes = [
   },
   {
     pattern: /^#\/admin\/children$/,
-    load: () => import('./views/admin/AdminChildrenView.js'),
+    load: () => import('./views/admin/admin-children-view/admin-children-view.js'),
     params: () => [],
     showHeader: true,
     titleKey: 'navigation.children',
@@ -92,7 +92,7 @@ const routes = [
   },
   {
     pattern: /^#\/admin\/settings$/,
-    load: () => import('./views/admin/AdminSettingsView.js'),
+    load: () => import('./views/admin/admin-settings-view/admin-settings-view.js'),
     params: () => [],
     showHeader: true,
     titleKey: 'navigation.settings',
@@ -100,7 +100,7 @@ const routes = [
   },
   {
     pattern: /^#\/admin\/appearance$/,
-    load: () => import('./views/AppearanceView.js'),
+    load: () => import('./views/appearance-view/appearance-view.js'),
     params: () => [],
     showHeader: true,
     titleKey: 'navigation.appearance',
@@ -108,7 +108,7 @@ const routes = [
   },
   {
     pattern: /^#\/admin\/backup$/,
-    load: () => import('./views/admin/AdminBackupView.js'),
+    load: () => import('./views/admin/admin-backup-view/admin-backup-view.js'),
     params: () => [],
     showHeader: true,
     titleKey: 'navigation.backup',
@@ -116,28 +116,28 @@ const routes = [
   },
   {
     pattern: /^#\/admin\/about$/,
-    load: () => import('./views/admin/AdminAboutView.js'),
+    load: () => import('./views/admin/admin-about-view/admin-about-view.js'),
     params: () => [],
     showHeader: true,
     titleKey: 'about.title',
   },
   {
     pattern: /^#\/admin\/about\/release-notes$/,
-    load: () => import('./views/admin/AdminReleaseNotesView.js'),
+    load: () => import('./views/admin/admin-release-notes-view/admin-release-notes-view.js'),
     params: () => [],
     showHeader: true,
     titleKey: 'about.releaseNotes',
   },
   {
     pattern: /^#\/admin\/about\/privacy$/,
-    load: () => import('./views/admin/AdminPrivacyView.js'),
+    load: () => import('./views/admin/admin-privacy-view/admin-privacy-view.js'),
     params: () => [],
     showHeader: true,
     titleKey: 'about.privacy',
   },
   {
     pattern: /^#\/admin\/about\/licenses$/,
-    load: () => import('./views/admin/AdminLicensesView.js'),
+    load: () => import('./views/admin/admin-licenses-view/admin-licenses-view.js'),
     params: () => [],
     showHeader: true,
     titleKey: 'about.licenses',

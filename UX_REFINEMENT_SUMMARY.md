@@ -30,8 +30,8 @@ Die Formulare sollen sich stabil, modern und hochwertig anfühlen – wie eine n
    - Modern animiert (Grau ↔ Grün)
    - 200ms smooth transitions
    - Dateien:
-     - `src/js/components/SlideToggle.js`
-     - `src/js/components/SlideToggle.css`
+     - `src/js/components/slide-toggle/slide-toggle.js`
+     - `src/js/components/slide-toggle/slide-toggle.css`
 
 ### 2. **Vorschussformular (FinancialRulesForm)**
    - ✅ Checkbox → SlideToggle
@@ -164,9 +164,9 @@ npm run build
 
 - **[ABOUT_UX_REFINEMENT.md](./ABOUT_UX_REFINEMENT.md)** – Ausführliche Dokumentation
 - **[VISUAL_COMPARISON.md](./VISUAL_COMPARISON.md)** – Visuelle Vergleiche
-- **[SlideToggle.js](./src/js/components/SlideToggle.js)** – Komponente mit Kommentaren
-- **[FinancialRulesForm.js](./src/js/components/FinancialRulesForm.js)** – Integrationscode
-- **[ObligationForm.js](./src/js/components/ObligationForm.js)** – Integrationscode
+- **[SlideToggle.js](./src/js/components/slide-toggle/slide-toggle.js)** – Komponente mit Kommentaren
+- **[FinancialRulesForm.js](./src/js/components/financial-rules-form/financial-rules-form.js)** – Integrationscode
+- **[ObligationForm.js](./src/js/components/obligation-form/obligation-form.js)** – Integrationscode
 
 ---
 

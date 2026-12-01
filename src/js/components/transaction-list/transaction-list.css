@@ -1,0 +1,145 @@
+/* components/transaction-list/transaction-list.css – Buchungsliste (Dashboard & Alle Buchungen) */
+.transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.transaction-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) max-content var(--touch-sm);
+  align-items: center;
+  gap: var(--list-item-gap);
+  padding: var(--list-item-padding);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Variante „rows“: Listenzeilen innerhalb einer Card – keine Card-in-Card */
+.transactions-list--rows {
+  gap: 0;
+}
+
+.transactions-list--rows .transaction-item {
+  padding: var(--space-sm) 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.transactions-list--rows .transaction-item + .transaction-item {
+  border-top: 1px solid var(--color-border);
+}
+
+.transaction-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.transaction-icon--pos {
+  background: color-mix(in srgb, var(--color-success) 14%, transparent);
+  color: var(--color-success-text);
+}
+
+.transaction-icon--neg {
+  background: color-mix(in srgb, var(--color-danger) 14%, transparent);
+  color: var(--color-danger-text);
+}
+
+.transaction-icon--accent {
+  background: color-mix(in srgb, var(--child-primary, var(--color-primary)) 14%, transparent);
+  color: var(--child-text);
+}
+
+.transaction-desc {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transaction-sub {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.transaction-type {
+  font-weight: var(--font-medium);
+}
+
+.transaction-amount {
+  font-size: var(--text-base);
+  font-weight: var(--font-bold);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.transaction-edit {
+  padding-inline: 0;
+  color: var(--color-text-muted);
+}
+.transaction-finance-detail {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Abgeschlossene Verpflichtung: Verlaufseintrag ohne Geldbewegung, grün hervorgehoben */
+.transaction-item--completed {
+  box-shadow: inset 3px 0 0 var(--color-success), var(--shadow-sm);
+}
+.transactions-list--rows .transaction-item--completed {
+  box-shadow: none;
+}
+.transaction-item--completed .transaction-finance-detail,
+.transaction-item--completed .transaction-type {
+  color: var(--color-success-text);
+  font-weight: var(--font-medium);
+}
+
+/* Aufklappbare Details (z. B. Verpflichtungstilgung): unter Titel und Betrag, standardmäßig zu */
+.transaction-details {
+  grid-column: 2 / -1;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.transaction-details summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: var(--font-medium);
+}
+.transaction-details dl {
+  display: grid;
+  gap: 0.15rem;
+  margin: var(--space-xs) 0 0;
+}
+.transaction-details dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.transaction-details dt,
+.transaction-details dd {
+  margin: 0;
+}
+.transaction-details dd {
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}

@@ -89,7 +89,7 @@ families/{familyId}/goals/...
 
 ### Phase 3 — Sync-Aktivierung in den Einstellungen
 
-8. `src/js/views/admin/AdminSettingsView.js` — neuer Abschnitt „Synchronisierung"
+8. `src/js/views/admin/admin-settings-view/admin-settings-view.js` — neuer Abschnitt „Synchronisierung"
    - Status: „Nicht aktiviert" / „Aktiv als [email]"
    - Button „Synchronisierung aktivieren" → öffnet Modal mit E-Mail + Passwort
    - `linkWithCredential()` auf anonymen Account → bei Erfolg: Onboarding-Flow
@@ -98,7 +98,7 @@ families/{familyId}/goals/...
 
 ### Phase 4 — Onboarding (Familie gründen oder beitreten)
 
-10. `src/js/views/auth/OnboardingView.js` + `.html` + `.css` **(NEU)**
+10. `src/js/views/auth/onboarding-view/onboarding-view.js` + `.html` + `.css` **(NEU)**
     - Wird gezeigt wenn `user.familyId === null` (nach Sync-Aktivierung)
     - **Option A: „Familie gründen"**
       - `families`-Dokument anlegen, `inviteCode` generieren (`WORT-ZAHL`-Format)
@@ -110,7 +110,7 @@ families/{familyId}/goals/...
 
 ### Phase 5 — Familienverwaltung im Admin-Bereich
 
-12. `src/js/views/admin/AdminFamilyView.js` + `.html` + `.css` **(NEU)** — neuer Tab im Admin-Menü
+12. `src/js/views/admin/admin-family-view/admin-family-view.js` + `.html` + `.css` **(NEU)** — neuer Tab im Admin-Menü
     - Zeigt: kopierbaren `inviteCode`, Mitgliederliste mit Rollen
     - Zeigt: **Badge** mit Anzahl offener Beitrittsanfragen (live via `onSnapshot`)
     - „Per E-Mail einladen": Admin gibt E-Mail ein → `pendingRequest` mit `method: 'email_invite'`
@@ -125,9 +125,9 @@ families/{familyId}/goals/...
 
 ### Phase 7 — Echtzeit-Updates
 
-15. `src/js/views/HomeView.js` — `onSnapshot()` auf `children`-Kollektion → automatisches Re-Render
-16. `src/js/views/WalletView.js` — `onSnapshot()` auf `transactions` + `goals` des aktiven Kindes
-17. `src/js/views/admin/AdminFamilyView.js` — `onSnapshot()` auf `families/{familyId}` → Badge aktualisiert sich live
+15. `src/js/views/home-view/home-view.js` — `onSnapshot()` auf `children`-Kollektion → automatisches Re-Render
+16. `src/js/views/wallet-view/wallet-view.js` — `onSnapshot()` auf `transactions` + `goals` des aktiven Kindes
+17. `src/js/views/admin/admin-family-view/admin-family-view.js` — `onSnapshot()` auf `families/{familyId}` → Badge aktualisiert sich live
 18. **Pflicht:** Listener-Cleanup in jedem `unmount()` — sonst Memory Leaks
 
 ### Phase 8 — Datenmigration *(einmalig)*
@@ -177,11 +177,11 @@ service cloud.firestore {
 | `src/js/api.js` | ändern | 1-Zeilen-Umleitung auf `api-firebase` |
 | `src/js/app.js` | ändern | `onAuthStateChanged`-Guard, Onboarding-Routing |
 | `src/js/state.js` | ändern | Felder `user` + `family` |
-| `src/js/views/auth/OnboardingView.{js,html,css}` | **NEU** | Familie gründen / beitreten |
-| `src/js/views/admin/AdminSettingsView.js` | ändern | Sync-Aktivieren-Bereich |
-| `src/js/views/admin/AdminFamilyView.{js,html,css}` | **NEU** | Mitglieder + Beitrittsanfragen |
-| `src/js/views/HomeView.js` | ändern | `onSnapshot`-Listener |
-| `src/js/views/WalletView.js` | ändern | `onSnapshot`-Listener |
+| `src/js/views/auth/onboarding-view/onboarding-view.{js,html,css}` | **NEU** | Familie gründen / beitreten |
+| `src/js/views/admin/admin-settings-view/admin-settings-view.js` | ändern | Sync-Aktivieren-Bereich |
+| `src/js/views/admin/admin-family-view/admin-family-view.{js,html,css}` | **NEU** | Mitglieder + Beitrittsanfragen |
+| `src/js/views/home-view/home-view.js` | ändern | `onSnapshot`-Listener |
+| `src/js/views/wallet-view/wallet-view.js` | ändern | `onSnapshot`-Listener |
 | Firebase Console | manuell | Firestore + Auth + Security Rules einrichten |
 
 ---

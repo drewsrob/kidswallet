@@ -296,7 +296,7 @@ Die **About-Dialog Implementierung** ist:
 - Lizenzen: Neue Route `#/about/licenses`
 
 **Version/Build ändern?**
-- Datei: `src/js/views/admin/AdminAboutView.js`
+- Datei: `src/js/views/admin/admin-about-view/admin-about-view.js`
 - Zeilen: 12-15
 
 ---

@@ -106,25 +106,25 @@ with new features."
 ## 🛠 Implementierte Dateien
 
 ### Neu erstellt:
-1. **`src/js/views/admin/AdminAboutView.js`** (2.3 KB)
+1. **`src/js/views/admin/admin-about-view/admin-about-view.js`** (2.3 KB)
    - View-Klasse mit Authentifizierungsprüfung
    - Datumsformatierung
    - localStorage-Integration
 
-2. **`src/js/views/admin/AdminAboutView.html`** (3.6 KB)
+2. **`src/js/views/admin/admin-about-view/admin-about-view.html`** (3.6 KB)
    - Semantisches HTML
    - Template-Blöcke für einfaches Rendering
    - Responsive Grid-Layout
 
-3. **`src/js/views/admin/AdminAbout.css`** (6.1 KB)
+3. **`src/js/views/admin/admin-about.css`** (6.1 KB)
    - Wasserzeichen-Styling
    - Card-Layout
    - Responsive Breakpoints
    - Interactive Link-Effekte
 
 ### Aktualisiert:
-4. **`src/js/views/admin/AdminView.js`** – Navigation hinzugefügt
-5. **`src/js/views/admin/AdminView.html`** – About-Button
+4. **`src/js/views/admin/admin-view/admin-view.js`** – Navigation hinzugefügt
+5. **`src/js/views/admin/admin-view/admin-view.html`** – About-Button
 6. **`src/js/app.js`** – Route `#/admin/about` registriert
 7. **`src/i18n/de.json`** – Deutsche Texte
 8. **`src/i18n/en.json`** – Englische Texte
@@ -269,7 +269,7 @@ Weiterführende Informationen
 → Siehe `src/i18n/de.json` und `src/i18n/en.json`
 
 **Für Design-Anpassungen:**  
-→ Siehe `src/js/views/admin/AdminAbout.css`
+→ Siehe `src/js/views/admin/admin-about.css`
 
 ---
 

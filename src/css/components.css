@@ -445,7 +445,7 @@ html.modal-open body {
   }
 }
 
-/* ── Bereichskopf (components/SectionHeader.js) ───────────────────────────
+/* ── Bereichskopf (components/section-header/section-header.js) ───────────────────────────
    [Titel ............ ] [Aktion] [ⓘ]
    Werkzeuge bilden eine Gruppe mit dem Info-Icon als letztem Element. Reicht die
    Breite nicht, bricht die Gruppe geschlossen um und bleibt rechtsbündig. */

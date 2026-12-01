@@ -126,7 +126,7 @@ node scripts/verify-about-simple.js
 
 ### Version & Build aktualisieren
 ```javascript
-// Datei: src/js/views/admin/AdminAboutView.js
+// Datei: src/js/views/admin/admin-about-view/admin-about-view.js
 // Zeilen 10-15
 
 const APP_VERSION = '1.0.0';           // Hier ändern
@@ -280,7 +280,7 @@ node scripts/verify-about-simple.js
 ## 📞 FAQ
 
 ### F: Wie ändere ich die Version?
-**A:** Datei: `src/js/views/admin/AdminAboutView.js`, Zeile 12
+**A:** Datei: `src/js/views/admin/admin-about-view/admin-about-view.js`, Zeile 12
 ```javascript
 const APP_VERSION = '1.0.0'; // ← Hier ändern
 ```

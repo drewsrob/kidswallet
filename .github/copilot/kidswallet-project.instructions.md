@@ -41,20 +41,28 @@ KidsWallet/
 │       ├── api.js                # fetch()-Wrapper
 │       ├── state.js              # Mini-State mit Event-Bus
 │       ├── utils.js              # Hilfsfunktionen
-│       ├── views/
-│       │   ├── HomeView.js
-│       │   ├── WalletView.js
-│       │   ├── GoalsView.js
+│       ├── finance.js
+│       ├── finance.test.js       # Tests liegen neben dem getesteten Modul
+│       ├── views/                # Je View ein Ordner: <name>.js, .html, .css
+│       │   ├── home-view/
+│       │   │   ├── home-view.js
+│       │   │   ├── home-view.html
+│       │   │   └── home-view.css
+│       │   ├── wallet-view/
+│       │   ├── goals-view/
 │       │   └── admin/
-│       │       ├── AdminView.js
-│       │       ├── AdminChildrenView.js
-│       │       ├── AdminAllowanceView.js
-│       │       └── AdminSettingsView.js
-│       └── components/
-│           ├── Modal.js
-│           ├── Toast.js
-│           ├── AvatarPicker.js
-│           └── ColorPicker.js
+│       │       ├── admin.css     # Gemeinsame Admin-Styles
+│       │       ├── admin-view/
+│       │       ├── admin-children-view/
+│       │       └── admin-settings-view/
+│       └── components/           # Je Komponente ein Ordner
+│           ├── modal/modal.js
+│           ├── toast/toast.js
+│           ├── avatar-picker/avatar-picker.js
+│           └── transaction-list/
+│               ├── transaction-list.js
+│               ├── transaction-list.html
+│               └── transaction-list.css
 └── .github/copilot/
     ├── kidswallet-project.instructions.md     (diese Datei)
     ├── kidswallet-data-model.instructions.md
@@ -67,7 +75,9 @@ KidsWallet/
 ### Benennung
 
 - JS-Klassen: PascalCase (`WalletView`, `Modal`)
-- JS-Dateien: PascalCase für Views/Komponenten, camelCase für Utilities
+- Views/Komponenten: eigener Ordner in kebab-case; JS, HTML, CSS und Tests darin heißen wie der Ordner (`wallet-view/wallet-view.js`, `.html`, `.css`, `.test.js`)
+- Übrige JS-Dateien: camelCase für Utilities
+- Tests: `<modul>.test.js` direkt neben dem Modul (`node --test` findet sie automatisch)
 - CSS-Klassen: kebab-case (`.wallet-header`, `.btn-primary`)
 - CSS Custom Properties: `--kebab-case`
 
