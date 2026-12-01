@@ -1,7 +1,14 @@
 {
   "name": "kidswallet",
-  "version": "1.0.0",
+  "version": "0.9.0",
   "description": "Taschengeld-Verwaltung für Kinder",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drewsrob/kidswallet.git"
+  },
+  "bugs": {
+    "url": "https://github.com/drewsrob/kidswallet/issues"
+  },
   "type": "module",
   "main": "server.js",
   "scripts": {

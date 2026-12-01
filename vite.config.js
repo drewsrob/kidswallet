@@ -1,5 +1,23 @@
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { fileURLToPath } from 'node:url';
+import { readPackage, readBuildInfo, readContact, collectLicenses } from './scripts/app-info.mjs';
+
+const rootDir = fileURLToPath(new URL('.', import.meta.url));
+const pkg = readPackage(rootDir);
+const { version } = pkg;
+const { build } = readBuildInfo(rootDir);
+
+// Stellt die Liste der Open-Source-Komponenten als `virtual:licenses` bereit
+const LICENSES_ID = 'virtual:licenses';
+function openSourceLicenses() {
+  return {
+    name: 'kidswallet-licenses',
+    resolveId: id => (id === LICENSES_ID ? `\0${LICENSES_ID}` : null),
+    load: id => (id === `\0${LICENSES_ID}`
+      ? `export default ${JSON.stringify(collectLicenses(rootDir))};` : null),
+  };
+}
 
 const isAndroid = process.env.BUILD_TARGET === 'android';
 const base = isAndroid ? '/' : '/kidswallet/';
@@ -31,6 +49,11 @@ function systemColorScheme() {
 systemColorScheme.postcss = true;
 
 export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify(version),
+    __APP_BUILD__: JSON.stringify(build),
+    __APP_CONTACT__: JSON.stringify(readContact(pkg)),
+  },
   // Projekt-Root: index.html liegt im Root-Verzeichnis
   root: '.',
 
@@ -41,6 +64,7 @@ export default defineConfig({
   publicDir: 'public',
 
   plugins: [
+    openSourceLicenses(),
     VitePWA({
       registerType: 'autoUpdate',
       manifestFilename: 'manifest.json',
