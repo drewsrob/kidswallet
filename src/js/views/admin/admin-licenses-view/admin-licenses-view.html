@@ -1,0 +1,62 @@
+<!-- @block: content -->
+<div class="card about-prose">${t('licenses.intro').split('\n').map(p => `<p>${escapeHtml(p)}</p>`).join('')}</div>
+${keyComponents}
+${fullList}
+<p class="license-thanks">${icon('heart', { size: 18, className: 'license-thanks__icon' })}
+  <span>${escapeHtml(t('licenses.thanks'))}</span></p>
+
+<!-- @block: badgeButton -->
+<button type="button" class="license-type" aria-expanded="false" aria-controls="${id}"
+  title="${escapeHtml(t('licenses.explainHint'))}">${escapeHtml(label)}</button>
+
+<!-- @block: badgeExplanation -->
+<p class="license-explain" id="${id}" hidden>${escapeHtml(t(`licenses.types.${type}`))}</p>
+
+<!-- @block: licenseItem -->
+<li class="license-item">
+  <div class="license-row">
+    <span class="license-info">
+      <span class="license-name">${escapeHtml(name)}</span>
+      <span class="${detailClass}">${escapeHtml(detail)}</span>
+    </span>
+    ${badge.button}
+  </div>
+  ${badge.explanation}
+</li>
+
+<!-- @block: licenseList -->
+<ul class="license-list">${items}</ul>
+
+<!-- @block: keyComponents -->
+<article class="card about-prose">
+  <h2>${escapeHtml(t('licenses.key.title'))}</h2>
+  <ul class="license-list">${items}</ul>
+</article>
+
+<!-- @block: fullList -->
+<details class="card license-details">
+  <summary class="license-summary">
+    <span class="license-summary__label">
+      <span class="license-summary__show">${escapeHtml(t('licenses.showAll'))}</span>
+      <span class="license-summary__hide">${escapeHtml(t('licenses.hideAll'))}</span>
+      <span class="about-muted">${escapeHtml(t('licenses.count', { count }))}</span>
+    </span>
+    ${icon('chevron-down', { size: 20, className: 'license-summary__icon' })}
+  </summary>
+  <div class="license-details__body about-prose">
+    ${runtimeList ? `<section>
+      <h2>${escapeHtml(t('licenses.runtime.title'))}</h2>
+      <p class="about-muted">${escapeHtml(t('licenses.runtime.text'))}</p>
+      ${runtimeList}
+    </section>` : ''}
+    ${developmentList ? `<details class="license-dev">
+      <summary class="license-summary license-summary--minor">
+        <span>${escapeHtml(t('licenses.development.title'))}
+          <span class="about-muted">(${developmentCount})</span></span>
+        ${icon('chevron-down', { size: 18, className: 'license-summary__icon' })}
+      </summary>
+      <p class="about-muted">${escapeHtml(t('licenses.development.text'))}</p>
+      ${developmentList}
+    </details>` : ''}
+  </div>
+</details>

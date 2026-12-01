@@ -1,0 +1,40 @@
+<!-- @block: option -->
+<button type="button" class="symbol-option${isSel ? ' selected' : ''}" data-symbol="${symbolId}"
+  aria-pressed="${isSel}" aria-label="${escapeHtml(name)}" title="${escapeHtml(name)}">
+  ${icon(symbolId, { size: 24 })}
+  <span class="symbol-option__check" aria-hidden="true">${icon('check', { size: 12 })}</span>
+</button>
+
+<!-- @block: group -->
+<details class="symbol-group" data-category="${categoryId}" open>
+  <summary class="symbol-group__title">
+    <span class="symbol-group__name">${escapeHtml(categoryName)}</span>
+    <span class="symbol-group__count" data-count>${t('goal.symbolGroupCount', { count })}</span>
+    <span class="symbol-group__chevron" aria-hidden="true">${icon('chevron-right', { size: 18 })}</span>
+  </summary>
+  <div class="symbol-group__grid" role="group" aria-label="${escapeHtml(categoryName)}">
+    ${options}
+  </div>
+</details>
+
+<!-- @block: picker -->
+<div class="symbol-picker" id="${id}" data-selected="${currentId}">
+  <div class="symbol-picker__head">
+    <span class="form-label form-label--secondary" id="${id}-label">${escapeHtml(label)}</span>
+    <span class="symbol-picker__current" data-current>
+      <span class="symbol-picker__current-icon" data-current-icon>${icon(currentId, { size: 18 })}</span>
+      <span data-current-name>${escapeHtml(t('goal.symbolSelected', { name: currentName }))}</span>
+    </span>
+  </div>
+  <div class="symbol-picker__search">
+    <span class="symbol-picker__search-icon" aria-hidden="true">${icon('magnifier', { size: 18 })}</span>
+    <input class="form-input symbol-picker__input" id="${id}-search" type="search"
+      placeholder="${escapeHtml(t('goal.symbolSearchPlaceholder'))}" aria-label="${escapeHtml(t('goal.symbolSearchLabel'))}"
+      aria-controls="${id}-list" autocomplete="off" spellcheck="false" enterkeyhint="search">
+  </div>
+  <div class="symbol-picker__list" id="${id}-list" role="group" aria-labelledby="${id}-label">
+    ${groups}
+    <p class="symbol-picker__empty" data-empty hidden>${escapeHtml(t('goal.symbolNoResults'))}</p>
+  </div>
+  <p class="sr-only" data-status aria-live="polite"></p>
+</div>

@@ -3,31 +3,31 @@ import releases from '../../../data/releaseNotes.json';
 import { APP_VERSION } from '../../appMetadata.js';
 import { t, getLanguage, getLocale } from '../../i18n.js';
 import { escapeHtml } from '../../utils.js';
-import { icon } from '../../icons.js';
 import { Modal } from '../modal/modal.js';
 import { checkForReleaseUpdate, releaseChanges, releaseHeadline, sortReleases } from '../../services/ReleaseNotesService.js';
+import { parseBlocks, render } from '../../template.js';
+import releaseNotesHtml from './release-notes.html?raw';
+
+const blocks = parseBlocks(releaseNotesHtml);
 
 /** Shared by the archive and the What's New sheet: highlighted headline plus short changes. */
 export function renderReleaseHighlights(release) {
   const language = getLanguage();
-  return `<p class="release-headline">${icon('star', { size: 20, className: 'release-headline__icon' })}
-      <span>${escapeHtml(releaseHeadline(release, language))}</span></p>
-    <ul class="release-changes">${releaseChanges(release, language)
-      .map(text => `<li>${escapeHtml(text)}</li>`).join('')}</ul>`;
+  return render(blocks.highlights, {
+    headline: releaseHeadline(release, language),
+    changes: releaseChanges(release, language),
+  });
 }
 
 export function renderReleaseArchive() {
-  return sortReleases(releases).map(release => {
-    const date = new Intl.DateTimeFormat(getLocale(), { dateStyle: 'long', timeZone: 'UTC' })
-      .format(new Date(`${release.date}T00:00:00Z`));
-    return `<article class="card release-card">
-      <header class="release-heading">
-        <h2>${escapeHtml(t('releaseNotes.version', { version: release.version }))}</h2>
-        <time datetime="${escapeHtml(release.date)}">${escapeHtml(date)}</time>
-      </header>
-      ${renderReleaseHighlights(release)}
-    </article>`;
-  }).join('');
+  const formatter = new Intl.DateTimeFormat(getLocale(), { dateStyle: 'long', timeZone: 'UTC' });
+  const entries = sortReleases(releases).map(release => ({
+    version: release.version,
+    isoDate: release.date,
+    date: formatter.format(new Date(`${release.date}T00:00:00Z`)),
+    highlights: renderReleaseHighlights(release),
+  }));
+  return render(blocks.archive, { entries });
 }
 
 export async function showWhatsNew() {
@@ -41,9 +41,7 @@ export async function showWhatsNew() {
         icon: 'info',
         sheet: true,
         describeContent: true,
-        content: `<div class="whats-new">
-          <h3 class="release-label">${escapeHtml(t('releaseNotes.newInVersion'))}</h3>
-          ${renderReleaseHighlights(release)}</div>`,
+        content: render(blocks.whatsNew, { highlights: renderReleaseHighlights(release) }),
         actions: [
           { label: t('releaseNotes.gotIt'), value: 'acknowledge', variant: 'primary' },
           { label: t('releaseNotes.viewAll'), value: 'archive', variant: 'ghost' },

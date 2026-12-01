@@ -8,27 +8,27 @@ applyTo: "public/js/**"
 
 ```js
 const routes = [
-  { pattern: /^(#\/)?$/, view: () => import("./views/HomeView.js") },
+  { pattern: /^(#\/)?$/, view: () => import("./views/home-view/home-view.js") },
   {
     pattern: /^#\/wallet\/([^/]+)$/,
-    view: () => import("./views/WalletView.js"),
+    view: () => import("./views/wallet-view/wallet-view.js"),
   },
   {
     pattern: /^#\/wallet\/([^/]+)\/goals$/,
-    view: () => import("./views/GoalsView.js"),
+    view: () => import("./views/goals-view/goals-view.js"),
   },
-  { pattern: /^#\/admin$/, view: () => import("./views/admin/AdminView.js") },
+  { pattern: /^#\/admin$/, view: () => import("./views/admin/admin-view/admin-view.js") },
   {
     pattern: /^#\/admin\/children$/,
-    view: () => import("./views/admin/AdminChildrenView.js"),
+    view: () => import("./views/admin/admin-children-view/admin-children-view.js"),
   },
   {
     pattern: /^#\/admin\/children\/([^/]+)$/,
-    view: () => import("./views/admin/AdminChildEditView.js"),
+    view: () => import("./views/admin/admin-child-edit-view/admin-child-edit-view.js"),
   },
   {
     pattern: /^#\/admin\/settings$/,
-    view: () => import("./views/admin/AdminSettingsView.js"),
+    view: () => import("./views/admin/admin-settings-view/admin-settings-view.js"),
   },
 ];
 ```
@@ -36,6 +36,11 @@ const routes = [
 ## View-Klassen-Muster (IMMER so aufbauen)
 
 ```js
+import { parseBlocks, render } from '../../template.js';
+import exampleHtml from './example-view.html?raw';
+
+const blocks = parseBlocks(exampleHtml);
+
 export default class ExampleView {
   constructor(param) {
     this.param = param;
@@ -44,12 +49,8 @@ export default class ExampleView {
 
   async render() {
     // 1. Daten laden
-    // 2. HTML als Template-Literal zurückgeben
-    return /* html */ `
-      <section class="view-..." aria-label="...">
-        ...
-      </section>
-    `;
+    // 2. Markup aus der .html-Datei mit Daten rendern – kein HTML im JS
+    return render(blocks.main, { items: this.items });
   }
 
   mount() {
@@ -68,6 +69,14 @@ export default class ExampleView {
     this._handlers.push({ el, type, fn });
   }
 }
+```
+
+```html
+<!-- example-view.html: benannte Blöcke, ${…} wie in Template-Literals -->
+<!-- @block: main -->
+<section class="view-example" aria-label="${t('example.label')}">
+  ${items.map(item => `<p>${escapeHtml(item.name)}</p>`).join('')}
+</section>
 ```
 
 ## State-Management (state.js)
@@ -131,7 +140,7 @@ if (result === "confirm") {
 ## Toast-Benachrichtigungen
 
 ```js
-import { Toast } from "./components/Toast.js";
+import { Toast } from "./components/toast/toast.js";
 Toast.show("Gespeichert!", "success"); // success | error | info
 Toast.show("Fehler aufgetreten", "error");
 ```
@@ -184,7 +193,9 @@ export function escapeHtml(str) {
 
 ## Wichtige Regeln
 
-- `/* html */` Tag-Kommentar vor Template-Literals für HTML-Syntax-Highlighting
+- Markup gehört in die `.html`-Datei der View/Komponente (`<!-- @block: name -->`), nie als Template-Literal ins JS; das JS liefert nur Daten über `render(blocks.name, { … })` aus `template.js`
+- Helfer wie `t`, `icon`, `escapeHtml`, `formatCurrency` stehen in Templates global bereit (`TEMPLATE_GLOBALS` in `template.js`); alles andere als Daten übergeben
+- `render()` nie auf Modul-Ebene aufrufen (zirkuläre Imports mit `template.js`), nur `parseBlocks()`
 - Event-Listener IMMER über `_addHandler()` in mount(), nie in render()
 - `escapeHtml()` für alle Nutzerdaten in Template-Literals
 - Keine globalen Variablen außer in `state.js`

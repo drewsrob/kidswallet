@@ -1,7 +1,11 @@
 import './hero-status-chips.css';
 import { getFinancialStatus, toCents } from '../../finance.js';
 import { t } from '../../i18n.js';
-import { escapeHtml, formatCurrency } from '../../utils.js';
+import { formatCurrency } from '../../utils.js';
+import { parseBlocks, render } from '../../template.js';
+import chipsHtml from './hero-status-chips.html?raw';
+
+const blocks = parseBlocks(chipsHtml);
 
 export function getHeroStatusChips(child, currency, obligations = child.openObligations ?? []) {
   const finance = getFinancialStatus(child);
@@ -15,8 +19,5 @@ export function getHeroStatusChips(child, currency, obligations = child.openObli
 
 export function renderHeroStatusChips(chips) {
   if (chips.length === 0) return '';
-  return `
-    <ul class="hero-status-chips" aria-label="${escapeHtml(t('wallet.chipsLabel'))}">
-      ${chips.map(text => `<li class="hero-status-chip">${escapeHtml(text)}</li>`).join('')}
-    </ul>`;
+  return render(blocks.chips, { chips });
 }

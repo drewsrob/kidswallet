@@ -6,7 +6,7 @@ import { Modal } from '../../../components/modal/modal.js';
 import { Toast, queueFlashToast } from '../../../components/toast/toast.js';
 import { describeError } from '../../../errors.js';
 import { t, reloadLanguage } from '../../../i18n.js';
-import { formatDateTime, escapeHtml } from '../../../utils.js';
+import { formatDateTime } from '../../../utils.js';
 import { parseBlocks, render } from '../../../template.js';
 import {
   BACKUP_VERSION, BackupError, createBackup, serializeBackup, backupFileName,
@@ -104,15 +104,13 @@ export default class AdminBackupView {
       title: t('backup.confirmTitle'),
       icon: 'alert-triangle',
       describeContent: true,
-      content: /* html */`
-        <p><strong>${t('backup.confirmWarning')}</strong></p>
-        <p class="text-sm text-muted">${escapeHtml(t('backup.confirmSummary', {
+      content: render(blocks.confirmRestore, {
+        summary: t('backup.confirmSummary', {
           date: formatDateTime(backup.createdAt),
           children: t('backup.childrenCount', { count: children.length }),
           transactions: t('backup.transactionsCount', { count: transactions.length }),
-        }))}</p>
-        <p class="text-sm">${t('backup.confirmPinNote')}</p>
-      `,
+        }),
+      }),
       actions: [
         { label: t('common.cancel'), value: 'cancel', variant: 'secondary' },
         { label: t('backup.confirmAction'), value: 'confirm', variant: 'danger' },

@@ -22,7 +22,6 @@ import { t, getLocale } from '../../i18n.js';
 import { Toast } from '../../components/toast/toast.js';
 import { rerenderKeepingFocus } from '../../components/modal/modal.js';
 import { parseBlocks, render } from '../../template.js';
-import { icon } from '../../icons.js';
 import walletHtml from './wallet-view.html?raw';
 
 const blocks = parseBlocks(walletHtml);
@@ -91,11 +90,9 @@ export default class WalletView {
       renderTransactionList(txs, cur, t('transaction.recentTitle'), { variant: 'rows', obligations });
 
     // Card-Fußzeile; aria-label nennt den Bereich, damit gleichlautende Buttons unterscheidbar sind
-    const footerButton = ({ id, label, ariaLabel, icon: iconName, disabled = false }) => /* html */`
-      <button class="btn btn-ghost card-footer__action" id="${id}" type="button"${ariaLabel ? ` aria-label="${ariaLabel}"` : ''}${disabled ? ' disabled' : ''}>
-        ${iconName ? icon(iconName, { size: 18 }) : ''}<span>${label}</span>
-      </button>`;
-    const cardFooter = (...items) => `<div class="card-footer">${items.filter(Boolean).join('')}</div>`;
+    const footerButton = ({ id, label, ariaLabel, icon: iconName, disabled = false }) =>
+      render(blocks.footerButton, { id, label, ariaLabel, iconName, disabled });
+    const cardFooter = (...items) => render(blocks.cardFooter, { content: items.filter(Boolean).join('') });
     const manageFooter = (id, ariaLabel, extra = '') => cardFooter(extra,
       footerButton({ id, label: t('common.manage'), ariaLabel, icon: 'settings' }));
 

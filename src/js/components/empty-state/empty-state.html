@@ -1,0 +1,13 @@
+<!-- @block: emptyState -->
+<div class="${classes}">
+  ${iconName ? `<span class="empty-icon" aria-hidden="true">${icon(iconName, { size: iconSize })}</span>` : ''}
+  ${title ? `<h2 class="empty-state__title">${escapeHtml(title)}</h2>` : ''}
+  ${text ? `<p class="empty-state__text">${escapeHtml(text)}</p>` : ''}
+  ${actions.length ? `<div class="empty-state__actions">${actions.map(renderAction).join('')}</div>` : ''}
+</div>
+
+<!-- @block: link -->
+<a ${attrs} href="${escapeHtml(href)}">${iconName ? icon(iconName, { size: 18 }) : ''} ${escapeHtml(label)}</a>
+
+<!-- @block: button -->
+<button ${attrs} type="button">${iconName ? icon(iconName, { size: 18 }) : ''} ${escapeHtml(label)}</button>

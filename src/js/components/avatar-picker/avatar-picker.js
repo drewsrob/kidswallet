@@ -1,8 +1,10 @@
 // components/avatar-picker/avatar-picker.js – SVG-Icon-Avatar-Auswahl
 
-import { AVATAR_ICON_KEYS, iconLabel, icon } from '../../icons.js';
-import { t } from '../../i18n.js';
-import { escapeHtml } from '../../utils.js';
+import { AVATAR_ICON_KEYS, iconLabel } from '../../icons.js';
+import { parseBlocks, render } from '../../template.js';
+import pickerHtml from './avatar-picker.html?raw';
+
+const blocks = parseBlocks(pickerHtml);
 
 /** Verfügbare Avatar-Keys (Rückwärts-Kompatibilität) */
 export const AVATARS = AVATAR_ICON_KEYS;
@@ -13,22 +15,7 @@ export const AVATARS = AVATAR_ICON_KEYS;
  * @param {string} pickerId ID-Präfix für die Elemente
  */
 export function renderAvatarPicker(selectedAvatar = 'star', pickerId = 'avatar-picker') {
-  const options = AVATAR_ICON_KEYS.map(key => /* html */`
-    <button
-      type="button"
-      class="avatar-option${key === selectedAvatar ? ' selected' : ''}"
-      data-avatar="${key}"
-      data-picker="${pickerId}"
-      aria-label="${escapeHtml(iconLabel(key))}"
-      aria-pressed="${key === selectedAvatar}"
-    >${icon(key, { size: 28 })}</button>
-  `).join('');
-
-  return /* html */`
-    <div class="avatar-picker" id="${pickerId}" role="group" aria-label="${escapeHtml(t('symbols.avatarPickerLabel'))}">
-      ${options}
-    </div>
-  `;
+  return render(blocks.picker, { selectedAvatar, pickerId, iconLabel });
 }
 
 /**

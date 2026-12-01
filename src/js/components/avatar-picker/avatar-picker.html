@@ -1,0 +1,13 @@
+<!-- @block: picker -->
+<div class="avatar-picker" id="${pickerId}" role="group" aria-label="${escapeHtml(t('symbols.avatarPickerLabel'))}">
+  ${AVATAR_ICON_KEYS.map(key => `
+    <button
+      type="button"
+      class="avatar-option${key === selectedAvatar ? ' selected' : ''}"
+      data-avatar="${key}"
+      data-picker="${pickerId}"
+      aria-label="${escapeHtml(iconLabel(key))}"
+      aria-pressed="${key === selectedAvatar}"
+    >${icon(key, { size: 28 })}</button>
+  `).join('')}
+</div>

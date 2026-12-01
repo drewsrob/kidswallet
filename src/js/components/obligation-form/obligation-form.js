@@ -9,6 +9,10 @@ import { Modal, clearFieldError } from '../modal/modal.js';
 import { confirmWithPin } from '../pin-prompt/pin-prompt.js';
 import { Toast } from '../toast/toast.js';
 import { renderSegmentedControl, bindSegmentedControl } from '../segmented-control/segmented-control.js';
+import { parseBlocks, render } from '../../template.js';
+import obligationFormHtml from './obligation-form.html?raw';
+
+const blocks = parseBlocks(obligationFormHtml);
 
 const SHARE_OPTIONS = ['5', '10', '25', '50', '100', 'custom'];
 const MAX_DAMAGE = 99999;
@@ -43,43 +47,7 @@ export async function openObligationForm(childId) {
   const modal = new Modal({
     title: t('obligations.create'), subtitle: escapeHtml(child.name),
     icon: 'list', help: 'obligations', sheet: true,
-    content: `
-      <div class="form-group">
-        <label class="form-label" for="obligation-title">${t('obligations.titleLabel')}</label>
-        <input class="form-input" id="obligation-title" maxlength="60" aria-required="true"
-          placeholder="${t('obligations.titlePlaceholder')}">
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="obligation-description">${t('obligations.descriptionLabel')} (${t('common.optional')})</label>
-        <textarea class="form-input" id="obligation-description" maxlength="500" rows="2"></textarea>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="obligation-damage">${t('obligations.damageAmount')}</label>
-        <div class="input-affix">
-          <input class="form-input" id="obligation-damage" type="text" inputmode="decimal" aria-required="true" autocomplete="off">
-          <span class="input-affix__unit" aria-hidden="true">${escapeHtml(currency)}</span>
-        </div>
-      </div>
-      <fieldset class="finance-options">
-        <legend class="form-label">${t('obligations.share')}</legend>
-        <div id="obligation-share-control"></div>
-      </fieldset>
-      <div class="form-group">
-        <label class="form-label" for="obligation-share-custom">${t('obligations.customShare')}</label>
-        <div class="input-affix">
-          <input class="form-input" id="obligation-share-custom" type="text" inputmode="decimal" aria-required="false" autocomplete="off" disabled>
-          <span class="input-affix__unit" aria-hidden="true">%</span>
-        </div>
-        <p class="form-hint">${t('obligations.shareHint')}</p>
-      </div>
-      <p class="form-hint">${t('obligations.resultHint')}</p>
-      <dl class="finance-facts obligation-result" aria-live="polite">
-        <div class="finance-facts__primary">
-          <dt>${t('obligations.amountToReplace')}</dt>
-          <dd id="obligation-result">–</dd>
-        </div>
-      </dl>
-      <p class="form-hint" id="obligation-result-hint" role="status"></p>`,
+    content: render(blocks.form, { currency }),
     fields: {
       'obligation-title': requiredRule(t('obligations.titleRequired')),
       'obligation-damage': amountRule({ max: MAX_DAMAGE, currency }),

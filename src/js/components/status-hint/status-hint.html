@@ -1,0 +1,10 @@
+<!-- @block: link -->
+<a class="${cls}" href="${escapeHtml(href)}">${icon(iconName, { size: 16 })}<span>${escapeHtml(text)}</span></a>
+
+<!-- @block: span -->
+<span class="${cls}">${icon(iconName, { size: 16 })}<span>${escapeHtml(text)}</span></span>
+
+<!-- @block: list -->
+<ul class="status-list" aria-label="${escapeHtml(label)}">
+  ${statuses.map(s => `<li>${renderStatusHint(s)}</li>`).join('')}
+</ul>

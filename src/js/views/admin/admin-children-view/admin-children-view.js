@@ -82,12 +82,7 @@ export default class AdminChildrenView {
 
     const confirmed = await new Modal({
       title: t('child.deleteTitle'),
-      content: /* html */`
-        <p>${t('child.deleteMessage', { name: escapeHtml(child.name) })}</p>
-        <p class="text-danger text-sm">
-          ${t('child.deleteWarning')}
-        </p>
-      `,
+      content: render(blocks.confirmDelete, { child }),
       actions: [
         { label: t('common.cancel'), value: 'cancel', variant: 'secondary' },
         { label: t('common.delete'), value: 'confirm', variant: 'danger' },

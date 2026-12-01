@@ -1,7 +1,11 @@
 // components/stat-tile/stat-tile.js – Kompakte Kennzahlen (Wert + Beschriftung), z. B. Einnahmen / Ausgaben / Saldo
 import './stat-tile.css';
-import { escapeHtml, formatCurrency } from '../../utils.js';
+import { formatCurrency } from '../../utils.js';
 import { t } from '../../i18n.js';
+import { parseBlocks, render } from '../../template.js';
+import statTileHtml from './stat-tile.html?raw';
+
+const blocks = parseBlocks(statTileHtml);
 
 const MINUS = '\u2212';
 
@@ -23,11 +27,7 @@ export function formatSignedCurrency(amount, currency = '€') {
  * @param {boolean} [stat.emphasis] – hebt die Kachel dezent hervor (z. B. Saldo)
  */
 export function renderStatTile({ value, label, tone = 'neutral', emphasis = false }) {
-  return `
-    <div class="stat-tile stat-tile--${tone}${emphasis ? ' stat-tile--emphasis' : ''}">
-      <dt class="stat-tile__label">${escapeHtml(label)}</dt>
-      <dd class="stat-tile__value">${escapeHtml(value)}</dd>
-    </div>`;
+  return render(blocks.tile, { value, label, tone, emphasis });
 }
 
 /**
@@ -36,11 +36,7 @@ export function renderStatTile({ value, label, tone = 'neutral', emphasis = fals
  * @param {string} [title]
  */
 export function renderStatGroup(stats, title) {
-  return `
-    <div class="stat-group">
-      ${title ? `<h3 class="stat-group__title">${escapeHtml(title)}</h3>` : ''}
-      <dl class="stat-group__tiles">${stats.map(renderStatTile).join('')}</dl>
-    </div>`;
+  return render(blocks.group, { stats, title, renderStatTile });
 }
 
 /** Standard-Kennzahlen Einnahmen / Ausgaben / Saldo für einen Zeitraum. */

@@ -26,6 +26,10 @@ import { resolvePinMigration } from './components/pin-prompt/pin-prompt.js';
 import { showWhatsNew } from './components/release-notes/release-notes.js';
 import { Capacitor } from '@capacitor/core';
 import { skeletonHome, skeletonWallet, skeletonGoals, skeletonAdminList } from './skeletons.js';
+import { parseBlocks, render } from './template.js';
+import appHtml from './app.html?raw';
+
+const blocks = parseBlocks(appHtml);
 
 // ── Router-Tabelle ─────────────────────────────────────────────────────────
 const routes = [
@@ -325,12 +329,7 @@ async function navigate() {
   // Ladezustand – Skeleton falls vorhanden, sonst Spinner
   appEl.innerHTML = matchedRoute.skeleton
     ? matchedRoute.skeleton()
-    : /* html */`
-      <div class="loading-screen" aria-busy="true" aria-label="${t('common.loading')}">
-        <div class="loading-spinner" aria-hidden="true"></div>
-        <p>${t('common.loading')}</p>
-      </div>
-    `;
+    : render(blocks.loading);
 
   try {
     const { default: ViewClass } = await matchedRoute.load();

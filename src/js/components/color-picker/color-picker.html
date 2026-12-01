@@ -1,0 +1,15 @@
+<!-- @block: picker -->
+<div class="color-picker" id="${pickerId}" role="group" aria-label="${t('symbols.colorPickerLabel')}">
+  ${PALETTES.map(p => `
+    <button
+      type="button"
+      class="color-swatch${p.index === selectedIndex ? ' selected' : ''}"
+      style="background-color: ${p.primary};"
+      data-palette-index="${p.index}"
+      data-picker="${pickerId}"
+      aria-label="${escapeHtml(paletteName(p))}"
+      aria-pressed="${p.index === selectedIndex}"
+      title="${escapeHtml(paletteName(p))}"
+    ></button>
+  `).join('')}
+</div>

@@ -190,3 +190,11 @@
     ${status.state === 'reached' ? '' : `<span class="wallet-goal-card__rest">${escapeHtml(status.text)}</span>`}
   </footer>
 </article>
+
+<!-- @block: footerButton -->
+<button class="btn btn-ghost card-footer__action" id="${id}" type="button"${ariaLabel ? ` aria-label="${ariaLabel}"` : ''}${disabled ? ' disabled' : ''}>
+  ${iconName ? icon(iconName, { size: 18 }) : ''}<span>${label}</span>
+</button>
+
+<!-- @block: cardFooter -->
+<div class="card-footer">${content}</div>

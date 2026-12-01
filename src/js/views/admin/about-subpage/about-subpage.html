@@ -1,0 +1,12 @@
+<!-- @block: subpage -->
+<section class="about-subpage view-section" aria-labelledby="${id}-title">
+  <header class="section-header section-header--h1">
+    <div class="section-header__row">
+      <h1 class="section-header__title" id="${id}-title">
+        ${icon(titleIcon, { size: 24, className: 'inline-icon' })}
+        <span>${escapeHtml(title)}</span>
+      </h1>
+    </div>
+  </header>
+  ${content}
+</section>

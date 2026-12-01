@@ -4,7 +4,10 @@
 // Diagrammtypen gleich. Nur die Zeichenfläche (Plot) stammt vom jeweiligen Renderer.
 // Ein neuer Typ (z. B. 'bar') = eine Funktion in PLOT_RENDERERS; keine weitere Änderung nötig.
 import './chart.css';
-import { escapeHtml } from '../../utils.js';
+import { parseBlocks, render } from '../../template.js';
+import chartHtml from './chart.html?raw';
+
+const blocks = parseBlocks(chartHtml);
 
 /**
  * @typedef {Object} ChartSeries
@@ -59,39 +62,33 @@ export function renderChart({ type = 'line', label, labels, longLabels = labels,
   };
   const plot = renderPlot(ctx);
 
-  return /* html */`
-    <figure class="chart chart--${type}" role="group" aria-label="${escapeHtml(label)}">
-      <div class="chart__body" aria-hidden="true">
-        <div class="chart__canvas">
-          <span class="chart__y-label" style="top: 0%">${escapeHtml(formatValue(max))}</span>
-          <span class="chart__y-label" style="top: 50%">${escapeHtml(formatValue(max / 2))}</span>
-          <svg class="chart__svg" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-            ${[0, 50, 100].map(y => `<line class="chart__grid${y === 100 ? ' chart__grid--base' : ''}" x1="0" x2="100" y1="${y}" y2="${y}" vector-effect="non-scaling-stroke"/>`).join('')}
-            ${plot.svg}
-          </svg>
-          ${plot.overlay ?? ''}
-        </div>
-        <div class="chart__x">${renderXLabels(labels, ctx.x)}</div>
-      </div>
-      ${renderLegend(series)}
-      ${renderDataTable({ label, periodLabel, longLabels, series, formatValue })}
-    </figure>`;
+  return render(blocks.chart, {
+    type,
+    label,
+    yMax: formatValue(max),
+    yHalf: formatValue(max / 2),
+    plotSvg: plot.svg,
+    plotOverlay: plot.overlay ?? '',
+    xLabels: renderXLabels(labels, ctx.x),
+    legend: render(blocks.legend, { series }),
+    dataTable: render(blocks.dataTable, { label, periodLabel, longLabels, series, formatValue }),
+  });
 }
 
 // ── Plot-Renderer ─────────────────────────────────────────────────────────────
 
 function renderLinePlot({ series, x, y }) {
-  return series.map(s => {
-    const points = s.values.map((v, i) => `${round(x(i))},${round(y(v))}`).join(' ');
-    return `<polyline class="chart__line chart__tone--${s.tone}" points="${points}" vector-effect="non-scaling-stroke"/>`;
-  }).join('');
+  const lines = series.map(s => ({
+    tone: s.tone,
+    points: s.values.map((v, i) => `${round(x(i))},${round(y(v))}`).join(' '),
+  }));
+  return render(blocks.linePlot, { lines });
 }
 
 // Punkte als HTML, damit sie trotz verzerrter SVG-Fläche rund bleiben
 function renderLineDots({ series, x, y }) {
-  return series.map(s => s.values.map((v, i) =>
-    `<span class="chart__dot chart__tone--${s.tone}" style="left: ${round(x(i))}%; top: ${round(y(v))}%"></span>`,
-  ).join('')).join('');
+  const dots = series.flatMap(s => s.values.map((v, i) => ({ tone: s.tone, left: round(x(i)), top: round(y(v)) })));
+  return render(blocks.lineDots, { dots });
 }
 
 // ── Gemeinsame Bausteine ──────────────────────────────────────────────────────
@@ -99,29 +96,14 @@ function renderLineDots({ series, x, y }) {
 function renderXLabels(labels, x) {
   const step = Math.ceil(labels.length / MAX_X_LABELS);
   const last = labels.length - 1;
-  return labels.map((text, i) => {
+  const visible = labels.flatMap((text, i) => {
     // Den letzten (aktuellen) Punkt immer beschriften; Nachbarn ggf. auslassen, damit nichts überlappt
     const show = i === last || (i % step === 0 && last - i >= step);
-    if (!show) return '';
+    if (!show) return [];
     const align = labels.length > 1 && i === 0 ? ' chart__x-label--start' : i === last && labels.length > 1 ? ' chart__x-label--end' : '';
-    return `<span class="chart__x-label${align}" style="left: ${round(x(i))}%">${escapeHtml(text)}</span>`;
-  }).join('');
-}
-
-function renderLegend(series) {
-  return `<ul class="chart__legend">
-    ${series.map(s => `<li class="chart__legend-item"><span class="chart__swatch chart__tone--${s.tone}" aria-hidden="true"></span>${escapeHtml(s.label)}</li>`).join('')}
-  </ul>`;
-}
-
-function renderDataTable({ label, periodLabel, longLabels, series, formatValue }) {
-  return `<table class="sr-only">
-    <caption>${escapeHtml(label)}</caption>
-    <thead><tr><th scope="col">${escapeHtml(periodLabel)}</th>${series.map(s => `<th scope="col">${escapeHtml(s.label)}</th>`).join('')}</tr></thead>
-    <tbody>
-      ${longLabels.map((l, i) => `<tr><th scope="row">${escapeHtml(l)}</th>${series.map(s => `<td>${escapeHtml(formatValue(s.values[i]))}</td>`).join('')}</tr>`).join('')}
-    </tbody>
-  </table>`;
+    return [{ text, align, left: round(x(i)) }];
+  });
+  return render(blocks.xLabels, { labels: visible });
 }
 
 /** Runde Obergrenze für die y-Achse (1, 2, 2,5, 5 × 10ⁿ), damit Hilfslinien glatte Werte zeigen. */

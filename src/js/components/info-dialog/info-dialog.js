@@ -3,7 +3,10 @@
 import { Modal } from '../modal/modal.js';
 import { getHelpTopic } from '../../helpTopics.js';
 import { t } from '../../i18n.js';
-import { escapeHtml } from '../../utils.js';
+import { parseBlocks, render } from '../../template.js';
+import infoDialogHtml from './info-dialog.html?raw';
+
+const blocks = parseBlocks(infoDialogHtml);
 
 /**
  * Info-Dialog zu einem Bereich öffnen.
@@ -18,9 +21,7 @@ export function openHelp(key) {
     tone: help.tone,
     sheet: true,
     describeContent: true,
-    content: `<div class="help-info">${help.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}${help.terms.length
-      ? `<dl class="help-terms">${help.terms.map(({ term, text }) => `<dt>${escapeHtml(term)}</dt><dd>${escapeHtml(text)}</dd>`).join('')}</dl>`
-      : ''}</div>`,
+    content: render(blocks.content, { paragraphs: help.paragraphs, terms: help.terms }),
     actions: [{ label: t('help.close'), value: 'close', variant: 'primary' }],
   }).open();
 }

@@ -88,3 +88,29 @@
     </button>
   </footer>
 </li>
+
+<!-- @block: purchaseContent -->
+<dl class="goal-purchase-planned">
+  <dt>${t('goal.plannedPrice')}</dt>
+  <dd>${formatCurrency(goal.targetAmount, currency)}</dd>
+</dl>
+<div class="form-group form-group--primary">
+  <label class="form-label" for="goal-purchase-price">${t('goal.actualPrice', { currency: escapeHtml(currency) })}</label>
+  <div class="input-affix">
+    <input class="form-input form-input--amount" id="goal-purchase-price" type="text" inputmode="decimal"
+      enterkeyhint="done" aria-required="true" autocomplete="off" aria-describedby="goal-purchase-hint"
+      value="${formatAmountInput(goal.targetAmount)}">
+    <span class="input-affix__unit" aria-hidden="true">${escapeHtml(currency)}</span>
+  </div>
+  <p class="form-hint" id="goal-purchase-hint" aria-live="polite"></p>
+</div>
+<div class="goal-purchase-shortfall" id="goal-purchase-shortfall" role="alert" hidden>
+  <p>${t('goal.notEnoughFunds')}</p>
+  ${showBlockedHint ? `<p>${t('finance.blockedByObligations')}</p>` : ''}
+  <button type="button" class="btn btn-secondary btn-sm" data-value="adjust">
+    ${icon('edit', { size: 16 })} ${t('goal.adjustGoal')}
+  </button>
+</div>
+
+<!-- @block: strongAmount -->
+<strong>${formatCurrency(amount, currency)}</strong>

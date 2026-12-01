@@ -1,0 +1,18 @@
+<!-- @block: highlights -->
+<p class="release-headline">${icon('star', { size: 20, className: 'release-headline__icon' })}
+  <span>${escapeHtml(headline)}</span></p>
+<ul class="release-changes">${changes.map(text => `<li>${escapeHtml(text)}</li>`).join('')}</ul>
+
+<!-- @block: archive -->
+${entries.map(entry => `<article class="card release-card">
+  <header class="release-heading">
+    <h2>${escapeHtml(t('releaseNotes.version', { version: entry.version }))}</h2>
+    <time datetime="${escapeHtml(entry.isoDate)}">${escapeHtml(entry.date)}</time>
+  </header>
+  ${entry.highlights}
+</article>`).join('')}
+
+<!-- @block: whatsNew -->
+<div class="whats-new">
+  <h3 class="release-label">${escapeHtml(t('releaseNotes.newInVersion'))}</h3>
+  ${highlights}</div>

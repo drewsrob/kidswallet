@@ -1,0 +1,11 @@
+<!-- @block: tile -->
+<div class="stat-tile stat-tile--${tone}${emphasis ? ' stat-tile--emphasis' : ''}">
+  <dt class="stat-tile__label">${escapeHtml(label)}</dt>
+  <dd class="stat-tile__value">${escapeHtml(value)}</dd>
+</div>
+
+<!-- @block: group -->
+<div class="stat-group">
+  ${title ? `<h3 class="stat-group__title">${escapeHtml(title)}</h3>` : ''}
+  <dl class="stat-group__tiles">${stats.map(renderStatTile).join('')}</dl>
+</div>

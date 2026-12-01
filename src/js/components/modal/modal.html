@@ -1,0 +1,30 @@
+<!-- @block: dialog -->
+<div class="modal${tone ? ` modal--${tone}` : ''}">
+  <header class="modal-header${headerIcon || help ? ' modal-header--icon' : ''}">
+    ${headerIcon ? `<span class="modal-icon" aria-hidden="true">${icon(headerIcon, { size: 24 })}</span>` : ''}
+    <div class="modal-heading">
+      <h2 id="${titleId}">${title}</h2>
+      ${subtitle ? `<p class="modal-subtitle" id="${subtitleId}">${subtitle}</p>` : ''}
+    </div>
+    ${help ? helpButton(help) : ''}
+  </header>
+  <div class="modal-content" id="${contentId}">
+    ${content}
+  </div>
+  <div class="modal-error" role="alert" hidden></div>
+  <footer class="modal-actions">
+    ${actions.map(a => `
+    <button
+      class="btn btn-${a.variant ?? 'secondary'}"
+      data-value="${a.value}"
+      type="button"
+    >${a.pin ? `${icon('lock', { size: 16 })} ` : ''}${a.label}${a.pin ? `<span class="sr-only"> (${t('pin.required')})</span>` : ''}</button>
+    `).join('')}
+  </footer>
+</div>
+
+<!-- @block: errorMessage -->
+${icon('alert-circle', { size })}<span></span>
+
+<!-- @block: paragraph -->
+<p>${text}</p>

@@ -1,6 +1,10 @@
 // components/slide-toggle/slide-toggle.js – Ein/Aus-Schalter für boolesche Einstellungen
 
 import './slide-toggle.css';
+import { parseBlocks, render } from '../../template.js';
+import toggleHtml from './slide-toggle.html?raw';
+
+const blocks = parseBlocks(toggleHtml);
 
 /**
  * Erstellt einen visuellen Slide-Toggle für boolesche Einstellungen.
@@ -12,12 +16,7 @@ import './slide-toggle.css';
  * @returns {string} HTML
  */
 export function renderSlideToggle({ id, label, checked, disabled = false }) {
-  return /* html */`
-    <div class="slide-toggle" id="${id}">
-      <input class="slide-toggle__input" type="checkbox" ${checked ? 'checked' : ''}${disabled ? ' disabled' : ''} aria-label="${label}">
-      <div class="slide-toggle__track" aria-hidden="true"></div>
-      <div class="slide-toggle__thumb" aria-hidden="true"></div>
-    </div>`;
+  return render(blocks.toggle, { id, label, checked, disabled });
 }
 
 /**

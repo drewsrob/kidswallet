@@ -74,6 +74,8 @@ export function parseBlocks(html) {
   return blocks;
 }
 
+const compiled = new Map();
+
 /**
  * Template-String mit Daten rendern.
  * Der Template-String darf JavaScript-Template-Literal-Ausdrücke enthalten.
@@ -85,6 +87,14 @@ export function parseBlocks(html) {
  */
 export function render(template, data = {}) {
   const ctx = { ...TEMPLATE_GLOBALS, ...data };
-  // eslint-disable-next-line no-new-func
-  return new Function(...Object.keys(ctx), `return \`${template}\``)(...Object.values(ctx));
+  const names = Object.keys(ctx);
+  // Kompilierte Templates je Template + Variablennamen wiederverwenden
+  const key = `${names.join(',')}\0${template}`;
+  let fn = compiled.get(key);
+  if (!fn) {
+    // eslint-disable-next-line no-new-func
+    fn = new Function(...names, `return \`${template}\``);
+    compiled.set(key, fn);
+  }
+  return fn(...Object.values(ctx));
 }

@@ -12,19 +12,15 @@ import { escapeHtml } from '../../utils.js';
 import { t, hasKey } from '../../i18n.js';
 import { describeError } from '../../errors.js';
 import { setPinEnabled } from '../../security.js';
+import { parseBlocks, render } from '../../template.js';
+import pinPromptHtml from './pin-prompt.html?raw';
+
+const blocks = parseBlocks(pinPromptHtml);
 
 const PIN_PATTERN = /^\d{4,12}$/;
 
 function pinField(id, label, { autocomplete = 'current-password', hint } = {}) {
-  return /* html */`
-    <div class="form-group">
-      <label class="form-label" for="${id}">${label}</label>
-      <input class="form-input pin-input" id="${id}" type="password"
-        inputmode="numeric" autocomplete="${autocomplete}" maxlength="12"
-        enterkeyhint="done" placeholder="••••" aria-required="true">
-      ${hint ? `<span class="form-hint">${hint}</span>` : ''}
-    </div>
-  `;
+  return render(blocks.pinField, { id, label, autocomplete, hint });
 }
 
 const fieldValue = (ctx, id) => ctx.root.querySelector(`#${id}`).value.trim();
@@ -154,7 +150,7 @@ export async function resolvePinMigration() {
     const choice = await new Modal({
       title: t('security.migrationTitle'),
       icon: 'lock',
-      content: `<p>${t('security.migrationText')}</p><p>${t('security.migrationChoice')}</p>`,
+      content: render(blocks.migrationText),
       describeContent: true,
       dismissible: false,
       actions: [

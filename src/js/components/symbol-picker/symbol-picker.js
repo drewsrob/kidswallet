@@ -5,22 +5,22 @@
 
 import './symbol-picker.css';
 import { icon } from '../../icons.js';
-import { escapeHtml } from '../../utils.js';
 import { t } from '../../i18n.js';
 import {
   GOAL_SYMBOLS, GOAL_SYMBOL_CATEGORIES, DEFAULT_GOAL_SYMBOL,
   getGoalSymbol, matchesGoalSymbol, getSymbolName, getCategoryName,
 } from '../../goalSymbols.js';
+import { parseBlocks, render } from '../../template.js';
+import symbolPickerHtml from './symbol-picker.html?raw';
+
+const blocks = parseBlocks(symbolPickerHtml);
 
 function renderOption(symbol, selected) {
-  const isSel = symbol.id === selected;
-  const name = escapeHtml(getSymbolName(symbol.id));
-  return /* html */`
-    <button type="button" class="symbol-option${isSel ? ' selected' : ''}" data-symbol="${symbol.id}"
-      aria-pressed="${isSel}" aria-label="${name}" title="${name}">
-      ${icon(symbol.id, { size: 24 })}
-      <span class="symbol-option__check" aria-hidden="true">${icon('check', { size: 12 })}</span>
-    </button>`;
+  return render(blocks.option, {
+    symbolId: symbol.id,
+    isSel: symbol.id === selected,
+    name: getSymbolName(symbol.id),
+  });
 }
 
 /**
@@ -36,41 +36,19 @@ export function renderSymbolPicker({ id = 'symbol-picker', selected = DEFAULT_GO
   const groups = GOAL_SYMBOL_CATEGORIES.map(categoryId => {
     const items = GOAL_SYMBOLS.filter(s => s.category === categoryId);
     if (!items.length) return '';
-    const categoryName = escapeHtml(getCategoryName(categoryId));
-    return /* html */`
-      <details class="symbol-group" data-category="${categoryId}" open>
-        <summary class="symbol-group__title">
-          <span class="symbol-group__name">${categoryName}</span>
-          <span class="symbol-group__count" data-count>${t('goal.symbolGroupCount', { count: items.length })}</span>
-          <span class="symbol-group__chevron" aria-hidden="true">${icon('chevron-right', { size: 18 })}</span>
-        </summary>
-        <div class="symbol-group__grid" role="group" aria-label="${categoryName}">
-          ${items.map(s => renderOption(s, current.id)).join('')}
-        </div>
-      </details>`;
+    return render(blocks.group, {
+      categoryId,
+      categoryName: getCategoryName(categoryId),
+      count: items.length,
+      options: items.map(s => renderOption(s, current.id)).join(''),
+    });
   }).join('');
 
-  return /* html */`
-    <div class="symbol-picker" id="${id}" data-selected="${current.id}">
-      <div class="symbol-picker__head">
-        <span class="form-label form-label--secondary" id="${id}-label">${escapeHtml(label)}</span>
-        <span class="symbol-picker__current" data-current>
-          <span class="symbol-picker__current-icon" data-current-icon>${icon(current.id, { size: 18 })}</span>
-          <span data-current-name>${escapeHtml(t('goal.symbolSelected', { name: getSymbolName(current.id) }))}</span>
-        </span>
-      </div>
-      <div class="symbol-picker__search">
-        <span class="symbol-picker__search-icon" aria-hidden="true">${icon('magnifier', { size: 18 })}</span>
-        <input class="form-input symbol-picker__input" id="${id}-search" type="search"
-          placeholder="${escapeHtml(t('goal.symbolSearchPlaceholder'))}" aria-label="${escapeHtml(t('goal.symbolSearchLabel'))}"
-          aria-controls="${id}-list" autocomplete="off" spellcheck="false" enterkeyhint="search">
-      </div>
-      <div class="symbol-picker__list" id="${id}-list" role="group" aria-labelledby="${id}-label">
-        ${groups}
-        <p class="symbol-picker__empty" data-empty hidden>${escapeHtml(t('goal.symbolNoResults'))}</p>
-      </div>
-      <p class="sr-only" data-status aria-live="polite"></p>
-    </div>`;
+  return render(blocks.picker, {
+    id, label, groups,
+    currentId: current.id,
+    currentName: getSymbolName(current.id),
+  });
 }
 
 /**

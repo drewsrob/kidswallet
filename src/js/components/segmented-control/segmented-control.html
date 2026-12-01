@@ -1,0 +1,7 @@
+<!-- @block: control -->
+<div class="segmented" id="${escapeHtml(id)}" role="group" aria-label="${escapeHtml(label)}">
+  ${options.map(o => `
+    <button class="segmented__option" type="button" data-value="${escapeHtml(o.value)}"
+      aria-pressed="${o.value === selected}"${o.ariaLabel ? ` aria-label="${escapeHtml(o.ariaLabel)}"` : ''}>${escapeHtml(o.label)}</button>
+  `).join('')}
+</div>

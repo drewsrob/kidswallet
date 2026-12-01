@@ -1,11 +1,15 @@
 // components/toast/toast.js – Toast-Benachrichtigungen (nicht modal, blenden sich selbst aus)
 
-import { icon } from '../../icons.js';
+import { parseBlocks, render } from '../../template.js';
+import toastHtml from './toast.html?raw';
+
+const blocks = parseBlocks(toastHtml);
 
 const container = () => document.getElementById('toast-container');
 
 const DURATIONS = { success: 3000, info: 3500, warning: 5000, error: 6000 };
 const ACTION_DURATION = 8000;
+const ICONS = { success: 'check-circle', error: 'alert-circle', info: 'info', warning: 'alert-triangle' };
 
 /**
  * Toast anzeigen
@@ -24,17 +28,7 @@ export function showToast(message, type = 'info', opts = {}) {
   // Fehler werden sofort angesagt, alles andere höflich über die Live-Region des Containers
   if (type === 'error') toast.setAttribute('role', 'alert');
 
-  const icons = {
-    success: icon('check-circle',   { size: 18 }),
-    error:   icon('alert-circle',   { size: 18 }),
-    info:    icon('info',           { size: 18 }),
-    warning: icon('alert-triangle', { size: 18 }),
-  };
-  toast.innerHTML = /* html */`
-    <span class="toast-icon" aria-hidden="true">${icons[type] ?? icons.info}</span>
-    <span class="toast-message">${message}</span>
-    ${action ? `<button type="button" class="toast-action">${action.label}</button>` : ''}
-  `;
+  toast.innerHTML = render(blocks.toast, { iconName: ICONS[type] ?? ICONS.info, message, action });
 
   container().appendChild(toast);
 

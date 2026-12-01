@@ -1,9 +1,11 @@
 // components/modal/modal.js – Promise-basiertes Modal mit Fokusverwaltung und Inline-Fehlern
 
-import { icon } from '../../icons.js';
 import { t } from '../../i18n.js';
-import { helpButton } from '../help-button/help-button.js';
 import { isPinEnabled } from '../../security.js';
+import { parseBlocks, render } from '../../template.js';
+import modalHtml from './modal.html?raw';
+
+const blocks = parseBlocks(modalHtml);
 
 // Anzahl offener Modals – Hintergrund bleibt gesperrt, solange mindestens eines offen ist
 let openCount = 0;
@@ -127,7 +129,7 @@ export function setFieldError(root, inputId, message, { autoClear = true } = {})
   // Nur bei geänderter Meldung neu schreiben, damit sie nicht bei jedem Tastendruck erneut vorgelesen wird
   if (err.dataset.message !== message) {
     err.dataset.message = message;
-    err.innerHTML = `${icon('alert-circle', { size: 16 })}<span></span>`;
+    err.innerHTML = render(blocks.errorMessage, { size: 16 });
     err.lastElementChild.textContent = message;
   }
   input.setAttribute('aria-invalid', 'true');
@@ -224,35 +226,19 @@ export class Modal {
       const describedBy = [this.subtitle && subtitleId, this.describeContent && contentId].filter(Boolean).join(' ');
       if (describedBy) overlay.setAttribute('aria-describedby', describedBy);
 
-      overlay.innerHTML = /* html */`
-        <div class="modal${this.tone ? ` modal--${this.tone}` : ''}">
-          <header class="modal-header${this.headerIcon || this.help ? ' modal-header--icon' : ''}">
-            ${this.headerIcon ? `<span class="modal-icon" aria-hidden="true">${icon(this.headerIcon, { size: 24 })}</span>` : ''}
-            <div class="modal-heading">
-              <h2 id="${titleId}">${this.title}</h2>
-              ${this.subtitle ? `<p class="modal-subtitle" id="${subtitleId}">${this.subtitle}</p>` : ''}
-            </div>
-            ${this.help ? helpButton(this.help) : ''}
-          </header>
-          <div class="modal-content" id="${contentId}">
-            ${this.content}
-          </div>
-          <div class="modal-error" role="alert" hidden></div>
-          <footer class="modal-actions">
-            ${this.actions.map(a => {
-              // Schloss nur, wenn tatsächlich eine PIN abgefragt wird
-              const pin = a.pin && isPinEnabled();
-              return /* html */`
-              <button
-                class="btn btn-${a.variant ?? 'secondary'}"
-                data-value="${a.value}"
-                type="button"
-              >${pin ? `${icon('lock', { size: 16 })} ` : ''}${a.label}${pin ? `<span class="sr-only"> (${t('pin.required')})</span>` : ''}</button>
-            `;
-            }).join('')}
-          </footer>
-        </div>
-      `;
+      overlay.innerHTML = render(blocks.dialog, {
+        tone: this.tone,
+        headerIcon: this.headerIcon,
+        help: this.help,
+        title: this.title,
+        titleId,
+        subtitle: this.subtitle,
+        subtitleId,
+        content: this.content,
+        contentId,
+        // Schloss nur, wenn tatsächlich eine PIN abgefragt wird
+        actions: this.actions.map(a => ({ ...a, pin: a.pin && isPinEnabled() })),
+      });
 
       const modalEl = overlay.querySelector('.modal');
       const contentEl = overlay.querySelector('.modal-content');
@@ -269,7 +255,7 @@ export class Modal {
       };
 
       const showError = (message) => {
-        errorEl.innerHTML = `${icon('alert-circle', { size: 18 })}<span></span>`;
+        errorEl.innerHTML = render(blocks.errorMessage, { size: 18 });
         errorEl.lastElementChild.textContent = message;
         errorEl.hidden = false;
       };
@@ -393,7 +379,7 @@ export class Modal {
           confirmingDiscard = true;
           const choice = await new Modal({
             title: t('dialog.discardTitle'),
-            content: `<p>${t('dialog.discardMessage')}</p>`,
+            content: render(blocks.paragraph, { text: t('dialog.discardMessage') }),
             describeContent: true,
             actions: [
               { label: t('dialog.discardKeep'), value: 'cancel', variant: 'secondary' },
@@ -473,7 +459,7 @@ export class Modal {
 export async function confirm(title, message, confirmLabel = t('common.delete')) {
   const result = await new Modal({
     title,
-    content: `<p>${message}</p>`,
+    content: render(blocks.paragraph, { text: message }),
     actions: [
       { label: t('common.cancel'), value: 'cancel', variant: 'secondary' },
       { label: confirmLabel, value: 'confirm', variant: 'danger' },

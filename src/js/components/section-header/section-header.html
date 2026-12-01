@@ -1,0 +1,16 @@
+<!-- @block: header -->
+<header class="section-header section-header--h${level}${className ? ` ${className}` : ''}">
+  <div class="section-header__row">
+    <${tag} class="section-header__title"${id ? ` id="${id}"` : ''}>
+      ${iconName ? icon(iconName, { size: iconSize, className: 'inline-icon' }) : ''}<span>${escapeHtml(title)}</span>
+    </${tag}>
+    ${help ? helpButton(help) : ''}
+  </div>
+  ${action || controls ? `<div class="section-header__actions">${controls ?? ''}${action ? renderAction(action) : ''}</div>` : ''}
+  ${subtitle ? `<p class="section-header__subtitle">${escapeHtml(subtitle)}</p>` : ''}
+</header>
+
+<!-- @block: action -->
+<button class="btn btn-${variant}${variant === 'ghost' ? ' btn-sm' : ''} section-header__action" id="${id}" type="button"${ariaLabel ? ` aria-label="${escapeHtml(ariaLabel)}"` : ''}>
+  ${iconName ? icon(iconName, { size: variant === 'ghost' ? 16 : 18 }) : ''}<span>${escapeHtml(label)}</span>
+</button>

@@ -7,9 +7,13 @@ import { Modal } from '../modal/modal.js';
 import { Toast } from '../toast/toast.js';
 import { t } from '../../i18n.js';
 import { describeError } from '../../errors.js';
-import { amountRule, dateRule, parseAmount, formatAmountInput } from '../../validation.js';
+import { amountRule, dateRule, parseAmount } from '../../validation.js';
 import { confirmWithPin } from '../pin-prompt/pin-prompt.js';
 import { getFinancialStatus, isEditableTransaction } from '../../finance.js';
+import { parseBlocks, render } from '../../template.js';
+import transactionFormHtml from './transaction-form.html?raw';
+
+const blocks = parseBlocks(transactionFormHtml);
 
 const MAX_AMOUNT = 9999.99;
 
@@ -36,28 +40,7 @@ export async function openTransactionForm(childId, kind) {
     tone: kind,
     help: kind,
     sheet: true,
-    content: /* html */`
-      <div class="form-group form-group--primary">
-        <label class="form-label" for="tx-amount">${t('transaction.amountLabel', { currency: escapeHtml(currency) })}</label>
-        <div class="input-affix">
-          <input class="form-input form-input--amount" id="tx-amount" type="text" inputmode="decimal"
-            enterkeyhint="done" aria-required="true" placeholder="${formatAmountInput(0)}" autocomplete="off"
-            ${isSpend ? 'aria-describedby="tx-amount-hint"' : ''}>
-          <span class="input-affix__unit" aria-hidden="true">${escapeHtml(currency)}</span>
-        </div>
-        ${isSpend
-          ? `<p class="form-hint" id="tx-amount-hint">${t('transaction.available', { amount: `<strong>${formatCurrency(child.balance, currency)}</strong>` })}
-              ${finance.allowAdvances && finance.advancesBlocked
-                ? t('finance.blockedByObligations')
-                : t('finance.borrowingAvailable', { amount: formatCurrency(finance.remainingAdvance, currency) })}</p>`
-          : ''}
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="tx-desc">${t('transaction.descriptionLabel')} <span class="form-optional">(${t('common.optional')})</span></label>
-        <input class="form-input" id="tx-desc" type="text" enterkeyhint="done"
-          maxlength="60" placeholder="${t(`transaction.${kind}Placeholder`)}" autocomplete="off">
-      </div>
-    `,
+    content: render(blocks.createForm, { currency, isSpend, kind, finance, balance: child.balance }),
     actions: [
       { label: t('common.cancel'), value: 'cancel', variant: 'secondary' },
       { label: t('common.record'), value: 'confirm', variant: 'primary', pin: true },
@@ -125,35 +108,12 @@ export async function openTransactionEditForm(childId, transactionId) {
     icon: 'edit',
     tone: isSpend ? 'spend' : 'earn',
     sheet: true,
-    content: /* html */`
-      <div class="form-group">
-        <label class="form-label" for="tx-kind">${t('transaction.kindLabel')}</label>
-        <select class="form-select" id="tx-kind"${linked ? ' disabled' : ''}>
-          <option value="earn"${isSpend ? '' : ' selected'}>${t('transaction.kinds.earn.label')}</option>
-          <option value="spend"${isSpend ? ' selected' : ''}>${t('transaction.kinds.spend.label')}</option>
-        </select>
-      </div>
-      <div class="form-group form-group--primary">
-        <label class="form-label" for="tx-amount">${t('transaction.amountLabel', { currency: escapeHtml(currency) })}</label>
-        <div class="input-affix">
-          <input class="form-input form-input--amount" id="tx-amount" type="text" inputmode="decimal"
-            enterkeyhint="done" aria-required="true" autocomplete="off"
-            value="${formatAmountInput(Math.abs(tx.amount))}"${linked ? ' disabled aria-describedby="tx-locked-hint"' : ''}>
-          <span class="input-affix__unit" aria-hidden="true">${escapeHtml(currency)}</span>
-        </div>
-        ${linked ? `<p class="form-hint" id="tx-locked-hint">${t('transaction.amountLocked')}</p>` : ''}
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="tx-desc">${t('transaction.descriptionLabel')} <span class="form-optional">(${t('common.optional')})</span></label>
-        <input class="form-input" id="tx-desc" type="text" enterkeyhint="done" maxlength="60"
-          value="${escapeHtml(tx.description ?? '')}" autocomplete="off">
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="tx-date">${t('transaction.dateLabel')}</label>
-        <input class="form-input" id="tx-date" type="date" max="${today}" aria-required="true"
-          value="${localDay(new Date(tx.date))}">
-      </div>
-    `,
+    content: render(blocks.editForm, {
+      currency, isSpend, linked, today,
+      amount: Math.abs(tx.amount),
+      description: tx.description ?? '',
+      date: localDay(new Date(tx.date)),
+    }),
     actions: [
       { label: t('common.cancel'), value: 'cancel', variant: 'secondary' },
       { label: t('common.save'), value: 'confirm', variant: 'primary', pin: true },

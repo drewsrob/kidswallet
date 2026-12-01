@@ -6,9 +6,10 @@
 // Die Aktion steht immer in einer eigenen Zeile darunter, rechtsbündig –
 // so verdrängen sich Titel, Aktion und Info auf keiner Bildschirmbreite.
 
-import { icon as renderIcon } from '../../icons.js';
-import { escapeHtml } from '../../utils.js';
-import { helpButton } from '../help-button/help-button.js';
+import { parseBlocks, render } from '../../template.js';
+import sectionHeaderHtml from './section-header.html?raw';
+
+const blocks = parseBlocks(sectionHeaderHtml);
 
 /**
  * @typedef {Object} SectionHeaderAction
@@ -33,24 +34,14 @@ import { helpButton } from '../help-button/help-button.js';
  * @returns {string} HTML
  */
 export function sectionHeader({ title, id, level = 2, icon, subtitle, action, controls, help, className = '' }) {
-  const tag = `h${level}`;
-  const iconSize = level === 1 ? 24 : 18;
-  return /* html */`
-    <header class="section-header section-header--h${level}${className ? ` ${className}` : ''}">
-      <div class="section-header__row">
-        <${tag} class="section-header__title"${id ? ` id="${id}"` : ''}>
-          ${icon ? renderIcon(icon, { size: iconSize, className: 'inline-icon' }) : ''}<span>${escapeHtml(title)}</span>
-        </${tag}>
-        ${help ? helpButton(help) : ''}
-      </div>
-      ${action || controls ? `<div class="section-header__actions">${controls ?? ''}${action ? renderAction(action) : ''}</div>` : ''}
-      ${subtitle ? `<p class="section-header__subtitle">${escapeHtml(subtitle)}</p>` : ''}
-    </header>`;
+  return render(blocks.header, {
+    title, id, level, subtitle, action, controls, help, className, renderAction,
+    tag: `h${level}`,
+    iconName: icon,
+    iconSize: level === 1 ? 24 : 18,
+  });
 }
 
 function renderAction({ id, label, icon, ariaLabel, variant = 'ghost' }) {
-  const size = variant === 'ghost' ? ' btn-sm' : '';
-  return /* html */`<button class="btn btn-${variant}${size} section-header__action" id="${id}" type="button"${ariaLabel ? ` aria-label="${escapeHtml(ariaLabel)}"` : ''}>
-    ${icon ? renderIcon(icon, { size: variant === 'ghost' ? 16 : 18 }) : ''}<span>${escapeHtml(label)}</span>
-  </button>`;
+  return render(blocks.action, { id, label, iconName: icon, ariaLabel, variant });
 }

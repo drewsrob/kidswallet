@@ -1,0 +1,26 @@
+<!-- @block: content -->
+<div class="card about-prose">
+  <p>${escapeHtml(t('privacy.intro'))}</p>
+  <ul class="privacy-summary" aria-label="${escapeHtml(t('privacy.summary.label'))}">${summaryKeys.map(key => `<li>${icon('check', { size: 18, className: 'privacy-summary__icon' })}
+      <span>${escapeHtml(t(`privacy.summary.${key}`))}</span></li>`).join('')}</ul>
+</div>
+${sectionKeys.map(key => `<article class="card about-prose">
+    <h2>${escapeHtml(t(`privacy.${key}.title`))}</h2>
+    ${paragraphs(t(`privacy.${key}.text`))}
+  </article>`).join('')}
+${contact}
+<p class="about-muted">${escapeHtml(t('privacy.asOf', { version: reviewedVersion }))}<br>
+  <time datetime="${escapeHtml(reviewedDate)}">${escapeHtml(reviewed)}</time></p>
+
+<!-- @block: paragraphs -->
+${text.split('\n').map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+
+<!-- @block: contact -->
+<article class="card about-prose">
+  <h2>${escapeHtml(t('privacy.contact.title'))}</h2>
+  ${paragraphs(t(links.length ? 'privacy.contact.text' : 'privacy.contact.unavailable'))}
+  ${links.length ? `<div class="about-links-list privacy-contact-links">${links.map(link => `<a class="about-link" href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">
+      <span>${escapeHtml(link.label)}</span>
+      <span class="about-link-icon" aria-hidden="true">${icon('external-link', { size: 20 })}</span>
+    </a>`).join('')}</div>` : ''}
+</article>

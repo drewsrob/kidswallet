@@ -36,3 +36,9 @@
     </button>
   </div>
 </li>
+
+<!-- @block: confirmDelete -->
+<p>${t('child.deleteMessage', { name: escapeHtml(child.name) })}</p>
+<p class="text-danger text-sm">
+  ${t('child.deleteWarning')}
+</p>

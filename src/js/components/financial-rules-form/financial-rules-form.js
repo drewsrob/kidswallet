@@ -4,12 +4,15 @@ import { DEFAULT_FINANCIAL_RULES, getFinancialStatus } from '../../finance.js';
 import { t } from '../../i18n.js';
 import { describeError } from '../../errors.js';
 import { escapeHtml, formatCurrency } from '../../utils.js';
-import { amountRule, parseAmount, formatAmountInput } from '../../validation.js';
+import { amountRule, parseAmount } from '../../validation.js';
 import { Modal } from '../modal/modal.js';
 import { confirmWithPin } from '../pin-prompt/pin-prompt.js';
 import { Toast } from '../toast/toast.js';
 import { renderSlideToggle, bindSlideToggle } from '../slide-toggle/slide-toggle.js';
-import { icon } from '../../icons.js';
+import { parseBlocks, render } from '../../template.js';
+import financialRulesFormHtml from './financial-rules-form.html?raw';
+
+const blocks = parseBlocks(financialRulesFormHtml);
 
 function updateChild(child) {
   setState({ children: getState().children.map(c => c.id === child.id ? { ...c, ...child } : c) });
@@ -23,52 +26,14 @@ export async function openFinancialRulesForm(childId) {
   const status = getFinancialStatus(child);
   const rulesLocked = status.advanceActive;
   const currency = settings.currency ?? '€';
-  const numericField = (id, label, value, unit) => `
-    <div class="form-group">
-      <label class="form-label" for="${id}">${label}</label>
-      <div class="input-affix">
-        <input class="form-input" id="${id}" type="text" inputmode="decimal"
-          value="${formatAmountInput(value)}" aria-required="true" autocomplete="off">
-        <span class="input-affix__unit" aria-hidden="true">${escapeHtml(unit)}</span>
-      </div>
-    </div>`;
+  const numericField = (id, label, value, unit) => render(blocks.numericField, { id, label, value, unit });
   const modal = new Modal({
     title: t('finance.title'),
     subtitle: escapeHtml(child.name),
     icon: 'shield', help: 'finance', sheet: true,
-    content: `
-      ${rulesLocked ? `
-        <aside class="card card-tinted help-info form-group" aria-labelledby="finance-lock-title">
-          <p id="finance-lock-title"><strong>${t('finance.rulesLockedTitle')}</strong></p>
-          <p>${t('finance.rulesLockedHint')}</p>
-        </aside>` : ''}
-      <div class="form-group">
-        <label class="form-label">${t('finance.allowAdvances')}</label>
-        <div id="finance-toggle" class="form-group-toggle"></div>
-        <p class="form-hint">${t('finance.disabledHint')}</p>
-        ${status.advancesBlocked ? `<p class="form-hint">${t('finance.blockedByObligations')}</p>` : ''}
-      </div>
-      <fieldset id="finance-options" class="finance-options" ${rulesLocked || !rules.allowAdvances ? 'disabled' : ''}>
-        <legend class="sr-only">${t('finance.title')}</legend>
-        ${numericField('finance-limit', t('finance.maxDebt'), rules.maxDebt, currency)}
-        <p class="form-hint">${t('finance.limitHint')}</p>
-        <div class="form-group">
-          <label class="form-label" for="finance-model">${t('finance.feeModel')}</label>
-          <select class="form-select" id="finance-model">
-            ${['none', 'fixed', 'interest'].map(model => `<option value="${model}" ${rules.feeModel === model ? 'selected' : ''}>${t(`finance.models.${model}`)}</option>`).join('')}
-          </select>
-        </div>
-        <div id="finance-fixed">
-          ${numericField('finance-fee', t('finance.fixedFee'), rules.fixedFee, currency)}
-          <p class="form-hint">${t('finance.feeHint')}</p>
-        </div>
-        <div id="finance-interest">
-          ${numericField('finance-percent', t('finance.repaymentPercent'), rules.repaymentPercent, '%')}
-          <p class="form-hint">${t('finance.interestHint')}</p>
-        </div>
-      </fieldset>
-      <p class="form-hint">${t('finance.repaymentHint')}</p>
-    `,
+    content: render(blocks.rulesForm, {
+      rulesLocked, rules, currency, numericField, advancesBlocked: status.advancesBlocked,
+    }),
     actions: rulesLocked ? [
       { label: t('common.close'), value: 'close', variant: 'secondary' },
     ] : [
@@ -119,8 +84,7 @@ export async function openFinancialRulesForm(childId) {
     disabled: rulesLocked,
   });
   if (rulesLocked) {
-    toggleContainer.insertAdjacentHTML('beforeend',
-      `<span class="form-hint" aria-hidden="true">${icon('lock', { size: 16 })}</span>`);
+    toggleContainer.insertAdjacentHTML('beforeend', render(blocks.lockIcon));
   }
   
   const toggleElement = root.querySelector('#finance-enabled-toggle');
@@ -161,17 +125,7 @@ export async function openDebtRepaymentForm(childId) {
     { amount: max, label: t('finance.repayFull') }];
   const modal = new Modal({
     title: t('finance.repay'), icon: 'exchange', help: 'finance', sheet: true,
-    content: `
-      <div class="form-group">
-        <label class="form-label" for="repayment-amount">${t('transaction.amountLabel', { currency: escapeHtml(currency) })}</label>
-        <input class="form-input" id="repayment-amount" type="text" inputmode="decimal"
-          value="" aria-required="true" aria-describedby="repayment-hint" autocomplete="off">
-        <div class="repay-quick" role="group" aria-label="${t('finance.repayQuick')}">
-          ${quick.map(q => `<button type="button" class="btn btn-secondary btn-sm" data-repay-amount="${formatAmountInput(q.amount)}"
-            aria-pressed="false" ${q.amount > max ? 'disabled' : ''}>${q.label}</button>`).join('')}
-        </div>
-        <p class="form-hint" id="repayment-hint">${t('finance.repayHint', { amount: formatCurrency(max, currency) })}</p>
-      </div>`,
+    content: render(blocks.repaymentForm, { currency, quick, max }),
     fields: { 'repayment-amount': amountRule({ max, currency }) },
     actions: [
       { label: t('common.cancel'), value: 'cancel', variant: 'secondary' },

@@ -1,6 +1,9 @@
 // components/segmented-control/segmented-control.js – Kompakte Umschaltung zwischen wenigen Optionen (z. B. 1M / 3M / 6M)
 import './segmented-control.css';
-import { escapeHtml } from '../../utils.js';
+import { parseBlocks, render } from '../../template.js';
+import controlHtml from './segmented-control.html?raw';
+
+const blocks = parseBlocks(controlHtml);
 
 /**
  * @param {Object} opts
@@ -11,13 +14,7 @@ import { escapeHtml } from '../../utils.js';
  * @returns {string} HTML
  */
 export function renderSegmentedControl({ id, label, options, selected }) {
-  return /* html */`
-    <div class="segmented" id="${escapeHtml(id)}" role="group" aria-label="${escapeHtml(label)}">
-      ${options.map(o => `
-        <button class="segmented__option" type="button" data-value="${escapeHtml(o.value)}"
-          aria-pressed="${o.value === selected}"${o.ariaLabel ? ` aria-label="${escapeHtml(o.ariaLabel)}"` : ''}>${escapeHtml(o.label)}</button>
-      `).join('')}
-    </div>`;
+  return render(blocks.control, { id, label, options, selected });
 }
 
 /**

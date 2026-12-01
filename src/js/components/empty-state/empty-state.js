@@ -1,8 +1,11 @@
 // components/empty-state/empty-state.js – Einheitlicher leerer Zustand mit nächstem Schritt
 import './empty-state.css';
 import { escapeHtml } from '../../utils.js';
-import { icon as renderIcon } from '../../icons.js';
 import { t } from '../../i18n.js';
+import { parseBlocks, render } from '../../template.js';
+import emptyStateHtml from './empty-state.html?raw';
+
+const blocks = parseBlocks(emptyStateHtml);
 
 /**
  * @param {Object} opts
@@ -19,13 +22,7 @@ export function renderEmptyState({ icon, title, text, actions = [], variant = 'p
   const classes = ['empty-state', `empty-state--${variant}`, tone ? `empty-state--${tone}` : '']
     .filter(Boolean).join(' ');
 
-  return `
-    <div class="${classes}">
-      ${icon ? `<span class="empty-icon" aria-hidden="true">${renderIcon(icon, { size: iconSize })}</span>` : ''}
-      ${title ? `<h2 class="empty-state__title">${escapeHtml(title)}</h2>` : ''}
-      ${text ? `<p class="empty-state__text">${escapeHtml(text)}</p>` : ''}
-      ${actions.length ? `<div class="empty-state__actions">${actions.map(renderAction).join('')}</div>` : ''}
-    </div>`;
+  return render(blocks.emptyState, { classes, iconName: icon, iconSize, title, text, actions, renderAction });
 }
 
 /** Fallback, wenn eine Kind-ID nicht (mehr) existiert. */
@@ -45,8 +42,5 @@ function renderAction({ label, id, action, href, icon, variant = 'primary', aria
     action ? `data-action="${escapeHtml(action)}"` : '',
     ariaLabel ? `aria-label="${escapeHtml(ariaLabel)}"` : '',
   ].filter(Boolean).join(' ');
-  const content = `${icon ? renderIcon(icon, { size: 18 }) : ''} ${escapeHtml(label)}`;
-  return href
-    ? `<a ${attrs} href="${escapeHtml(href)}">${content}</a>`
-    : `<button ${attrs} type="button">${content}</button>`;
+  return render(href ? blocks.link : blocks.button, { attrs, href, iconName: icon, label });
 }

@@ -1,7 +1,10 @@
 // components/color-picker/color-picker.js – Farbpaletten-Auswahl (8 Farben)
 
 import { t } from '../../i18n.js';
-import { escapeHtml } from '../../utils.js';
+import { parseBlocks, render } from '../../template.js';
+import pickerHtml from './color-picker.html?raw';
+
+const blocks = parseBlocks(pickerHtml);
 
 /** Farbpaletten-Definitionen (Name über symbols.colors.<nameKey>) */
 export const PALETTES = [
@@ -26,24 +29,7 @@ export function paletteName(palette) {
  * @param {string} pickerId ID für das Container-Element
  */
 export function renderColorPicker(selectedIndex = 0, pickerId = 'color-picker') {
-  const swatches = PALETTES.map(p => /* html */`
-    <button
-      type="button"
-      class="color-swatch${p.index === selectedIndex ? ' selected' : ''}"
-      style="background-color: ${p.primary};"
-      data-palette-index="${p.index}"
-      data-picker="${pickerId}"
-      aria-label="${escapeHtml(paletteName(p))}"
-      aria-pressed="${p.index === selectedIndex}"
-      title="${escapeHtml(paletteName(p))}"
-    ></button>
-  `).join('');
-
-  return /* html */`
-    <div class="color-picker" id="${pickerId}" role="group" aria-label="${t('symbols.colorPickerLabel')}">
-      ${swatches}
-    </div>
-  `;
+  return render(blocks.picker, { selectedIndex, pickerId, PALETTES, paletteName });
 }
 
 /**

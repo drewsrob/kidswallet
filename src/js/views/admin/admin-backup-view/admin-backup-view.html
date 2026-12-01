@@ -39,3 +39,8 @@ ${sectionHeader({ icon: 'clock', title: t('backup.statusTitle') })}
     <dd>${version}</dd>
   </div>
 </dl>
+
+<!-- @block: confirmRestore -->
+<p><strong>${t('backup.confirmWarning')}</strong></p>
+<p class="text-sm text-muted">${escapeHtml(summary)}</p>
+<p class="text-sm">${t('backup.confirmPinNote')}</p>

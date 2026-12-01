@@ -1,8 +1,10 @@
 import licenses from 'virtual:licenses';
 import { t } from '../../../i18n.js';
-import { escapeHtml } from '../../../utils.js';
-import { icon } from '../../../icons.js';
 import { aboutSubpage } from '../about-subpage/about-subpage.js';
+import { parseBlocks, render } from '../../../template.js';
+import licensesHtml from './admin-licenses-view.html?raw';
+
+const blocks = parseBlocks(licensesHtml);
 
 // Kurze Erklärungen zu besonders sichtbaren Bibliotheken. Name, Lizenz und ob der Eintrag
 // erscheint, kommen weiterhin aus den automatisch erfassten Paketen (virtual:licenses).
@@ -29,82 +31,41 @@ function licenseBadge(license) {
   const id = `license-explain-${++badgeCount}`;
   const type = LICENSE_TYPES[license] ?? (license ? 'other' : 'unknown');
   return {
-    button: `<button type="button" class="license-type" aria-expanded="false" aria-controls="${id}"
-        title="${escapeHtml(t('licenses.explainHint'))}">${escapeHtml(label)}</button>`,
-    explanation: `<p class="license-explain" id="${id}" hidden>${escapeHtml(t(`licenses.types.${type}`))}</p>`,
+    button: render(blocks.badgeButton, { id, label }),
+    explanation: render(blocks.badgeExplanation, { id, type }),
   };
 }
 
+function licenseItem(name, detailClass, detail, license) {
+  return render(blocks.licenseItem, { name, detailClass, detail, badge: licenseBadge(license) });
+}
+
 function licenseList(entries) {
-  return `<ul class="license-list">${entries.map(entry => {
-    const badge = licenseBadge(entry.license);
-    return `<li class="license-item">
-      <div class="license-row">
-        <span class="license-info">
-          <span class="license-name">${escapeHtml(entry.name)}</span>
-          <span class="license-version">${escapeHtml(t('licenses.version', { version: entry.version }))}</span>
-        </span>
-        ${badge.button}
-      </div>
-      ${badge.explanation}
-    </li>`;
-  }).join('')}</ul>`;
+  const items = entries.map(entry =>
+    licenseItem(entry.name, 'license-version', t('licenses.version', { version: entry.version }), entry.license)).join('');
+  return render(blocks.licenseList, { items });
 }
 
 function renderKeyComponents() {
   const items = KEY_COMPONENTS
     .map(component => ({ ...component, entry: licenses.find(entry => entry.name === component.pkg) }))
     .filter(component => component.entry)
-    .map(({ id, name, entry }) => {
-      const badge = licenseBadge(entry.license);
-      return `<li class="license-item">
-        <div class="license-row">
-          <span class="license-info">
-            <span class="license-name">${escapeHtml(name)}</span>
-            <span class="license-purpose">${escapeHtml(t(`licenses.key.${id}`))}</span>
-          </span>
-          ${badge.button}
-        </div>
-        ${badge.explanation}
-      </li>`;
-    }).join('');
+    .map(({ id, name, entry }) => licenseItem(name, 'license-purpose', t(`licenses.key.${id}`), entry.license))
+    .join('');
   if (!items) return '';
-  return `<article class="card about-prose">
-      <h2>${escapeHtml(t('licenses.key.title'))}</h2>
-      <ul class="license-list">${items}</ul>
-    </article>`;
+  return render(blocks.keyComponents, { items });
 }
 
 function renderFullList() {
   const runtime = licenses.filter(entry => entry.scope === 'runtime');
   const development = licenses.filter(entry => entry.scope === 'development');
   if (!licenses.length) return '';
-  return `<details class="card license-details">
-      <summary class="license-summary">
-        <span class="license-summary__label">
-          <span class="license-summary__show">${escapeHtml(t('licenses.showAll'))}</span>
-          <span class="license-summary__hide">${escapeHtml(t('licenses.hideAll'))}</span>
-          <span class="about-muted">${escapeHtml(t('licenses.count', { count: licenses.length }))}</span>
-        </span>
-        ${icon('chevron-down', { size: 20, className: 'license-summary__icon' })}
-      </summary>
-      <div class="license-details__body about-prose">
-        ${runtime.length ? `<section>
-          <h2>${escapeHtml(t('licenses.runtime.title'))}</h2>
-          <p class="about-muted">${escapeHtml(t('licenses.runtime.text'))}</p>
-          ${licenseList(runtime)}
-        </section>` : ''}
-        ${development.length ? `<details class="license-dev">
-          <summary class="license-summary license-summary--minor">
-            <span>${escapeHtml(t('licenses.development.title'))}
-              <span class="about-muted">(${development.length})</span></span>
-            ${icon('chevron-down', { size: 18, className: 'license-summary__icon' })}
-          </summary>
-          <p class="about-muted">${escapeHtml(t('licenses.development.text'))}</p>
-          ${licenseList(development)}
-        </details>` : ''}
-      </div>
-    </details>`;
+  return render(blocks.fullList, {
+    count: licenses.length,
+    runtimeList: runtime.length ? licenseList(runtime) : '',
+    developmentList: development.length ? licenseList(development) : '',
+    developmentCount: development.length,
+  });
 }
 
 export default class AdminLicensesView {
@@ -113,11 +74,7 @@ export default class AdminLicensesView {
     return aboutSubpage({
       id: 'licenses',
       title: t('licenses.title'),
-      content: `<div class="card about-prose">${t('licenses.intro').split('\n').map(p => `<p>${escapeHtml(p)}</p>`).join('')}</div>
-        ${renderKeyComponents()}
-        ${renderFullList()}
-        <p class="license-thanks">${icon('heart', { size: 18, className: 'license-thanks__icon' })}
-          <span>${escapeHtml(t('licenses.thanks'))}</span></p>`,
+      content: render(blocks.content, { keyComponents: renderKeyComponents(), fullList: renderFullList() }),
     });
   }
 

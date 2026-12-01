@@ -1,0 +1,4 @@
+<!-- @block: content -->
+<div class="help-info">${paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}${terms.length
+  ? `<dl class="help-terms">${terms.map(({ term, text }) => `<dt>${escapeHtml(term)}</dt><dd>${escapeHtml(text)}</dd>`).join('')}</dl>`
+  : ''}</div>

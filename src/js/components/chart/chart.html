@@ -1,0 +1,40 @@
+<!-- @block: chart -->
+<figure class="chart chart--${type}" role="group" aria-label="${escapeHtml(label)}">
+  <div class="chart__body" aria-hidden="true">
+    <div class="chart__canvas">
+      <span class="chart__y-label" style="top: 0%">${escapeHtml(yMax)}</span>
+      <span class="chart__y-label" style="top: 50%">${escapeHtml(yHalf)}</span>
+      <svg class="chart__svg" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+        ${[0, 50, 100].map(y => `<line class="chart__grid${y === 100 ? ' chart__grid--base' : ''}" x1="0" x2="100" y1="${y}" y2="${y}" vector-effect="non-scaling-stroke"/>`).join('')}
+        ${plotSvg}
+      </svg>
+      ${plotOverlay}
+    </div>
+    <div class="chart__x">${xLabels}</div>
+  </div>
+  ${legend}
+  ${dataTable}
+</figure>
+
+<!-- @block: linePlot -->
+${lines.map(line => `<polyline class="chart__line chart__tone--${line.tone}" points="${line.points}" vector-effect="non-scaling-stroke"/>`).join('')}
+
+<!-- @block: lineDots -->
+${dots.map(dot => `<span class="chart__dot chart__tone--${dot.tone}" style="left: ${dot.left}%; top: ${dot.top}%"></span>`).join('')}
+
+<!-- @block: xLabels -->
+${labels.map(l => `<span class="chart__x-label${l.align}" style="left: ${l.left}%">${escapeHtml(l.text)}</span>`).join('')}
+
+<!-- @block: legend -->
+<ul class="chart__legend">
+  ${series.map(s => `<li class="chart__legend-item"><span class="chart__swatch chart__tone--${s.tone}" aria-hidden="true"></span>${escapeHtml(s.label)}</li>`).join('')}
+</ul>
+
+<!-- @block: dataTable -->
+<table class="sr-only">
+  <caption>${escapeHtml(label)}</caption>
+  <thead><tr><th scope="col">${escapeHtml(periodLabel)}</th>${series.map(s => `<th scope="col">${escapeHtml(s.label)}</th>`).join('')}</tr></thead>
+  <tbody>
+    ${longLabels.map((l, i) => `<tr><th scope="row">${escapeHtml(l)}</th>${series.map(s => `<td>${escapeHtml(formatValue(s.values[i]))}</td>`).join('')}</tr>`).join('')}
+  </tbody>
+</table>

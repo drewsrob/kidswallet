@@ -11,9 +11,8 @@ import { renderChildNotFound } from '../../components/empty-state/empty-state.js
 import { getGoalStatus } from '../../status.js';
 import { describeError } from '../../errors.js';
 import { t } from '../../i18n.js';
-import { icon } from '../../icons.js';
 import { getFinancialStatus, toCents } from '../../finance.js';
-import { amountRule, parseAmount, formatAmountInput } from '../../validation.js';
+import { amountRule, parseAmount } from '../../validation.js';
 import { parseBlocks, render } from '../../template.js';
 import goalsHtml from './goals-view.html?raw';
 
@@ -133,28 +132,9 @@ export default class GoalsView {
       tone: 'goal',
       help: 'goals',
       sheet: true,
-      content: /* html */`
-        <dl class="goal-purchase-planned">
-          <dt>${t('goal.plannedPrice')}</dt>
-          <dd>${formatCurrency(goal.targetAmount, currency)}</dd>
-        </dl>
-        <div class="form-group form-group--primary">
-          <label class="form-label" for="goal-purchase-price">${t('goal.actualPrice', { currency: escapeHtml(currency) })}</label>
-          <div class="input-affix">
-            <input class="form-input form-input--amount" id="goal-purchase-price" type="text" inputmode="decimal"
-              enterkeyhint="done" aria-required="true" autocomplete="off" aria-describedby="goal-purchase-hint"
-              value="${formatAmountInput(goal.targetAmount)}">
-            <span class="input-affix__unit" aria-hidden="true">${escapeHtml(currency)}</span>
-          </div>
-          <p class="form-hint" id="goal-purchase-hint" aria-live="polite"></p>
-        </div>
-        <div class="goal-purchase-shortfall" id="goal-purchase-shortfall" role="alert" hidden>
-          <p>${t('goal.notEnoughFunds')}</p>
-          ${finance.allowAdvances && finance.advancesBlocked ? `<p>${t('finance.blockedByObligations')}</p>` : ''}
-          <button type="button" class="btn btn-secondary btn-sm" data-value="adjust">
-            ${icon('edit', { size: 16 })} ${t('goal.adjustGoal')}
-          </button>
-        </div>`,
+      content: render(blocks.purchaseContent, {
+        goal, currency, showBlockedHint: finance.allowAdvances && finance.advancesBlocked,
+      }),
       actions: [
         { label: t('common.cancel'), value: 'cancel', variant: 'secondary' },
         { label: t('goal.buy'), value: 'buy', variant: 'primary' },
@@ -183,10 +163,10 @@ export default class GoalsView {
       const advance = Math.max(0, cents - availableCents) / 100;
       hint.innerHTML = advance > 0
         ? t(openingFee > 0 ? 'goal.purchaseAdvanceFee' : 'goal.purchaseAdvance', {
-          amount: `<strong>${formatCurrency(advance, currency)}</strong>`,
+          amount: render(blocks.strongAmount, { amount: advance, currency }),
           fee: formatCurrency(openingFee, currency),
         })
-        : t('goal.purchaseBalanceAfter', { amount: `<strong>${formatCurrency((availableCents - cents) / 100, currency)}</strong>` });
+        : t('goal.purchaseBalanceAfter', { amount: render(blocks.strongAmount, { amount: (availableCents - cents) / 100, currency }) });
     };
     root.addEventListener('input', update);
     update();

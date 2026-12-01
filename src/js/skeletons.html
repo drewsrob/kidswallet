@@ -1,0 +1,111 @@
+<!-- @block: line -->
+<div class="skel skel-line skel-line--${size}"></div>
+
+<!-- @block: bar -->
+<div class="skel skel-bar"></div>
+
+<!-- @block: home -->
+<section class="view-home view-section" aria-busy="true" aria-label="${t('common.loading')}">
+  <section>
+    <div class="skeleton-child-grid">
+      ${[0, 1, 2].map(i => `
+        <div class="skeleton-child-card" style="--card-index:${i}">
+          <div class="skel skel-avatar"></div>
+          ${line('md')}
+          ${line('xl')}
+        </div>`).join('')}
+    </div>
+  </section>
+</section>
+
+<!-- @block: wallet -->
+<section class="view-wallet view-section" aria-busy="true" aria-label="${t('common.loading')}">
+  <div class="skeleton-wallet-hero">
+    <div class="skeleton-wallet-hero__identity">
+      <div class="skel skel-avatar-sm"></div>
+      ${line('sm')}
+    </div>
+    ${line('xl')}
+  </div>
+  <div class="skeleton-quick-actions">
+    <div class="skel skel-quick-btn"></div><div class="skel skel-quick-btn"></div>
+  </div>
+  <div class="skeleton-section">
+    ${line('md')}
+    ${line('lg')}
+  </div>
+  <div class="skeleton-section">
+    ${line('md')}
+    ${[0, 1].map(() => `
+      <div class="skeleton-goal-card">
+        <div class="skel-row">
+          <div class="skel skel-icon-sm"></div>
+          <div class="skel-col">
+            ${line('lg')}
+            ${line('md')}
+          </div>
+          ${line('sm')}
+        </div>
+        ${bar()}
+      </div>`).join('')}
+  </div>
+  <div class="skeleton-tx-section">
+    ${line('md')}
+    ${[0, 1, 2, 3, 4].map(() => `
+      <div class="skeleton-tx-row">
+        <div class="skel skel-icon-sm" style="border-radius:50%"></div>
+        <div class="skel-col">
+          ${line('lg')}
+          ${line('sm')}
+        </div>
+        ${line('md')}
+      </div>`).join('')}
+  </div>
+</section>
+
+<!-- @block: goals -->
+<section class="view-goals view-section" aria-busy="true" aria-label="${t('common.loading')}">
+  <div class="goals-balance-info">
+    ${line('sm')}
+    ${line('xl')}
+  </div>
+  <div class="view-header">
+    ${line('lg')}
+    <div class="skel" style="width:120px;height:44px;border-radius:var(--radius-full)"></div>
+  </div>
+  <ul class="skeleton-goals-list">
+    ${[0, 1, 2].map(() => `
+      <li class="skeleton-goal-card">
+        <div class="skel-row">
+          <div class="skel skel-icon-md"></div>
+          <div class="skel-col">
+            ${line('lg')}
+            ${line('md')}
+          </div>
+        </div>
+        ${bar()}
+        <div class="skel-row" style="justify-content:space-between">
+          ${line('sm')}${line('sm')}
+        </div>
+      </li>`).join('')}
+  </ul>
+</section>
+
+<!-- @block: adminList -->
+<section class="view-section" aria-busy="true" aria-label="${t('common.loading')}">
+  <div class="view-header">
+    ${line('lg')}
+    <div class="skel" style="width:120px;height:44px;border-radius:var(--radius-full)"></div>
+  </div>
+  <div class="skeleton-section">
+    ${[0, 1, 2].map(() => `
+      <div class="skeleton-admin-row">
+        <div class="skel skel-avatar"></div>
+        <div class="skel-col">
+          ${line('lg')}
+          ${line('md')}
+        </div>
+        <div class="skel skel-icon-sm"></div>
+      </div>`).join('')}
+  </div>
+</section>

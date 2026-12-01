@@ -1,0 +1,11 @@
+<!-- @block: pinField -->
+<div class="form-group">
+  <label class="form-label" for="${id}">${label}</label>
+  <input class="form-input pin-input" id="${id}" type="password"
+    inputmode="numeric" autocomplete="${autocomplete}" maxlength="12"
+    enterkeyhint="done" placeholder="••••" aria-required="true">
+  ${hint ? `<span class="form-hint">${hint}</span>` : ''}
+</div>
+
+<!-- @block: migrationText -->
+<p>${t('security.migrationText')}</p><p>${t('security.migrationChoice')}</p>

@@ -1,0 +1,4 @@
+<!-- @block: chips -->
+<ul class="hero-status-chips" aria-label="${escapeHtml(t('wallet.chipsLabel'))}">
+  ${chips.map(text => `<li class="hero-status-chip">${escapeHtml(text)}</li>`).join('')}
+</ul>
