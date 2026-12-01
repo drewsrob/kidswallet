@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { checkForReleaseUpdate, LAST_SEEN_VERSION_KEY, releaseChanges, releaseHeadline, sortReleases } from '../src/js/services/ReleaseNotesService.js';
+import { compareVersions, parseVersion } from '../src/js/version.js';
 
 const notes = [
   { version: '1.0.0', date: '2026-11-29', changes: ['First release'] },
@@ -66,13 +67,23 @@ test('a version without release notes is an explicit error and remains unseen', 
   assert.equal(storage.getItem(LAST_SEEN_VERSION_KEY), null);
 });
 
+test('pre-release builds without their own notes skip the What\'s New sheet', async () => {
+  const storage = memoryStorage();
+  await checkForReleaseUpdate({
+    version: '1.2.0-beta', releases: notes, storage,
+    open: () => assert.fail('Must not show unrelated notes'),
+  });
+  assert.equal(storage.getItem(LAST_SEEN_VERSION_KEY), null);
+});
+
 test('archive sorts newest dates first and version numbers numerically for the same date', () => {
   const releases = [
     notes[0],
     { ...notes[1], version: '1.9.0' },
     { ...notes[1], version: '1.10.0' },
+    { ...notes[1], version: '1.10.0-rc1' },
   ];
-  assert.deepEqual(sortReleases(releases).map(r => r.version), ['1.10.0', '1.9.0', '1.0.0']);
+  assert.deepEqual(sortReleases(releases).map(r => r.version), ['1.10.0', '1.10.0-rc1', '1.9.0', '1.0.0']);
   assert.equal(releases[0].version, '1.0.0');
 });
 
@@ -90,9 +101,9 @@ test('published data: app version included, unique releases, valid dates, one he
   const releases = readJson('../src/data/releaseNotes.json');
   const { version } = readJson('../package.json');
   const versions = releases.map(release => release.version);
-  assert.ok(versions.includes(version), 'Current app needs release notes');
+  if (!parseVersion(version).preRelease) assert.ok(versions.includes(version), 'Current app needs release notes');
   assert.equal(new Set(versions).size, versions.length);
-  assert.ok(versions.every(v => v.localeCompare(version, 'en', { numeric: true }) <= 0),
+  assert.ok(versions.every(v => compareVersions(v, version) <= 0),
     'Release notes must not describe versions newer than package.json');
   for (const release of releases) {
     assert.match(release.date, /^\d{4}-\d{2}-\d{2}$/);

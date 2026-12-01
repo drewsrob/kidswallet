@@ -3,10 +3,13 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath } from 'node:url';
 import { readPackage, readBuildInfo, readContact, collectLicenses } from './scripts/app-info.mjs';
 import { BRAND_COLORS, brandIconSvg } from './src/js/brand.js';
+import { androidVersionCode } from './src/js/version.js';
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
 const pkg = readPackage(rootDir);
 const { version } = pkg;
+// Bricht den Build bei einer Version ab, die nicht dem Schema aus docs/VERSIONING.md folgt
+androidVersionCode(version);
 const { build } = readBuildInfo(rootDir);
 
 // Stellt die Liste der Open-Source-Komponenten als `virtual:licenses` bereit

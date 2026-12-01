@@ -7,11 +7,14 @@ import { parseBlocks, render } from '../../template.js';
 import { icon } from '../../icons.js';
 import { brandIconSvg } from '../../brand.js';
 import { escapeHtml } from '../../utils.js';
-import { APP_VERSION, APP_BUILD, IS_PRE_RELEASE } from '../../appMetadata.js';
+import { APP_VERSION, APP_BUILD, RELEASE_STAGE } from '../../appMetadata.js';
 import { BACKUP_VERSION } from '../../services/BackupService.js';
 import aboutHtml from './AdminAboutView.html?raw';
 
 const blocks = parseBlocks(aboutHtml);
+
+// Hinweis unter dem App-Namen; finale Versionen ab 1.0.0 zeigen keinen
+const STAGE_NOTES = { 'initial-development': 'about.preRelease', prerelease: 'about.testBuild' };
 
 export default class AdminAboutView {
   async render() {
@@ -27,7 +30,7 @@ export default class AdminAboutView {
       escapeHtml,
       version: APP_VERSION,
       build: APP_BUILD,
-      isPreRelease: IS_PRE_RELEASE,
+      stageNote: STAGE_NOTES[RELEASE_STAGE] ? t(STAGE_NOTES[RELEASE_STAGE], { version: APP_VERSION }) : '',
       dataFormatVersion: BACKUP_VERSION,
     });
   }

@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { collectLicenses, readBuildInfo, readContact } from '../scripts/app-info.mjs';
+import { compareVersions } from '../src/js/version.js';
 
 function writeJson(path, data) {
   mkdirSync(join(path, '..'), { recursive: true });
@@ -47,6 +48,6 @@ test('privacy policy review refers to a released version and a valid date', () =
   const { version } = readJson('../package.json');
   const released = readJson('../src/data/releaseNotes.json').map(release => release.version);
   assert.ok(released.includes(reviewedVersion), 'Reviewed version must exist in the release notes');
-  assert.ok(reviewedVersion.localeCompare(version, 'en', { numeric: true }) <= 0);
+  assert.ok(compareVersions(reviewedVersion, version) <= 0);
   assert.equal(new Date(`${reviewedDate}T00:00:00Z`).toISOString().slice(0, 10), reviewedDate);
 });

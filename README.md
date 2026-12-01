@@ -46,35 +46,16 @@ Alte Einträge bleiben im Archiv; Änderungen am Anwendungscode sind nicht erfor
 
 ## Versionierung, Datenschutz und Lizenzen
 
-KidsWallet ist noch nicht offiziell veröffentlicht und nutzt daher Vorabversionen (`0.x`).
-Die Entwicklung begann Ende März 2026. Der erste Build wurde am 01.04.2026 auf dem Branch
-`gh-pages` veröffentlicht (Commits `a004c45` und `1c92dcc`); dessen Hilfeseite dokumentiert
-den damaligen Funktionsumfang. Die Quellcode-Historie auf `main` startet erst mit dem Import
-am 27.11.2026. Die Versionen bis 0.6 sind deshalb eine nachträgliche, lückenlose
-Interpretation: Die belegten Funktionsblöcke wurden plausibel auf einzelne Versionen verteilt.
+KidsWallet folgt Semantic Versioning (`MAJOR.MINOR.PATCH`) und ist noch nicht öffentlich
+veröffentlicht (`0.x`). Version 1.0.0 ist die erste vollständige öffentliche Version.
+Regeln für MAJOR/MINOR/PATCH, die Kriterien für 1.0.0, vorbereitete Vorabversionen
+(`-dev`, `-beta`, `-rc1`), der Ablauf für neue Versionen und die Herkunft der früheren
+Versionen stehen in [docs/VERSIONING.md](docs/VERSIONING.md). Die Versionshistorie selbst
+wird nur in `src/data/releaseNotes.json` gepflegt.
 
-| Version | Datum | Inhalt | Grundlage |
-|---------|-------|--------|-----------|
-| 0.1.0 | 2026-04-01 | Erste Version: Kinderkonten, Taschengeld-Regeln, Ausgaben, Sparziele, PIN, Hilfe, Web-App | Build auf `gh-pages` |
-| 0.2.0 | 2026-04-02 | Android-App mit App-Icon, Icon-Korrektur, Dunkelmodus, Akzentfarbe, Währungssymbol | `gh-pages`-Build und Android-Projekt im Backup |
-| 0.3.0 | 2026-11-25 | Neues Design: Startseite, Bottom Sheets, Mobile-Optimierung | Überarbeitung vor dem Import |
-| 0.4.0 | 2026-11-25 | Buchungsseite, Sparziel-Symbole, Farbschema hell/dunkel/System | Überarbeitung vor dem Import |
-| 0.5.0 | 2026-11-26 | Kontext-Hilfe, fünf Sprachen, optionaler selbst gewählter PIN | Überarbeitung vor dem Import |
-| 0.6.0 | 2026-11-26 | Datensicherung und Wiederherstellung | Überarbeitung vor dem Import |
-| 0.7.0 | 2026-11-27 | Aktivitätsdiagramm und Monatsübersicht der Buchungen | Git |
-| 0.8.0 | 2026-11-27 | Vorschüsse, Sparziel-Kauf zum tatsächlichen Preis, Statusschalter für Taschengeld | Git |
-| 0.9.0 | 2026-11-30 | Verpflichtungen, bearbeitbare Buchungen, Über KidsWallet mit Release Notes, Datenschutz und Lizenzen | Git |
-| 0.10.0 | 2026-12-01 | Kürzere Release Notes, Datenschutz-Zusammenfassung und Kontakt, verständliche Lizenzseite | Git |
-| 0.11.0 | 2026-12-01 | Ruhigere Formulare ohne Layout-Sprünge, gesperrte Vorschuss-Regeln bei offenem Vorschuss, einheitliche Status-Chips | Git |
-| 0.12.0 | 2026-12-01 | Android-Widget für das verfügbare Guthaben eines Kindes | Git |
-| 0.13.0 | 2026-12-01 | Neue Markenidentität: Wallet-App-Icon, KidsWallet-Blau, kurzer Splash-Screen, Sidenav mit Markenbereich | Git |
-| 0.13.1 | 2026-12-01 | Fehlerbehebungen: Akzentfarbe ohne Speichern-Button, individuelle Beteiligung bei Verpflichtungen nur bei „Individuell“ erforderlich | Git |
-
-Mit dem ersten öffentlichen Release folgt 1.0.0. Strategie, Kriterien für 1.0.0 und der
-Ablauf für neue Versionen stehen in [docs/VERSIONING.md](docs/VERSIONING.md).
 Die einzige Versionsquelle ist `package.json`:
-Vite stellt sie der App bereit, und die Android-App leitet `versionName` sowie
-`versionCode` (`major·10000 + minor·100 + patch`) in `android/app/build.gradle` daraus ab.
+Vite stellt sie der App bereit (About, Release Notes, What's New), und die Android-App
+leitet `versionName` sowie `versionCode` in `android/app/build.gradle` daraus ab.
 Die Build-Nummer ist die Anzahl der Git-Commits und lässt sich über die
 Umgebungsvariable `APP_BUILD` überschreiben.
 

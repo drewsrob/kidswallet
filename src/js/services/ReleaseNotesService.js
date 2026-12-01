@@ -1,8 +1,9 @@
+import { compareVersions, parseVersion } from '../version.js';
+
 export const LAST_SEEN_VERSION_KEY = 'kidswallet-last-seen-version';
 
 export function sortReleases(releases) {
-  return [...releases].sort((a, b) => b.date.localeCompare(a.date)
-    || b.version.localeCompare(a.version, 'en', { numeric: true }));
+  return [...releases].sort((a, b) => b.date.localeCompare(a.date) || compareVersions(b.version, a.version));
 }
 
 function localize(release, entry, language) {
@@ -22,10 +23,16 @@ export function releaseChanges(release, language) {
   return release.changes.map(change => localize(release, change, language));
 }
 
-/** The dialog calls acknowledge only from an explicit confirmation action. */
+/**
+ * The dialog calls acknowledge only from an explicit confirmation action.
+ * Pre-release builds (e.g. 1.1.0-beta) may ship without their own notes; final versions may not.
+ */
 export async function checkForReleaseUpdate({ version, releases, storage, open }) {
   if (storage.getItem(LAST_SEEN_VERSION_KEY) === version) return;
   const release = releases.find(entry => entry.version === version);
-  if (!release) throw new Error(`Missing release notes for app version ${version}`);
+  if (!release) {
+    if (parseVersion(version).preRelease) return;
+    throw new Error(`Missing release notes for app version ${version}`);
+  }
   await open(release, () => storage.setItem(LAST_SEEN_VERSION_KEY, version));
 }

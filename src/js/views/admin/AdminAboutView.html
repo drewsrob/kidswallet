@@ -18,7 +18,7 @@
         </div>
         <h2 class="about-app-name">${t('common.appName')}</h2>
         <p class="about-tagline">${t('common.appDescription')}</p>
-        ${isPreRelease ? `<p class="about-stage">${escapeHtml(t('about.preRelease', { version }))}</p>` : ''}
+        ${stageNote ? `<p class="about-stage">${escapeHtml(stageNote)}</p>` : ''}
       </div>
 
       <!-- Beschreibung -->

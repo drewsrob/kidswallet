@@ -1,10 +1,17 @@
 apply plugin: 'com.android.application'
 
 // Version wird zentral aus package.json gelesen (keine Doppelpflege).
+// versionCode = MAJOR·1 000 000 + MINOR·10 000 + PATCH·100 + Kanal
+// (dev 0+n, alpha 10+n, beta 30+n, rc 60+n, finale Version 99) – wie androidVersionCode() in src/js/version.js.
 def appPackage = new groovy.json.JsonSlurper().parse(file('../../package.json'))
 def appVersion = appPackage.version.toString()
-def appVersionParts = appVersion.tokenize('.-')
-def appVersionCode = appVersionParts[0].toInteger() * 10000 + appVersionParts[1].toInteger() * 100 + appVersionParts[2].toInteger()
+def appVersionMatch = appVersion =~ /^(\d+)\.(\d+)\.(\d+)(?:-(dev|alpha|beta|rc)\.?(\d+)?)?$/
+if (!appVersionMatch.matches()) {
+    throw new GradleException("Ungültige Version in package.json: ${appVersion}")
+}
+def appChannelOffsets = [dev: 0, alpha: 10, beta: 30, rc: 60]
+def appVersionStage = appVersionMatch.group(4) ? appChannelOffsets[appVersionMatch.group(4)] + (appVersionMatch.group(5) ?: '0').toInteger() : 99
+def appVersionCode = appVersionMatch.group(1).toInteger() * 1000000 + appVersionMatch.group(2).toInteger() * 10000 + appVersionMatch.group(3).toInteger() * 100 + appVersionStage
 
 android {
     namespace = "io.github.drewsrob.kidswallet"

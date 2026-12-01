@@ -429,6 +429,7 @@
     "title": "About KidsWallet",
     "description": "KidsWallet grew out of the wish to manage our children's pocket money simply and transparently.\n\nOver time, savings goals, pocket money rules, advances, obligations and many more features were added.\n\nToday, KidsWallet helps families organize pocket money in a clear and age-appropriate way.",
     "preRelease": "Pre-release {{version}} · on the way to version 1.0",
+    "testBuild": "Test version {{version}} · not final yet",
     "technicalInfo": "Technical Information",
     "version": "Version",
     "build": "Build",

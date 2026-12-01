@@ -1,198 +1,68 @@
 [
   {
-    "version": "0.13.1",
+    "version": "0.10.1",
     "date": "2026-12-01",
-    "headline": {
-      "de": "Akzentfarbe wird sofort übernommen",
-      "en": "Accent colour applies instantly",
-      "fr": "La couleur d’accent s’applique aussitôt",
-      "es": "El color de acento se aplica al instante",
-      "pt": "A cor de destaque aplica-se de imediato"
-    },
+    "headline": { "de": "Akzentfarbe wird sofort übernommen", "en": "Accent colour applies instantly", "fr": "La couleur d’accent s’applique aussitôt", "es": "El color de acento se aplica al instante", "pt": "A cor de destaque aplica-se de imediato" },
     "changes": [
-      {
-        "de": "Farbwahl ohne zusätzliches Speichern",
-        "en": "Pick a colour without pressing save",
-        "fr": "Choisir une couleur sans enregistrer",
-        "es": "Elige un color sin pulsar guardar",
-        "pt": "Escolha uma cor sem carregar em guardar"
-      },
-      {
-        "de": "Verpflichtungen mit festem Anteil wieder anlegbar",
-        "en": "Obligations with a fixed share can be created again",
-        "fr": "Les obligations à part fixe peuvent à nouveau être créées",
-        "es": "Ya se pueden crear obligaciones con parte fija",
-        "pt": "Já é possível criar obrigações com parte fixa"
-      },
-      {
-        "de": "Eigener Anteil nur bei „Individuell“ nötig",
-        "en": "Custom share only needed for “Custom”",
-        "fr": "Part personnalisée seulement pour « Personnalisé »",
-        "es": "Parte propia solo con «Personalizado»",
-        "pt": "Parte própria só em «Personalizado»"
-      }
-    ]
-  },
-  {
-    "version": "0.13.0",
-    "date": "2026-12-01",
-    "headline": {
-      "de": "Neues Erscheinungsbild in KidsWallet-Blau",
-      "en": "A fresh look in KidsWallet blue",
-      "fr": "Un nouveau look aux couleurs de KidsWallet",
-      "es": "Nueva imagen con el azul de KidsWallet",
-      "pt": "Novo visual no azul do KidsWallet"
-    },
-    "changes": [
-      {
-        "de": "Neues App-Symbol, auch in klein gut erkennbar",
-        "en": "New app icon, easy to spot even when small",
-        "fr": "Nouvelle icône, bien visible même en petit",
-        "es": "Nuevo icono, fácil de reconocer incluso en pequeño",
-        "pt": "Novo ícone, fácil de reconhecer mesmo pequeno"
-      },
-      {
-        "de": "Kurzer Startbildschirm ohne Wartezeit",
-        "en": "Short start screen with no waiting",
-        "fr": "Écran de démarrage bref, sans attente",
-        "es": "Pantalla de inicio breve, sin esperas",
-        "pt": "Ecrã de arranque curto, sem esperas"
-      },
-      {
-        "de": "Übersichtlicheres Menü mit KidsWallet-Logo",
-        "en": "Clearer menu with the KidsWallet logo",
-        "fr": "Menu plus clair avec le logo KidsWallet",
-        "es": "Menú más claro con el logo de KidsWallet",
-        "pt": "Menu mais claro com o logótipo KidsWallet"
-      }
-    ]
-  },
-  {
-    "version": "0.12.0",
-    "date": "2026-12-01",
-    "headline": {
-      "de": "Verfügbares Guthaben auf dem Startbildschirm",
-      "en": "Available balance on your home screen",
-      "fr": "Le solde disponible sur l’écran d’accueil",
-      "es": "Saldo disponible en la pantalla de inicio",
-      "pt": "Saldo disponível no ecrã inicial"
-    },
-    "changes": [
-      {
-        "de": "Ein eigenes Widget pro Kind",
-        "en": "A separate widget for each child",
-        "fr": "Un widget distinct pour chaque enfant",
-        "es": "Un widget independiente para cada menor",
-        "pt": "Um widget próprio para cada criança"
-      },
-      {
-        "de": "Tippen öffnet direkt das passende Wallet",
-        "en": "Tap to open the right wallet",
-        "fr": "Touchez pour ouvrir le bon portefeuille",
-        "es": "Toca para abrir el monedero adecuado",
-        "pt": "Toque para abrir a carteira certa"
-      }
-    ]
-  },
-  {
-    "version": "0.11.0",
-    "date": "2026-12-01",
-    "headline": {
-      "de": "Ruhigere Formulare ohne Layout-Sprünge",
-      "en": "Calmer forms without layout jumps",
-      "fr": "Des formulaires stables, sans sauts",
-      "es": "Formularios estables, sin saltos",
-      "pt": "Formulários estáveis, sem saltos"
-    },
-    "changes": [
-      {
-        "de": "Schalter und Auswahlfelder im einheitlichen Stil",
-        "en": "Toggles and preset buttons in one consistent style",
-        "fr": "Interrupteurs et boutons de choix harmonisés",
-        "es": "Interruptores y botones de selección unificados",
-        "pt": "Interruptores e botões de escolha unificados"
-      },
-      {
-        "de": "Vorschuss-Regeln gesperrt, solange ein Vorschuss offen ist",
-        "en": "Advance rules locked while an advance is open",
-        "fr": "Règles d'avance bloquées tant qu'une avance est ouverte",
-        "es": "Reglas bloqueadas mientras haya un anticipo pendiente",
-        "pt": "Regras bloqueadas enquanto houver um adiantamento"
-      },
-      {
-        "de": "Einheitliche Status-Chips auf Startseite und Wallet",
-        "en": "Matching status chips on home and wallet",
-        "fr": "Mêmes pastilles d'état sur l'accueil et le portefeuille",
-        "es": "Mismas etiquetas de estado en inicio y cartera",
-        "pt": "As mesmas etiquetas de estado no início e na carteira"
-      }
+      { "de": "Verpflichtungen mit festem Anteil wieder anlegbar", "en": "Obligations with a fixed share can be created again", "fr": "Les obligations à part fixe peuvent à nouveau être créées", "es": "Ya se pueden crear obligaciones con parte fija", "pt": "Já é possível criar obrigações com parte fixa" },
+      { "de": "Eigener Anteil nur bei „Individuell“ nötig", "en": "Custom share only needed for “Custom”", "fr": "Part personnalisée seulement pour « Personnalisé »", "es": "Parte propia solo con «Personalizado»", "pt": "Parte própria só em «Personalizado»" },
+      { "de": "Release Notes nach Themen gebündelt", "en": "Release notes grouped by theme", "fr": "Notes de version regroupées par thème", "es": "Notas de versión agrupadas por tema", "pt": "Notas de versão agrupadas por tema" }
     ]
   },
   {
     "version": "0.10.0",
     "date": "2026-12-01",
-    "headline": {
-      "de": "Datenschutz auf einen Blick",
-      "en": "Privacy at a glance",
-      "fr": "La confidentialité en un coup d'œil",
-      "es": "Privacidad de un vistazo",
-      "pt": "Privacidade num relance"
-    },
+    "headline": { "de": "Neues Erscheinungsbild in KidsWallet-Blau", "en": "A fresh look in KidsWallet blue", "fr": "Un nouveau look aux couleurs de KidsWallet", "es": "Nueva imagen con el azul de KidsWallet", "pt": "Novo visual no azul do KidsWallet" },
     "changes": [
-      {
-        "de": "Release Notes kürzer und übersichtlicher",
-        "en": "Shorter, clearer release notes",
-        "fr": "Notes de version plus courtes et plus claires",
-        "es": "Notas de versión más breves y claras",
-        "pt": "Notas de versão mais curtas e claras"
-      },
-      {
-        "de": "Wichtige Open-Source-Komponenten erklärt",
-        "en": "Key open-source components explained",
-        "fr": "Les principaux composants open source expliqués",
-        "es": "Componentes de código abierto explicados",
-        "pt": "Componentes de código aberto explicados"
-      },
-      {
-        "de": "Kontakt zum Projekt über GitHub",
-        "en": "Contact the project on GitHub",
-        "fr": "Contacter le projet sur GitHub",
-        "es": "Contacta con el proyecto en GitHub",
-        "pt": "Contacta o projeto no GitHub"
-      }
+      { "de": "Neues App-Symbol, auch in klein gut erkennbar", "en": "New app icon, easy to spot even when small", "fr": "Nouvelle icône, bien visible même en petit", "es": "Nuevo icono, fácil de reconocer incluso en pequeño", "pt": "Novo ícone, fácil de reconhecer mesmo pequeno" },
+      { "de": "Übersichtlicheres Menü mit KidsWallet-Logo", "en": "Clearer menu with the KidsWallet logo", "fr": "Menu plus clair avec le logo KidsWallet", "es": "Menú más claro con el logo de KidsWallet", "pt": "Menu mais claro com o logótipo KidsWallet" },
+      { "de": "Ruhigere Formulare ohne Layout-Sprünge", "en": "Calmer forms without layout jumps", "fr": "Des formulaires stables, sans sauts", "es": "Formularios estables, sin saltos", "pt": "Formulários estáveis, sem saltos" },
+      { "de": "Einheitliche Status-Chips auf Startseite und Wallet", "en": "Matching status chips on home and wallet", "fr": "Mêmes pastilles d'état sur l'accueil et le portefeuille", "es": "Mismas etiquetas de estado en inicio y cartera", "pt": "As mesmas etiquetas de estado no início e na carteira" }
     ]
   },
   {
     "version": "0.9.0",
-    "date": "2026-11-30",
-    "headline": { "de": "Verpflichtungen eingeführt", "en": "Obligations added", "fr": "Nouveau : les obligations", "es": "Nuevo: obligaciones", "pt": "Novo: obrigações" },
+    "date": "2026-12-01",
+    "headline": { "de": "Verfügbares Guthaben auf dem Startbildschirm", "en": "Available balance on your home screen", "fr": "Le solde disponible sur l’écran d’accueil", "es": "Saldo disponible en la pantalla de inicio", "pt": "Saldo disponível no ecrã inicial" },
     "changes": [
-      { "de": "Buchungen können bearbeitet werden", "en": "Edit your transactions", "fr": "Modifier les opérations", "es": "Edita los movimientos", "pt": "Edita os movimentos" },
-      { "de": "Guthaben, Vorschüsse und Verpflichtungen auf einen Blick", "en": "Balance, advances and obligations at a glance", "fr": "Solde, avances et obligations en un coup d'œil", "es": "Saldo, anticipos y obligaciones de un vistazo", "pt": "Saldo, adiantamentos e obrigações num relance" },
-      { "de": "Backups sichern jetzt alle Daten", "en": "Backups now save all your data", "fr": "Les sauvegardes incluent toutes les données", "es": "Las copias guardan todos los datos", "pt": "As cópias guardam todos os dados" },
-      { "de": "Neuer Bereich „Über KidsWallet“", "en": "New “About KidsWallet” section", "fr": "Nouvelle section « À propos de KidsWallet »", "es": "Nueva sección «Acerca de KidsWallet»", "pt": "Nova secção «Sobre a KidsWallet»" }
+      { "de": "Ein eigenes Android-Widget pro Kind", "en": "A separate Android widget for each child", "fr": "Un widget Android distinct pour chaque enfant", "es": "Un widget de Android para cada menor", "pt": "Um widget Android próprio para cada criança" },
+      { "de": "Tippen öffnet direkt das passende Wallet", "en": "Tap to open the right wallet", "fr": "Touchez pour ouvrir le bon portefeuille", "es": "Toca para abrir el monedero adecuado", "pt": "Toque para abrir a carteira certa" }
     ]
   },
   {
     "version": "0.8.0",
-    "date": "2026-11-27",
-    "headline": { "de": "Vorschüsse eingeführt", "en": "Advances added", "fr": "Nouveau : les avances", "es": "Nuevo: anticipos", "pt": "Novo: adiantamentos" },
+    "date": "2026-12-01",
+    "headline": { "de": "Neuer Bereich „Über KidsWallet“", "en": "New “About KidsWallet” section", "fr": "Nouvelle section « À propos de KidsWallet »", "es": "Nueva sección «Acerca de KidsWallet»", "pt": "Nova secção «Sobre a KidsWallet»" },
     "changes": [
+      { "de": "Neuigkeiten nach jedem Update", "en": "See what's new after every update", "fr": "Les nouveautés après chaque mise à jour", "es": "Novedades tras cada actualización", "pt": "Novidades após cada atualização" },
+      { "de": "Datenschutz auf einen Blick", "en": "Privacy at a glance", "fr": "La confidentialité en un coup d'œil", "es": "Privacidad de un vistazo", "pt": "Privacidade num relance" },
+      { "de": "Wichtige Open-Source-Komponenten erklärt", "en": "Key open-source components explained", "fr": "Les principaux composants open source expliqués", "es": "Componentes de código abierto explicados", "pt": "Componentes de código aberto explicados" },
+      { "de": "Kontakt zum Projekt über GitHub", "en": "Contact the project on GitHub", "fr": "Contacter le projet sur GitHub", "es": "Contacta con el proyecto en GitHub", "pt": "Contacta o projeto no GitHub" }
+    ]
+  },
+  {
+    "version": "0.7.0",
+    "date": "2026-11-30",
+    "headline": { "de": "Vorschüsse und Verpflichtungen eingeführt", "en": "Advances and obligations added", "fr": "Nouveau : avances et obligations", "es": "Nuevo: anticipos y obligaciones", "pt": "Novo: adiantamentos e obrigações" },
+    "changes": [
+      { "de": "Guthaben, Vorschüsse und Verpflichtungen auf einen Blick", "en": "Balance, advances and obligations at a glance", "fr": "Solde, avances et obligations en un coup d'œil", "es": "Saldo, anticipos y obligaciones de un vistazo", "pt": "Saldo, adiantamentos e obrigações num relance" },
+      { "de": "Buchungen können bearbeitet werden", "en": "Edit your transactions", "fr": "Modifier les opérations", "es": "Edita los movimientos", "pt": "Edita os movimentos" },
       { "de": "Sparziele zum echten Kaufpreis abschließen", "en": "Complete goals at the real price", "fr": "Clôturer un objectif au prix réel", "es": "Cierra metas con el precio real", "pt": "Conclui metas com o preço real" },
       { "de": "Taschengeld pausieren und fortsetzen", "en": "Pause and resume pocket money", "fr": "Suspendre et reprendre l'argent de poche", "es": "Pausa y reanuda la paga", "pt": "Pausa e retoma a mesada" }
     ]
   },
   {
-    "version": "0.7.0",
+    "version": "0.6.0",
     "date": "2026-11-27",
-    "headline": { "de": "Neues Aktivitätsdiagramm", "en": "New activity chart", "fr": "Nouveau graphique d'activité", "es": "Nuevo gráfico de actividad", "pt": "Novo gráfico de atividade" },
+    "headline": { "de": "Aktivität und Auswertungen auf einen Blick", "en": "Activity and insights at a glance", "fr": "Activité et statistiques en un coup d'œil", "es": "Actividad y estadísticas de un vistazo", "pt": "Atividade e estatísticas num relance" },
     "changes": [
+      { "de": "Neues Aktivitätsdiagramm", "en": "New activity chart", "fr": "Nouveau graphique d'activité", "es": "Nuevo gráfico de actividad", "pt": "Novo gráfico de atividade" },
       { "de": "Zeitraum wählbar: 1, 3 oder 6 Monate", "en": "Choose 1, 3 or 6 months", "fr": "Période au choix : 1, 3 ou 6 mois", "es": "Elige 1, 3 o 6 meses", "pt": "Escolhe 1, 3 ou 6 meses" },
       { "de": "Monatsübersicht bei den Buchungen", "en": "Monthly summary of transactions", "fr": "Résumé mensuel des opérations", "es": "Resumen mensual de movimientos", "pt": "Resumo mensal dos movimentos" }
     ]
   },
   {
-    "version": "0.6.0",
+    "version": "0.5.0",
     "date": "2026-11-26",
     "headline": { "de": "Datensicherung eingeführt", "en": "Backups added", "fr": "Nouveau : les sauvegardes", "es": "Nuevo: copias de seguridad", "pt": "Novo: cópias de segurança" },
     "changes": [
@@ -202,31 +72,24 @@
     ]
   },
   {
-    "version": "0.5.0",
-    "date": "2026-11-26",
-    "headline": { "de": "Hilfe direkt in der App", "en": "Help right where you need it", "fr": "De l'aide là où il en faut", "es": "Ayuda justo donde la necesitas", "pt": "Ajuda onde precisas dela" },
-    "changes": [
-      { "de": "In fünf Sprachen verfügbar", "en": "Available in five languages", "fr": "Disponible en cinq langues", "es": "Disponible en cinco idiomas", "pt": "Disponível em cinco línguas" },
-      { "de": "Eigene PIN – oder ganz ohne", "en": "Your own PIN – or none at all", "fr": "Votre propre code PIN – ou aucun", "es": "Tu propio PIN, o ninguno", "pt": "O teu próprio PIN – ou nenhum" }
-    ]
-  },
-  {
     "version": "0.4.0",
-    "date": "2026-11-25",
-    "headline": { "de": "Alle Buchungen auf einer Seite", "en": "All transactions on one page", "fr": "Toutes les opérations sur une page", "es": "Todos los movimientos en una página", "pt": "Todos os movimentos numa página" },
+    "date": "2026-11-26",
+    "headline": { "de": "Hilfe in der App und in fünf Sprachen", "en": "In-app help, now in five languages", "fr": "Aide intégrée, en cinq langues", "es": "Ayuda integrada, en cinco idiomas", "pt": "Ajuda integrada, em cinco línguas" },
     "changes": [
-      { "de": "Viele neue Symbole für Sparziele", "en": "Lots of new goal icons", "fr": "Beaucoup de nouvelles icônes d'objectifs", "es": "Muchos iconos nuevos para metas", "pt": "Muitos ícones novos para metas" },
-      { "de": "Hell, dunkel oder wie das Gerät", "en": "Light, dark or like your device", "fr": "Clair, sombre ou comme l'appareil", "es": "Claro, oscuro o como el dispositivo", "pt": "Claro, escuro ou como o dispositivo" }
+      { "de": "Erklärungen genau dort, wo man sie braucht", "en": "Explanations right where you need them", "fr": "Des explications là où il en faut", "es": "Explicaciones justo donde las necesitas", "pt": "Explicações onde precisas delas" },
+      { "de": "Deutsch, Englisch, Französisch, Spanisch, Portugiesisch", "en": "German, English, French, Spanish, Portuguese", "fr": "Allemand, anglais, français, espagnol, portugais", "es": "Alemán, inglés, francés, español, portugués", "pt": "Alemão, inglês, francês, espanhol, português" },
+      { "de": "Eigene PIN – oder ganz ohne", "en": "Your own PIN – or none at all", "fr": "Votre propre code PIN – ou aucun", "es": "Tu propio PIN, o ninguno", "pt": "O teu próprio PIN – ou nenhum" }
     ]
   },
   {
     "version": "0.3.0",
     "date": "2026-11-25",
-    "headline": { "de": "Neue Startseite", "en": "New home screen", "fr": "Nouvel écran d'accueil", "es": "Nueva pantalla de inicio", "pt": "Novo ecrã inicial" },
+    "headline": { "de": "Neues Design für Startseite und Buchungen", "en": "A new design for home and transactions", "fr": "Nouveau design pour l'accueil et les opérations", "es": "Nuevo diseño para el inicio y los movimientos", "pt": "Novo design para o início e os movimentos" },
     "changes": [
+      { "de": "Alle Buchungen auf einer Seite", "en": "All transactions on one page", "fr": "Toutes les opérations sur une page", "es": "Todos los movimientos en una página", "pt": "Todos os movimentos numa página" },
       { "de": "Kinder direkt auf der Startseite anlegen", "en": "Add children right from the home screen", "fr": "Ajouter des enfants depuis l'accueil", "es": "Añade niños desde el inicio", "pt": "Adiciona crianças no ecrã inicial" },
-      { "de": "Einfachere Eingabe von Geld und Zielen", "en": "Easier entry of money and goals", "fr": "Saisie plus simple de l'argent et des objectifs", "es": "Más fácil anotar dinero y metas", "pt": "Registo mais fácil de dinheiro e metas" },
-      { "de": "Besser bedienbar auf dem Smartphone", "en": "Easier to use on your phone", "fr": "Plus pratique sur smartphone", "es": "Más cómodo en el móvil", "pt": "Mais fácil de usar no telemóvel" }
+      { "de": "Viele neue Symbole für Sparziele", "en": "Lots of new goal icons", "fr": "Beaucoup de nouvelles icônes d'objectifs", "es": "Muchos iconos nuevos para metas", "pt": "Muitos ícones novos para metas" },
+      { "de": "Hell, dunkel oder wie das Gerät", "en": "Light, dark or like your device", "fr": "Clair, sombre ou comme l'appareil", "es": "Claro, oscuro o como el dispositivo", "pt": "Claro, escuro ou como o dispositivo" }
     ]
   },
   {

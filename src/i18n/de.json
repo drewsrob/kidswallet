@@ -429,6 +429,7 @@
     "title": "Über KidsWallet",
     "description": "KidsWallet entstand aus dem Wunsch, das Taschengeld unserer Kinder einfach und transparent zu verwalten.\n\nIm Laufe der Zeit kamen Sparziele, Taschengeld-Regeln, Vorschüsse, Verpflichtungen und viele weitere Funktionen hinzu.\n\nHeute unterstützt KidsWallet Familien dabei, Taschengeld nachvollziehbar und altersgerecht zu organisieren.",
     "preRelease": "Vorabversion {{version}} · auf dem Weg zu Version 1.0",
+    "testBuild": "Testversion {{version}} · noch nicht final",
     "technicalInfo": "Technische Informationen",
     "version": "Version",
     "build": "Build",
