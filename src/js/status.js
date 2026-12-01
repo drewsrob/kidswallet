@@ -74,22 +74,6 @@ export function getGoalStatus(goal, balance, currency = '€') {
 }
 
 /**
- * Sparziel-Zusammenfassung für die Kinderkarte: Anzahl aktiver Ziele plus das wichtigste Ziel
- * (gleiche Reihenfolge wie in der Detailansicht: kleinster Zielbetrag = am nächsten am Ziel).
- * @returns {null | { count: number, countText: string, goal: object, status: ReturnType<typeof getGoalStatus>, progressText: string, summary: string }}
- */
-export function getChildCardGoal(goals, balance, currency = '€') {
-  const active = (goals ?? []).filter(g => !g.purchasedAt && g.targetAmount > 0);
-  if (!active.length) return null;
-  const goal = [...active].sort((a, b) => a.targetAmount - b.targetAmount)[0];
-  const status = getGoalStatus(goal, balance, currency);
-  const countText = t('goal.activeCount', { count: active.length });
-  const progressText = status.state === 'reached' ? t('goal.reached') : t('format.percent', { value: status.pct });
-  const summary = t('goal.cardSummary', { countText, name: goal.name, progress: progressText });
-  return { count: active.length, countText, goal, status, progressText, summary };
-}
-
-/**
  * Wichtigste Hinweise für das Dashboard eines Kindes (nach Priorität, begrenzt).
  * tone: 'success' | 'info' | 'attention'
  */
@@ -130,27 +114,4 @@ export function getDashboardStatuses({ childId, allowances, goals, balance, now 
   }
 
   return statuses.slice(0, limit);
-}
-
-/**
- * Kurzinfos für die Hero-Card – nur Werte, für die Daten vorliegen.
- * @returns {{ icon: string, text: string }[]}
- */
-export function getHeroFacts({ goals, transactions, now = new Date() }) {
-  const facts = [];
-
-  const activeGoals = goals.filter(g => !g.purchasedAt).length;
-  if (activeGoals > 0) facts.push({ icon: 'target', text: t('goal.activeCount', { count: activeGoals }) });
-
-  // Woche beginnt am Montag
-  const weekCount = transactions.filter(tx => new Date(tx.date) >= startOfWeek(now)).length;
-  if (weekCount > 0) facts.push({ icon: 'list', text: t('dashboard.weekTransactions', { count: weekCount }) });
-
-  return facts;
-}
-
-function startOfWeek(now) {
-  const d = startOfDay(now);
-  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-  return d;
 }

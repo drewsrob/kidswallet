@@ -5,10 +5,8 @@ import { api } from '../api.js';
 import { getState, setState } from '../state.js';
 import { Toast } from '../components/Toast.js';
 import { openChildForm } from '../components/ChildForm.js';
-import { getPaletteColors, escapeHtml, animateCountUp } from '../utils.js';
-import { icon } from '../icons.js';
-import { getChildCardGoal } from '../status.js';
-import { getFinancialStatus } from '../finance.js';
+import { getPaletteColors, animateCountUp } from '../utils.js';
+import { getHeroStatusChips, renderHeroStatusChips } from '../components/HeroStatusChips.js';
 import { parseBlocks, render } from '../template.js';
 import homeHtml from './HomeView.html?raw';
 
@@ -32,29 +30,8 @@ export default class HomeView {
 
     const childCard = ({ child, currency: cur, childIndex = 0 }) => {
       const colors = getPaletteColors(child.colorPaletteIndex);
-      const cardGoal = getChildCardGoal(child.goals, child.balance, cur);
-
-      // Kinderkarte ist role="button" – Inhalte werden dort nicht einzeln vorgelesen,
-      // daher steckt die Sparziel-Info im aria-label der Karte.
-      let goalFooter = '';
-      if (cardGoal) {
-        const { status } = cardGoal;
-        const reached = status.state === 'reached';
-        goalFooter = `
-          <div class="child-card__goals${reached ? ' child-card__goals--reached' : ''}" aria-hidden="true">
-            <div class="child-card__goals-count">${icon('target', { size: 14 })}<span>${cardGoal.countText}</span></div>
-            <div class="child-card__goals-row">
-              <span class="child-card__goals-name">${escapeHtml(cardGoal.goal.name)}</span>
-              <span class="child-card__goals-pct">${reached ? icon('check-circle', { size: 14 }) : ''}${cardGoal.progressText}</span>
-            </div>
-            <div class="progress-bar child-card__goals-bar">
-              <div class="progress-fill" style="--target-width: ${status.pct}%;"></div>
-            </div>
-          </div>`;
-      }
-      const goalSummary = cardGoal ? cardGoal.summary : '';
-
-      return render(blocks.childCard, { child, currency: cur, colors, goalFooter, goalSummary, childIndex, finance: getFinancialStatus(child) });
+      const heroChips = getHeroStatusChips(child, cur);
+      return render(blocks.childCard, { child, currency: cur, colors, childIndex, heroChips, renderHeroStatusChips });
     };
 
     return render(blocks.main, { children, currency, childCard });

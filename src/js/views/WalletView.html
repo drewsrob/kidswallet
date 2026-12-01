@@ -10,14 +10,7 @@
     </div>
     <div>${t('finance.availableBalance')}</div>
     <div class="wallet-balance" data-balance="${child.balance}">${formatCurrency(child.balance, currency)}</div>
-    ${heroChips.length > 0 ? `
-      <ul class="wallet-chips" aria-label="${t('wallet.chipsLabel')}">
-        ${heroChips.map(c => `<li class="wallet-chip wallet-chip--${c.tone}"><span class="wallet-chip__dot" aria-hidden="true"></span>${escapeHtml(c.text)}</li>`).join('')}
-      </ul>` : ''}
-    ${heroFacts.length > 0 ? `
-      <ul class="wallet-hero__facts" aria-label="${t('wallet.factsLabel')}">
-        ${heroFacts.map(f => `<li>${icon(f.icon, { size: 14 })}<span>${escapeHtml(f.text)}</span></li>`).join('')}
-      </ul>` : ''}
+    ${renderHeroStatusChips(heroChips)}
     <footer class="card-footer wallet-hero__footer">
       <button class="btn btn-ghost card-footer__action" id="btn-edit-child" type="button"
         aria-label="${t('child.titleEdit', { name: escapeHtml(child.name) })}">

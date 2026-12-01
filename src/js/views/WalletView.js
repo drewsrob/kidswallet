@@ -3,7 +3,7 @@ import './WalletView.css';
 
 import { api } from '../api.js';
 import { getState } from '../state.js';
-import { applyChildTheme, animateCountUp, formatCurrency } from '../utils.js';
+import { applyChildTheme, animateCountUp } from '../utils.js';
 import { openTransactionForm, bindTransactionEditing } from '../components/TransactionForm.js';
 import { openChildForm } from '../components/ChildForm.js';
 import { openAllowanceForm } from '../components/AllowanceForm.js';
@@ -16,7 +16,8 @@ import { renderChildNotFound } from '../components/EmptyState.js';
 import { renderActivityChart, renderActivityRangeControl } from '../components/ActivityChart.js';
 import { bindSegmentedControl } from '../components/SegmentedControl.js';
 import { DEFAULT_RANGE_ID } from '../stats.js';
-import { getDashboardStatuses, getGoalStatus, getHeroFacts, getNextPayout } from '../status.js';
+import { getDashboardStatuses, getGoalStatus, getNextPayout } from '../status.js';
+import { getHeroStatusChips, renderHeroStatusChips } from '../components/HeroStatusChips.js';
 import { t, getLocale } from '../i18n.js';
 import { Toast } from '../components/Toast.js';
 import { rerenderKeepingFocus } from '../components/Modal.js';
@@ -105,14 +106,10 @@ export default class WalletView {
         : (next => next && { tone: 'info', icon: 'clock', text: next.text })(getNextPayout(activeAllowances));
 
     const statuses = getDashboardStatuses({ childId: this.childId, allowances, goals, balance });
-    const heroFacts = getHeroFacts({ goals, transactions });
     const finance = getFinancialStatus(this.child);
     const openObligationsTotal = openObligations.reduce((sum, o) => sum + toCents(o.openAmount), 0) / 100;
     // Hero zeigt nur das Guthaben; Vorschuss und Verpflichtungen erscheinen als knappe Status-Chips
-    const heroChips = [
-      finance.advanceActive && { tone: 'advance', text: t('wallet.chipAdvance', { amount: formatCurrency(finance.totalDebt, currency) }) },
-      openObligations.length > 0 && { tone: 'obligation', text: t('wallet.chipObligations', { amount: formatCurrency(openObligationsTotal, currency) }) },
-    ].filter(Boolean);
+    const heroChips = getHeroStatusChips(this.child, currency, openObligations);
     this._transactions = transactions;
     this._currency = currency;
 
@@ -141,8 +138,8 @@ export default class WalletView {
       cardFooter,
       allowanceStatus,
       statuses,
-      heroFacts,
       heroChips,
+      renderHeroStatusChips,
       finance,
       repayment: getRepaymentProgress(this.child, transactions),
       openObligations,
