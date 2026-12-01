@@ -164,6 +164,8 @@ weder ein Vorschuss noch ein Darlehen. Eltern beantworten mit dem bestehenden op
 PIN-Schutz nur zwei Fragen: Wie hoch war der **Gesamtschaden**, und welche **Beteiligung des
 Kindes** gilt? Zur Auswahl stehen 5 %, 10 %, 25 %, 50 %, 100 % oder individuell 0–100 %
 (höchstens zwei Nachkommastellen). Dazu kommen ein Titel und eine optionale Beschreibung.
+Das Feld **Individuelle Beteiligung** bleibt sichtbar, ist aber nur bei **Individuell**
+aktiv und erforderlich. Bei festen Prozentwerten wird es nicht geprüft.
 
 Der **zu ersetzende Betrag** = Gesamtschaden × Beteiligung wird bei jeder Eingabe live
 berechnet und kaufmännisch auf Cent gerundet (50 % von 20 € = 10 €). Ergibt sich 0 € (z. B. 0 %),

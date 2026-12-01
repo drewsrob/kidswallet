@@ -162,7 +162,7 @@ export class Modal {
    * @param {Array<{label: string, value: string, variant?: string}>} options.actions
    * @param {Record<string, (value: string, root: HTMLElement) => string>} [options.fields]
    *   Feldregeln (Input-ID → Fehlermeldung oder ''). Werden live während der Eingabe,
-   *   beim Verlassen des Feldes und vor dem Speichern geprüft; ausgeblendete Felder zählen nicht.
+   *   beim Verlassen des Feldes und vor dem Speichern geprüft; ausgeblendete/deaktivierte Felder zählen nicht.
    * @param {(value: string, ctx: ModalContext) => boolean|void} [options.validate]
    *   Zusätzliche synchrone Prüfung vor dem Schließen; `false` hält den Dialog offen.
    * @param {(value: string, ctx: ModalContext) => Promise<any>} [options.submit]
@@ -277,10 +277,10 @@ export class Modal {
 
       // ── Feldregeln: live prüfen ──────────────────────────────────────────
       const rules = this.fields;
-      /** @returns {boolean} true, wenn das Feld gültig ist (oder ausgeblendet) */
+      /** @returns {boolean} true, wenn das Feld gültig ist (oder ausgeblendet/deaktiviert) */
       const checkField = (id, { whileTyping = false } = {}) => {
         const input = modalEl.querySelector(`#${id}`);
-        if (!input || input.closest('[hidden]')) { clearFieldError(modalEl, id); return true; }
+        if (!input || input.matches(':disabled') || input.closest('[hidden]')) { clearFieldError(modalEl, id); return true; }
         const message = rules[id](input.value, modalEl);
         if (!message) { clearFieldError(modalEl, id); return true; }
         // Beim Tippen ein (noch) leeres Feld nicht anmahnen – erst beim Verlassen/Speichern
@@ -408,7 +408,7 @@ export class Modal {
       dismissers.set(overlay, requestDismiss);
 
       overlay.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-value]');
+        const btn = e.target.closest('.modal-actions [data-value]');
         if (btn && overlay.contains(btn)) { trigger(btn.dataset.value); return; }
         // Klick neben den Dialog schließt nur klassische Dialoge – Sheets schützen Eingaben
         if (e.target === overlay && !busy && !this.sheet && this.dismissible) close('backdrop');

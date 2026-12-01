@@ -5,7 +5,7 @@ import { t } from '../i18n.js';
 import { describeError } from '../errors.js';
 import { escapeHtml, formatCurrency } from '../utils.js';
 import { amountRule, parseAmount, requiredRule } from '../validation.js';
-import { Modal } from './Modal.js';
+import { Modal, clearFieldError } from './Modal.js';
 import { confirmWithPin } from './PinPrompt.js';
 import { Toast } from './Toast.js';
 import { renderSegmentedControl, bindSegmentedControl } from './SegmentedControl.js';
@@ -67,7 +67,7 @@ export async function openObligationForm(childId) {
       <div class="form-group">
         <label class="form-label" for="obligation-share-custom">${t('obligations.customShare')}</label>
         <div class="input-affix">
-          <input class="form-input" id="obligation-share-custom" type="text" inputmode="decimal" aria-required="true" autocomplete="off">
+          <input class="form-input" id="obligation-share-custom" type="text" inputmode="decimal" aria-required="false" autocomplete="off" disabled>
           <span class="input-affix__unit" aria-hidden="true">%</span>
         </div>
         <p class="form-hint">${t('obligations.shareHint')}</p>
@@ -119,31 +119,29 @@ export async function openObligationForm(childId) {
   });
   
   const segmentedControl = root.querySelector('#obligation-share-buttons');
-  bindSegmentedControl(segmentedControl, (selected) => {
-    updateDisplay();
-  });
-  
   const update = () => {
     const selected = segmentedControl.querySelector('[aria-pressed="true"]').dataset.value;
     const customInput = root.querySelector('#obligation-share-custom');
     customInput.disabled = selected !== 'custom';
+    customInput.setAttribute('aria-required', String(!customInput.disabled));
+    if (customInput.disabled) clearFieldError(root, customInput.id);
     updateDisplay();
   };
   
   const updateDisplay = () => {
-    const { selected, amount } = readObligation(root);
+    const { amount } = readObligation(root);
     root.querySelector('#obligation-result').textContent = amount === null ? '–' : formatCurrency(amount, currency);
     root.querySelector('#obligation-result-hint').textContent = amount === 0 ? t('obligations.nothingToReplace') : '';
     if (createButton) createButton.disabled = amount === 0;
   };
   
+  const unbindShareControl = bindSegmentedControl(segmentedControl, update);
   root.addEventListener('input', updateDisplay);
-  root.addEventListener('change', update);
   update();
   
   const action = await result;
   root.removeEventListener('input', updateDisplay);
-  root.removeEventListener('change', update);
+  unbindShareControl();
   if (action !== 'create') return false;
   setState(modal.result);
   Toast.success(t('obligations.created'));
