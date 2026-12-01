@@ -1,6 +1,6 @@
 import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { api } from '../src/js/api-local.js';
+import { api, onWalletDataSaved } from '../src/js/api-local.js';
 import { DEFAULT_FINANCIAL_RULES, bookAllowance, getDebtProgress, getFinancialStatus, getRepaymentProgress, previewAllowanceRepayment, toCents, calculateObligationAmount, getOpenObligations } from '../src/js/finance.js';
 import { getTotals, groupByMonth, getActivitySeries } from '../src/js/stats.js';
 import { createBackup, parseBackup, restoreBackup } from '../src/js/services/BackupService.js';
@@ -21,6 +21,30 @@ beforeEach(() => {
     setItem: (k, v) => values.set(k, String(v)),
     removeItem: k => values.delete(k),
   };
+});
+
+test('widget receives committed balances after money moves and child deletion', async t => {
+  const mila = await createMila(2);
+  const other = await api.createChild({ name: 'Paul', balance: 8.5 });
+  const balances = [];
+  t.after(onWalletDataSaved(children => {
+    const amounts = children.map(c => [c.id, getFinancialStatus(c).availableBalance]);
+    assert.deepEqual(amounts, stored().children.map(c => [c.id, c.balance]));
+    balances.push(amounts);
+  }));
+  await api.addTransaction(mila.id, { amount: 3 });
+  await api.addTransaction(mila.id, { amount: -1 });
+  expectCode(() => api.addTransaction(mila.id, { amount: -10 }), 'advancesDisabled');
+  await api.createObligation(mila.id, { title: 'Buch', damageAmount: 2, sharePercent: 100 });
+  await api.createAllowance(mila.id, { amount: 2.5, frequency: 'weekly', dayOfWeek: new Date().getDay() });
+  await api.deleteChild(mila.id);
+  assert.deepEqual(balances, [
+    [[mila.id, 5], [other.id, 8.5]],
+    [[mila.id, 4], [other.id, 8.5]],
+    [[mila.id, 4], [other.id, 8.5]],
+    [[mila.id, 4.5], [other.id, 8.5]],
+    [[other.id, 8.5]],
+  ]);
 });
 
 test('Mila: advances are opt-in and rejected expenses leave storage unchanged', async () => {

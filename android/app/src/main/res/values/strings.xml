@@ -4,4 +4,11 @@
     <string name="title_activity_main">KidsWallet</string>
     <string name="package_name">io.github.drewsrob.kidswallet</string>
     <string name="custom_url_scheme">io.github.drewsrob.kidswallet</string>
+
+    <string name="widget_name">Available balance</string>
+    <string name="widget_description">Shows one child’s available balance</string>
+    <string name="widget_config_title">Select a child</string>
+    <string name="widget_config_no_children">Open KidsWallet and add a child before setting up the widget.</string>
+    <string name="widget_child_unavailable">Child no longer available</string>
+    <string name="widget_error_loading">Widget data unavailable. Open KidsWallet to refresh.</string>
 </resources>

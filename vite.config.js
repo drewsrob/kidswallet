@@ -67,6 +67,9 @@ export default defineConfig({
     openSourceLicenses(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Capacitor liefert die Dateien offline aus der APK. Alte Android-Worker müssen sich abmelden.
+      selfDestroying: isAndroid,
+      injectRegister: isAndroid ? false : 'auto',
       manifestFilename: 'manifest.json',
       includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'],
       manifest: {

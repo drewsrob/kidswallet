@@ -12,7 +12,7 @@ import '../css/skeleton.css';
 // i18n zuerst initialisieren, damit alle Views und Komponenten übersetzte Texte erhalten
 import { t, translateDom, onLanguageChange } from './i18n.js';
 import { api } from './api.js';
-import { setState } from './state.js';
+import { getState, setState } from './state.js';
 import { restoreTheme } from './theme.js';
 import { resetChildTheme, applyColorTokens } from './utils.js';
 import { icon } from './icons.js';
@@ -39,7 +39,7 @@ const routes = [
   {
     pattern: /^#\/wallet\/([^/]+)$/,
     load: () => import('./views/WalletView.js'),
-    params: (m) => [m[1]],
+    params: (m) => [getState().children.find(c => String(c.id) === m[1] || encodeURIComponent(c.id) === m[1])?.id ?? m[1]],
     showHeader: true,
     titleKey: 'navigation.wallet',
     help: 'wallet',
@@ -351,6 +351,19 @@ async function navigate() {
   }
 }
 
+function openWidgetWallet(childId) {
+  const child = getState().children.find(c => String(c.id) === childId);
+  const target = child ? `#/wallet/${encodeURIComponent(child.id)}` : '#/';
+  if (!initialized) {
+    history.replaceState(null, '', '#/');
+    if (child) history.pushState(null, '', target);
+  } else {
+    if (sidenav.classList.contains('open')) closeSidenav();
+    dismissTopModal();
+    location.hash = target;
+  }
+}
+
 // ── App-Initialisierung ───────────────────────────────────────────────────
 async function init() {
   try {
@@ -365,6 +378,15 @@ async function init() {
     if (result.changed) {
       const freshState = await api.getState();
       setState({ children: freshState.children });
+    }
+
+    if (Capacitor.getPlatform() === 'android') {
+      try {
+        const { initializeAndroidWidgets } = await import('./services/widget.js');
+        await initializeAndroidWidgets(getState(), openWidgetWallet);
+      } catch (err) {
+        console.error('Android-Widget konnte nicht initialisiert werden:', err);
+      }
     }
 
     // Lade Seite

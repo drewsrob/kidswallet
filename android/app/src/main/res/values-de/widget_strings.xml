@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Verfügbares Guthaben</string>
+    <string name="widget_description">Zeigt das verfügbare Guthaben eines Kindes</string>
+    <string name="widget_config_title">Kind auswählen</string>
+    <string name="widget_config_no_children">Öffne KidsWallet und lege ein Kind an, bevor du das Widget einrichtest.</string>
+    <string name="widget_child_unavailable">Kind nicht mehr verfügbar</string>
+    <string name="widget_error_loading">Widget-Daten fehlen. Öffne KidsWallet zum Aktualisieren.</string>
+</resources>

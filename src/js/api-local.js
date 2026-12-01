@@ -10,6 +10,12 @@ import {
 } from './finance.js';
 
 const STORAGE_KEY = 'kidswallet-data';
+const walletDataListeners = new Set();
+
+export function onWalletDataSaved(listener) {
+  walletDataListeners.add(listener);
+  return () => walletDataListeners.delete(listener);
+}
 
 // SHA-256 von '1234' – frühere Standard-PIN. Neue Installationen starten ohne PIN (adminPinHash: null).
 const LEGACY_DEFAULT_PIN_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
@@ -76,6 +82,9 @@ function validateNewPin(pin) {
 
 function saveData(data) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  for (const listener of walletDataListeners) {
+    listener(data.children, data.settings.currency);
+  }
 }
 
 // SHA-256 via Web Crypto API → Hex-String

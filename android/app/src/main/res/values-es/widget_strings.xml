@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Saldo disponible</string>
+    <string name="widget_description">Muestra el saldo disponible de un menor</string>
+    <string name="widget_config_title">Selecciona un menor</string>
+    <string name="widget_config_no_children">Abre KidsWallet y añade un menor antes de configurar el widget.</string>
+    <string name="widget_child_unavailable">Menor ya no disponible</string>
+    <string name="widget_error_loading">Datos no disponibles. Abre KidsWallet para actualizar.</string>
+</resources>

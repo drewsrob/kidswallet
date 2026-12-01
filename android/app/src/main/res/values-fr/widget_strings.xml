@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Solde disponible</string>
+    <string name="widget_description">Affiche le solde disponible d’un enfant</string>
+    <string name="widget_config_title">Choisir un enfant</string>
+    <string name="widget_config_no_children">Ouvre KidsWallet et ajoute un enfant avant de configurer le widget.</string>
+    <string name="widget_child_unavailable">Enfant indisponible</string>
+    <string name="widget_error_loading">Données indisponibles. Ouvre KidsWallet pour les actualiser.</string>
+</resources>
