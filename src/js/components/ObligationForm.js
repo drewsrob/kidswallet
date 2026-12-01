@@ -8,6 +8,7 @@ import { amountRule, parseAmount, requiredRule } from '../validation.js';
 import { Modal } from './Modal.js';
 import { confirmWithPin } from './PinPrompt.js';
 import { Toast } from './Toast.js';
+import { renderSegmentedControl, bindSegmentedControl } from './SegmentedControl.js';
 
 const SHARE_OPTIONS = ['5', '10', '25', '50', '100', 'custom'];
 const MAX_DAMAGE = 99999;
@@ -16,7 +17,8 @@ const isValidShare = parsed => !parsed.empty && !parsed.error && parsed.value >=
 
 /** Liest Schaden und Beteiligung und berechnet daraus den zu ersetzenden Betrag (null = unvollständig). */
 function readObligation(root) {
-  const selected = root.querySelector('[name="obligation-share"]:checked').value;
+  const segmentControl = root.querySelector('#obligation-share-buttons');
+  const selected = segmentControl?.querySelector('[aria-pressed="true"]')?.dataset.value ?? '50';
   const share = selected === 'custom'
     ? parseAmount(root.querySelector('#obligation-share-custom').value) : { value: Number(selected) };
   const damage = parseAmount(root.querySelector('#obligation-damage').value);
@@ -60,22 +62,16 @@ export async function openObligationForm(childId) {
       </div>
       <fieldset class="finance-options">
         <legend class="form-label">${t('obligations.share')}</legend>
-        <div class="repay-quick">
-          ${SHARE_OPTIONS.map(value => `
-            <label class="form-label">
-              <input type="radio" name="obligation-share" value="${value}" ${value === '50' ? 'checked' : ''}>
-              ${value === 'custom' ? t('obligations.custom') : `${value} %`}
-            </label>`).join('')}
-        </div>
-        <div class="form-group" id="obligation-custom" hidden>
-          <label class="form-label" for="obligation-share-custom">${t('obligations.customShare')}</label>
-          <div class="input-affix">
-            <input class="form-input" id="obligation-share-custom" type="text" inputmode="decimal" aria-required="true" autocomplete="off">
-            <span class="input-affix__unit" aria-hidden="true">%</span>
-          </div>
-          <p class="form-hint">${t('obligations.shareHint')}</p>
-        </div>
+        <div id="obligation-share-control"></div>
       </fieldset>
+      <div class="form-group">
+        <label class="form-label" for="obligation-share-custom">${t('obligations.customShare')}</label>
+        <div class="input-affix">
+          <input class="form-input" id="obligation-share-custom" type="text" inputmode="decimal" aria-required="true" autocomplete="off">
+          <span class="input-affix__unit" aria-hidden="true">%</span>
+        </div>
+        <p class="form-hint">${t('obligations.shareHint')}</p>
+      </div>
       <p class="form-hint">${t('obligations.resultHint')}</p>
       <dl class="finance-facts obligation-result" aria-live="polite">
         <div class="finance-facts__primary">
@@ -108,19 +104,45 @@ export async function openObligationForm(childId) {
   const result = modal.open();
   const root = document.getElementById('obligation-title').closest('.modal-overlay');
   const createButton = root.querySelector('.modal-actions [data-value="create"]');
+  
+  // Segment Control initialisieren
+  const shareControl = root.querySelector('#obligation-share-control');
+  shareControl.innerHTML = renderSegmentedControl({
+    id: 'obligation-share-buttons',
+    label: t('obligations.share'),
+    options: SHARE_OPTIONS.map(value => ({
+      value,
+      label: value === 'custom' ? t('obligations.custom') : `${value}%`,
+      ariaLabel: value === 'custom' ? t('obligations.custom') : `${value} ${t('common.percent')}`,
+    })),
+    selected: '50',
+  });
+  
+  const segmentedControl = root.querySelector('#obligation-share-buttons');
+  bindSegmentedControl(segmentedControl, (selected) => {
+    updateDisplay();
+  });
+  
   const update = () => {
+    const selected = segmentedControl.querySelector('[aria-pressed="true"]').dataset.value;
+    const customInput = root.querySelector('#obligation-share-custom');
+    customInput.disabled = selected !== 'custom';
+    updateDisplay();
+  };
+  
+  const updateDisplay = () => {
     const { selected, amount } = readObligation(root);
-    root.querySelector('#obligation-custom').hidden = selected !== 'custom';
-    root.querySelector('#obligation-share-custom').disabled = selected !== 'custom';
     root.querySelector('#obligation-result').textContent = amount === null ? '–' : formatCurrency(amount, currency);
     root.querySelector('#obligation-result-hint').textContent = amount === 0 ? t('obligations.nothingToReplace') : '';
     if (createButton) createButton.disabled = amount === 0;
   };
-  root.addEventListener('input', update);
+  
+  root.addEventListener('input', updateDisplay);
   root.addEventListener('change', update);
   update();
+  
   const action = await result;
-  root.removeEventListener('input', update);
+  root.removeEventListener('input', updateDisplay);
   root.removeEventListener('change', update);
   if (action !== 'create') return false;
   setState(modal.result);

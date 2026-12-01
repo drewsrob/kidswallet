@@ -8,6 +8,7 @@ import { amountRule, parseAmount, formatAmountInput } from '../validation.js';
 import { Modal } from './Modal.js';
 import { confirmWithPin } from './PinPrompt.js';
 import { Toast } from './Toast.js';
+import { renderSlideToggle, bindSlideToggle } from './SlideToggle.js';
 
 function updateChild(child) {
   setState({ children: getState().children.map(c => c.id === child.id ? { ...c, ...child } : c) });
@@ -34,14 +35,12 @@ export async function openFinancialRulesForm(childId) {
     icon: 'shield', help: 'finance', sheet: true,
     content: `
       <div class="form-group">
-        <label class="form-label" for="finance-enabled">
-          <input id="finance-enabled" type="checkbox" ${rules.allowAdvances ? 'checked' : ''}>
-          ${t('finance.allowAdvances')}
-        </label>
+        <label class="form-label">${t('finance.allowAdvances')}</label>
+        <div id="finance-toggle" class="form-group-toggle"></div>
         <p class="form-hint">${t('finance.disabledHint')}</p>
         ${getFinancialStatus(child).advancesBlocked ? `<p class="form-hint">${t('finance.blockedByObligations')}</p>` : ''}
       </div>
-      <fieldset id="finance-options" class="finance-options" ${rules.allowAdvances ? '' : 'disabled'}>
+      <fieldset id="finance-options" class="finance-options">
         <legend class="sr-only">${t('finance.title')}</legend>
         ${numericField('finance-limit', t('finance.maxDebt'), rules.maxDebt, currency)}
         <p class="form-hint">${t('finance.limitHint')}</p>
@@ -67,7 +66,7 @@ export async function openFinancialRulesForm(childId) {
       { label: t('common.save'), value: 'save', variant: 'primary', pin: true },
     ],
     validate: (_value, ctx) => {
-      if (!ctx.root.querySelector('#finance-enabled').checked) return true;
+      if (!ctx.root.querySelector('#finance-toggle .slide-toggle__input').checked) return true;
       const model = ctx.root.querySelector('#finance-model').value;
       const fields = [['finance-limit', 99999, false]];
       if (model === 'fixed') fields.push(['finance-fee', 99999, true]);
@@ -84,7 +83,7 @@ export async function openFinancialRulesForm(childId) {
     },
     submit: async (_value, ctx) => {
       if (!(await confirmWithPin(t('finance.pinReason')))) return false;
-      const allowAdvances = ctx.root.querySelector('#finance-enabled').checked;
+      const allowAdvances = ctx.root.querySelector('#finance-toggle .slide-toggle__input').checked;
       const feeModel = ctx.root.querySelector('#finance-model').value;
       const read = id => parseAmount(ctx.root.querySelector(`#${id}`).value).value;
       return api.updateFinancialRules(childId, {
@@ -99,15 +98,34 @@ export async function openFinancialRulesForm(childId) {
     errorMessage: e => describeError(e, t('finance.saveFailed')),
   });
   const result = modal.open();
-  const root = document.getElementById('finance-enabled').closest('.modal-overlay');
-  const onChange = () => {
-    root.querySelector('#finance-options').disabled = !root.querySelector('#finance-enabled').checked;
+  const root = document.getElementById('finance-toggle').closest('.modal-overlay');
+  
+  // Slide Toggle initialisieren
+  const toggleContainer = root.querySelector('#finance-toggle');
+  toggleContainer.innerHTML = renderSlideToggle({
+    id: 'finance-enabled-toggle',
+    label: t('finance.allowAdvances'),
+    checked: rules.allowAdvances,
+  });
+  
+  const toggleElement = root.querySelector('#finance-enabled-toggle');
+  const updateFieldStates = () => {
+    const isEnabled = root.querySelector('#finance-toggle .slide-toggle__input').checked;
+    const inputs = root.querySelectorAll('#finance-options input, #finance-options select');
+    inputs.forEach(input => input.disabled = !isEnabled);
+  };
+  
+  bindSlideToggle(toggleElement, () => updateFieldStates());
+  
+  // Initial state
+  updateFieldStates();
+  
+  root.addEventListener('change', () => {
     root.querySelector('#finance-fixed').hidden = root.querySelector('#finance-model').value !== 'fixed';
     root.querySelector('#finance-interest').hidden = root.querySelector('#finance-model').value !== 'interest';
-  };
-  root.addEventListener('change', onChange);
+  });
+  
   const action = await result;
-  root.removeEventListener('change', onChange);
   if (action !== 'save') return false;
   updateChild(modal.result);
   Toast.success(t('finance.saved'));
