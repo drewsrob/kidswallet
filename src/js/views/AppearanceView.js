@@ -66,9 +66,7 @@ export default class AppearanceView {
     });
     const input = document.getElementById('appearance-color-input');
     const swatch = document.getElementById('appearance-wheel-swatch');
-    const previewBtn = document.getElementById('appearance-preview-btn');
     const previewBadge = document.getElementById('appearance-preview-badge');
-    const saveBtn = document.getElementById('appearance-save');
     const view = document.querySelector('.appearance-view');
 
     const updateLive = (hex) => {
@@ -91,6 +89,12 @@ export default class AppearanceView {
       // Update preview badge (btn-primary auto-updates via --child-primary on :root)
       previewBadge.style.background = `color-mix(in srgb, ${hex} 15%, transparent)`;
       previewBadge.style.color = 'var(--accent-text)';
+      try {
+        localStorage.setItem(ACCENT_KEY, hex);
+      } catch (err) {
+        console.error(err);
+        Toast.error(describeError(err, t('errors.saveFailed')));
+      }
     };
 
     // Preset clicks
@@ -101,17 +105,7 @@ export default class AppearanceView {
 
     // Color wheel
     input.addEventListener('input', (e) => updateLive(e.target.value));
-
-    // Save
-    saveBtn.addEventListener('click', () => {
-      try {
-        localStorage.setItem(ACCENT_KEY, this._current);
-        Toast.success(t('settings.accentSaved'));
-      } catch (e) {
-        console.error(e);
-        Toast.error(describeError(e, t('errors.saveFailed')));
-      }
-    });
+    input.addEventListener('change', (e) => updateLive(e.target.value));
 
     // Sprache: Die Ansicht wird von app.js nach dem Sprachwechsel neu gerendert
     const languageGroup = view.querySelector('.appearance-languages');

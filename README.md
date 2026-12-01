@@ -20,6 +20,10 @@ definiert. Daraus entstehen Favicon, PWA- und Apple-Touch-Icon, das Android-Laun
 KidsWallet“. Nach Änderungen an `brand.js` einmal `npm run icons` ausführen.
 Die Markenfarbe ist unabhängig von der Nutzer- und Kinderfarbe.
 
+Unter **Verwaltung → Darstellung** werden Farbschema und Akzentfarbe sofort übernommen
+und lokal gespeichert, auch bei einer frei gewählten Farbe. Ein zusätzlicher
+Speichern-Schritt ist nicht nötig.
+
 ## Release Notes und Neuerungen nach Updates
 
 Unter **Verwaltung → Über KidsWallet → Release Notes** stehen die Neuerungen,
