@@ -112,7 +112,7 @@ Production-Ready:  JA ✅
 
 ### Neu erstellt
 ```
-src/js/views/admin/admin-about-view/admin-about-view.js       (2.3 KB)
+src/js/views/admin/admin-about-view/admin-about-view.ts       (2.3 KB)
 src/js/views/admin/admin-about-view/admin-about-view.html     (3.6 KB)
 src/js/views/admin/admin-about.css          (6.1 KB)
 scripts/verify-about-simple.js             (Verifikation)
@@ -121,12 +121,12 @@ scripts/verify-about-implementation.js     (Vollständig)
 
 ### Aktualisiert
 ```
-src/js/views/admin/admin-view/admin-view.js            (Navigation hinzugefügt)
+src/js/views/admin/admin-view/admin-view.ts            (Navigation hinzugefügt)
 src/js/views/admin/admin-view/admin-view.html          (About-Button)
-src/js/app.js                              (Route #/admin/about)
+src/js/app.ts                              (Route #/admin/about)
 src/i18n/de.json                           (Deutsche Texte)
 src/i18n/en.json                           (Englische Texte)
-src/js/icons.js                            (arrow-right Icon)
+src/js/icons.ts                            (arrow-right Icon)
 ```
 
 ### Dokumentation

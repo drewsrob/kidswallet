@@ -159,9 +159,9 @@ e5f9b56 feat: UX-Feinschliff für Formulare - Stabile Layouts ohne Sprünge
 | [ABOUT_UX_REFINEMENT.md](./ABOUT_UX_REFINEMENT.md) | Technische Details, API, CSS-Klassen |
 | [VISUAL_COMPARISON.md](./VISUAL_COMPARISON.md) | Vorher/Nachher Visualisierungen |
 | [UX_REFINEMENT_SUMMARY.md](./UX_REFINEMENT_SUMMARY.md) | Kompakte Zusammenfassung |
-| [SlideToggle.js](./src/js/components/slide-toggle/slide-toggle.js) | Komponenten-Code mit Kommentaren |
-| [FinancialRulesForm.js](./src/js/components/financial-rules-form/financial-rules-form.js) | Integrations-Beispiel 1 |
-| [ObligationForm.js](./src/js/components/obligation-form/obligation-form.js) | Integrations-Beispiel 2 |
+| [SlideToggle.js](./src/js/components/slide-toggle/slide-toggle.ts) | Komponenten-Code mit Kommentaren |
+| [FinancialRulesForm.js](./src/js/components/financial-rules-form/financial-rules-form.ts) | Integrations-Beispiel 1 |
+| [ObligationForm.js](./src/js/components/obligation-form/obligation-form.ts) | Integrations-Beispiel 2 |
 
 ---
 

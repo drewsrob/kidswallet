@@ -1,0 +1,21 @@
+{
+  // Nur Typprüfung: Vite übersetzt .ts beim Build, Node entfernt die Typen in Tests (--experimental-strip-types)
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["vite/client", "node"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    // Nur Syntax, die Node ohne Übersetzung ausführen kann (keine enums, namespaces, Parameter-Properties)
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*.ts"]
+}

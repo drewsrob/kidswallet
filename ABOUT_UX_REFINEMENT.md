@@ -21,7 +21,7 @@ aber nicht das Layout springen lassen.
 
 ### 1️⃣ Neue SlideToggle-Komponente
 
-**Datei:** `src/js/components/slide-toggle/slide-toggle.js`  
+**Datei:** `src/js/components/slide-toggle/slide-toggle.ts`  
 **CSS:** `src/js/components/slide-toggle/slide-toggle.css`
 
 #### Was es ist:
@@ -226,12 +226,12 @@ Diese Komponenten sollten künftig auch für neue Bereiche verwendet werden:
 ## 🔗 Referenzen
 
 **Komponenten:**
-- [SlideToggle.js](../src/js/components/slide-toggle/slide-toggle.js)
-- [SegmentedControl.js](../src/js/components/segmented-control/segmented-control.js)
+- [SlideToggle.js](../src/js/components/slide-toggle/slide-toggle.ts)
+- [SegmentedControl.js](../src/js/components/segmented-control/segmented-control.ts)
 
 **Formulare:**
-- [FinancialRulesForm.js](../src/js/components/financial-rules-form/financial-rules-form.js)
-- [ObligationForm.js](../src/js/components/obligation-form/obligation-form.js)
+- [FinancialRulesForm.js](../src/js/components/financial-rules-form/financial-rules-form.ts)
+- [ObligationForm.js](../src/js/components/obligation-form/obligation-form.ts)
 
 **CSS:**
 - [components.css](../src/css/components.css)

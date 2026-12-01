@@ -4,7 +4,7 @@ applyTo: "public/js/**"
 
 # KidsWallet – Vanilla JS SPA Patterns
 
-## Hash-Router (app.js)
+## Hash-Router (app.ts)
 
 ```js
 const routes = [
@@ -79,7 +79,7 @@ export default class ExampleView {
 </section>
 ```
 
-## State-Management (state.js)
+## State-Management (state.ts)
 
 ```js
 // Einfacher reaktiver State ohne Framework
@@ -104,7 +104,7 @@ export function subscribe(key, fn) {
 }
 ```
 
-## API-Wrapper (api.js)
+## API-Wrapper (api.ts)
 
 ```js
 async function request(method, path, body) {
@@ -148,7 +148,7 @@ Toast.show("Fehler aufgetreten", "error");
 ## Kind-Farbthema setzen
 
 ```js
-// utils.js → applyChildTheme()
+// utils.ts → applyChildTheme()
 export function applyChildTheme(paletteIndex) {
   document.documentElement.style.setProperty(
     "--child-primary",
@@ -165,7 +165,7 @@ export function resetChildTheme() {
 }
 ```
 
-## Utilities (utils.js)
+## Utilities (utils.ts)
 
 ```js
 export function formatCurrency(amount, currency = "€") {
@@ -193,11 +193,11 @@ export function escapeHtml(str) {
 
 ## Wichtige Regeln
 
-- Markup gehört in die `.html`-Datei der View/Komponente (`<!-- @block: name -->`), nie als Template-Literal ins JS; das JS liefert nur Daten über `render(blocks.name, { … })` aus `template.js`
-- Helfer wie `t`, `icon`, `escapeHtml`, `formatCurrency` stehen in Templates global bereit (`TEMPLATE_GLOBALS` in `template.js`); alles andere als Daten übergeben
-- `render()` nie auf Modul-Ebene aufrufen (zirkuläre Imports mit `template.js`), nur `parseBlocks()`
+- Markup gehört in die `.html`-Datei der View/Komponente (`<!-- @block: name -->`), nie als Template-Literal ins JS; das JS liefert nur Daten über `render(blocks.name, { … })` aus `template.ts`
+- Helfer wie `t`, `icon`, `escapeHtml`, `formatCurrency` stehen in Templates global bereit (`TEMPLATE_GLOBALS` in `template.ts`); alles andere als Daten übergeben
+- `render()` nie auf Modul-Ebene aufrufen (zirkuläre Imports mit `template.ts`), nur `parseBlocks()`
 - Event-Listener IMMER über `_addHandler()` in mount(), nie in render()
 - `escapeHtml()` für alle Nutzerdaten in Template-Literals
-- Keine globalen Variablen außer in `state.js`
+- Keine globalen Variablen außer in `state.ts`
 - `async render()` – await für alle API-Calls, Fehler mit try/catch + Toast
 - Navigation: `location.hash = '#/pfad'` (nie `location.href`)

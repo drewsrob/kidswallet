@@ -13,7 +13,7 @@
   <title>KidsWallet</title>
 
   <!-- Splash-Screen: kritisches CSS inline, damit er vor dem JS-Bundle sichtbar ist.
-       Farben = src/js/brand.js (KidsWallet-Blau, Weiß ≥ 4.5:1). Ausblenden: app.js → hideSplash() -->
+       Farben = src/js/brand.ts (KidsWallet-Blau, Weiß ≥ 4.5:1). Ausblenden: app.ts → hideSplash() -->
   <style>
     .splash {
       position: fixed;
@@ -62,8 +62,8 @@
   </style>
 
   <!-- CSS wird vollständig über Vite/JS-Imports eingebunden -->
-  <!-- Globale Styles: src/js/app.js → import '../css/...' -->
-  <!-- View-Styles: src/js/views/home-view/home-view.js → import './home-view.css' -->
+  <!-- Globale Styles: src/js/app.ts → import '../css/...' -->
+  <!-- View-Styles: src/js/views/home-view/home-view.ts → import './home-view.css' -->
 </head>
 <body>
 
@@ -139,7 +139,7 @@
   <!-- Modals werden per JS in body eingefügt -->
 
   <!-- App-Einstiegspunkt (Vite verarbeitet diesen und alle importierten CSS/JS-Dateien) -->
-  <script type="module" src="/src/js/app.js"></script>
+  <script type="module" src="/src/js/app.ts"></script>
 
 </body>
 </html>

@@ -39,9 +39,9 @@ node scripts/verify-about-simple.js
 
 ### Integrationspunkte (6 aktualisierte Dateien)
 - ✅ AdminView.js & AdminView.html – Navigation hinzugefügt
-- ✅ app.js – Route `#/admin/about` registriert
+- ✅ app.ts – Route `#/admin/about` registriert
 - ✅ de.json & en.json – Internationalisierung
-- ✅ icons.js – arrow-right Icon hinzugefügt
+- ✅ icons.ts – arrow-right Icon hinzugefügt
 
 ### Dokumentation (4 Dateien)
 - 📄 ABOUT_FINAL_REPORT.md – Executive Summary
@@ -126,7 +126,7 @@ node scripts/verify-about-simple.js
 
 ### Version & Build aktualisieren
 ```javascript
-// Datei: src/js/views/admin/admin-about-view/admin-about-view.js
+// Datei: src/js/views/admin/admin-about-view/admin-about-view.ts
 // Zeilen 10-15
 
 const APP_VERSION = '1.0.0';           // Hier ändern
@@ -163,8 +163,8 @@ src/i18n/
 └── en.json                    (Aktualisiert)
 
 src/js/
-├── app.js                     (Aktualisiert)
-└── icons.js                   (Aktualisiert)
+├── app.ts                     (Aktualisiert)
+└── icons.ts                   (Aktualisiert)
 
 scripts/
 ├── verify-about-simple.js     (NEU)
@@ -280,7 +280,7 @@ node scripts/verify-about-simple.js
 ## 📞 FAQ
 
 ### F: Wie ändere ich die Version?
-**A:** Datei: `src/js/views/admin/admin-about-view/admin-about-view.js`, Zeile 12
+**A:** Datei: `src/js/views/admin/admin-about-view/admin-about-view.ts`, Zeile 12
 ```javascript
 const APP_VERSION = '1.0.0'; // ← Hier ändern
 ```
@@ -289,7 +289,7 @@ const APP_VERSION = '1.0.0'; // ← Hier ändern
 **A:** 
 1. Neue JSON-Datei erstellen: `src/i18n/[lang].json`
 2. Same structure wie `de.json`
-3. `i18n.js` aktualisieren
+3. `i18n.ts` aktualisieren
 
 ### F: Warum wird kein Installationsdatum angezeigt?
 **A:** Browser und PWA liefern kein verlässliches Installationsdatum. Ein ungenaues Datum wird bewusst nicht angezeigt.

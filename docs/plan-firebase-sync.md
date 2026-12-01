@@ -9,7 +9,7 @@
 - **Echtzeit:** Firestore `onSnapshot()` Listener in HomeView + WalletView
 - **Admin-PIN:** bleibt unverändert für lokale Admin-UI-Absicherung
 - **E-Mail-Benachrichtigungen:** KEIN E-Mail — stattdessen In-App-Badge/Hinweis für Admin (bleibt im kostenlosen Tier)
-- **API-Interface:** `api-firebase.js` implementiert exakt dieselbe Schnittstelle wie `api-local.js` → Views bleiben weitgehend unverändert
+- **API-Interface:** `api-firebase.js` implementiert exakt dieselbe Schnittstelle wie `api-local.ts` → Views bleiben weitgehend unverändert
 
 ---
 
@@ -89,12 +89,12 @@ families/{familyId}/goals/...
 
 ### Phase 3 — Sync-Aktivierung in den Einstellungen
 
-8. `src/js/views/admin/admin-settings-view/admin-settings-view.js` — neuer Abschnitt „Synchronisierung"
+8. `src/js/views/admin/admin-settings-view/admin-settings-view.ts` — neuer Abschnitt „Synchronisierung"
    - Status: „Nicht aktiviert" / „Aktiv als [email]"
    - Button „Synchronisierung aktivieren" → öffnet Modal mit E-Mail + Passwort
    - `linkWithCredential()` auf anonymen Account → bei Erfolg: Onboarding-Flow
    - Button „Abmelden" (nur wenn Sync aktiv) → `signOut()` + Redirect
-9. `src/js/state.js` — Felder `user` + `family` ergänzen
+9. `src/js/state.ts` — Felder `user` + `family` ergänzen
 
 ### Phase 4 — Onboarding (Familie gründen oder beitreten)
 
@@ -118,15 +118,15 @@ families/{familyId}/goals/...
 
 ### Phase 6 — Firestore API-Schicht
 
-13. `src/js/api-firebase.js` **(NEU)** — exakt dieselbe Schnittstelle wie `api-local.js`
+13. `src/js/api-firebase.js` **(NEU)** — exakt dieselbe Schnittstelle wie `api-local.ts`
     - Alle Operationen auf `families/{familyId}/...`
     - Methoden: `getState`, `verifyPin`, `getChildren`, `createChild`, `updateChild`, `deleteChild`, `getTransactions`, `addTransaction`, `getAllowances`, `createAllowance`, `updateAllowance`, `deleteAllowance`, `processAllowances`, `getGoals`, `createGoal`, `updateGoal`, `getSettings`, `updateSettings`
-14. `src/js/api.js` — einzeilige Umleitung von `api-local` auf `api-firebase`
+14. `src/js/api.ts` — einzeilige Umleitung von `api-local` auf `api-firebase`
 
 ### Phase 7 — Echtzeit-Updates
 
-15. `src/js/views/home-view/home-view.js` — `onSnapshot()` auf `children`-Kollektion → automatisches Re-Render
-16. `src/js/views/wallet-view/wallet-view.js` — `onSnapshot()` auf `transactions` + `goals` des aktiven Kindes
+15. `src/js/views/home-view/home-view.ts` — `onSnapshot()` auf `children`-Kollektion → automatisches Re-Render
+16. `src/js/views/wallet-view/wallet-view.ts` — `onSnapshot()` auf `transactions` + `goals` des aktiven Kindes
 17. `src/js/views/admin/admin-family-view/admin-family-view.js` — `onSnapshot()` auf `families/{familyId}` → Badge aktualisiert sich live
 18. **Pflicht:** Listener-Cleanup in jedem `unmount()` — sonst Memory Leaks
 
@@ -174,14 +174,14 @@ service cloud.firestore {
 | `package.json` | ändern | `firebase` dependency hinzufügen |
 | `src/js/firebase.js` | **NEU** | App-Init, Persistence, Anonymous Auth |
 | `src/js/api-firebase.js` | **NEU** | ~500 Zeilen, vollständige Firestore-API |
-| `src/js/api.js` | ändern | 1-Zeilen-Umleitung auf `api-firebase` |
-| `src/js/app.js` | ändern | `onAuthStateChanged`-Guard, Onboarding-Routing |
-| `src/js/state.js` | ändern | Felder `user` + `family` |
+| `src/js/api.ts` | ändern | 1-Zeilen-Umleitung auf `api-firebase` |
+| `src/js/app.ts` | ändern | `onAuthStateChanged`-Guard, Onboarding-Routing |
+| `src/js/state.ts` | ändern | Felder `user` + `family` |
 | `src/js/views/auth/onboarding-view/onboarding-view.{js,html,css}` | **NEU** | Familie gründen / beitreten |
-| `src/js/views/admin/admin-settings-view/admin-settings-view.js` | ändern | Sync-Aktivieren-Bereich |
+| `src/js/views/admin/admin-settings-view/admin-settings-view.ts` | ändern | Sync-Aktivieren-Bereich |
 | `src/js/views/admin/admin-family-view/admin-family-view.{js,html,css}` | **NEU** | Mitglieder + Beitrittsanfragen |
-| `src/js/views/home-view/home-view.js` | ändern | `onSnapshot`-Listener |
-| `src/js/views/wallet-view/wallet-view.js` | ändern | `onSnapshot`-Listener |
+| `src/js/views/home-view/home-view.ts` | ändern | `onSnapshot`-Listener |
+| `src/js/views/wallet-view/wallet-view.ts` | ändern | `onSnapshot`-Listener |
 | Firebase Console | manuell | Firestore + Auth + Security Rules einrichten |
 
 ---

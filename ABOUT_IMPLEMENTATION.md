@@ -13,7 +13,7 @@ Ein professioneller "Über KidsWallet"-Dialog wurde erfolgreich in der Verwaltun
 ## Implementierte Komponenten
 
 ### 1. **Neue View: AdminAboutView**
-- **Datei**: `src/js/views/admin/admin-about-view/admin-about-view.js`
+- **Datei**: `src/js/views/admin/admin-about-view/admin-about-view.ts`
 - **Logik**: Verwaltet die About-Seite mit Authentifizierungsprüfung
 - **Funktionalität**:
   - Zeigt App-Informationen
@@ -199,10 +199,10 @@ npm start
 | `AdminAbout.css` | Styling + Wasserzeichen | ✅ Neu erstellt |
 | `AdminView.js` | Navigation hinzugefügt | ✅ Aktualisiert |
 | `AdminView.html` | About-Button hinzugefügt | ✅ Aktualisiert |
-| `app.js` | Route hinzugefügt | ✅ Aktualisiert |
+| `app.ts` | Route hinzugefügt | ✅ Aktualisiert |
 | `de.json` | Deutsche Texte | ✅ Aktualisiert |
 | `en.json` | Englische Texte | ✅ Aktualisiert |
-| `icons.js` | Arrow-Right Icon | ✅ Aktualisiert |
+| `icons.ts` | Arrow-Right Icon | ✅ Aktualisiert |
 
 ---
 

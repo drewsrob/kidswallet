@@ -31,10 +31,10 @@ Ein hochwertiger **"Über KidsWallet"-Dialog** wurde erfolgreich in der Verwaltu
 | `AdminAbout.css` | 6.1 KB | Styling + Wasserzeichen | ✅ NEU |
 | `AdminView.js` | - | Navigation hinzugefügt | ✅ AKTUALISIERT |
 | `AdminView.html` | - | About-Button | ✅ AKTUALISIERT |
-| `app.js` | - | Route `#/admin/about` | ✅ AKTUALISIERT |
+| `app.ts` | - | Route `#/admin/about` | ✅ AKTUALISIERT |
 | `de.json` | - | Deutsche Texte | ✅ AKTUALISIERT |
 | `en.json` | - | Englische Texte | ✅ AKTUALISIERT |
-| `icons.js` | - | arrow-right Icon | ✅ AKTUALISIERT |
+| `icons.ts` | - | arrow-right Icon | ✅ AKTUALISIERT |
 
 ---
 
@@ -296,7 +296,7 @@ Die **About-Dialog Implementierung** ist:
 - Lizenzen: Neue Route `#/about/licenses`
 
 **Version/Build ändern?**
-- Datei: `src/js/views/admin/admin-about-view/admin-about-view.js`
+- Datei: `src/js/views/admin/admin-about-view/admin-about-view.ts`
 - Zeilen: 12-15
 
 ---

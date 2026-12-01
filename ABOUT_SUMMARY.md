@@ -106,7 +106,7 @@ with new features."
 ## 🛠 Implementierte Dateien
 
 ### Neu erstellt:
-1. **`src/js/views/admin/admin-about-view/admin-about-view.js`** (2.3 KB)
+1. **`src/js/views/admin/admin-about-view/admin-about-view.ts`** (2.3 KB)
    - View-Klasse mit Authentifizierungsprüfung
    - Datumsformatierung
    - localStorage-Integration
@@ -123,12 +123,12 @@ with new features."
    - Interactive Link-Effekte
 
 ### Aktualisiert:
-4. **`src/js/views/admin/admin-view/admin-view.js`** – Navigation hinzugefügt
+4. **`src/js/views/admin/admin-view/admin-view.ts`** – Navigation hinzugefügt
 5. **`src/js/views/admin/admin-view/admin-view.html`** – About-Button
-6. **`src/js/app.js`** – Route `#/admin/about` registriert
+6. **`src/js/app.ts`** – Route `#/admin/about` registriert
 7. **`src/i18n/de.json`** – Deutsche Texte
 8. **`src/i18n/en.json`** – Englische Texte
-9. **`src/js/icons.js`** – Arrow-Right Icon hinzugefügt
+9. **`src/js/icons.ts`** – Arrow-Right Icon hinzugefügt
 
 ---
 
@@ -226,7 +226,7 @@ Weiterführende Informationen
 - ✅ Neue View erstellt
 - ✅ HTML-Template mit korrekter Struktur
 - ✅ CSS mit Wasserzeichen-Design
-- ✅ Routing in app.js konfiguriert
+- ✅ Routing in app.ts konfiguriert
 - ✅ Navigation in AdminView hinzugefügt
 - ✅ Internationalisierung (DE + EN)
 - ✅ Responsive Design validiert

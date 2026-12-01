@@ -35,19 +35,19 @@ console.log('🔍 Verifikation der About-Dialog Implementierung...\n');
 
 // === DATEIEN ===
 console.log('📁 Dateien:');
-check('AdminAboutView.js', fileExists('src/js/views/admin/admin-about-view/admin-about-view.js'));
+check('AdminAboutView.js', fileExists('src/js/views/admin/admin-about-view/admin-about-view.ts'));
 check('AdminAboutView.html', fileExists('src/js/views/admin/admin-about-view/admin-about-view.html'));
 check('AdminAbout.css', fileExists('src/js/views/admin/admin-about.css'));
 
 // === ROUTING ===
 console.log('\n🔗 Routing:');
-check('Route in app.js registriert', fileContains('src/js/app.js', 'admin-about-view.js'));
-check('Korrekte Route Pattern', fileContains('src/js/app.js', '/^#\\/admin\\/about$/'));
+check('Route in app.js registriert', fileContains('src/js/app.ts', 'admin-about-view.js'));
+check('Korrekte Route Pattern', fileContains('src/js/app.ts', '/^#\\/admin\\/about$/'));
 
 // === ADMIN VIEW INTEGRATION ===
 console.log('\n🎛️  Admin View Integration:');
 check('About-Button in AdminView.html', fileContains('src/js/views/admin/admin-view/admin-view.html', 'data-nav="about"'));
-check('About-Navigation in AdminView.js', fileContains('src/js/views/admin/admin-view/admin-view.js', "if (target === 'about')"));
+check('About-Navigation in AdminView.js', fileContains('src/js/views/admin/admin-view/admin-view.ts', "if (target === 'about')"));
 check('About-Beschreibung vorhanden', fileContains('src/js/views/admin/admin-view/admin-view.html', 'aboutDesc'));
 
 // === INTERNATIONALISIERUNG ===
@@ -61,19 +61,19 @@ check('Englische "description"', fileContains('src/i18n/en.json', 'KidsWallet gr
 
 // === ICONS ===
 console.log('\n🎨 Icons:');
-check('arrow-right Icon hinzugefügt', fileContains('src/js/icons.js', "'arrow-right'"));
+check('arrow-right Icon hinzugefügt', fileContains('src/js/icons.ts', "'arrow-right'"));
 
 // === INHALT DER ABOUT-VIEW ===
 console.log('\n📄 Inhalt der About-View:');
-check('Authentifizierungsprüfung', fileContains('src/js/views/admin/admin-about-view/admin-about-view.js', 'isAdminUnlocked'));
-check('Kein unklares Installationsdatum', !fileContains('src/js/appMetadata.js', 'InstallDate'));
+check('Authentifizierungsprüfung', fileContains('src/js/views/admin/admin-about-view/admin-about-view.ts', 'isAdminUnlocked'));
+check('Kein unklares Installationsdatum', !fileContains('src/js/appMetadata.ts', 'InstallDate'));
 check('Kein Git-Hash in der Anzeige', !fileContains('src/js/views/admin/admin-about-view/admin-about-view.html', 'commit'));
-check('Version definiert', fileContains('src/js/views/admin/admin-about-view/admin-about-view.js', 'APP_VERSION'));
+check('Version definiert', fileContains('src/js/views/admin/admin-about-view/admin-about-view.ts', 'APP_VERSION'));
 
 // === CSS STYLING ===
 console.log('\n🎨 CSS & Design:');
 check('Kein Wasserzeichen in CSS', !fileContains('src/js/views/admin/admin-about.css', '.about-watermark'));
-check('Gemeinsame Versionsquelle', fileContains('src/js/views/admin/admin-about-view/admin-about-view.js', '../../../appMetadata.js'));
+check('Gemeinsame Versionsquelle', fileContains('src/js/views/admin/admin-about-view/admin-about-view.ts', '../../../appMetadata.js'));
 check('Info-Liste Styling', fileContains('src/js/views/admin/admin-about.css', '.about-info-list'));
 check('Responsive Breakpoints', fileContains('src/js/views/admin/admin-about.css', '@media'));
 

@@ -1,0 +1,155 @@
+import { api } from '../../api.ts';
+import { getState, setState } from '../../state.ts';
+import { DEFAULT_FINANCIAL_RULES, getFinancialStatus } from '../../finance.ts';
+import { t } from '../../i18n.ts';
+import { describeError } from '../../errors.ts';
+import { escapeHtml, formatCurrency } from '../../utils.ts';
+import { amountRule, parseAmount } from '../../validation.ts';
+import { Modal } from '../modal/modal.ts';
+import { confirmWithPin } from '../pin-prompt/pin-prompt.ts';
+import { Toast } from '../toast/toast.ts';
+import { renderSlideToggle, bindSlideToggle } from '../slide-toggle/slide-toggle.ts';
+import { parseBlocks, render } from '../../template.ts';
+import financialRulesFormHtml from './financial-rules-form.html?raw';
+
+const blocks = parseBlocks(financialRulesFormHtml);
+
+function updateChild(child) {
+  setState({ children: getState().children.map(c => c.id === child.id ? { ...c, ...child } : c) });
+}
+
+export async function openFinancialRulesForm(childId) {
+  const { children, settings } = getState();
+  const child = children.find(c => c.id === childId);
+  if (!child) return false;
+  const rules = child.financialRules ?? DEFAULT_FINANCIAL_RULES;
+  const status = getFinancialStatus(child);
+  const rulesLocked = status.advanceActive;
+  const currency = settings.currency ?? '€';
+  const numericField = (id, label, value, unit) => render(blocks.numericField, { id, label, value, unit });
+  const modal = new Modal({
+    title: t('finance.title'),
+    subtitle: escapeHtml(child.name),
+    icon: 'shield', help: 'finance', sheet: true,
+    content: render(blocks.rulesForm, {
+      rulesLocked, rules, currency, numericField, advancesBlocked: status.advancesBlocked,
+    }),
+    actions: rulesLocked ? [
+      { label: t('common.close'), value: 'close', variant: 'secondary' },
+    ] : [
+      { label: t('common.cancel'), value: 'cancel', variant: 'secondary' },
+      { label: t('common.save'), value: 'save', variant: 'primary', pin: true },
+    ],
+    validate: (_value, ctx) => {
+      if (!ctx.root.querySelector('#finance-toggle .slide-toggle__input').checked) return true;
+      const model = ctx.root.querySelector('#finance-model').value;
+      const fields = [['finance-limit', 99999, false]];
+      if (model === 'fixed') fields.push(['finance-fee', 99999, true]);
+      if (model === 'interest') fields.push(['finance-percent', 100, true]);
+      let ok = true;
+      for (const [id, max, allowZero] of fields) {
+        const { value, empty, error } = parseAmount(ctx.root.querySelector(`#${id}`).value);
+        if (empty || error || value > max || (!allowZero && value === 0)) {
+          ctx.fieldError(id, t('finance.invalidValue', { max }));
+          ok = false;
+        }
+      }
+      return ok;
+    },
+    submit: async (_value, ctx) => {
+      if (!(await confirmWithPin(t('finance.pinReason')))) return false;
+      const allowAdvances = ctx.root.querySelector('#finance-toggle .slide-toggle__input').checked;
+      const feeModel = ctx.root.querySelector('#finance-model').value;
+      const read = id => parseAmount(ctx.root.querySelector(`#${id}`).value).value;
+      return api.updateFinancialRules(childId, {
+        ...rules, allowAdvances,
+        ...(allowAdvances ? {
+          maxDebt: read('finance-limit'), feeModel,
+          fixedFee: feeModel === 'fixed' ? read('finance-fee') : rules.fixedFee,
+          repaymentPercent: feeModel === 'interest' ? read('finance-percent') : rules.repaymentPercent,
+        } : {}),
+      });
+    },
+    errorMessage: e => describeError(e, t('finance.saveFailed')),
+  });
+  const result = modal.open();
+  const root = document.getElementById('finance-toggle').closest('.modal-overlay');
+  
+  // Slide Toggle initialisieren
+  const toggleContainer = root.querySelector('#finance-toggle');
+  toggleContainer.innerHTML = renderSlideToggle({
+    id: 'finance-enabled-toggle',
+    label: t('finance.allowAdvances'),
+    checked: rules.allowAdvances,
+    disabled: rulesLocked,
+  });
+  if (rulesLocked) {
+    toggleContainer.insertAdjacentHTML('beforeend', render(blocks.lockIcon));
+  }
+  
+  const toggleElement = root.querySelector('#finance-enabled-toggle');
+  // Felder bleiben immer sichtbar (kein Layout-Sprung); nicht zutreffende werden nur deaktiviert.
+  const updateFieldStates = () => {
+    const isEnabled = root.querySelector('#finance-toggle .slide-toggle__input').checked;
+    const model = root.querySelector('#finance-model').value;
+    root.querySelector('#finance-options').disabled = rulesLocked || !isEnabled;
+    root.querySelector('#finance-fee').disabled = model !== 'fixed';
+    root.querySelector('#finance-percent').disabled = model !== 'interest';
+  };
+  
+  const unbindToggle = bindSlideToggle(toggleElement, updateFieldStates);
+  updateFieldStates();
+  
+  const onChange = (e) => {
+    if (e.target.id === 'finance-model') updateFieldStates();
+  };
+  root.addEventListener('change', onChange);
+  
+  const action = await result;
+  unbindToggle();
+  root.removeEventListener('change', onChange);
+  if (action !== 'save') return false;
+  updateChild(modal.result);
+  Toast.success(t('finance.saved'));
+  return true;
+}
+
+export async function openDebtRepaymentForm(childId) {
+  const { children, settings } = getState();
+  const child = children.find(c => c.id === childId);
+  if (!child) return false;
+  const status = getFinancialStatus(child);
+  const max = Math.min(status.availableBalance, status.totalDebt);
+  const currency = settings.currency ?? '€';
+  const quick = [...[1, 2, 5].map(amount => ({ amount, label: formatCurrency(amount, currency) })),
+    { amount: max, label: t('finance.repayFull') }];
+  const modal = new Modal({
+    title: t('finance.repay'), icon: 'exchange', help: 'finance', sheet: true,
+    content: render(blocks.repaymentForm, { currency, quick, max }),
+    fields: { 'repayment-amount': amountRule({ max, currency }) },
+    actions: [
+      { label: t('common.cancel'), value: 'cancel', variant: 'secondary' },
+      { label: t('common.record'), value: 'repay', variant: 'primary', pin: true },
+    ],
+    submit: async (_value, ctx) => {
+      if (!(await confirmWithPin(t('finance.repay')))) return false;
+      return api.repayDebt(childId, { amount: parseAmount(ctx.root.querySelector('#repayment-amount').value).value });
+    },
+    errorMessage: e => describeError(e, t('transaction.bookingFailed')),
+  });
+  const result = modal.open();
+  const input = document.getElementById('repayment-amount');
+  const buttons = [...input.parentElement.querySelectorAll('[data-repay-amount]')];
+  const syncPressed = () => buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.repayAmount === input.value)));
+  input.parentElement.addEventListener('click', (e) => {
+    const button = e.target.closest('[data-repay-amount]');
+    if (!button) return;
+    input.value = button.dataset.repayAmount;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  input.addEventListener('input', syncPressed);
+  if (await result !== 'repay') return false;
+  updateChild(modal.result.child);
+  Toast.success(t('finance.repaid'));
+  return true;
+}

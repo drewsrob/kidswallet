@@ -9,15 +9,15 @@ npm install
 npm run dev        # Dev-Server: http://localhost:5173/kidswallet/
 npm run build      # Web-Build (PWA) nach dist/
 npm test          # Finanzregeln, Buchungen, Migration und Backups
-npm run icons      # App-Icons (PWA, iOS, Android) aus src/js/brand.js neu erzeugen
+npm run icons      # App-Icons (PWA, iOS, Android) aus src/js/brand.ts neu erzeugen
 ```
 
 ## Markenidentität
 
-Markenfarben und Wallet-Bildmarke sind zentral in [`src/js/brand.js`](src/js/brand.js)
+Markenfarben und Wallet-Bildmarke sind zentral in [`src/js/brand.ts`](src/js/brand.ts)
 definiert. Daraus entstehen Favicon, PWA- und Apple-Touch-Icon, das Android-Launcher-Icon
 (inkl. monochromer Variante), der Splash-Screen und das Logo in Sidenav und „Über
-KidsWallet“. Nach Änderungen an `brand.js` einmal `npm run icons` ausführen.
+KidsWallet“. Nach Änderungen an `brand.ts` einmal `npm run icons` ausführen.
 Die Markenfarbe ist unabhängig von der Nutzer- und Kinderfarbe.
 
 Unter **Verwaltung → Darstellung** werden Farbschema und Akzentfarbe sofort übernommen
@@ -64,7 +64,7 @@ verwendeten Open-Source-Komponenten. Die Liste wird beim Build automatisch aus d
 Abhängigkeiten in `package.json` und den installierten Paketen erzeugt
 (`scripts/app-info.mjs`, virtuelles Modul `virtual:licenses`) und muss nicht gepflegt werden.
 Die Seite zeigt zuerst einige „Wichtige Komponenten“ mit kurzer Erklärung; welche das sind,
-legt `KEY_COMPONENTS` in `src/js/views/admin/admin-licenses-view/admin-licenses-view.js` fest (Texte unter
+legt `KEY_COMPONENTS` in `src/js/views/admin/admin-licenses-view/admin-licenses-view.ts` fest (Texte unter
 `licenses.key.*`). Ein Eintrag erscheint nur, wenn das Paket in der erzeugten Liste vorkommt;
 Version und Lizenz kommen immer aus der erzeugten Liste. Die vollständige Liste ist
 standardmäßig eingeklappt. Kurze Erklärungen zu Lizenztypen stehen unter `licenses.types.*`.

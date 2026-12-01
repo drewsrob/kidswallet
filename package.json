@@ -12,7 +12,8 @@
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test --experimental-strip-types --disable-warning=ExperimentalWarning",
+    "typecheck": "tsc",
     "dev": "concurrently -n API,VITE -c cyan,magenta \"node --watch server.js\" \"vite\"",
     "dev:api": "node --watch server.js",
     "dev:client": "vite",
@@ -24,7 +25,7 @@
     "android:install": "node scripts/android.mjs install",
     "android:run": "node scripts/android.mjs run",
     "preview": "vite preview",
-    "icons": "node scripts/generate-icons.js",
+    "icons": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/generate-icons.js",
     "start": "node server.js",
     "sample:child": "node scripts/sample-child.mjs"
   },
@@ -44,8 +45,10 @@
     "node": ">=18.0.0"
   },
   "devDependencies": {
+    "@types/node": "^22.20.7",
     "concurrently": "^9.2.1",
     "cross-env": "^10.1.0",
+    "typescript": "^7.0.2",
     "vite": "^8.0.3",
     "vite-plugin-pwa": "^2.0.0"
   }

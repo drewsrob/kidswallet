@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { collectLicenses, readBuildInfo, readContact } from './app-info.mjs';
-import { compareVersions } from '../src/js/version.js';
+import { compareVersions } from '../src/js/version.ts';
 
 function writeJson(path, data) {
   mkdirSync(join(path, '..'), { recursive: true });

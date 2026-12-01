@@ -37,15 +37,15 @@ KidsWallet/
 │   │       ├── admin.css
 │   │       └── goals.css
 │   └── js/
-│       ├── app.js                # Einstiegspunkt, Hash-Router
-│       ├── api.js                # fetch()-Wrapper
-│       ├── state.js              # Mini-State mit Event-Bus
-│       ├── utils.js              # Hilfsfunktionen
-│       ├── finance.js
+│       ├── app.ts                # Einstiegspunkt, Hash-Router
+│       ├── api.ts                # fetch()-Wrapper
+│       ├── state.ts              # Mini-State mit Event-Bus
+│       ├── utils.ts              # Hilfsfunktionen
+│       ├── finance.ts
 │       ├── finance.test.js       # Tests liegen neben dem getesteten Modul
 │       ├── views/                # Je View ein Ordner: <name>.js, .html, .css
 │       │   ├── home-view/
-│       │   │   ├── home-view.js
+│       │   │   ├── home-view.ts
 │       │   │   ├── home-view.html
 │       │   │   └── home-view.css
 │       │   ├── wallet-view/
@@ -60,7 +60,7 @@ KidsWallet/
 │           ├── toast/toast.js
 │           ├── avatar-picker/avatar-picker.js
 │           └── transaction-list/
-│               ├── transaction-list.js
+│               ├── transaction-list.ts
 │               ├── transaction-list.html
 │               └── transaction-list.css
 └── .github/copilot/
