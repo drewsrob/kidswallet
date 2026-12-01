@@ -4,19 +4,77 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="KidsWallet">
-  <meta name="theme-color" content="#6c63ff">
+  <meta name="theme-color" content="#107fa4">
   <meta name="description" content="Taschengeld-Verwaltung für Kinder" data-i18n-attr="content:common.appDescription">
   <title>KidsWallet</title>
+
+  <!-- Splash-Screen: kritisches CSS inline, damit er vor dem JS-Bundle sichtbar ist.
+       Farben = src/js/brand.js (KidsWallet-Blau, Weiß ≥ 4.5:1). Ausblenden: app.js → hideSplash() -->
+  <style>
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #107fa4;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      text-align: center;
+      transition: opacity 180ms ease-out;
+    }
+    .splash--hidden { opacity: 0; pointer-events: none; }
+    .splash__content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: splash-in 180ms ease-out both;
+    }
+    .splash__icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 25px;
+      box-shadow: 0 10px 28px rgba(4, 38, 56, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+    .splash__name {
+      margin: 20px 0 0;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .splash__tagline {
+      margin: 6px 0 0;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    @keyframes splash-in { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .splash, .splash__content { transition: none; animation: none; }
+    }
+  </style>
 
   <!-- CSS wird vollständig über Vite/JS-Imports eingebunden -->
   <!-- Globale Styles: src/js/app.js → import '../css/...' -->
   <!-- View-Styles: src/js/views/HomeView.js → import './HomeView.css' -->
 </head>
 <body>
+
+  <!-- Splash-Screen (Marke kurz zeigen, dann direkt zur App) -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash__content">
+      <!--brand-icon:splash__icon-->
+      <p class="splash__name">KidsWallet</p>
+      <p class="splash__tagline" data-i18n="common.tagline">Taschengeld einfach verwalten</p>
+    </div>
+  </div>
 
   <!-- App-Shell -->
   <div id="app-wrapper">
@@ -43,9 +101,7 @@
     <aside id="app-sidenav" class="sidenav" role="navigation" aria-label="Hauptmenü" data-i18n-attr="aria-label:navigation.mainMenu" aria-hidden="true" inert>
       <header class="sidenav-header">
         <div class="sidenav-logo" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="8" width="20" height="13" rx="2"/><path d="M2 13h20"/><path d="M14 16h3"/><rect x="9" y="5" width="6" height="3" rx="1"/><circle cx="12" cy="2.5" r="1.5" fill="currentColor"/><line x1="12" y1="4" x2="12" y2="5"/>
-          </svg>
+          <!--brand-icon:sidenav-logo__icon-->
         </div>
         <span class="sidenav-app-title">KidsWallet</span>
         <button class="toolbar-btn sidenav-close-btn" id="btn-sidenav-close" aria-label="Menü schließen" data-i18n-attr="aria-label:navigation.closeMenu">

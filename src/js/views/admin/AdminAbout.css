@@ -35,16 +35,15 @@
 
 .about-logo {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  color: var(--child-primary);
+  width: 72px;
+  height: 72px;
 }
 
 .about-logo svg {
   width: 100%;
   height: 100%;
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
 }
 
 .about-app-name {

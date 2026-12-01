@@ -24,6 +24,7 @@
     "android:install": "node scripts/android.mjs install",
     "android:run": "node scripts/android.mjs run",
     "preview": "vite preview",
+    "icons": "node scripts/generate-icons.js",
     "start": "node server.js",
     "sample:child": "node scripts/sample-child.mjs"
   },

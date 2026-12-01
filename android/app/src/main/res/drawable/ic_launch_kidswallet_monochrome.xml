@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generiert von scripts/generate-icons.js aus src/js/brand.js – nicht von Hand bearbeiten. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.55"
+        android:pathData="M33.48,35.42L57.74,30.26A3.72,3.72 0 0 1 62.15,33.13L64.99,46.47A3.72,3.72 0 0 1 62.12,50.88L37.86,56.04A3.72,3.72 0 0 1 33.45,53.17L30.61,39.83A3.72,3.72 0 0 1 33.48,35.42Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.8"
+        android:pathData="M49.6,27.7L74.1,31.58A3.72,3.72 0 0 1 77.19,35.84L75.05,49.31A3.72,3.72 0 0 1 70.8,52.4L46.3,48.52A3.72,3.72 0 0 1 43.21,44.26L45.35,30.79A3.72,3.72 0 0 1 49.6,27.7Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M36.02,45.63L71.98,45.63A8.06,8.06 0 0 1 80.04,53.69L80.04,68.57A8.06,8.06 0 0 1 71.98,76.63L36.02,76.63A8.06,8.06 0 0 1 27.96,68.57L27.96,53.69A8.06,8.06 0 0 1 36.02,45.63ZM65.78,53.07L80.04,53.07L80.04,70.43L65.78,70.43A8.68,8.68 0 0 1 57.1,61.75L57.1,61.75A8.68,8.68 0 0 1 65.78,53.07Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M65.78,54.93L80.04,54.93L80.04,68.57L65.78,68.57A6.82,6.82 0 0 1 58.96,61.75L58.96,61.75A6.82,6.82 0 0 1 65.78,54.93ZM66.09,61.75A3.41,3.41 0 1 0 72.91,61.75A3.41,3.41 0 1 0 66.09,61.75Z" />
+</vector>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Startbildschirm vor Android 12: KidsWallet-Blau mit zentriertem App-Icon (wie der System-Splash ab Android 12). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/kidswallet_brand_blue" />
+    <item
+        android:width="160dp"
+        android:height="160dp"
+        android:drawable="@drawable/ic_launch_kidswallet_foreground"
+        android:gravity="center" />
+</layer-list>

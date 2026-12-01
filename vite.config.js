@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath } from 'node:url';
 import { readPackage, readBuildInfo, readContact, collectLicenses } from './scripts/app-info.mjs';
+import { BRAND_COLORS, brandIconSvg } from './src/js/brand.js';
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
 const pkg = readPackage(rootDir);
@@ -20,6 +21,15 @@ function openSourceLicenses() {
 }
 
 const isAndroid = process.env.BUILD_TARGET === 'android';
+
+// Ersetzt <!--brand-icon:css-klasse--> in index.html durch das Marken-Icon aus src/js/brand.js
+function brandIcon() {
+  return {
+    name: 'kidswallet-brand-icon',
+    transformIndexHtml: html => html.replace(/<!--brand-icon:([\w-]+)-->/g, (_, className) =>
+      brandIconSvg({ size: 64, attrs: `class="${className}" aria-hidden="true" focusable="false"` })),
+  };
+}
 const base = isAndroid ? '/' : '/kidswallet/';
 const iconBase = isAndroid ? '' : '/kidswallet';
 
@@ -65,19 +75,21 @@ export default defineConfig({
 
   plugins: [
     openSourceLicenses(),
+    brandIcon(),
     VitePWA({
       registerType: 'autoUpdate',
       // Capacitor liefert die Dateien offline aus der APK. Alte Android-Worker müssen sich abmelden.
       selfDestroying: isAndroid,
       injectRegister: isAndroid ? false : 'auto',
       manifestFilename: 'manifest.json',
-      includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'],
       manifest: {
         name: 'KidsWallet – Taschengeld',
         short_name: 'KidsWallet',
         description: 'Taschengeld-Verwaltung für Kinder',
-        theme_color: '#6c63ff',
-        background_color: '#ffffff',
+        // Browser-Startbildschirm der installierten PWA: KidsWallet-Blau + Icon + Name
+        theme_color: BRAND_COLORS.blue,
+        background_color: BRAND_COLORS.blue,
         display: 'standalone',
         orientation: 'portrait',
         lang: 'de',

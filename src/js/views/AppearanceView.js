@@ -7,19 +7,20 @@ import { isAdminUnlocked } from '../security.js';
 import { getThemePreference, setThemePreference, THEME_PREFERENCES } from '../theme.js';
 import { describeError } from '../errors.js';
 import { t, getLanguage, setLanguage, SUPPORTED_LANGUAGES } from '../i18n.js';
+import { BRAND_COLORS } from '../brand.js';
 
 const ACCENT_KEY = 'kidswallet-accent';
-const DEFAULT_ACCENT = '#6c63ff';
+const DEFAULT_ACCENT = BRAND_COLORS.accent;
 
-// Beschriftungen werden erst beim Rendern übersetzt
+// Beschriftungen werden erst beim Rendern übersetzt; das Markenblau steht als Standard vorn
 const PRESETS = [
+  { hex: '#118ab2', key: 'blue' },
   { hex: '#6c63ff', key: 'purple' },
   { hex: '#9b5de5', key: 'violet' },
   { hex: '#ef476f', key: 'pink' },
   { hex: '#ff6b6b', key: 'coral' },
   { hex: '#f9a826', key: 'orange' },
   { hex: '#43aa8b', key: 'green' },
-  { hex: '#118ab2', key: 'blue' },
   { hex: '#60656b', key: 'grey' },
 ];
 

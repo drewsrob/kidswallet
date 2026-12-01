@@ -15,6 +15,7 @@ import { api } from './api.js';
 import { getState, setState } from './state.js';
 import { restoreTheme } from './theme.js';
 import { resetChildTheme, applyColorTokens } from './utils.js';
+import { BRAND_COLORS } from './brand.js';
 import { icon } from './icons.js';
 import { renderEmptyState } from './components/EmptyState.js';
 import { Toast, FLASH_KEY } from './components/Toast.js';
@@ -203,36 +204,36 @@ sidenavBtnAdmin.addEventListener('click', () => { closeSidenav(); location.hash 
 const ACCENT_KEY = 'kidswallet-accent';
 const htmlEl = document.documentElement;
 
-function _faviconSvg(color) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="${color}"/><g transform="translate(7,7) scale(0.75)" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="2" y="8" width="20" height="13" rx="2"/><path d="M2 13h20"/><path d="M14 16h3"/><rect x="9" y="5" width="6" height="3" rx="1"/><circle cx="12" cy="2.5" r="1.5" fill="#fff" stroke="none"/><line x1="12" y1="4" x2="12" y2="5"/></g></svg>`;
-}
-
-function updateFavicon(hex) {
-  const url = `data:image/svg+xml,${encodeURIComponent(_faviconSvg(hex))}`;
-  let link = document.querySelector('link[rel="icon"]');
-  if (!link) {
-    link = document.createElement('link');
-    link.rel = 'icon';
-    link.type = 'image/svg+xml';
-    document.head.appendChild(link);
-  }
-  link.href = url;
-}
-
+// Favicon bleibt bewusst das feste Marken-Icon (public/favicon.svg), unabhängig vom Akzent
 function applyAccent(hex) {
   htmlEl.style.setProperty('--color-primary', hex);
   htmlEl.style.setProperty('--child-primary', hex);
   htmlEl.style.setProperty('--child-light', `color-mix(in srgb, ${hex} 15%, transparent)`);
   applyColorTokens('accent', hex);
   applyColorTokens('child', hex);
-  updateFavicon(hex);
 }
 
 restoreTheme();
 
 const _savedAccent = localStorage.getItem(ACCENT_KEY);
 if (_savedAccent) applyAccent(_savedAccent);
-else applyColorTokens('accent', '#6c63ff');
+else applyColorTokens('accent', BRAND_COLORS.accent);
+
+// ── Splash-Screen ──────────────────────────────────────────────────────────
+// Zeigt die Marke nur, bis die App bereit ist – höchstens SPLASH_MAX_MS ab Seitenstart.
+const SPLASH_MAX_MS = 450;
+const splashEl = document.getElementById('splash');
+
+function hideSplash() {
+  if (!splashEl?.isConnected || splashEl.classList.contains('splash--hidden')) return;
+  splashEl.classList.add('splash--hidden');
+  const remove = () => splashEl.remove();
+  splashEl.addEventListener('transitionend', remove, { once: true });
+  // Fallback, falls keine Transition läuft (z. B. reduzierte Bewegung)
+  setTimeout(remove, 400);
+}
+
+setTimeout(hideSplash, Math.max(0, SPLASH_MAX_MS - performance.now()));
 
 // Toolbar-Linksbutton: Burger oder Zurück
 toolbarLeftBtn.addEventListener('click', () => {
@@ -393,6 +394,7 @@ async function init() {
     window.addEventListener('hashchange', navigate);
     initialized = true;
     await navigate();
+    hideSplash();
     showFlashMessage();
 
     // Bestandsinstallation mit früherer Standard-PIN: einmalig über den PIN-Schutz entscheiden
@@ -406,6 +408,7 @@ async function init() {
     console.error('Initialisierungsfehler:', err);
     initFailed = true;
     renderOfflineState();
+    hideSplash();
   }
 }
 

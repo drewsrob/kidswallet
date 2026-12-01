@@ -2,6 +2,7 @@
   "appId": "io.github.drewsrob.kidswallet",
   "appName": "KidsWallet",
   "webDir": "dist",
+  "backgroundColor": "#107fa4",
   "server": {
     "androidScheme": "https"
   }

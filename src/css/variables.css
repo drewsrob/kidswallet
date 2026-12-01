@@ -13,24 +13,24 @@
   --palette-6-primary: #8ac926; --palette-6-light: #f1f8e9; /* Hellgrün */
   --palette-7-primary: #9b5de5; --palette-7-light: #f3e5ff; /* Violett */
 
-  /* Aktives Kind-Farbschema (wird per JS auf :root gesetzt) */
-  --child-primary: #6c63ff;
-  --child-light: #ede9ff;
+  /* Aktives Kind-Farbschema (wird per JS auf :root gesetzt); Standard = KidsWallet-Blau (brand.js) */
+  --child-primary: #118ab2;
+  --child-light: #e1f5fe;
 
   /* ── Barrierefreie Farbableitungen (WCAG AA) ─────────────────────────────────
      Werden per JS aus der Basisfarbe berechnet (utils.js → applyColorTokens).
-     Die Werte hier sind die Fallbacks für das Standard-Lila.
+     Die Werte hier sind die Fallbacks für das Standard-Blau.
      *-text     : Farbe als Schrift/Icon auf Flächen (≥ 4.5:1)
      *-fill     : Füllfarbe für Buttons, *-on-fill: Schrift darauf (≥ 4.5:1)        */
-  --child-text-l: #5a52d4;   --child-text-d: #b0abff;
-  --child-fill-l: #6960f7;   --child-on-fill-l: #ffffff;
-  --child-fill-d: #847cff;   --child-on-fill-d: #22272e;
+  --child-text-l: #0d6d8d;   --child-text-d: #7abdd4;
+  --child-fill-l: #1080a6;   --child-on-fill-l: #ffffff;
+  --child-fill-d: #2e98bb;   --child-on-fill-d: #22272e;
   --child-hero-ink-l: #000000;
-  --child-hero-start-l: #7f77ff; --child-hero-end-l: #675eff;
-  --child-hero-start-d: #6058e1; --child-hero-end-d: #3f35db;
-  --accent-text-l: #5a52d4;  --accent-text-d: #b0abff;
-  --accent-fill-l: #6960f7;  --accent-on-fill-l: #ffffff;
-  --accent-fill-d: #847cff;  --accent-on-fill-d: #22272e;
+  --child-hero-start-l: #1398c5; --child-hero-end-l: #107fa4;
+  --child-hero-start-d: #1a7694; --child-hero-end-d: #145a71;
+  --accent-text-l: #0d6d8d;  --accent-text-d: #7abdd4;
+  --accent-fill-l: #1080a6;  --accent-on-fill-l: #ffffff;
+  --accent-fill-d: #2e98bb;  --accent-on-fill-d: #22272e;
 
   --child-text:    var(--child-text-l);
   --child-fill:    var(--child-fill-l);
@@ -146,7 +146,7 @@
   --z-toast:   200;
 
   /* ── App-Primärfarbe ──────────────────────────────────────────────────────── */
-  --color-primary: #6c63ff;
+  --color-primary: #118ab2;
 
   /* ── Responsive Layout-Tokens ─────────────────────────────────────────────── */
   /* Komponenten verwenden nur diese Tokens; die Breakpoints unten passen sie an. */

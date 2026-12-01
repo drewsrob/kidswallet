@@ -1,6 +1,7 @@
 // utils.js – Hilfsfunktionen
 
 import { t, getLocale } from './i18n.js';
+import { BRAND_COLORS } from './brand.js';
 
 /**
  * Geldbetrag im Zahlenformat der aktuellen Sprache formatieren
@@ -92,10 +93,10 @@ export function applyChildTheme(paletteIndex) {
 }
 
 /**
- * Kind-Farbthema zurücksetzen auf Standard-Lila
+ * Kind-Farbthema zurücksetzen auf den gewählten bzw. Standard-Akzent (KidsWallet-Blau)
  */
 export function resetChildTheme() {
-  const accent = localStorage.getItem('kidswallet-accent') || '#6c63ff';
+  const accent = localStorage.getItem('kidswallet-accent') || BRAND_COLORS.accent;
   document.documentElement.style.setProperty('--child-primary', accent);
   document.documentElement.style.setProperty('--child-light', `color-mix(in srgb, ${accent} 15%, transparent)`);
   applyColorTokens('child', accent);

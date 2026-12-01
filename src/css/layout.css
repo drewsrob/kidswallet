@@ -110,16 +110,15 @@
 
 .sidenav-logo {
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: var(--radius-sm);
-  padding: var(--space-xs);
 }
 
-.sidenav-logo svg {
-  stroke: currentColor;
+/* Marken-Icon; feiner Ring hebt das Tile von einer gleichfarbigen Kopfzeile ab */
+.sidenav-logo__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
 .sidenav-app-title {

@@ -9,7 +9,16 @@ npm install
 npm run dev        # Dev-Server: http://localhost:5173/kidswallet/
 npm run build      # Web-Build (PWA) nach dist/
 npm test          # Finanzregeln, Buchungen, Migration und Backups
+npm run icons      # App-Icons (PWA, iOS, Android) aus src/js/brand.js neu erzeugen
 ```
+
+## Markenidentität
+
+Markenfarben und Wallet-Bildmarke sind zentral in [`src/js/brand.js`](src/js/brand.js)
+definiert. Daraus entstehen Favicon, PWA- und Apple-Touch-Icon, das Android-Launcher-Icon
+(inkl. monochromer Variante), der Splash-Screen und das Logo in Sidenav und „Über
+KidsWallet“. Nach Änderungen an `brand.js` einmal `npm run icons` ausführen.
+Die Markenfarbe ist unabhängig von der Nutzer- und Kinderfarbe.
 
 ## Release Notes und Neuerungen nach Updates
 

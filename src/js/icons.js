@@ -62,10 +62,7 @@ const BASE_PATHS = {
   'arrow-right': `<path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/>`,
   users:         `<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,
   'alert-triangle': `<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>`,
-
-  // ── App-Logo ─────────────────────────────────────────────────────────────
-  // Geldbeutel mit fallender Münze
-  'finney-kids': `<rect x="2" y="8" width="20" height="13" rx="2"/><path d="M2 13h20"/><path d="M14 16h3"/><rect x="9" y="5" width="6" height="3" rx="1"/><circle cx="12" cy="2.5" r="1.5" fill="currentColor"/><line x1="12" y1="4" x2="12" y2="5"/>`,
+  // App-Logo: siehe brand.js (brandIconSvg)
 };
 
 /** Avatar-Icon-Keys (Auswahl für Kinder-Profil) */

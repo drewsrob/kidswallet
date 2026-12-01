@@ -52,7 +52,7 @@ a {
 
 /* Barrierefreiheit: Fokus-Ring für Tastaturnavigation erhalten */
 :focus-visible {
-  outline: 3px solid var(--child-primary, #6c63ff);
+  outline: 3px solid var(--child-primary, #118ab2);
   outline-offset: 2px;
   border-radius: 4px;
 }
