@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.13.1",
+    "date": "2026-12-01",
+    "headline": {
+      "de": "Akzentfarbe wird sofort übernommen",
+      "en": "Accent colour applies instantly",
+      "fr": "La couleur d’accent s’applique aussitôt",
+      "es": "El color de acento se aplica al instante",
+      "pt": "A cor de destaque aplica-se de imediato"
+    },
+    "changes": [
+      {
+        "de": "Farbwahl ohne zusätzliches Speichern",
+        "en": "Pick a colour without pressing save",
+        "fr": "Choisir une couleur sans enregistrer",
+        "es": "Elige un color sin pulsar guardar",
+        "pt": "Escolha uma cor sem carregar em guardar"
+      },
+      {
+        "de": "Verpflichtungen mit festem Anteil wieder anlegbar",
+        "en": "Obligations with a fixed share can be created again",
+        "fr": "Les obligations à part fixe peuvent à nouveau être créées",
+        "es": "Ya se pueden crear obligaciones con parte fija",
+        "pt": "Já é possível criar obrigações com parte fixa"
+      },
+      {
+        "de": "Eigener Anteil nur bei „Individuell“ nötig",
+        "en": "Custom share only needed for “Custom”",
+        "fr": "Part personnalisée seulement pour « Personnalisé »",
+        "es": "Parte propia solo con «Personalizado»",
+        "pt": "Parte própria só em «Personalizado»"
+      }
+    ]
+  },
+  {
     "version": "0.13.0",
     "date": "2026-12-01",
     "headline": {
