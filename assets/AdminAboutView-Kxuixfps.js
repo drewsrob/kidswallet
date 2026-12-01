@@ -1,4 +1,4 @@
-import{S as e,a as t,m as n}from"./utils-DLAqyv1s.js";import{t as r}from"./security-BPgxqciO.js";import{n as i}from"./icons-BrCp99g8.js";import{c as a,l as o}from"./index-CKU6IoaC.js";import{n as s,t as c}from"./template-CYU9wyTb.js";/* empty css                   */import"./BackupService-qTCabasl.js";var l=c(`<!-- @block: layout -->\r
+import{S as e,a as t,m as n}from"./utils-DLAqyv1s.js";import{t as r}from"./security-BPgxqciO.js";import{n as i}from"./icons-BrCp99g8.js";import{c as a,l as o}from"./index-DOuu1xvf.js";import{n as s,t as c}from"./template-rIWA4wSM.js";/* empty css                   */import"./BackupService-qTCabasl.js";var l=c(`<!-- @block: layout -->\r
 <section class="view-admin-about view-section" aria-labelledby="about-title">\r
   <header class="section-header section-header--h1">\r
     <div class="section-header__row">\r
@@ -74,4 +74,4 @@ import{S as e,a as t,m as n}from"./utils-DLAqyv1s.js";import{t as r}from"./secur
     </div>\r
   </div>\r
 </section>\r
-`),u=class{async render(){return r()?s(l.layout,{icon:i,brandIcon:n({size:64,attrs:`aria-hidden="true" focusable="false"`}),t:e,escapeHtml:t,version:a,build:`41`,isPreRelease:o,dataFormatVersion:2}):(location.hash=`#/admin`,`<div></div>`)}};export{u as default};
+`),u=class{async render(){return r()?s(l.layout,{icon:i,brandIcon:n({size:64,attrs:`aria-hidden="true" focusable="false"`}),t:e,escapeHtml:t,version:a,build:`44`,isPreRelease:o,dataFormatVersion:2}):(location.hash=`#/admin`,`<div></div>`)}};export{u as default};

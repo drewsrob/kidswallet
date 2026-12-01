@@ -1,4 +1,4 @@
-import{S as e,_ as t,n}from"./utils-DLAqyv1s.js";import{c as r,m as i}from"./finance-HCsepqwF.js";import{t as a}from"./api-local-Dog8WFzd.js";import"./api-DdEZi3tr.js";import{s as o}from"./security-BPgxqciO.js";import{r as s}from"./errors-DOsAUET0.js";import{a as c}from"./Modal-C0KGBAsx.js";import{p as l}from"./index-CKU6IoaC.js";import{n as u,t as d}from"./template-CYU9wyTb.js";import{a as f,c as p,i as m,o as h,r as g,s as _}from"./stats-BODw6BS7.js";var v=d(`<!-- @block: main -->\r
+import{S as e,_ as t,n}from"./utils-DLAqyv1s.js";import{c as r,m as i}from"./finance-HCsepqwF.js";import{t as a}from"./api-local-Dog8WFzd.js";import"./api-DdEZi3tr.js";import{s as o}from"./security-BPgxqciO.js";import{r as s}from"./errors-DOsAUET0.js";import{a as c}from"./Modal-C6gs5hq5.js";import{p as l}from"./index-DOuu1xvf.js";import{n as u,t as d}from"./template-rIWA4wSM.js";import{a as f,c as p,i as m,o as h,r as g,s as _}from"./stats-CX1-FJYD.js";var v=d(`<!-- @block: main -->\r
 <section class="view-transactions view-section" aria-labelledby="transactions-page-title">\r
   \${sectionHeader({\r
     level: 1, id: 'transactions-page-title', title: t('transaction.allTitle'),\r

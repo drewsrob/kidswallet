@@ -1,4 +1,4 @@
-import{S as e,a as t}from"./utils-DLAqyv1s.js";import{t as n}from"./api-local-Dog8WFzd.js";import"./api-DdEZi3tr.js";import{s as r}from"./security-BPgxqciO.js";import{a as i,c as a,i as o,l as s,n as c,o as l,s as u,u as d}from"./icons-BrCp99g8.js";import{r as f,t as p}from"./errors-DOsAUET0.js";import{t as m}from"./Modal-C0KGBAsx.js";import{a as h,l as g,n as _,t as v,u as y}from"./template-CYU9wyTb.js";function b(e,n){let r=e.id===n,i=t(s(e.id));return`
+import{S as e,a as t}from"./utils-DLAqyv1s.js";import{t as n}from"./api-local-Dog8WFzd.js";import"./api-DdEZi3tr.js";import{s as r}from"./security-BPgxqciO.js";import{a as i,c as a,i as o,l as s,n as c,o as l,s as u,u as d}from"./icons-BrCp99g8.js";import{r as f,t as p}from"./errors-DOsAUET0.js";import{t as m}from"./Modal-C6gs5hq5.js";import{a as h,l as g,n as _,t as v,u as y}from"./template-rIWA4wSM.js";function b(e,n){let r=e.id===n,i=t(s(e.id));return`
     <button type="button" class="symbol-option${r?` selected`:``}" data-symbol="${e.id}"
       aria-pressed="${r}" aria-label="${i}" title="${i}">
       ${c(e.id,{size:24})}

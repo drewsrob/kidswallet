@@ -1,4 +1,4 @@
-import{S as e}from"./utils-DLAqyv1s.js";import{t}from"./api-local-Dog8WFzd.js";import"./api-DdEZi3tr.js";import{c as n,n as r,t as i}from"./security-BPgxqciO.js";import{r as a,t as o}from"./errors-DOsAUET0.js";import{n as s,t as c}from"./template-CYU9wyTb.js";/* empty css              */var l=c(`<!-- @block: pinScreen -->\r
+import{S as e}from"./utils-DLAqyv1s.js";import{t}from"./api-local-Dog8WFzd.js";import"./api-DdEZi3tr.js";import{c as n,n as r,t as i}from"./security-BPgxqciO.js";import{r as a,t as o}from"./errors-DOsAUET0.js";import{n as s,t as c}from"./template-rIWA4wSM.js";/* empty css              */var l=c(`<!-- @block: pinScreen -->\r
 <section class="view-admin-pin view-section" aria-label="\${t('management.unlockLabel')}">\r
   <div class="card admin-pin-card">\r
     <div class="admin-pin-icon" aria-hidden="true">\${icon('lock', { size: 48 })}</div>\r

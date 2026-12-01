@@ -1,4 +1,4 @@
-import{S as e,n as t,o as n,s as r}from"./utils-DLAqyv1s.js";import{t as i}from"./api-local-Dog8WFzd.js";import"./api-DdEZi3tr.js";import{s as a}from"./security-BPgxqciO.js";import{r as o,t as s}from"./errors-DOsAUET0.js";import{a as c,r as l}from"./Modal-C0KGBAsx.js";import{p as u,u as d}from"./index-CKU6IoaC.js";import{n as f,t as p}from"./template-CYU9wyTb.js";import{t as m}from"./AllowanceForm-CyMhhRVK.js";import{r as h}from"./status-B7XCEK1c.js";var g=p(`<!-- @block: main -->\r
+import{S as e,n as t,o as n,s as r}from"./utils-DLAqyv1s.js";import{t as i}from"./api-local-Dog8WFzd.js";import"./api-DdEZi3tr.js";import{s as a}from"./security-BPgxqciO.js";import{r as o,t as s}from"./errors-DOsAUET0.js";import{a as c,r as l}from"./Modal-C6gs5hq5.js";import{p as u,u as d}from"./index-DOuu1xvf.js";import{n as f,t as p}from"./template-rIWA4wSM.js";import{t as m}from"./AllowanceForm-CAaesgNx.js";import{r as h}from"./status-B7XCEK1c.js";var g=p(`<!-- @block: main -->\r
 <section class="view-section" aria-label="\${t('allowance.listTitle')}">\r
   \${sectionHeader({\r
     level: 1, icon: child.avatar, title: child.name, subtitle: t('allowance.listTitle'),\r
