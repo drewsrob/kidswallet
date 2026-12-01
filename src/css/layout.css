@@ -96,45 +96,42 @@
   transform: translateX(0);
 }
 
+/* Markenbereich wie der Splash-Screen: immer KidsWallet-Blau, nie die Nutzerfarbe */
 .sidenav-header {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--space-sm);
-  padding: 0 var(--space-md);
-  height: 64px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  background: var(--accent-header-fill);
-  color: var(--accent-header-on-fill);
+  text-align: center;
+  padding: max(var(--space-xl), env(safe-area-inset-top)) var(--space-lg) var(--space-lg);
+  background: var(--brand-blue);
+  color: var(--brand-on-blue);
   flex-shrink: 0;
 }
 
 .sidenav-logo {
   display: flex;
-  flex-shrink: 0;
+  margin-bottom: var(--space-sm);
 }
 
-/* Marken-Icon; feiner Ring hebt das Tile von einer gleichfarbigen Kopfzeile ab */
+/* Bildmarke ohne Kachel – das Header-Blau ist ihr Hintergrund */
 .sidenav-logo__icon {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  width: 72px;
+  height: 72px;
 }
 
 .sidenav-app-title {
-  font-size: var(--text-lg);
+  margin: 0;
+  font-size: 1.5rem;
   font-weight: var(--font-bold);
-  flex: 1;
-  color: inherit;
+  line-height: 1.2;
   letter-spacing: -0.01em;
-}
-
-.sidenav-close-btn {
   color: inherit;
 }
 
-.sidenav-close-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
+.sidenav-tagline {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
   color: inherit;
 }
 

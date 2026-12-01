@@ -158,11 +158,12 @@ const toolbarLeftBtn = document.getElementById('toolbar-left-btn');
 const toolbarTitle = document.getElementById('toolbar-title');
 const sidenav = document.getElementById('app-sidenav');
 const sidenavBackdrop = document.getElementById('sidenav-backdrop');
-const sidenavCloseBtn = document.getElementById('btn-sidenav-close');
 const sidenavBtnHome = document.getElementById('sidenav-btn-home');
 const sidenavBtnAdmin = document.getElementById('sidenav-btn-admin');
 
 // ── Sidenav ─────────────────────────────────────────────────────────────────
+// Kein eigener Schließen-Button: geschlossen wird über Hintergrund, Escape, Android-Zurück
+// oder einen Menüeintrag. Der Fokus wandert deshalb ins Menü und beim Schließen zurück.
 function openSidenav() {
   sidenav.classList.add('open');
   sidenavBackdrop.classList.add('open');
@@ -170,19 +171,24 @@ function openSidenav() {
   sidenav.removeAttribute('inert');
   toolbarLeftBtn.setAttribute('aria-expanded', 'true');
   document.body.style.overflow = 'hidden';
+  sidenavBtnHome.focus({ preventScroll: true });
 }
 
 function closeSidenav() {
+  const hadFocus = sidenav.contains(document.activeElement);
   sidenav.classList.remove('open');
   sidenavBackdrop.classList.remove('open');
   sidenav.setAttribute('aria-hidden', 'true');
   sidenav.setAttribute('inert', '');
   toolbarLeftBtn.setAttribute('aria-expanded', 'false');
   document.body.style.overflow = '';
+  if (hadFocus) toolbarLeftBtn.focus({ preventScroll: true });
 }
 
 sidenavBackdrop.addEventListener('click', closeSidenav);
-sidenavCloseBtn.addEventListener('click', closeSidenav);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !e.defaultPrevented && sidenav.classList.contains('open')) closeSidenav();
+});
 
 // ── Android-Zurück-Taste ───────────────────────────────────────────────────
 // Reihenfolge: offenes Sheet/Dialog (mit Rückfrage bei ungespeicherten Eingaben),

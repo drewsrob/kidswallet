@@ -26,8 +26,9 @@ const isAndroid = process.env.BUILD_TARGET === 'android';
 function brandIcon() {
   return {
     name: 'kidswallet-brand-icon',
-    transformIndexHtml: html => html.replace(/<!--brand-icon:([\w-]+)-->/g, (_, className) =>
-      brandIconSvg({ size: 64, attrs: `class="${className}" aria-hidden="true" focusable="false"` })),
+    // <!--brand-icon:klasse--> = App-Icon mit Kachel; <!--brand-icon:klasse:none--> = nur die Bildmarke
+    transformIndexHtml: html => html.replace(/<!--brand-icon:([\w-]+)(?::(none))?-->/g, (_, className, shape = 'rounded') =>
+      brandIconSvg({ size: 64, shape, markRatio: shape === 'none' ? 1 : undefined, attrs: `class="${className}" aria-hidden="true" focusable="false"` })),
   };
 }
 const base = isAndroid ? '/' : '/kidswallet/';

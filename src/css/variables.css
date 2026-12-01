@@ -38,9 +38,10 @@
   --accent-text:    var(--accent-text-l);
   --accent-fill:    var(--accent-fill-l);
   --accent-on-fill: var(--accent-on-fill-l);
-  /* Kopfbereich der App (Sidenav) nutzt in beiden Themes die helle Füllvariante */
-  --accent-header-fill:    var(--accent-fill-l);
-  --accent-header-on-fill: var(--accent-on-fill-l);
+  /* Markenfarben (brand.js) – unabhängig von Nutzer-/Kinderfarbe, in beiden Themes gleich.
+     Weiß auf --brand-blue: 4.57:1 */
+  --brand-blue:    #107fa4;
+  --brand-on-blue: #ffffff;
 
   /* Hero-Karte: subtiler tonaler Verlauf (Kinderfarbe → leicht dunkler; utils.js → heroGradient) */
   --hero-start: var(--child-hero-start-l);
