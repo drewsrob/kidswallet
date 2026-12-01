@@ -7,19 +7,30 @@ const blocks = parseBlocks(toastHtml);
 
 const container = () => document.getElementById('toast-container');
 
-const DURATIONS = { success: 3000, info: 3500, warning: 5000, error: 6000 };
+export type ToastType = 'success' | 'error' | 'info' | 'warning';
+
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+
+export interface ToastOptions {
+  /** Anzeigedauer in ms */
+  duration?: number;
+  /** z. B. „Wiederholen“ */
+  action?: ToastAction;
+}
+
+const DURATIONS: Record<ToastType, number> = { success: 3000, info: 3500, warning: 5000, error: 6000 };
 const ACTION_DURATION = 8000;
-const ICONS = { success: 'check-circle', error: 'alert-circle', info: 'info', warning: 'alert-triangle' };
+const ICONS: Record<ToastType, string> = { success: 'check-circle', error: 'alert-circle', info: 'info', warning: 'alert-triangle' };
 
 /**
  * Toast anzeigen
- * @param {string} message  HTML-String (Aufrufer escapen Nutzereingaben)
- * @param {'success'|'error'|'info'|'warning'} type
- * @param {object} [opts]
- * @param {number} [opts.duration]  Anzeigedauer in ms
- * @param {{label: string, onClick: Function}} [opts.action]  z. B. „Wiederholen“
+ * @param message  HTML-String (Aufrufer escapen Nutzereingaben)
+ * @returns Funktion zum vorzeitigen Ausblenden
  */
-export function showToast(message, type = 'info', opts = {}) {
+export function showToast(message: string, type: ToastType = 'info', opts: ToastOptions = {}): () => void {
   const { action } = opts;
   const duration = opts.duration ?? (action ? ACTION_DURATION : DURATIONS[type] ?? 3000);
 
@@ -30,9 +41,9 @@ export function showToast(message, type = 'info', opts = {}) {
 
   toast.innerHTML = render(blocks.toast, { iconName: ICONS[type] ?? ICONS.info, message, action });
 
-  container().appendChild(toast);
+  container()!.appendChild(toast);
 
-  let timer = null;
+  let timer: ReturnType<typeof setTimeout> | undefined;
   let removed = false;
   const dismiss = () => {
     if (removed) return;
@@ -51,10 +62,10 @@ export function showToast(message, type = 'info', opts = {}) {
   toast.addEventListener('mouseenter', pause);
   toast.addEventListener('mouseleave', () => { if (!toast.contains(document.activeElement)) start(); });
   toast.addEventListener('focusin', pause);
-  toast.addEventListener('focusout', (e) => { if (!toast.contains(e.relatedTarget)) start(); });
+  toast.addEventListener('focusout', (e) => { if (!toast.contains(e.relatedTarget as Node | null)) start(); });
 
   toast.addEventListener('click', (e) => {
-    if (action && e.target.closest('.toast-action')) {
+    if (action && (e.target as Element).closest('.toast-action')) {
       dismiss();
       action.onClick();
       return;
@@ -67,15 +78,15 @@ export function showToast(message, type = 'info', opts = {}) {
 
 export const Toast = {
   show: showToast,
-  success: (msg, opts) => showToast(msg, 'success', opts),
-  error:   (msg, opts) => showToast(msg, 'error', opts),
-  info:    (msg, opts) => showToast(msg, 'info', opts),
-  warning: (msg, opts) => showToast(msg, 'warning', opts),
+  success: (msg: string, opts?: ToastOptions) => showToast(msg, 'success', opts),
+  error:   (msg: string, opts?: ToastOptions) => showToast(msg, 'error', opts),
+  info:    (msg: string, opts?: ToastOptions) => showToast(msg, 'info', opts),
+  warning: (msg: string, opts?: ToastOptions) => showToast(msg, 'warning', opts),
 };
 
 // Meldung über ein Neuladen der Seite hinweg (wird in app.ts beim Start angezeigt)
 export const FLASH_KEY = 'kidswallet-flash';
 
-export function queueFlashToast(message, type = 'success') {
+export function queueFlashToast(message: string, type: ToastType = 'success'): void {
   sessionStorage.setItem(FLASH_KEY, JSON.stringify({ type, message }));
 }

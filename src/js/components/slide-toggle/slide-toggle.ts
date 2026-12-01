@@ -6,28 +6,33 @@ import toggleHtml from './slide-toggle.html?raw';
 
 const blocks = parseBlocks(toggleHtml);
 
+export interface SlideToggleOptions {
+  /** HTML-ID des Toggles */
+  id: string;
+  /** Beschriftung für Screenreader */
+  label: string;
+  /** Initialer Zustand */
+  checked: boolean;
+  /** Deaktiviert? */
+  disabled?: boolean;
+}
+
 /**
  * Erstellt einen visuellen Slide-Toggle für boolesche Einstellungen.
- * @param {Object} opts
- * @param {string} opts.id – HTML-ID des Toggles
- * @param {string} opts.label – Beschriftung für Screenreader
- * @param {boolean} opts.checked – Initialer Zustand
- * @param {boolean} [opts.disabled] – Deaktiviert?
- * @returns {string} HTML
+ * @returns HTML
  */
-export function renderSlideToggle({ id, label, checked, disabled = false }) {
+export function renderSlideToggle({ id, label, checked, disabled = false }: SlideToggleOptions): string {
   return render(blocks.toggle, { id, label, checked, disabled });
 }
 
 /**
  * Verbindet einen Slide-Toggle mit einer Callback-Funktion.
  * onChange wird nur bei einer echten Änderung aufgerufen.
- * @param {HTMLElement} el – Die .slide-toggle DIV
- * @param {(checked: boolean) => void} onChange
- * @returns {() => void} Aufräumfunktion
+ * @param el – Die .slide-toggle DIV
+ * @returns Aufräumfunktion
  */
-export function bindSlideToggle(el, onChange) {
-  const input = el.querySelector('.slide-toggle__input');
+export function bindSlideToggle(el: HTMLElement, onChange: (checked: boolean) => void): () => void {
+  const input = el.querySelector<HTMLInputElement>('.slide-toggle__input');
   if (!input) return () => {};
 
   const handler = () => {
@@ -40,11 +45,10 @@ export function bindSlideToggle(el, onChange) {
 
 /**
  * Setzt den checked-Zustand eines Slide-Toggles programmatisch.
- * @param {HTMLElement} el – Die .slide-toggle DIV
- * @param {boolean} checked
+ * @param el – Die .slide-toggle DIV
  */
-export function setSlideToggleState(el, checked) {
-  const input = el.querySelector('.slide-toggle__input');
+export function setSlideToggleState(el: HTMLElement, checked: boolean): void {
+  const input = el.querySelector<HTMLInputElement>('.slide-toggle__input');
   if (input) {
     input.checked = checked;
   }

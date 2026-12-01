@@ -12,31 +12,36 @@ import { amountRule, requiredRule, parseAmount } from '../../validation.ts';
 import { getGoalSymbol, DEFAULT_GOAL_SYMBOL } from '../../goalSymbols.ts';
 import { parseBlocks, render } from '../../template.ts';
 import goalFormHtml from './goal-form.html?raw';
+import type { Goal } from '../../types.ts';
+import type { GoalInput } from '../../api-local.ts';
 
 const blocks = parseBlocks(goalFormHtml);
 
 const MAX_TARGET = 99999;
 
+export interface GoalFormOptions {
+  /** erreichtes Ziel an die Realität anpassen (z. B. geänderter Preis) */
+  adjust?: boolean;
+  /** vorbelegter Zielbetrag statt des gespeicherten */
+  targetAmount?: number;
+}
+
 /**
  * Formular zum Erstellen (ohne existing) oder Bearbeiten eines Sparziels öffnen.
- * @param {string} childId
- * @param {object|null} [existing] – zu bearbeitendes Sparziel
- * @param {object} [options]
- * @param {boolean} [options.adjust] – erreichtes Ziel an die Realität anpassen (z. B. geänderter Preis)
- * @param {number} [options.targetAmount] – vorbelegter Zielbetrag statt des gespeicherten
- * @returns {Promise<boolean>} true, wenn gespeichert wurde
+ * @param existing – zu bearbeitendes Sparziel
+ * @returns true, wenn gespeichert wurde
  */
-export async function openGoalForm(childId, existing = null, { adjust = false, targetAmount } = {}) {
+export async function openGoalForm(childId: string, existing: Goal | null = null, { adjust = false, targetAmount }: GoalFormOptions = {}): Promise<boolean> {
   const isEdit = !!existing;
-  if (isEdit && targetAmount !== undefined) existing = { ...existing, targetAmount };
+  if (isEdit && targetAmount !== undefined) existing = { ...existing!, targetAmount };
   const { settings, children } = getState();
   const currency = settings.currency ?? '€';
   const child = children.find(c => c.id === childId);
-  let selectedIcon = getGoalSymbol(existing?.icon) ? existing.icon : DEFAULT_GOAL_SYMBOL;
+  let selectedIcon = getGoalSymbol(existing?.icon as string) ? existing!.icon : DEFAULT_GOAL_SYMBOL;
 
-  const read = (root) => ({
-    name: root.querySelector('#goal-name-input')?.value?.trim(),
-    targetAmount: parseAmount(root.querySelector('#goal-target-input')?.value).value,
+  const read = (root: ParentNode): GoalInput => ({
+    name: root.querySelector<HTMLInputElement>('#goal-name-input')?.value?.trim(),
+    targetAmount: parseAmount(root.querySelector<HTMLInputElement>('#goal-target-input')?.value).value,
   });
 
   const modal = new Modal({
@@ -59,8 +64,8 @@ export async function openGoalForm(childId, existing = null, { adjust = false, t
       'goal-target-input': amountRule({ max: MAX_TARGET, currency }),
     },
     submit: async (_value, ctx) => {
-      const payload = { ...read(ctx.root), icon: selectedIcon };
-      if (isEdit) await api.updateGoal(existing.id, payload);
+      const payload: GoalInput = { ...read(ctx.root), icon: selectedIcon };
+      if (isEdit) await api.updateGoal(existing!.id, payload);
       else await api.createGoal(childId, payload);
     },
     errorMessage: (e) => describeError(e, t('goal.saveFailed')),

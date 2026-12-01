@@ -11,29 +11,38 @@ import sectionHeaderHtml from './section-header.html?raw';
 
 const blocks = parseBlocks(sectionHeaderHtml);
 
-/**
- * @typedef {Object} SectionHeaderAction
- * @property {string} id
- * @property {string} label
- * @property {string} [icon]
- * @property {string} [ariaLabel]
- * @property {'ghost'|'primary'|'secondary'} [variant='ghost']  ghost wird kompakt dargestellt
- */
+export interface SectionHeaderAction {
+  id: string;
+  label: string;
+  icon?: string;
+  ariaLabel?: string;
+  /** ghost wird kompakt dargestellt (Standard: 'ghost') */
+  variant?: 'ghost' | 'primary' | 'secondary';
+}
+
+export interface SectionHeaderOptions {
+  /** Klartext, wird escaped */
+  title: string;
+  /** id der Überschrift (für aria-labelledby) */
+  id?: string;
+  /** Überschriftenebene (Standard: 2) */
+  level?: 1 | 2 | 3;
+  /** Symbol vor dem Titel */
+  icon?: string;
+  /** Zusatzzeile unter dem Titel (Klartext) */
+  subtitle?: string;
+  action?: SectionHeaderAction;
+  /** fertiges HTML (z. B. Zeitraumfilter), steht in der Aktionszeile */
+  controls?: string;
+  /** Schlüssel aus helpTopics.ts → Info-Icon rechts außen */
+  help?: string;
+  className?: string;
+}
 
 /**
- * @param {Object} opts
- * @param {string} opts.title            Klartext, wird escaped
- * @param {string} [opts.id]             id der Überschrift (für aria-labelledby)
- * @param {1|2|3} [opts.level=2]         Überschriftenebene
- * @param {string} [opts.icon]           Symbol vor dem Titel
- * @param {string} [opts.subtitle]       Zusatzzeile unter dem Titel (Klartext)
- * @param {SectionHeaderAction} [opts.action]
- * @param {string} [opts.controls]       fertiges HTML (z. B. Zeitraumfilter), steht in der Aktionszeile
- * @param {string} [opts.help]           Schlüssel aus helpTopics.ts → Info-Icon rechts außen
- * @param {string} [opts.className]
- * @returns {string} HTML
+ * @returns HTML
  */
-export function sectionHeader({ title, id, level = 2, icon, subtitle, action, controls, help, className = '' }) {
+export function sectionHeader({ title, id, level = 2, icon, subtitle, action, controls, help, className = '' }: SectionHeaderOptions): string {
   return render(blocks.header, {
     title, id, level, subtitle, action, controls, help, className, renderAction,
     tag: `h${level}`,
@@ -42,6 +51,6 @@ export function sectionHeader({ title, id, level = 2, icon, subtitle, action, co
   });
 }
 
-function renderAction({ id, label, icon, ariaLabel, variant = 'ghost' }) {
+function renderAction({ id, label, icon, ariaLabel, variant = 'ghost' }: SectionHeaderAction): string {
   return render(blocks.action, { id, label, iconName: icon, ariaLabel, variant });
 }

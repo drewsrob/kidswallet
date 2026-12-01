@@ -12,18 +12,19 @@ import { confirmWithPin } from '../pin-prompt/pin-prompt.ts';
 import { getFinancialStatus, isEditableTransaction } from '../../finance.ts';
 import { parseBlocks, render } from '../../template.ts';
 import transactionFormHtml from './transaction-form.html?raw';
+import type { Transaction } from '../../types.ts';
 
 const blocks = parseBlocks(transactionFormHtml);
 
 const MAX_AMOUNT = 9999.99;
 
+export type TransactionKind = 'earn' | 'spend';
+
 /**
  * Einnahme oder Ausgabe für ein Kind erfassen.
- * @param {string} childId
- * @param {'earn'|'spend'} kind
- * @returns {Promise<boolean>} true, wenn erfasst wurde
+ * @returns true, wenn erfasst wurde
  */
-export async function openTransactionForm(childId, kind) {
+export async function openTransactionForm(childId: string, kind: TransactionKind): Promise<boolean> {
   const { settings, children } = getState();
   const currency = settings.currency ?? '€';
   const child = children.find(c => c.id === childId);
@@ -31,7 +32,7 @@ export async function openTransactionForm(childId, kind) {
 
   const isSpend = kind === 'spend';
   const finance = getFinancialStatus(child);
-  const readAmount = (root) => parseAmount(root.querySelector('#tx-amount')?.value).value;
+  const readAmount = (root: ParentNode) => parseAmount(root.querySelector<HTMLInputElement>('#tx-amount')?.value).value;
 
   const modal = new Modal({
     title: t(`transaction.${kind}Title`),
@@ -52,7 +53,7 @@ export async function openTransactionForm(childId, kind) {
       if (!(await confirmWithPin(isSpend ? t('pin.reasons.spend') : t('pin.reasons.earn')))) return false;
       const amt = readAmount(ctx.root);
       // Ohne Beschreibung wird nichts Sprachabhängiges gespeichert – die Liste zeigt dann einen allgemeinen Titel
-      const desc = ctx.root.querySelector('#tx-desc')?.value?.trim() || '';
+      const desc = ctx.root.querySelector<HTMLInputElement>('#tx-desc')?.value?.trim() || '';
       const res = await api.addTransaction(childId, {
         amount: isSpend ? -amt : amt,
         type: 'manual',
@@ -66,27 +67,25 @@ export async function openTransactionForm(childId, kind) {
 
   if (await modal.open() !== 'confirm') return false;
 
-  const amountText = formatCurrency(modal.result, currency);
+  const amountText = formatCurrency(modal.result as number, currency);
   Toast.success(t(isSpend ? 'transaction.spendSaved' : 'transaction.earnSaved', { amount: amountText }));
   return true;
 }
 
-const localDay = (date) =>
+const localDay = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
 /**
  * Manuell erfasste Einnahme/Ausgabe nachträglich korrigieren (dieselbe Buchung wird aktualisiert).
- * @param {string} childId
- * @param {string} transactionId
- * @returns {Promise<boolean>} true, wenn gespeichert wurde
+ * @returns true, wenn gespeichert wurde
  */
-export async function openTransactionEditForm(childId, transactionId) {
+export async function openTransactionEditForm(childId: string, transactionId: string): Promise<boolean> {
   const { settings, children } = getState();
   const currency = settings.currency ?? '€';
   const child = children.find(c => c.id === childId);
   if (!child) return false;
 
-  let transactions;
+  let transactions: Transaction[];
   try {
     transactions = await api.getTransactions(childId);
   } catch (e) {
@@ -100,7 +99,7 @@ export async function openTransactionEditForm(childId, transactionId) {
   const today = localDay(new Date());
   const linked = !!tx.groupId && transactions.some(other => other.id !== tx.id && other.groupId === tx.groupId);
   const isSpend = tx.amount < 0;
-  const readAmount = (root) => parseAmount(root.querySelector('#tx-amount')?.value).value;
+  const readAmount = (root: ParentNode) => parseAmount(root.querySelector<HTMLInputElement>('#tx-amount')?.value).value;
 
   const modal = new Modal({
     title: t('transaction.editTitle'),
@@ -125,11 +124,11 @@ export async function openTransactionEditForm(childId, transactionId) {
     submit: async (_value, ctx) => {
       if (!(await confirmWithPin(t('pin.reasons.transactionEdit')))) return false;
       const amount = readAmount(ctx.root);
-      const spend = ctx.root.querySelector('#tx-kind').value === 'spend';
+      const spend = ctx.root.querySelector<HTMLSelectElement>('#tx-kind')!.value === 'spend';
       const res = await api.updateTransaction(childId, tx.id, {
         amount: spend ? -amount : amount,
-        description: ctx.root.querySelector('#tx-desc')?.value?.trim() || '',
-        date: ctx.root.querySelector('#tx-date').value,
+        description: ctx.root.querySelector<HTMLInputElement>('#tx-desc')?.value?.trim() || '',
+        date: ctx.root.querySelector<HTMLInputElement>('#tx-date')!.value,
       });
       Object.assign(child, res.child);
       return true;
@@ -145,16 +144,15 @@ export async function openTransactionEditForm(childId, transactionId) {
 
 /**
  * Klicks auf die Bearbeiten-Schaltflächen der Buchungsliste (delegiert) mit dem Bearbeitungsdialog verbinden.
- * @param {HTMLElement} root  Element, das die Buchungsliste enthält
- * @param {string} childId
- * @param {() => Promise<void>|void} onChanged  wird nach einer gespeicherten Änderung aufgerufen
- * @returns {() => void} Funktion zum Entfernen des Listeners
+ * @param root  Element, das die Buchungsliste enthält
+ * @param onChanged  wird nach einer gespeicherten Änderung aufgerufen
+ * @returns Funktion zum Entfernen des Listeners
  */
-export function bindTransactionEditing(root, childId, onChanged) {
-  const handler = async (e) => {
-    const btn = e.target.closest('[data-action="edit-transaction"]');
+export function bindTransactionEditing(root: HTMLElement, childId: string, onChanged: () => Promise<void> | void): () => void {
+  const handler = async (e: MouseEvent) => {
+    const btn = (e.target as Element).closest<HTMLElement>('[data-action="edit-transaction"]');
     if (!btn || !root.contains(btn)) return;
-    if (await openTransactionEditForm(childId, btn.dataset.transactionId)) await onChanged();
+    if (await openTransactionEditForm(childId, btn.dataset.transactionId!)) await onChanged();
   };
   root.addEventListener('click', handler);
   return () => root.removeEventListener('click', handler);

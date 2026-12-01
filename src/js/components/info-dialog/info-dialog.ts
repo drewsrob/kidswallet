@@ -10,9 +10,9 @@ const blocks = parseBlocks(infoDialogHtml);
 
 /**
  * Info-Dialog zu einem Bereich öffnen.
- * @param {string} key  Hilfethema aus helpTopics.ts
+ * @param key  Hilfethema aus helpTopics.ts
  */
-export function openHelp(key) {
+export function openHelp(key: string): Promise<string> {
   const help = getHelpTopic(key);
   if (!help?.paragraphs.length) return Promise.resolve('close');
   return new Modal({
@@ -28,8 +28,8 @@ export function openHelp(key) {
 
 // Alle Fragezeichen (auch in Dialogen und neu gerenderten Ansichten) per Delegation bedienen
 document.addEventListener('click', (e) => {
-  const btn = e.target.closest?.('[data-help]');
+  const btn = (e.target as Element).closest?.<HTMLElement>('[data-help]');
   if (!btn) return;
   e.preventDefault();
-  openHelp(btn.dataset.help);
+  openHelp(btn.dataset.help!);
 });

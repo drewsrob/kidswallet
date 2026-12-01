@@ -6,8 +6,15 @@ import pickerHtml from './color-picker.html?raw';
 
 const blocks = parseBlocks(pickerHtml);
 
+export interface Palette {
+  index: number;
+  nameKey: string;
+  primary: string;
+  light: string;
+}
+
 /** Farbpaletten-Definitionen (Name über symbols.colors.<nameKey>) */
-export const PALETTES = [
+export const PALETTES: Palette[] = [
   { index: 0, nameKey: 'purple',     primary: '#6c63ff', light: '#ede9ff' },
   { index: 1, nameKey: 'coral',      primary: '#ff6b6b', light: '#fff0f0' },
   { index: 2, nameKey: 'green',      primary: '#43aa8b', light: '#e8f8f1' },
@@ -19,37 +26,36 @@ export const PALETTES = [
 ];
 
 /** Name einer Farbpalette in der aktuellen Sprache */
-export function paletteName(palette) {
+export function paletteName(palette: Pick<Palette, 'nameKey'>): string {
   return t(`symbols.colors.${palette.nameKey}`);
 }
 
 /**
  * Color-Picker HTML-String erzeugen
- * @param {number} selectedIndex Aktuell ausgewählter Paletten-Index (0–7)
- * @param {string} pickerId ID für das Container-Element
+ * @param selectedIndex Aktuell ausgewählter Paletten-Index (0–7)
+ * @param pickerId ID für das Container-Element
  */
-export function renderColorPicker(selectedIndex = 0, pickerId = 'color-picker') {
+export function renderColorPicker(selectedIndex: number = 0, pickerId: string = 'color-picker'): string {
   return render(blocks.picker, { selectedIndex, pickerId, PALETTES, paletteName });
 }
 
 /**
  * Event-Listener für Color-Picker aktivieren
- * @param {string} pickerId
- * @param {Function} onChange Wird mit dem gewählten Index (number) aufgerufen
- * @returns {Function} Cleanup-Funktion
+ * @param onChange Wird mit dem gewählten Index aufgerufen
+ * @returns Cleanup-Funktion
  */
-export function mountColorPicker(pickerId, onChange) {
+export function mountColorPicker(pickerId: string, onChange: (index: number) => void): () => void {
   const container = document.getElementById(pickerId);
   if (!container) return () => {};
 
-  const handler = (e) => {
-    const btn = e.target.closest('[data-palette-index]');
+  const handler = (e: MouseEvent) => {
+    const btn = (e.target as Element).closest<HTMLElement>('[data-palette-index]');
     if (!btn) return;
 
     const index = Number(btn.dataset.paletteIndex);
 
     // Auswahl-Status aktualisieren
-    container.querySelectorAll('.color-swatch').forEach(el => {
+    container.querySelectorAll<HTMLElement>('.color-swatch').forEach(el => {
       const isSelected = Number(el.dataset.paletteIndex) === index;
       el.classList.toggle('selected', isSelected);
       el.setAttribute('aria-pressed', String(isSelected));

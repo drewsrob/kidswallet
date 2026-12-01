@@ -7,17 +7,32 @@ import emptyStateHtml from './empty-state.html?raw';
 
 const blocks = parseBlocks(emptyStateHtml);
 
-/**
- * @param {Object} opts
- * @param {string} [opts.icon]   – Icon-Key aus icons.ts
- * @param {string} [opts.title]  – Überschrift (entfällt z.B. in Cards mit eigenem Header)
- * @param {string} opts.text     – Beschreibung
- * @param {Array<{label: string, id?: string, action?: string, href?: string, icon?: string,
- *   variant?: 'primary'|'secondary'|'ghost', ariaLabel?: string}>} [opts.actions]
- * @param {'page'|'inline'} [opts.variant='page'] – page: ganze Ansicht, inline: innerhalb einer Card
- * @param {string} [opts.tone] – 'danger' färbt das Icon für Fehlerzustände
- */
-export function renderEmptyState({ icon, title, text, actions = [], variant = 'page', tone } = {}) {
+export interface EmptyStateAction {
+  label: string;
+  id?: string;
+  action?: string;
+  href?: string;
+  icon?: string;
+  /** Standard: 'primary' */
+  variant?: 'primary' | 'secondary' | 'ghost';
+  ariaLabel?: string;
+}
+
+export interface EmptyStateOptions {
+  /** Icon-Key aus icons.ts */
+  icon?: string;
+  /** Überschrift (entfällt z.B. in Cards mit eigenem Header) */
+  title?: string;
+  /** Beschreibung */
+  text: string;
+  actions?: EmptyStateAction[];
+  /** page: ganze Ansicht, inline: innerhalb einer Card (Standard: 'page') */
+  variant?: 'page' | 'inline';
+  /** 'danger' färbt das Icon für Fehlerzustände */
+  tone?: string;
+}
+
+export function renderEmptyState({ icon, title, text, actions = [], variant = 'page', tone }: EmptyStateOptions = {} as EmptyStateOptions): string {
   const iconSize = variant === 'inline' ? 32 : 48;
   const classes = ['empty-state', `empty-state--${variant}`, tone ? `empty-state--${tone}` : '']
     .filter(Boolean).join(' ');
@@ -26,7 +41,7 @@ export function renderEmptyState({ icon, title, text, actions = [], variant = 'p
 }
 
 /** Fallback, wenn eine Kind-ID nicht (mehr) existiert. */
-export function renderChildNotFound() {
+export function renderChildNotFound(): string {
   return renderEmptyState({
     icon: 'alert-circle',
     title: t('empty.childNotFound.title'),
@@ -35,7 +50,7 @@ export function renderChildNotFound() {
   });
 }
 
-function renderAction({ label, id, action, href, icon, variant = 'primary', ariaLabel }) {
+function renderAction({ label, id, action, href, icon, variant = 'primary', ariaLabel }: EmptyStateAction): string {
   const attrs = [
     `class="btn btn-${variant}"`,
     id ? `id="${escapeHtml(id)}"` : '',

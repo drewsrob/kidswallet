@@ -11,31 +11,30 @@ export const AVATARS = AVATAR_ICON_KEYS;
 
 /**
  * Avatar-Picker HTML-String erzeugen
- * @param {string} selectedAvatar Aktuell ausgewählter Avatar-Key
- * @param {string} pickerId ID-Präfix für die Elemente
+ * @param selectedAvatar Aktuell ausgewählter Avatar-Key
+ * @param pickerId ID-Präfix für die Elemente
  */
-export function renderAvatarPicker(selectedAvatar = 'star', pickerId = 'avatar-picker') {
+export function renderAvatarPicker(selectedAvatar: string = 'star', pickerId: string = 'avatar-picker'): string {
   return render(blocks.picker, { selectedAvatar, pickerId, iconLabel });
 }
 
 /**
  * Event-Listener für Avatar-Picker aktivieren
- * @param {string} pickerId
- * @param {Function} onChange Wird mit dem gewählten Emoji aufgerufen
- * @returns {Function} Cleanup-Funktion
+ * @param onChange Wird mit dem gewählten Avatar-Key aufgerufen
+ * @returns Cleanup-Funktion
  */
-export function mountAvatarPicker(pickerId, onChange) {
+export function mountAvatarPicker(pickerId: string, onChange: (avatar: string) => void): () => void {
   const container = document.getElementById(pickerId);
   if (!container) return () => {};
 
-  const handler = (e) => {
-    const btn = e.target.closest('[data-avatar]');
+  const handler = (e: MouseEvent) => {
+    const btn = (e.target as Element).closest<HTMLElement>('[data-avatar]');
     if (!btn) return;
 
-    const avatar = btn.dataset.avatar;
+    const avatar = btn.dataset.avatar!;
 
     // Auswahl-Status aktualisieren
-    container.querySelectorAll('.avatar-option').forEach(el => {
+    container.querySelectorAll<HTMLElement>('.avatar-option').forEach(el => {
       el.classList.toggle('selected', el.dataset.avatar === avatar);
       el.setAttribute('aria-pressed', String(el.dataset.avatar === avatar));
     });

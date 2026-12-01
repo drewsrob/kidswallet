@@ -10,12 +10,13 @@ import {
   GOAL_SYMBOLS, GOAL_SYMBOL_CATEGORIES, DEFAULT_GOAL_SYMBOL,
   getGoalSymbol, matchesGoalSymbol, getSymbolName, getCategoryName,
 } from '../../goalSymbols.ts';
+import type { GoalSymbol } from '../../goalSymbols.ts';
 import { parseBlocks, render } from '../../template.ts';
 import symbolPickerHtml from './symbol-picker.html?raw';
 
 const blocks = parseBlocks(symbolPickerHtml);
 
-function renderOption(symbol, selected) {
+function renderOption(symbol: GoalSymbol, selected: string): string {
   return render(blocks.option, {
     symbolId: symbol.id,
     isSel: symbol.id === selected,
@@ -23,15 +24,20 @@ function renderOption(symbol, selected) {
   });
 }
 
+export interface SymbolPickerOptions {
+  /** ID-Präfix (Standard 'symbol-picker') */
+  id?: string;
+  /** aktuell gewähltes Symbol */
+  selected?: string;
+  /** sichtbare Feldbezeichnung */
+  label?: string;
+}
+
 /**
  * Symbolauswahl als HTML-String rendern
- * @param {object} opts
- * @param {string} [opts.id='symbol-picker'] ID-Präfix
- * @param {string} [opts.selected] aktuell gewähltes Symbol
- * @param {string} [opts.label] sichtbare Feldbezeichnung
  */
-export function renderSymbolPicker({ id = 'symbol-picker', selected = DEFAULT_GOAL_SYMBOL, label = t('goal.iconLabel') } = {}) {
-  const current = getGoalSymbol(selected) ?? getGoalSymbol(DEFAULT_GOAL_SYMBOL);
+export function renderSymbolPicker({ id = 'symbol-picker', selected = DEFAULT_GOAL_SYMBOL, label = t('goal.iconLabel') }: SymbolPickerOptions = {}): string {
+  const current = (getGoalSymbol(selected) ?? getGoalSymbol(DEFAULT_GOAL_SYMBOL))!;
 
   const groups = GOAL_SYMBOL_CATEGORIES.map(categoryId => {
     const items = GOAL_SYMBOLS.filter(s => s.category === categoryId);
@@ -53,22 +59,22 @@ export function renderSymbolPicker({ id = 'symbol-picker', selected = DEFAULT_GO
 
 /**
  * Interaktion der Symbolauswahl aktivieren
- * @param {HTMLElement|null} container Element aus renderSymbolPicker
- * @param {(id: string) => void} onChange
+ * @param container Element aus renderSymbolPicker
  */
-export function mountSymbolPicker(container, onChange) {
+export function mountSymbolPicker(container: HTMLElement | null, onChange?: (id: string) => void): void {
   if (!container) return;
-  const search = container.querySelector('.symbol-picker__input');
-  const list = container.querySelector('.symbol-picker__list');
-  const groups = [...container.querySelectorAll('.symbol-group')];
-  const buttons = [...container.querySelectorAll('.symbol-option')];
-  const empty = container.querySelector('[data-empty]');
-  const status = container.querySelector('[data-status]');
-  const currentIcon = container.querySelector('[data-current-icon]');
-  const currentName = container.querySelector('[data-current-name]');
+  // Struktur stammt aus symbol-picker.html – die Elemente sind garantiert vorhanden
+  const search = container.querySelector<HTMLInputElement>('.symbol-picker__input')!;
+  const list = container.querySelector<HTMLElement>('.symbol-picker__list')!;
+  const groups = [...container.querySelectorAll<HTMLDetailsElement>('.symbol-group')];
+  const buttons = [...container.querySelectorAll<HTMLButtonElement>('.symbol-option')];
+  const empty = container.querySelector<HTMLElement>('[data-empty]')!;
+  const status = container.querySelector<HTMLElement>('[data-status]')!;
+  const currentIcon = container.querySelector<HTMLElement>('[data-current-icon]')!;
+  const currentName = container.querySelector<HTMLElement>('[data-current-name]')!;
   let searching = false;
 
-  const applyFilter = (query) => {
+  const applyFilter = (query: string) => {
     const active = query.trim() !== '';
     // Beim Start einer Suche den Auf-/Zuklapp-Zustand merken und danach wiederherstellen
     if (active && !searching) groups.forEach(g => { g.dataset.userOpen = String(g.open); });
@@ -76,14 +82,14 @@ export function mountSymbolPicker(container, onChange) {
     let total = 0;
     groups.forEach(group => {
       let visible = 0;
-      group.querySelectorAll('.symbol-option').forEach(btn => {
-        const match = matchesGoalSymbol(getGoalSymbol(btn.dataset.symbol), query);
+      group.querySelectorAll<HTMLButtonElement>('.symbol-option').forEach(btn => {
+        const match = matchesGoalSymbol(getGoalSymbol(btn.dataset.symbol!)!, query);
         btn.hidden = !match;
         if (match) visible++;
       });
       total += visible;
       group.hidden = visible === 0;
-      group.querySelector('[data-count]').textContent = t('goal.symbolGroupCount', { count: visible });
+      group.querySelector('[data-count]')!.textContent = t('goal.symbolGroupCount', { count: visible });
       if (active && visible) group.open = true;
       if (!active && searching) group.open = group.dataset.userOpen !== 'false';
     });
@@ -93,7 +99,7 @@ export function mountSymbolPicker(container, onChange) {
     searching = active;
   };
 
-  const select = (id, { focus = false } = {}) => {
+  const select = (id: string, { focus = false }: { focus?: boolean } = {}) => {
     const symbol = getGoalSymbol(id);
     if (!symbol) return;
     container.dataset.selected = id;
@@ -107,7 +113,7 @@ export function mountSymbolPicker(container, onChange) {
 
     if (search.value) { search.value = ''; applyFilter(''); }
     const btn = buttons.find(b => b.dataset.symbol === id);
-    const group = btn?.closest('details');
+    const group = btn?.closest<HTMLDetailsElement>('details');
     if (group && !group.open) group.open = true;
     if (focus) btn?.focus({ preventScroll: true });
     btn?.scrollIntoView({ block: 'nearest' });
@@ -128,7 +134,7 @@ export function mountSymbolPicker(container, onChange) {
     if (e.key === 'Enter' && search.value.trim()) {
       e.preventDefault();
       const first = buttons.find(b => !b.hidden);
-      if (first) select(first.dataset.symbol, { focus: true });
+      if (first) select(first.dataset.symbol!, { focus: true });
       return;
     }
     if (e.key === 'ArrowDown') {
@@ -138,17 +144,17 @@ export function mountSymbolPicker(container, onChange) {
   });
 
   list.addEventListener('click', (e) => {
-    const btn = e.target.closest('.symbol-option');
-    if (btn) select(btn.dataset.symbol, { focus: true });
+    const btn = (e.target as Element).closest<HTMLButtonElement>('.symbol-option');
+    if (btn) select(btn.dataset.symbol!, { focus: true });
   });
 
   // Pfeiltasten: links/rechts der Reihe nach, hoch/runter zur nächstgelegenen Zeile
   list.addEventListener('keydown', (e) => {
-    const btn = e.target.closest?.('.symbol-option');
+    const btn = (e.target as Partial<Element>).closest?.<HTMLButtonElement>('.symbol-option');
     if (!btn || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
     const visible = buttons.filter(b => !b.hidden && b.offsetParent !== null);
     const i = visible.indexOf(btn);
-    let next = null;
+    let next: HTMLButtonElement | null | undefined = null;
 
     if (e.key === 'ArrowLeft') next = visible[i - 1];
     else if (e.key === 'ArrowRight') next = visible[i + 1];

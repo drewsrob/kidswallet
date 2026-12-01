@@ -5,13 +5,14 @@ import { t, getLanguage, getLocale } from '../../i18n.ts';
 import { escapeHtml } from '../../utils.ts';
 import { Modal } from '../modal/modal.ts';
 import { checkForReleaseUpdate, releaseChanges, releaseHeadline, sortReleases } from '../../services/ReleaseNotesService.ts';
+import type { Release } from '../../services/ReleaseNotesService.ts';
 import { parseBlocks, render } from '../../template.ts';
 import releaseNotesHtml from './release-notes.html?raw';
 
 const blocks = parseBlocks(releaseNotesHtml);
 
 /** Shared by the archive and the What's New sheet: highlighted headline plus short changes. */
-export function renderReleaseHighlights(release) {
+export function renderReleaseHighlights(release: Omit<Release, 'date'>): string {
   const language = getLanguage();
   return render(blocks.highlights, {
     headline: releaseHeadline(release, language),
@@ -19,7 +20,7 @@ export function renderReleaseHighlights(release) {
   });
 }
 
-export function renderReleaseArchive() {
+export function renderReleaseArchive(): string {
   const formatter = new Intl.DateTimeFormat(getLocale(), { dateStyle: 'long', timeZone: 'UTC' });
   const entries = sortReleases(releases).map(release => ({
     version: release.version,
@@ -30,7 +31,7 @@ export function renderReleaseArchive() {
   return render(blocks.archive, { entries });
 }
 
-export async function showWhatsNew() {
+export async function showWhatsNew(): Promise<void> {
   return checkForReleaseUpdate({
     version: APP_VERSION,
     releases,

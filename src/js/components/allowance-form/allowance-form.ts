@@ -11,6 +11,8 @@ import { amountRule, intRangeRule, parseAmount } from '../../validation.ts';
 import { confirmWithPin } from '../pin-prompt/pin-prompt.ts';
 import { parseBlocks, render } from '../../template.ts';
 import allowanceFormHtml from './allowance-form.html?raw';
+import type { Allowance } from '../../types.ts';
+import type { AllowanceInput } from '../../api-local.ts';
 
 const blocks = parseBlocks(allowanceFormHtml);
 
@@ -19,22 +21,21 @@ const DEFAULT_WEEKDAY = 6; // Samstag – wie im Formular „Kind erstellen“
 
 /**
  * Formular für eine neue (ohne existing) oder bestehende Taschengeld-Regel öffnen.
- * @param {string} childId
- * @param {object|null} [existing] – zu bearbeitende Regel
- * @returns {Promise<boolean>} true, wenn gespeichert wurde
+ * @param existing – zu bearbeitende Regel
+ * @returns true, wenn gespeichert wurde
  */
-export async function openAllowanceForm(childId, existing = null) {
+export async function openAllowanceForm(childId: string, existing: Allowance | null = null): Promise<boolean> {
   const isEdit = !!existing;
   const { settings, children } = getState();
   const currency = settings.currency ?? '€';
   const child = children.find(c => c.id === childId);
   const dayOfWeek = existing?.dayOfWeek ?? DEFAULT_WEEKDAY;
 
-  const readPayload = (root) => ({
-    amount: parseAmount(root.querySelector('#allowance-amount')?.value).value,
-    frequency: root.querySelector('#allowance-frequency')?.value,
-    dayOfWeek: parseInt(root.querySelector('#allowance-day-of-week')?.value ?? String(DEFAULT_WEEKDAY)),
-    dayOfMonth: parseInt(root.querySelector('#allowance-day-of-month')?.value ?? '1'),
+  const readPayload = (root: ParentNode): AllowanceInput => ({
+    amount: parseAmount(root.querySelector<HTMLInputElement>('#allowance-amount')?.value).value,
+    frequency: root.querySelector<HTMLSelectElement>('#allowance-frequency')?.value,
+    dayOfWeek: parseInt(root.querySelector<HTMLSelectElement>('#allowance-day-of-week')?.value ?? String(DEFAULT_WEEKDAY)),
+    dayOfMonth: parseInt(root.querySelector<HTMLInputElement>('#allowance-day-of-month')?.value ?? '1'),
   });
 
   const modal = new Modal({
@@ -56,7 +57,7 @@ export async function openAllowanceForm(childId, existing = null) {
     submit: async (_value, ctx) => {
       if (!(await confirmWithPin(isEdit ? t('pin.reasons.ruleEdit') : t('pin.reasons.ruleCreate')))) return false;
       const payload = readPayload(ctx.root);
-      if (isEdit) await api.updateAllowance(existing.id, payload);
+      if (isEdit) await api.updateAllowance(existing!.id, payload);
       else await api.createAllowance(childId, payload);
     },
     errorMessage: (e) => describeError(e, t('allowance.saveFailed')),
@@ -65,11 +66,11 @@ export async function openAllowanceForm(childId, existing = null) {
   const resultPromise = modal.open();
 
   // Das Modal-DOM existiert nach open() bereits – Listener direkt verbinden
-  const freqSelect = document.getElementById('allowance-frequency');
+  const freqSelect = document.getElementById('allowance-frequency') as HTMLSelectElement | null;
   freqSelect?.addEventListener('change', () => {
     const freq = freqSelect.value;
-    document.getElementById('weekly-options').hidden = freq !== 'weekly';
-    document.getElementById('monthly-options').hidden = freq !== 'monthly';
+    document.getElementById('weekly-options')!.hidden = freq !== 'weekly';
+    document.getElementById('monthly-options')!.hidden = freq !== 'monthly';
   });
 
   if (await resultPromise !== 'submit') return false;

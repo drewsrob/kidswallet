@@ -12,15 +12,15 @@ import { mountAvatarPicker } from '../avatar-picker/avatar-picker.ts';
 import { mountColorPicker } from '../color-picker/color-picker.ts';
 import { parseBlocks, render } from '../../template.ts';
 import childFormHtml from './child-form.html?raw';
+import type { Child } from '../../types.ts';
 
 const blocks = parseBlocks(childFormHtml);
 
 /**
  * Formular zum Erstellen (ohne childId) oder Bearbeiten eines Kindes öffnen.
- * @param {string|null} [childId]
- * @returns {Promise<object|null>} Das gespeicherte Kind oder null bei Abbruch/Fehler
+ * @returns Das gespeicherte Kind oder null bei Abbruch/Fehler
  */
-export async function openChildForm(childId = null) {
+export async function openChildForm(childId: string | null = null): Promise<Child | null> {
   const isEdit = !!childId;
   const { children, settings } = getState();
   const currency = settings.currency ?? '€';
@@ -37,10 +37,10 @@ export async function openChildForm(childId = null) {
   let cleanupAvatar = () => {};
   let cleanupColor = () => {};
 
-  const num = (root, id) => parseFloat(root.querySelector(`#${id}`)?.value ?? '');
+  const num = (root: ParentNode, id: string) => parseFloat(root.querySelector<HTMLInputElement | HTMLSelectElement>(`#${id}`)?.value ?? '');
 
   const modal = new Modal({
-    title: isEdit ? t('child.titleEdit', { name: escapeHtml(existing.name) }) : t('child.titleCreate'),
+    title: isEdit ? t('child.titleEdit', { name: escapeHtml(existing!.name) }) : t('child.titleCreate'),
     subtitle: isEdit ? t('child.subtitleEdit') : t('child.subtitleCreate'),
     icon: 'user',
     help: 'children',
@@ -52,7 +52,7 @@ export async function openChildForm(childId = null) {
     ],
     validate: (_value, ctx) => {
       let ok = true;
-      if (!ctx.root.querySelector('#child-name')?.value?.trim()) {
+      if (!ctx.root.querySelector<HTMLInputElement>('#child-name')?.value?.trim()) {
         ctx.fieldError('child-name', t('validation.nameRequired')); ok = false;
       }
       if (!isEdit) {
@@ -67,9 +67,9 @@ export async function openChildForm(childId = null) {
     },
     submit: async (_value, ctx) => {
       if (!(await confirmWithPin(isEdit ? t('pin.reasons.childEdit') : t('pin.reasons.childCreate')))) return false;
-      const name = ctx.root.querySelector('#child-name').value.trim();
+      const name = ctx.root.querySelector<HTMLInputElement>('#child-name')!.value.trim();
       if (isEdit) {
-        return { saved: await api.updateChild(childId, { name, avatar: selectedAvatar, colorPaletteIndex: selectedPalette }) };
+        return { saved: await api.updateChild(childId!, { name, avatar: selectedAvatar, colorPaletteIndex: selectedPalette }) };
       }
       const saved = await api.createChild({
         name, avatar: selectedAvatar, colorPaletteIndex: selectedPalette,
@@ -78,7 +78,7 @@ export async function openChildForm(childId = null) {
 
       // Optionales Taschengeld direkt beim Erstellen einrichten
       const allowanceAmount = num(ctx.root, 'inline-allowance-amount');
-      const allowanceDayOfWeek = parseInt(ctx.root.querySelector('#inline-allowance-day')?.value ?? '6');
+      const allowanceDayOfWeek = parseInt(ctx.root.querySelector<HTMLSelectElement>('#inline-allowance-day')?.value ?? '6');
       let ruleFailed = false;
       if (allowanceAmount > 0) {
         try {
@@ -111,7 +111,7 @@ export async function openChildForm(childId = null) {
 
   if (result !== 'submit') return null;
 
-  const { saved, ruleFailed } = modal.result;
+  const { saved, ruleFailed } = modal.result as { saved: Child; ruleFailed?: boolean };
   const safeName = escapeHtml(saved.name);
   if (isEdit) Toast.success(t('child.updated'));
   else if (ruleFailed) Toast.warning(t('child.createdRuleFailed', { name: safeName }));

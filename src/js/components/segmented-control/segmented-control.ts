@@ -5,30 +5,39 @@ import controlHtml from './segmented-control.html?raw';
 
 const blocks = parseBlocks(controlHtml);
 
+export interface SegmentedOption {
+  value: string;
+  label: string;
+  ariaLabel?: string;
+}
+
+export interface SegmentedControlOptions {
+  id: string;
+  /** Gruppenbeschriftung für Screenreader */
+  label: string;
+  options: SegmentedOption[];
+  selected: string;
+}
+
 /**
- * @param {Object} opts
- * @param {string} opts.id
- * @param {string} opts.label                Gruppenbeschriftung für Screenreader
- * @param {{ value: string, label: string, ariaLabel?: string }[]} opts.options
- * @param {string} opts.selected
- * @returns {string} HTML
+ * @returns HTML
  */
-export function renderSegmentedControl({ id, label, options, selected }) {
+export function renderSegmentedControl({ id, label, options, selected }: SegmentedControlOptions): string {
   return render(blocks.control, { id, label, options, selected });
 }
 
 /**
  * Auswahl verdrahten. onChange wird nur bei einer tatsächlichen Änderung aufgerufen.
- * @returns {() => void} Aufräumfunktion
+ * @returns Aufräumfunktion
  */
-export function bindSegmentedControl(el, onChange) {
-  const handler = (e) => {
-    const btn = e.target.closest('.segmented__option');
+export function bindSegmentedControl(el: HTMLElement, onChange: (value: string) => void): () => void {
+  const handler = (e: MouseEvent) => {
+    const btn = (e.target as Element).closest<HTMLElement>('.segmented__option');
     if (!btn || btn.getAttribute('aria-pressed') === 'true') return;
     for (const b of el.querySelectorAll('.segmented__option')) {
       b.setAttribute('aria-pressed', String(b === btn));
     }
-    onChange(btn.dataset.value);
+    onChange(btn.dataset.value!);
   };
   el.addEventListener('click', handler);
   return () => el.removeEventListener('click', handler);

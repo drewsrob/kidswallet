@@ -7,6 +7,7 @@
 
 import { api } from '../../api.ts';
 import { Modal } from '../modal/modal.ts';
+import type { ModalContext } from '../modal/modal.ts';
 import { Toast } from '../toast/toast.ts';
 import { escapeHtml } from '../../utils.ts';
 import { t, hasKey } from '../../i18n.ts';
@@ -19,11 +20,11 @@ const blocks = parseBlocks(pinPromptHtml);
 
 const PIN_PATTERN = /^\d{4,12}$/;
 
-function pinField(id, label, { autocomplete = 'current-password', hint } = {}) {
+function pinField(id: string, label: string, { autocomplete = 'current-password', hint }: { autocomplete?: string; hint?: string } = {}): string {
   return render(blocks.pinField, { id, label, autocomplete, hint });
 }
 
-const fieldValue = (ctx, id) => ctx.root.querySelector(`#${id}`).value.trim();
+const fieldValue = (ctx: ModalContext, id: string): string => ctx.root.querySelector<HTMLInputElement>(`#${id}`)!.value.trim();
 
 /**
  * PIN abfragen, unmittelbar bevor eine kritische Änderung gespeichert wird.
@@ -31,11 +32,11 @@ const fieldValue = (ctx, id) => ctx.root.querySelector(`#${id}`).value.trim();
  * legt sich darüber, und bei Abbruch bleibt das Formular samt Eingaben erhalten.
  * Ist kein PIN-Schutz aktiv, wird die Aktion ohne Abfrage freigegeben.
  *
- * @param {string} reason – Was bestätigt wird: übersetzter Text, z. B. t('pin.reasons.earn'),
+ * @param reason – Was bestätigt wird: übersetzter Text, z. B. t('pin.reasons.earn'),
  *   oder Schlüssel aus pin.reasons, z. B. 'earn'
- * @returns {Promise<boolean>} true, wenn die PIN korrekt war oder kein PIN-Schutz aktiv ist
+ * @returns true, wenn die PIN korrekt war oder kein PIN-Schutz aktiv ist
  */
-export async function confirmWithPin(reason) {
+export async function confirmWithPin(reason: string): Promise<boolean> {
   const { pinEnabled } = await api.getSecurity();
   if (!pinEnabled) return true;
 
@@ -50,14 +51,14 @@ export async function confirmWithPin(reason) {
       { label: t('common.confirm'), value: 'confirm', variant: 'primary' },
     ],
     validate: (_value, ctx) => {
-      if (!ctx.root.querySelector('#quick-pin-input').value.trim()) {
+      if (!ctx.root.querySelector<HTMLInputElement>('#quick-pin-input')!.value.trim()) {
         ctx.fieldError('quick-pin-input', t('validation.pinRequired'));
         return false;
       }
       return true;
     },
     submit: async (_value, ctx) => {
-      const input = ctx.root.querySelector('#quick-pin-input');
+      const input = ctx.root.querySelector<HTMLInputElement>('#quick-pin-input')!;
       const { valid } = await api.verifyPin(input.value.trim());
       if (valid) return true;
       input.value = '';
@@ -72,10 +73,10 @@ export async function confirmWithPin(reason) {
 
 /**
  * Dialog „PIN festlegen“: PIN zweimal eingeben und den PIN-Schutz aktivieren.
- * @param {{ subtitle?: string }} [options]  Erklärung unter dem Titel (Klartext)
- * @returns {Promise<boolean>} true, wenn der PIN-Schutz aktiviert wurde
+ * @param options  subtitle: Erklärung unter dem Titel (Klartext)
+ * @returns true, wenn der PIN-Schutz aktiviert wurde
  */
-export async function setupPin({ subtitle } = {}) {
+export async function setupPin({ subtitle }: { subtitle?: string } = {}): Promise<boolean> {
   const result = await new Modal({
     title: t('security.setPinTitle'),
     subtitle: escapeHtml(subtitle ?? t('security.setPinHint')),
@@ -107,9 +108,9 @@ export async function setupPin({ subtitle } = {}) {
 
 /**
  * PIN-Schutz nach Eingabe der aktuellen PIN abschalten.
- * @returns {Promise<boolean>} true, wenn der PIN-Schutz deaktiviert wurde
+ * @returns true, wenn der PIN-Schutz deaktiviert wurde
  */
-export async function disablePinProtection() {
+export async function disablePinProtection(): Promise<boolean> {
   const result = await new Modal({
     title: t('security.disableTitle'),
     subtitle: escapeHtml(t('security.disableHint')),
@@ -128,8 +129,8 @@ export async function disablePinProtection() {
       try {
         await api.disablePin(fieldValue(ctx, 'disable-pin-input'));
       } catch (e) {
-        if (e?.code !== 'currentPinWrong') throw e;
-        ctx.root.querySelector('#disable-pin-input').value = '';
+        if ((e as { code?: unknown } | null)?.code !== 'currentPinWrong') throw e;
+        ctx.root.querySelector<HTMLInputElement>('#disable-pin-input')!.value = '';
         ctx.fieldError('disable-pin-input', t('validation.pinWrong'));
         return false;
       }
@@ -145,7 +146,7 @@ export async function disablePinProtection() {
  * Einmalige Entscheidung nach dem Update für Installationen mit der früheren Standard-PIN 1234:
  * eigene PIN festlegen oder den PIN-Schutz abschalten. Die alte PIN wird nicht still übernommen.
  */
-export async function resolvePinMigration() {
+export async function resolvePinMigration(): Promise<void> {
   for (;;) {
     const choice = await new Modal({
       title: t('security.migrationTitle'),

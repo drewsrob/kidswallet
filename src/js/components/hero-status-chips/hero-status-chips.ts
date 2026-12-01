@@ -4,20 +4,29 @@ import { t } from '../../i18n.ts';
 import { formatCurrency } from '../../utils.ts';
 import { parseBlocks, render } from '../../template.ts';
 import chipsHtml from './hero-status-chips.html?raw';
+import type { Obligation } from '../../types.ts';
 
 const blocks = parseBlocks(chipsHtml);
 
-export function getHeroStatusChips(child, currency, obligations = child.openObligations ?? []) {
+/** Kind mit Finanzfeldern wie für getFinancialStatus() */
+type HeroChild = Parameters<typeof getFinancialStatus>[0];
+
+/** Übersetzte Chip-Texte (Vorschuss, offene Verpflichtungen) */
+export function getHeroStatusChips(
+  child: HeroChild,
+  currency: string,
+  obligations: Pick<Obligation, 'completedAt' | 'openAmount'>[] = child.openObligations ?? [],
+): string[] {
   const finance = getFinancialStatus(child);
   const total = obligations.filter(o => !o.completedAt && o.openAmount > 0)
     .reduce((sum, o) => sum + toCents(o.openAmount), 0) / 100;
   return [
     finance.advanceActive && t('wallet.chipAdvance', { amount: formatCurrency(finance.totalDebt, currency) }),
     total > 0 && t('wallet.chipObligations', { amount: formatCurrency(total, currency) }),
-  ].filter(Boolean);
+  ].filter(Boolean) as string[];
 }
 
-export function renderHeroStatusChips(chips) {
+export function renderHeroStatusChips(chips: string[]): string {
   if (chips.length === 0) return '';
   return render(blocks.chips, { chips });
 }

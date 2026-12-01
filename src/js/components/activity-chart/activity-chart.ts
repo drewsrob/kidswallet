@@ -2,12 +2,13 @@
 import { formatCurrency } from '../../utils.ts';
 import { t, getLocale } from '../../i18n.ts';
 import { getActivitySeries, getAvailableRanges } from '../../stats.ts';
+import type { StatsTransaction } from '../../stats.ts';
 import { renderChart } from '../chart/chart.ts';
 import { renderEmptyState } from '../empty-state/empty-state.ts';
 import { renderSegmentedControl } from '../segmented-control/segmented-control.ts';
 
 /** Zeitraumfilter [1M] [3M] [6M] für den Card-Header */
-export function renderActivityRangeControl(selected, { premium = false } = {}) {
+export function renderActivityRangeControl(selected: string, { premium = false }: { premium?: boolean } = {}): string {
   return renderSegmentedControl({
     id: 'activity-range',
     label: t('dashboard.activityRangeLabel'),
@@ -22,12 +23,14 @@ export function renderActivityRangeControl(selected, { premium = false } = {}) {
 
 /**
  * Diagramm bzw. Hinweis bei zu wenigen Daten.
- * @param {object[]} transactions
- * @param {string} rangeId
- * @param {string} currency
- * @param {{ type?: string }} [opts]  Diagrammtyp (vorbereitet für weitere Ansichten)
+ * @param opts  type: Diagrammtyp (vorbereitet für weitere Ansichten)
  */
-export function renderActivityChart(transactions, rangeId, currency, { type = 'line' } = {}) {
+export function renderActivityChart(
+  transactions: readonly StatsTransaction[],
+  rangeId: string,
+  currency: string,
+  { type = 'line' }: { type?: string } = {},
+): string {
   const data = getActivitySeries(transactions, rangeId);
   if (!data.hasEnoughData) {
     return renderEmptyState({ variant: 'inline', icon: 'trending-up', text: t('dashboard.activityNotEnoughData') });

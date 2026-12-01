@@ -11,36 +11,39 @@ const MINUS = '\u2212';
 
 /**
  * Betrag mit Vorzeichen formatieren (+2,00 € / −1,00 € / 0,00 €).
- * @param {number} amount
- * @param {string} currency
  */
-export function formatSignedCurrency(amount, currency = '€') {
+export function formatSignedCurrency(amount: number, currency: string = '€'): string {
   if (amount === 0) return formatCurrency(0, currency);
   return `${amount < 0 ? MINUS : '+'}${formatCurrency(Math.abs(amount), currency)}`;
 }
 
-/**
- * @param {Object} stat
- * @param {string} stat.value – bereits formatierter Wert
- * @param {string} stat.label
- * @param {'pos'|'neg'|'neutral'|'muted'} [stat.tone='neutral']
- * @param {boolean} [stat.emphasis] – hebt die Kachel dezent hervor (z. B. Saldo)
- */
-export function renderStatTile({ value, label, tone = 'neutral', emphasis = false }) {
+export interface StatTile {
+  /** bereits formatierter Wert */
+  value: string;
+  label: string;
+  /** Standard: 'neutral' */
+  tone?: 'pos' | 'neg' | 'neutral' | 'muted';
+  /** hebt die Kachel dezent hervor (z. B. Saldo) */
+  emphasis?: boolean;
+}
+
+export function renderStatTile({ value, label, tone = 'neutral', emphasis = false }: StatTile): string {
   return render(blocks.tile, { value, label, tone, emphasis });
 }
 
 /**
  * Gruppe von Kennzahlen mit optionaler Überschrift.
- * @param {Array} stats – siehe renderStatTile
- * @param {string} [title]
  */
-export function renderStatGroup(stats, title) {
+export function renderStatGroup(stats: StatTile[], title?: string): string {
   return render(blocks.group, { stats, title, renderStatTile });
 }
 
 /** Standard-Kennzahlen Einnahmen / Ausgaben / Saldo für einen Zeitraum. */
-export function renderPeriodStats({ income, expense, net }, title, currency = '€') {
+export function renderPeriodStats(
+  { income, expense, net }: { income: number; expense: number; net: number },
+  title?: string,
+  currency: string = '€',
+): string {
   return renderStatGroup([
     { value: formatSignedCurrency(income, currency), label: t('dashboard.statIncome'), tone: income ? 'pos' : 'muted' },
     { value: formatSignedCurrency(-expense, currency), label: t('dashboard.statExpense'), tone: expense ? 'neg' : 'muted' },

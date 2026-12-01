@@ -3,19 +3,23 @@ import './status-hint.css';
 import { t } from '../../i18n.ts';
 import { parseBlocks, render } from '../../template.ts';
 import statusHintHtml from './status-hint.html?raw';
+import type { StatusTone } from '../../status.ts';
 
 const blocks = parseBlocks(statusHintHtml);
 
-const DEFAULT_ICONS = { success: 'check-circle', info: 'info', attention: 'alert-circle' };
+const DEFAULT_ICONS: Record<StatusTone, string> = { success: 'check-circle', info: 'info', attention: 'alert-circle' };
 
-/**
- * @param {Object} status
- * @param {'success'|'info'|'attention'} [status.tone='info']
- * @param {string} status.text
- * @param {string} [status.icon] – Icon-Key aus icons.ts
- * @param {string} [status.href] – macht den Hinweis zum Link
- */
-export function renderStatusHint({ tone = 'info', text, icon, href } = {}) {
+export interface StatusHint {
+  /** Standard: 'info' */
+  tone?: StatusTone;
+  text: string;
+  /** Icon-Key aus icons.ts */
+  icon?: string;
+  /** macht den Hinweis zum Link */
+  href?: string;
+}
+
+export function renderStatusHint({ tone = 'info', text, icon, href }: StatusHint = {} as StatusHint): string {
   return render(href ? blocks.link : blocks.span, {
     cls: `status-hint status-hint--${tone}`,
     href,
@@ -24,7 +28,7 @@ export function renderStatusHint({ tone = 'info', text, icon, href } = {}) {
   });
 }
 
-export function renderStatusList(statuses = [], label = t('common.hints')) {
+export function renderStatusList(statuses: StatusHint[] = [], label: string = t('common.hints')): string {
   if (!statuses.length) return '';
   return render(blocks.list, { statuses, label });
 }
