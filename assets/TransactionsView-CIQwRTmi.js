@@ -1,0 +1,58 @@
+import{A as e,T as t,f as n}from"./icons-BJB-_VqK.js";import{t as r}from"./EmptyState-C9q6pjzt.js";import{c as i,m as a}from"./finance-COoUeRNE.js";import{t as o}from"./api-wEjUk3AC.js";import{s}from"./security-RVV2Ko9z.js";import{r as c}from"./errors-B25sBzh_.js";import{a as l}from"./Modal-CtUJMpfR.js";import{n as u,t as d}from"./template-DMLupiYu.js";import{a as f,c as p,i as m,o as h,r as g,s as _}from"./stats-ByNk1xg2.js";var v=d(`<!-- @block: main -->\r
+<section class="view-transactions view-section" aria-labelledby="transactions-page-title">\r
+  \${sectionHeader({\r
+    level: 1, id: 'transactions-page-title', title: t('transaction.allTitle'),\r
+    subtitle: t('transaction.countFor', { count: transactions.length, name: child.name }),\r
+  })}\r
+\r
+  \${transactions.length === 0\r
+    ? renderEmptyState({\r
+        icon: 'list',\r
+        title: t('transaction.emptyTitle'),\r
+        text: t('transaction.emptyText'),\r
+        actions: [\r
+          { id: 'btn-empty-earn', label: t('transaction.earnTitle'), icon: 'plus-circle', variant: 'secondary' },\r
+          { id: 'btn-empty-spend', label: t('transaction.spendTitle'), icon: 'minus-circle', variant: 'secondary' },\r
+        ],\r
+      })\r
+    : \`\r
+      <section class="card transactions-total" aria-labelledby="transactions-total-title">\r
+        \${sectionHeader({\r
+          id: 'transactions-total-title', icon: 'coin', title: t('transaction.totalTitle'),\r
+          subtitle: sinceLabel ? t('transaction.totalSince', { date: sinceLabel }) : '',\r
+        })}\r
+        \${renderPeriodStats(totals, null, currency)}\r
+        \${finance.advanceActive || openObligationsTotal > 0 ? \`\r
+          <dl class="finance-facts transactions-total__finance" aria-label="\${t('transaction.openLabel')}">\r
+            \${finance.advanceActive ? \`<div><dt>\${t('finance.openDebt')}</dt><dd>\${formatCurrency(finance.totalDebt, currency)}</dd></div>\` : ''}\r
+            \${openObligationsTotal > 0 ? \`<div><dt>\${t('obligations.openCount')}</dt><dd>\${formatCurrency(openObligationsTotal, currency)}</dd></div>\` : ''}\r
+          </dl>\` : ''}\r
+      </section>\r
+      \${groups.map(g => \`\r
+        <section class="transactions-page__group" aria-labelledby="month-\${g.key}">\r
+          \${monthSummary(g)}\r
+          \${transactionList(g.items, g.label)}\r
+        </section>\r
+      \`).join('')}\r
+    \`}\r
+</section>\r
+\r
+<!-- @block: monthSummary -->\r
+<header class="month-summary">\r
+  <h2 class="transactions-page__month" id="month-\${g.key}">\${escapeHtml(g.label)}</h2>\r
+  <dl class="month-summary__stats">\r
+    <div class="month-summary__stat month-summary__stat--\${g.income ? 'pos' : 'muted'}">\r
+      <dt class="sr-only">\${t('dashboard.statIncome')}</dt>\r
+      <dd>\${escapeHtml(formatSignedCurrency(g.income, currency))}</dd>\r
+    </div>\r
+    <div class="month-summary__stat month-summary__stat--\${g.expense ? 'neg' : 'muted'}">\r
+      <dt class="sr-only">\${t('dashboard.statExpense')}</dt>\r
+      <dd>\${escapeHtml(formatSignedCurrency(-g.expense, currency))}</dd>\r
+    </div>\r
+    <div class="month-summary__stat month-summary__stat--net">\r
+      <dt>\${t('dashboard.statNet')}</dt>\r
+      <dd>\${escapeHtml(formatSignedCurrency(g.net, currency))}</dd>\r
+    </div>\r
+  </dl>\r
+</header>\r
+`),y=class{constructor(e){this.childId=e,this._handlers=[]}async render(){let{children:e,settings:c}=s(),l=e.find(e=>e.id===this.childId);if(!l)return r();n(l.colorPaletteIndex);let d=c.currency??`€`,f=[],h=[];this._loadFailed=!1;try{[f,h]=await Promise.all([o.getTransactions(this.childId),o.getObligations(this.childId)])}catch(e){console.error(e),this._loadFailed=!0}f=[...f].sort((e,t)=>new Date(t.date)-new Date(e.date));let y=new Intl.DateTimeFormat(t(),{month:`long`,year:`numeric`}),b=g(f),x=(e,t)=>(e=>e.getFullYear()===t.getFullYear()&&e.getMonth()===t.getMonth())(new Date(e)),S=m(f).map(e=>({...e,label:y.format(e.date),items:p(e.items,h.filter(t=>t.completedAt&&x(t.completedAt,e.date)))}));return u(v.main,{child:l,transactions:f,totals:b,finance:i(l),openObligationsTotal:h.filter(e=>!e.completedAt).reduce((e,t)=>e+a(t.openAmount),0)/100,sinceLabel:b.since?y.format(b.since):``,groups:S,currency:d,monthSummary:e=>u(v.monthSummary,{g:e,currency:d}),transactionList:(e,t)=>_(e,d,t,{obligations:h})})}mount(){this._loadFailed&&c.error(e(`errors.loadFailed`),{action:{label:e(`common.retry`),onClick:()=>this._refresh()}});let t={"btn-empty-earn":()=>this._book(`earn`),"btn-empty-spend":()=>this._book(`spend`)};for(let[e,n]of Object.entries(t)){let t=document.getElementById(e);t&&(t.addEventListener(`click`,n),this._handlers.push({el:t,type:`click`,fn:n}))}let n=document.querySelector(`.view-transactions`);n&&(this._unbindEdit=f(n,this.childId,()=>this._refresh()))}async _book(e){await h(this.childId,e)&&await this._refresh()}async _refresh(){document.querySelector(`.view-transactions`)&&await l(async()=>{let e=await this.render(),t=document.querySelector(`.view-transactions`);t&&(this.unmount(),t.outerHTML=e,this.mount())},()=>[`#transactions-page-title`])}unmount(){this._handlers.forEach(({el:e,type:t,fn:n})=>e.removeEventListener(t,n)),this._handlers=[],this._unbindEdit?.(),this._unbindEdit=null}};export{y as default};

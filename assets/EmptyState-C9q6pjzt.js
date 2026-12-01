@@ -1,0 +1,7 @@
+import{A as e,h as t,n}from"./icons-BJB-_VqK.js";var r=class extends Error{constructor(e,t){super(e),this.name=`DomainError`,this.code=e,this.params=t}};function i({icon:e,title:r,text:i,actions:a=[],variant:s=`page`,tone:c}={}){let l=s===`inline`?32:48;return`
+    <div class="${[`empty-state`,`empty-state--${s}`,c?`empty-state--${c}`:``].filter(Boolean).join(` `)}">
+      ${e?`<span class="empty-icon" aria-hidden="true">${n(e,{size:l})}</span>`:``}
+      ${r?`<h2 class="empty-state__title">${t(r)}</h2>`:``}
+      ${i?`<p class="empty-state__text">${t(i)}</p>`:``}
+      ${a.length?`<div class="empty-state__actions">${a.map(o).join(``)}</div>`:``}
+    </div>`}function a(){return i({icon:`alert-circle`,title:e(`empty.childNotFound.title`),text:e(`empty.childNotFound.text`),actions:[{label:e(`common.toHome`),href:`#/`,icon:`arrow-left`}]})}function o({label:e,id:r,action:i,href:a,icon:o,variant:s=`primary`,ariaLabel:c}){let l=[`class="btn btn-${s}"`,r?`id="${t(r)}"`:``,i?`data-action="${t(i)}"`:``,c?`aria-label="${t(c)}"`:``].filter(Boolean).join(` `),u=`${o?n(o,{size:18}):``} ${t(e)}`;return a?`<a ${l} href="${t(a)}">${u}</a>`:`<button ${l} type="button">${u}</button>`}export{i as n,r,a as t};
