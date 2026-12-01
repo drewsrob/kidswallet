@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.10.3",
+    "date": "2026-12-01",
+    "headline": {
+      "de": "Stabiler und zuverlässiger",
+      "en": "More stable and reliable",
+      "fr": "Plus stable et plus fiable",
+      "es": "Más estable y fiable",
+      "pt": "Mais estável e fiável"
+    },
+    "changes": [
+      {
+        "de": "Fehler werden schon vor dem Update erkannt",
+        "en": "Errors are caught before each update",
+        "fr": "Les erreurs sont détectées avant chaque mise à jour",
+        "es": "Los errores se detectan antes de cada actualización",
+        "pt": "Os erros são detetados antes de cada atualização"
+      },
+      {
+        "de": "Technische Basis modernisiert",
+        "en": "Technical foundation modernized",
+        "fr": "Base technique modernisée",
+        "es": "Base técnica modernizada",
+        "pt": "Base técnica modernizada"
+      }
+    ]
+  },
+  {
     "version": "0.10.2",
     "date": "2026-12-01",
     "headline": {
