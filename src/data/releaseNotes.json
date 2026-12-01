@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.10.2",
+    "date": "2026-12-01",
+    "headline": {
+      "de": "Aufger?umt unter der Haube",
+      "en": "Tidied up under the hood",
+      "fr": "Rangement sous le capot",
+      "es": "Ordenado por dentro",
+      "pt": "Arrumado por dentro"
+    },
+    "changes": [
+      {
+        "de": "Ansichten bauen sich schneller auf",
+        "en": "Screens load faster",
+        "fr": "Les ?crans s?affichent plus vite",
+        "es": "Las pantallas cargan m?s r?pido",
+        "pt": "Os ecr?s carregam mais depressa"
+      },
+      {
+        "de": "Grundlage f?r kommende Funktionen gelegt",
+        "en": "Groundwork laid for upcoming features",
+        "fr": "Bases pos?es pour les prochaines fonctions",
+        "es": "Base lista para pr?ximas funciones",
+        "pt": "Base preparada para novas fun??es"
+      }
+    ]
+  },
+  {
     "version": "0.10.1",
     "date": "2026-12-01",
     "headline": { "de": "Akzentfarbe wird sofort übernommen", "en": "Accent colour applies instantly", "fr": "La couleur d’accent s’applique aussitôt", "es": "El color de acento se aplica al instante", "pt": "A cor de destaque aplica-se de imediato" },
