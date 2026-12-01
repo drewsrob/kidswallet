@@ -34,6 +34,8 @@
   "finance": {
     "title": "Avances",
     "allowAdvances": "Autoriser les avances",
+    "rulesLockedTitle": "Avance en cours",
+    "rulesLockedHint": "Les règles des avances sont verrouillées jusqu'au règlement complet de l'avance en cours, frais compris. Tu pourras ensuite les modifier à nouveau.",
     "disabledHint": "Sans avance, seules les dépenses couvertes par le solde sont possibles. Un montant déjà avancé reste à régler.",
     "maxDebt": "Avance maximale",
     "limitHint": "Le plafond comprend la totalité de l'avance en cours et des frais d'avance.",
@@ -524,6 +526,7 @@
     "advancesDisabled": "Solde insuffisant – les avances ne sont pas autorisées pour cet enfant",
     "debtLimitExceeded": "Cette dépense dépasserait le plafond d'avance, frais compris",
     "debtLimitBelowOutstanding": "Le plafond ne peut pas être inférieur à l'avance en cours",
+    "advanceRulesLocked": "Les règles des avances ne peuvent être modifiées qu'une fois l'avance en cours entièrement réglée",
     "invalidRepayment": "Le règlement ne peut dépasser ni le solde disponible ni l'avance en cours",
     "saveFailed": "Impossible d'enregistrer les modifications.",
     "loadFailed": "Impossible de charger les données.",

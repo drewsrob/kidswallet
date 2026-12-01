@@ -190,7 +190,7 @@
 /* Form-Gruppe mit integriertem Toggle/Slide-Element */
 .form-group-toggle {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   gap: var(--space-md);
   margin-top: var(--space-xs);

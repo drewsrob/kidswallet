@@ -192,11 +192,10 @@ test('repayment errors and rule changes cannot forgive debt or bypass the limit'
   await api.addTransaction(mila.id, { amount: -5 });
   let before = localStorage.getItem(key);
   expectCode(() => api.repayDebt(mila.id, { amount: 1 }), 'invalidRepayment');
-  expectCode(() => api.updateFinancialRules(mila.id, rules({ maxDebt: 4.99 })), 'debtLimitBelowOutstanding');
+  expectCode(() => api.updateFinancialRules(mila.id, rules({ maxDebt: 4.99 })), 'advanceRulesLocked');
+  expectCode(() => api.updateFinancialRules(mila.id, rules({ allowAdvances: false })), 'advanceRulesLocked');
   assert.equal(localStorage.getItem(key), before);
-  await api.updateFinancialRules(mila.id, rules({ allowAdvances: false }));
   assert.equal(persistedChild(mila.id).debt.principal, 5);
-  expectCode(() => api.addTransaction(mila.id, { amount: -0.01 }), 'advancesDisabled');
   await api.addTransaction(mila.id, { amount: 10 });
   before = localStorage.getItem(key);
   expectCode(() => api.repayDebt(mila.id, { amount: 5.01 }), 'invalidRepayment');
@@ -204,6 +203,60 @@ test('repayment errors and rule changes cannot forgive debt or bypass the limit'
   await api.repayDebt(mila.id, { amount: 5 });
   assert.equal(persistedChild(mila.id).balance, 5);
   assert.equal(persistedChild(mila.id).debt.principal, 0);
+  await api.updateFinancialRules(mila.id, rules({ allowAdvances: false }));
+  expectCode(() => api.addTransaction(mila.id, { amount: -5.01 }), 'advancesDisabled');
+});
+
+test('active advances freeze every rule, including after partial repayment, without writing storage', async () => {
+  const mila = await createMila(0);
+  const initial = rules({ feeModel: 'fixed', fixedFee: 0.5 });
+  await api.updateFinancialRules(mila.id, initial);
+  await api.addTransaction(mila.id, { amount: -5 });
+  const changes = [
+    { allowAdvances: false }, { maxDebt: 20 }, { feeModel: 'interest' },
+    { fixedFee: 2 }, { repaymentPercent: 50 },
+  ];
+  const assertLocked = () => {
+    const before = localStorage.getItem(key);
+    for (const change of changes) {
+      expectCode(() => api.updateFinancialRules(mila.id, { ...initial, ...change }), 'advanceRulesLocked');
+      assert.equal(localStorage.getItem(key), before);
+    }
+    assert.deepEqual(persistedChild(mila.id).financialRules, initial);
+  };
+  assertLocked();
+  await api.addTransaction(mila.id, { amount: 5.5 });
+  await api.repayDebt(mila.id, { amount: 5.49 });
+  assert.equal(getFinancialStatus(persistedChild(mila.id)).totalDebt, 0.01);
+  assertLocked();
+  await api.repayDebt(mila.id, { amount: 0.01 });
+  const next = rules({ allowAdvances: false, maxDebt: 20, feeModel: 'interest', fixedFee: 2, repaymentPercent: 50 });
+  await api.updateFinancialRules(mila.id, next);
+  assert.deepEqual(persistedChild(mila.id).financialRules, next);
+});
+
+test('outstanding fees alone keep advance rules locked', async () => {
+  const mila = await createMila(0);
+  const data = stored();
+  data.children[0].debt = { principal: 0, fees: 0.01 };
+  localStorage.setItem(key, JSON.stringify(data));
+  const before = localStorage.getItem(key);
+  expectCode(() => api.updateFinancialRules(mila.id, rules({})), 'advanceRulesLocked');
+  assert.equal(localStorage.getItem(key), before);
+});
+
+test('automatic full repayment unlocks rules; open obligations alone do not lock them', async () => {
+  const mila = await createMila(0);
+  await api.updateFinancialRules(mila.id, rules({}));
+  await api.addTransaction(mila.id, { amount: -5 });
+  await api.createAllowance(mila.id, { amount: 5, frequency: 'weekly', dayOfWeek: new Date().getDay() });
+  assert.equal(getFinancialStatus(persistedChild(mila.id)).totalDebt, 0);
+  await api.createObligation(mila.id, { title: 'Flasche', damageAmount: 2, sharePercent: 100 });
+  await api.createObligation(mila.id, { title: 'Buch', damageAmount: 3, sharePercent: 100 });
+  const next = rules({ feeModel: 'interest', repaymentPercent: 50 });
+  await api.updateFinancialRules(mila.id, next);
+  assert.deepEqual(persistedChild(mila.id).financialRules, next);
+  assert.equal((await api.getObligations(mila.id)).length, 2);
 });
 
 test('invalid rules and non-cent or non-finite amounts do not write data', async () => {
@@ -371,7 +424,7 @@ test('all supported languages provide every new finance, help, and error key', (
     assert.equal(translation.help.finance.terms.length, de.help.finance.terms.length);
     assert.ok(translation.help.finance.terms.every(({ term, text }) => term && text));
     assert.doesNotMatch(translation.finance.models.interest, /interest|zins|inter[eé]s|juro/i);
-    for (const code of ['invalidFinancialRules', 'advancesDisabled', 'debtLimitExceeded', 'debtLimitBelowOutstanding', 'invalidRepayment', 'invalidObligation', 'advancesBlockedByObligations']) {
+    for (const code of ['invalidFinancialRules', 'advancesDisabled', 'debtLimitExceeded', 'debtLimitBelowOutstanding', 'advanceRulesLocked', 'invalidRepayment', 'invalidObligation', 'advancesBlockedByObligations']) {
       assert.equal(typeof translation.errors[code], 'string');
     }
   }

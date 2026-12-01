@@ -9,6 +9,7 @@ import { Modal } from './Modal.js';
 import { confirmWithPin } from './PinPrompt.js';
 import { Toast } from './Toast.js';
 import { renderSlideToggle, bindSlideToggle } from './SlideToggle.js';
+import { icon } from '../icons.js';
 
 function updateChild(child) {
   setState({ children: getState().children.map(c => c.id === child.id ? { ...c, ...child } : c) });
@@ -19,6 +20,8 @@ export async function openFinancialRulesForm(childId) {
   const child = children.find(c => c.id === childId);
   if (!child) return false;
   const rules = child.financialRules ?? DEFAULT_FINANCIAL_RULES;
+  const status = getFinancialStatus(child);
+  const rulesLocked = status.advanceActive;
   const currency = settings.currency ?? '€';
   const numericField = (id, label, value, unit) => `
     <div class="form-group">
@@ -34,13 +37,18 @@ export async function openFinancialRulesForm(childId) {
     subtitle: escapeHtml(child.name),
     icon: 'shield', help: 'finance', sheet: true,
     content: `
+      ${rulesLocked ? `
+        <aside class="card card-tinted help-info form-group" aria-labelledby="finance-lock-title">
+          <p id="finance-lock-title"><strong>${t('finance.rulesLockedTitle')}</strong></p>
+          <p>${t('finance.rulesLockedHint')}</p>
+        </aside>` : ''}
       <div class="form-group">
         <label class="form-label">${t('finance.allowAdvances')}</label>
         <div id="finance-toggle" class="form-group-toggle"></div>
         <p class="form-hint">${t('finance.disabledHint')}</p>
-        ${getFinancialStatus(child).advancesBlocked ? `<p class="form-hint">${t('finance.blockedByObligations')}</p>` : ''}
+        ${status.advancesBlocked ? `<p class="form-hint">${t('finance.blockedByObligations')}</p>` : ''}
       </div>
-      <fieldset id="finance-options" class="finance-options">
+      <fieldset id="finance-options" class="finance-options" ${rulesLocked || !rules.allowAdvances ? 'disabled' : ''}>
         <legend class="sr-only">${t('finance.title')}</legend>
         ${numericField('finance-limit', t('finance.maxDebt'), rules.maxDebt, currency)}
         <p class="form-hint">${t('finance.limitHint')}</p>
@@ -50,18 +58,20 @@ export async function openFinancialRulesForm(childId) {
             ${['none', 'fixed', 'interest'].map(model => `<option value="${model}" ${rules.feeModel === model ? 'selected' : ''}>${t(`finance.models.${model}`)}</option>`).join('')}
           </select>
         </div>
-        <div id="finance-fixed" ${rules.feeModel === 'fixed' ? '' : 'hidden'}>
+        <div id="finance-fixed">
           ${numericField('finance-fee', t('finance.fixedFee'), rules.fixedFee, currency)}
           <p class="form-hint">${t('finance.feeHint')}</p>
         </div>
-        <div id="finance-interest" ${rules.feeModel === 'interest' ? '' : 'hidden'}>
+        <div id="finance-interest">
           ${numericField('finance-percent', t('finance.repaymentPercent'), rules.repaymentPercent, '%')}
           <p class="form-hint">${t('finance.interestHint')}</p>
         </div>
       </fieldset>
       <p class="form-hint">${t('finance.repaymentHint')}</p>
     `,
-    actions: [
+    actions: rulesLocked ? [
+      { label: t('common.close'), value: 'close', variant: 'secondary' },
+    ] : [
       { label: t('common.cancel'), value: 'cancel', variant: 'secondary' },
       { label: t('common.save'), value: 'save', variant: 'primary', pin: true },
     ],
@@ -106,26 +116,34 @@ export async function openFinancialRulesForm(childId) {
     id: 'finance-enabled-toggle',
     label: t('finance.allowAdvances'),
     checked: rules.allowAdvances,
+    disabled: rulesLocked,
   });
+  if (rulesLocked) {
+    toggleContainer.insertAdjacentHTML('beforeend',
+      `<span class="form-hint" aria-hidden="true">${icon('lock', { size: 16 })}</span>`);
+  }
   
   const toggleElement = root.querySelector('#finance-enabled-toggle');
+  // Felder bleiben immer sichtbar (kein Layout-Sprung); nicht zutreffende werden nur deaktiviert.
   const updateFieldStates = () => {
     const isEnabled = root.querySelector('#finance-toggle .slide-toggle__input').checked;
-    const inputs = root.querySelectorAll('#finance-options input, #finance-options select');
-    inputs.forEach(input => input.disabled = !isEnabled);
+    const model = root.querySelector('#finance-model').value;
+    root.querySelector('#finance-options').disabled = rulesLocked || !isEnabled;
+    root.querySelector('#finance-fee').disabled = model !== 'fixed';
+    root.querySelector('#finance-percent').disabled = model !== 'interest';
   };
   
-  bindSlideToggle(toggleElement, () => updateFieldStates());
-  
-  // Initial state
+  const unbindToggle = bindSlideToggle(toggleElement, updateFieldStates);
   updateFieldStates();
   
-  root.addEventListener('change', () => {
-    root.querySelector('#finance-fixed').hidden = root.querySelector('#finance-model').value !== 'fixed';
-    root.querySelector('#finance-interest').hidden = root.querySelector('#finance-model').value !== 'interest';
-  });
+  const onChange = (e) => {
+    if (e.target.id === 'finance-model') updateFieldStates();
+  };
+  root.addEventListener('change', onChange);
   
   const action = await result;
+  unbindToggle();
+  root.removeEventListener('change', onChange);
   if (action !== 'save') return false;
   updateChild(modal.result);
   Toast.success(t('finance.saved'));

@@ -94,8 +94,12 @@ Guthaben (`child.balance`, nie negativ) und offener Vorschuss (`child.debt.princ
 „Guthaben nach Ausgleich“ (intern Netto-Saldo) ist Guthaben minus offener Vorschuss. Bei einer Ausgabe
 wird nur der fehlende Betrag als Vorschuss aufgenommen. Ein vorhandener negativer Alt-Saldo wird einmalig
 durch eine sichtbare Vorschussbuchung übernommen; der Netto-Saldo bleibt unverändert. Ein offener Vorschuss
-bleibt auch nach dem Abschalten neuer Vorschüsse bestehen. Ein aktives Limit kann nicht unter den
-offenen Vorschuss abgesenkt werden.
+sperrt seine Vorschuss-Regeln bis zum vollständigen Ausgleich (einschließlich Gebühren).
+Freigabe-Schalter, Limit, Gebührenmodell, Gebühr und automatischer Ausgleichsanteil bleiben
+einsehbar, sind aber deaktiviert; eine Info-Card erklärt die Sperre. Auch die lokale API
+weist das Speichern von Regeln bei offenem Vorschuss zurück. Nach vollständigem manuellem
+oder automatischem Ausgleich sind die Einstellungen wieder bearbeitbar. Offene Verpflichtungen
+allein sperren die Einstellungen nicht und können weiterhin unabhängig angelegt werden.
 
 Automatisches Taschengeld wird vollständig als Einnahme gebucht. Im Modell **Automatischer Teilausgleich**
 (intern weiterhin `feeModel: 'interest'`) gleicht der konfigurierte Anteil (0–100 %, centgenau gerundet)

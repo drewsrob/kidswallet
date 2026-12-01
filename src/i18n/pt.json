@@ -34,6 +34,8 @@
   "finance": {
     "title": "Adiantamentos",
     "allowAdvances": "Permitir adiantamentos",
+    "rulesLockedTitle": "Adiantamento ativo",
+    "rulesLockedHint": "As regras dos adiantamentos estão bloqueadas até o adiantamento atual estar totalmente acertado, incluindo todas as taxas. Depois podes voltar a alterá-las.",
     "disabledHint": "Sem adiantamentos, só é possível gastar o saldo disponível. Um valor já adiantado mantém-se até ser devolvido.",
     "maxDebt": "Adiantamento máximo",
     "limitHint": "O limite inclui todo o adiantamento pendente e as taxas de adiantamento.",
@@ -524,6 +526,7 @@
     "advancesDisabled": "Saldo insuficiente – não são permitidos adiantamentos para esta criança",
     "debtLimitExceeded": "Esta despesa ultrapassaria o limite de adiantamento, incluindo taxas",
     "debtLimitBelowOutstanding": "O limite não pode ser inferior ao adiantamento pendente",
+    "advanceRulesLocked": "As regras dos adiantamentos só podem ser alteradas depois de o adiantamento atual estar totalmente acertado",
     "invalidRepayment": "A devolução não pode ultrapassar o saldo disponível nem o adiantamento pendente",
     "saveFailed": "Não foi possível guardar as alterações.",
     "loadFailed": "Não foi possível carregar os dados.",

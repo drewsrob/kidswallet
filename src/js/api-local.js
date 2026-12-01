@@ -430,8 +430,8 @@ export const api = {
     const child = data.children.find(c => c.id === childId);
     if (!child) throw new DomainError('childNotFound');
     runProcessAllowances(data);
-    if (validated.allowAdvances && toCents(validated.maxDebt) < toCents(getFinancialStatus(child).totalDebt)) {
-      throw new DomainError('debtLimitBelowOutstanding');
+    if (getFinancialStatus(child).advanceActive) {
+      throw new DomainError('advanceRulesLocked');
     }
     child.financialRules = validated;
     saveData(data);

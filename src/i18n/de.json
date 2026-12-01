@@ -34,6 +34,8 @@
   "finance": {
     "title": "Vorschüsse",
     "allowAdvances": "Vorschüsse erlauben",
+    "rulesLockedTitle": "Aktiver Vorschuss vorhanden",
+    "rulesLockedHint": "Die Vorschuss-Regeln sind gesperrt, bis der aktuelle Vorschuss einschließlich aller Gebühren vollständig ausgeglichen ist. Danach kannst du sie wieder ändern.",
     "disabledHint": "Ohne Vorschüsse sind nur Ausgaben aus vorhandenem Guthaben möglich. Ein bereits vorgestreckter Betrag bleibt bestehen, bis er ausgeglichen ist.",
     "maxDebt": "Maximaler Vorschuss",
     "limitHint": "Das Limit umfasst den gesamten offenen Vorschuss einschließlich aller Vorschussgebühren.",
@@ -605,6 +607,7 @@
     "advancesDisabled": "Nicht genug Guthaben – Vorschüsse sind für dieses Kind nicht erlaubt",
     "debtLimitExceeded": "Die Ausgabe würde das Vorschusslimit einschließlich Vorschussgebühren überschreiten",
     "debtLimitBelowOutstanding": "Das Limit darf nicht unter dem offenen Vorschuss liegen",
+    "advanceRulesLocked": "Die Vorschuss-Regeln können erst nach vollständigem Ausgleich des aktuellen Vorschusses geändert werden",
     "invalidRepayment": "Der Ausgleich muss innerhalb des Guthabens und des offenen Vorschusses liegen",
     "saveFailed": "Die Änderungen konnten nicht gespeichert werden.",
     "loadFailed": "Die Daten konnten nicht geladen werden.",

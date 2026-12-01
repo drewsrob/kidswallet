@@ -34,6 +34,8 @@
   "finance": {
     "title": "Anticipos",
     "allowAdvances": "Permitir anticipos",
+    "rulesLockedTitle": "Anticipo activo",
+    "rulesLockedHint": "Las reglas de los anticipos están bloqueadas hasta saldar por completo el anticipo actual, incluidas las comisiones. Después podrás volver a cambiarlas.",
     "disabledHint": "Sin anticipos, solo se puede gastar el saldo disponible. Un importe ya adelantado se mantiene hasta devolverlo.",
     "maxDebt": "Anticipo máximo",
     "limitHint": "El límite incluye todo el anticipo pendiente y las comisiones.",
@@ -524,6 +526,7 @@
     "advancesDisabled": "Saldo insuficiente – no se permiten anticipos para este niño",
     "debtLimitExceeded": "Este gasto superaría el límite de anticipo, incluidas las comisiones",
     "debtLimitBelowOutstanding": "El límite no puede ser menor que el anticipo pendiente",
+    "advanceRulesLocked": "Las reglas de los anticipos solo se pueden cambiar cuando el anticipo actual esté completamente saldado",
     "invalidRepayment": "La devolución no puede superar el saldo disponible ni el anticipo pendiente",
     "saveFailed": "No se pudieron guardar los cambios.",
     "loadFailed": "No se pudieron cargar los datos.",

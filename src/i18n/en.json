@@ -34,6 +34,8 @@
   "finance": {
     "title": "Advances",
     "allowAdvances": "Allow advances",
+    "rulesLockedTitle": "Active advance",
+    "rulesLockedHint": "Advance rules are locked until the current advance, including all fees, is fully paid back. You can change them again afterwards.",
     "disabledHint": "Without advances, spending is limited to available funds. An amount already advanced stays until it is paid back.",
     "maxDebt": "Maximum advance",
     "limitHint": "The limit includes the full outstanding advance and all advance fees.",
@@ -605,6 +607,7 @@
     "advancesDisabled": "Insufficient funds – advances are not allowed for this child",
     "debtLimitExceeded": "This expense would exceed the advance limit including advance fees",
     "debtLimitBelowOutstanding": "The limit cannot be lower than the outstanding advance",
+    "advanceRulesLocked": "Advance rules can only be changed after the current advance has been fully paid back",
     "invalidRepayment": "Paying back must not exceed available funds or the outstanding advance",
     "saveFailed": "The changes couldn't be saved.",
     "loadFailed": "The data couldn't be loaded.",
