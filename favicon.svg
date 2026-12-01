@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-    <!-- Hintergrund-Kreis -->
-    <circle cx="16" cy="16" r="16" fill="#6c63ff"/>
-    <!-- Wallet-Icon (zentriert, skaliert von 24×24 auf ~18×18 ab Offset 7,7) -->
-    <g transform="translate(7,7) scale(0.75)" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <rect x="2" y="8" width="20" height="13" rx="2"/>
-        <path d="M2 13h20"/>
-        <path d="M14 16h3"/>
-        <rect x="9" y="5" width="6" height="3" rx="1"/>
-        <circle cx="12" cy="2.5" r="1.5" fill="#ffffff" stroke="none"/>
-        <line x1="12" y1="4" x2="12" y2="5"/>
-    </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14.4" fill="#107fa4"/><path d="M14.21,15.89L35.24,11.42A3.23,3.23 0 0 1 39.07,13.9L41.53,25.47A3.23,3.23 0 0 1 39.04,29.3L18.01,33.77A3.23,3.23 0 0 1 14.18,31.28L11.72,19.71A3.23,3.23 0 0 1 14.21,15.89Z" fill="#4fd8d0"/><path d="M28.19,9.2L49.43,12.56A3.23,3.23 0 0 1 52.11,16.25L50.26,27.93A3.23,3.23 0 0 1 46.57,30.61L25.33,27.25A3.23,3.23 0 0 1 22.65,23.56L24.5,11.88A3.23,3.23 0 0 1 28.19,9.2Z" fill="#bfeaff"/><path d="M16.41,24.74L47.59,24.74A6.99,6.99 0 0 1 54.58,31.73L54.58,44.63A6.99,6.99 0 0 1 47.59,51.62L16.41,51.62A6.99,6.99 0 0 1 9.42,44.63L9.42,31.73A6.99,6.99 0 0 1 16.41,24.74Z" fill="#082c4a"/><path d="M42.21,32.81L54.58,32.81L54.58,44.63L42.21,44.63A5.91,5.91 0 0 1 36.3,38.72L36.3,38.72A5.91,5.91 0 0 1 42.21,32.81Z" fill="#155f8c"/><path d="M42.48,38.72A2.96,2.96 0 1 0 48.4,38.72A2.96,2.96 0 1 0 42.48,38.72Z" fill="#bfeaff"/></svg>
