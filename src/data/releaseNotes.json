@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.10.0",
+    "date": "2026-12-01",
+    "headline": {
+      "de": "Datenschutz auf einen Blick",
+      "en": "Privacy at a glance",
+      "fr": "La confidentialité en un coup d'œil",
+      "es": "Privacidad de un vistazo",
+      "pt": "Privacidade num relance"
+    },
+    "changes": [
+      {
+        "de": "Release Notes kürzer und übersichtlicher",
+        "en": "Shorter, clearer release notes",
+        "fr": "Notes de version plus courtes et plus claires",
+        "es": "Notas de versión más breves y claras",
+        "pt": "Notas de versão mais curtas e claras"
+      },
+      {
+        "de": "Wichtige Open-Source-Komponenten erklärt",
+        "en": "Key open-source components explained",
+        "fr": "Les principaux composants open source expliqués",
+        "es": "Componentes de código abierto explicados",
+        "pt": "Componentes de código aberto explicados"
+      },
+      {
+        "de": "Kontakt zum Projekt über GitHub",
+        "en": "Contact the project on GitHub",
+        "fr": "Contacter le projet sur GitHub",
+        "es": "Contacta con el proyecto en GitHub",
+        "pt": "Contacta o projeto no GitHub"
+      }
+    ]
+  },
+  {
     "version": "0.9.0",
     "date": "2026-11-30",
     "headline": { "de": "Verpflichtungen eingeführt", "en": "Obligations added", "fr": "Nouveau : les obligations", "es": "Nuevo: obligaciones", "pt": "Novo: obrigações" },

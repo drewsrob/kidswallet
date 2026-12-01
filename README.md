@@ -51,6 +51,7 @@ Interpretation: Die belegten Funktionsblöcke wurden plausibel auf einzelne Vers
 | 0.7.0 | 2026-11-27 | Aktivitätsdiagramm und Monatsübersicht der Buchungen | Git |
 | 0.8.0 | 2026-11-27 | Vorschüsse, Sparziel-Kauf zum tatsächlichen Preis, Statusschalter für Taschengeld | Git |
 | 0.9.0 | 2026-11-30 | Verpflichtungen, bearbeitbare Buchungen, Über KidsWallet mit Release Notes, Datenschutz und Lizenzen | Git |
+| 0.10.0 | 2026-12-01 | Kürzere Release Notes, Datenschutz-Zusammenfassung und Kontakt, verständliche Lizenzseite | Git |
 
 Mit dem ersten öffentlichen Release folgt 1.0.0. Strategie, Kriterien für 1.0.0 und der
 Ablauf für neue Versionen stehen in [docs/VERSIONING.md](docs/VERSIONING.md).

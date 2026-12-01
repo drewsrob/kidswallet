@@ -15,7 +15,7 @@ Ab 1.0.0 verschwindet er automatisch.
 
 ## Aktueller Stand
 
-Aktuelle Version: **0.9.0**. Die Versionen 0.1–0.9 sind im README unter
+Aktuelle Version: **0.10.0**. Die Versionen 0.1–0.10 sind im README unter
 „Versionierung, Datenschutz und Lizenzen“ beschrieben.
 
 ## Meilenstein 1.0.0
