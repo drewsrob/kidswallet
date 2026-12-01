@@ -1,0 +1,103 @@
+.view-release-notes,
+.release-archive {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.release-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.release-heading h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.release-heading time {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.release-label {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-base);
+}
+
+.release-headline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--child-light);
+  color: var(--child-text);
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.release-headline__icon {
+  flex-shrink: 0;
+  color: var(--child-primary);
+  fill: currentColor;
+}
+
+.release-changes {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding-left: var(--space-lg);
+  list-style: disc;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.release-changes li::marker {
+  color: var(--child-primary);
+}
+
+.modal-overlay--sheet:has(.whats-new) {
+  place-items: end center;
+  padding: 0;
+}
+
+.modal-overlay--sheet:has(.whats-new) .modal {
+  width: min(100%, 520px);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  padding-bottom: calc(var(--modal-padding) + env(safe-area-inset-bottom, 0px));
+  animation: sheetIn var(--sheet-duration-in) var(--sheet-ease-in) both;
+}
+
+.modal-overlay--sheet:has(.whats-new) .modal-actions {
+  flex-direction: column;
+}
+
+.modal-overlay--sheet:has(.whats-new) .modal-actions .btn {
+  min-width: 0;
+  white-space: normal;
+}
+
+.modal-overlay--sheet.modal-overlay--leaving:has(.whats-new) {
+  pointer-events: none;
+  animation: overlayOut var(--sheet-duration-out) ease-in forwards;
+}
+
+.modal-overlay--sheet.modal-overlay--leaving:has(.whats-new) .modal {
+  animation: sheetOut var(--sheet-duration-out) var(--sheet-ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay--sheet:has(.whats-new),
+  .modal-overlay--sheet:has(.whats-new) .modal,
+  .modal-overlay--sheet.modal-overlay--leaving:has(.whats-new),
+  .modal-overlay--sheet.modal-overlay--leaving:has(.whats-new) .modal {
+    animation: none;
+  }
+}

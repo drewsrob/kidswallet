@@ -41,7 +41,7 @@ check('AdminAbout.css', fileExists('src/js/views/admin/AdminAbout.css'));
 
 // === ROUTING ===
 console.log('\n🔗 Routing:');
-check('Route in app.js registriert', fileContains('src/js/app.js', '#/admin/about'));
+check('Route in app.js registriert', fileContains('src/js/app.js', 'AdminAboutView.js'));
 check('Korrekte Route Pattern', fileContains('src/js/app.js', '/^#\\/admin\\/about$/'));
 
 // === ADMIN VIEW INTEGRATION ===
@@ -54,10 +54,10 @@ check('About-Beschreibung vorhanden', fileContains('src/js/views/admin/AdminView
 console.log('\n🌍 Internationalisierung:');
 check('Deutsche Texte', fileContains('src/i18n/de.json', '"about": {'));
 check('Deutsche "title"', fileContains('src/i18n/de.json', '"title": "Über KidsWallet"'));
-check('Deutsche "description"', fileContains('src/i18n/de.json', 'KidsWallet unterstützt Familien'));
+check('Deutsche "description"', fileContains('src/i18n/de.json', 'KidsWallet entstand aus dem Wunsch'));
 check('Englische Texte', fileContains('src/i18n/en.json', '"about": {'));
 check('Englische "title"', fileContains('src/i18n/en.json', '"title": "About KidsWallet"'));
-check('Englische "description"', fileContains('src/i18n/en.json', 'KidsWallet helps families'));
+check('Englische "description"', fileContains('src/i18n/en.json', 'KidsWallet grew out of'));
 
 // === ICONS ===
 console.log('\n🎨 Icons:');
@@ -65,26 +65,26 @@ check('arrow-right Icon hinzugefügt', fileContains('src/js/icons.js', "'arrow-r
 
 // === INHALT DER ABOUT-VIEW ===
 console.log('\n📄 Inhalt der About-View:');
-check('Authentifizierungsprüfung', fileContains('src/js/views/admin/AdminAboutView.js', '_guardAuth'));
-check('Installationsdatum-Speicherung', fileContains('src/js/views/admin/AdminAboutView.js', '_getInstallDate'));
-check('Datumsformatierung', fileContains('src/js/views/admin/AdminAboutView.js', '_formatDate'));
+check('Authentifizierungsprüfung', fileContains('src/js/views/admin/AdminAboutView.js', 'isAdminUnlocked'));
+check('Kein unklares Installationsdatum', !fileContains('src/js/appMetadata.js', 'InstallDate'));
+check('Kein Git-Hash in der Anzeige', !fileContains('src/js/views/admin/AdminAboutView.html', 'commit'));
 check('Version definiert', fileContains('src/js/views/admin/AdminAboutView.js', 'APP_VERSION'));
 
 // === CSS STYLING ===
 console.log('\n🎨 CSS & Design:');
-check('Wasserzeichen-Klasse', fileContains('src/js/views/admin/AdminAbout.css', '.about-watermark'));
-check('Wasserzeichen Opacity', fileContains('src/js/views/admin/AdminAbout.css', 'opacity: 0.08'));
+check('Kein Wasserzeichen in CSS', !fileContains('src/js/views/admin/AdminAbout.css', '.about-watermark'));
+check('Gemeinsame Versionsquelle', fileContains('src/js/views/admin/AdminAboutView.js', '../../appMetadata.js'));
 check('Info-Liste Styling', fileContains('src/js/views/admin/AdminAbout.css', '.about-info-list'));
 check('Responsive Breakpoints', fileContains('src/js/views/admin/AdminAbout.css', '@media'));
 
 // === HTML TEMPLATE ===
 console.log('\n📝 HTML Template:');
 check('Section Header mit ID', fileContains('src/js/views/admin/AdminAboutView.html', 'aria-labelledby="about-title"'));
-check('Back Link', fileContains('src/js/views/admin/AdminAboutView.html', 'href="#/admin"'));
+check('Nur Zurück in der Kopfzeile', !fileContains('src/js/views/admin/AdminAboutView.html', 'href="#/admin"'));
 check('Logo wird angezeigt', fileContains('src/js/views/admin/AdminAboutView.html', 'finney-kids'));
-check('Wasserzeichen-Element', fileContains('src/js/views/admin/AdminAboutView.html', '.about-watermark'));
-check('Info-Sektion', fileContains('src/js/views/admin/AdminAboutView.html', '.about-info-section'));
-check('Links-Sektion', fileContains('src/js/views/admin/AdminAboutView.html', '.about-links-section'));
+check('Kein Wasserzeichen-Element', !fileContains('src/js/views/admin/AdminAboutView.html', 'about-watermark'));
+check('Info-Sektion', fileContains('src/js/views/admin/AdminAboutView.html', 'class="about-info-section"'));
+check('Links-Sektion', fileContains('src/js/views/admin/AdminAboutView.html', 'class="about-links-section"'));
 
 // === ERGEBNIS ===
 console.log('\n' + '='.repeat(50));

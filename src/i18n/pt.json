@@ -75,6 +75,15 @@
     "repayQuick": "Seleção rápida",
     "manage": "Gerir adiantamentos"
   },
+  "releaseNotes": {
+    "version": "Versão {{version}}",
+    "welcome": "Bem-vindo à versão {{version}}",
+    "newInVersion": "Novidades desta versão",
+    "gotIt": "Entendido",
+    "viewAll": "Ver todas as notas de versão",
+    "saveFailed": "Não foi possível guardar a confirmação. Tenta novamente.",
+    "loadFailed": "Não foi possível carregar as novidades."
+  },
   "common": {
     "appName": "KidsWallet",
     "cancel": "Cancelar",

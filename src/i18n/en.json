@@ -413,18 +413,103 @@
     "childBalance": "Balance: {{amount}}",
     "deleteChildLabel": "Delete {{name}}"
   },
+  "releaseNotes": {
+    "version": "Version {{version}}",
+    "welcome": "Welcome to version {{version}}",
+    "newInVersion": "New in this version",
+    "gotIt": "Got it",
+    "viewAll": "View all release notes",
+    "saveFailed": "Your confirmation could not be saved. Please try again.",
+    "loadFailed": "What's new could not be loaded."
+  },
   "about": {
     "title": "About KidsWallet",
-    "description": "KidsWallet helps families manage pocket money, savings goals, advances and obligations simply and comprehensibly.\n\nThe application originated as a private family project and has been continuously expanded with new features.",
+    "description": "KidsWallet grew out of the wish to manage our children's pocket money simply and transparently.\n\nOver time, savings goals, pocket money rules, advances, obligations and many more features were added.\n\nToday, KidsWallet helps families organize pocket money in a clear and age-appropriate way.",
+    "preRelease": "Pre-release {{version}} · on the way to version 1.0",
     "technicalInfo": "Technical Information",
     "version": "Version",
     "build": "Build",
     "dataFormatVersion": "Data Format Version",
-    "installDate": "Installation Date",
     "moreInfo": "More Information",
     "releaseNotes": "Release Notes",
     "privacy": "Privacy Policy",
     "licenses": "Licenses"
+  },
+  "privacy": {
+    "intro": "KidsWallet is a local family app. Here you can read in plain words which data the app uses and where it stays.",
+    "summary": {
+      "label": "At a glance",
+      "noAccounts": "No accounts",
+      "noAds": "No ads",
+      "noTracking": "No tracking",
+      "localStorage": "Data stays on your device"
+    },
+    "local": {
+      "title": "Local storage",
+      "text": "All data is stored locally on your device – in the storage of your browser or the app.\nThis includes child profiles, transactions, savings goals, advances, obligations, pocket money rules and settings such as language, colors and PIN protection. The PIN is only stored as a check value (hash)."
+    },
+    "noTracking": {
+      "title": "No accounts, no ads, no tracking",
+      "text": "KidsWallet does not need a user account and contains no advertising, tracking or analytics services."
+    },
+    "noTransfer": {
+      "title": "No data transfer",
+      "text": "Personal data is never transferred automatically. There is no cloud sync and no connection to external servers that receive your family data."
+    },
+    "backup": {
+      "title": "Backups",
+      "text": "Backups are created only when you ask for one. Data is never transferred or backed up automatically.\nThe backup file ends up wherever you save it or whoever you share it with. It is not encrypted, so please keep it safe."
+    },
+    "web": {
+      "title": "Web version and deletion",
+      "text": "The web version also stores its data locally in your browser.\nWhen you open the website, the hosting provider receives technically necessary connection data. This may include your IP address, browser type or the time of access. Family, account and pocket money data is not transferred.\nYou can delete all data at any time by clearing the site data in your browser or uninstalling the app."
+    },
+    "changes": {
+      "title": "Changes",
+      "text": "If KidsWallet gains new features that process or transfer personal data, this privacy policy will be updated accordingly.\nYou will be informed about significant changes in the release notes."
+    },
+    "contact": {
+      "title": "Contact",
+      "text": "You can report questions, feedback or suggestions about KidsWallet through the project repository.",
+      "unavailable": "A way to contact us with questions and feedback about KidsWallet will be added here.",
+      "repository": "Project on GitHub"
+    },
+    "asOf": "As of version {{version}}"
+  },
+  "licenses": {
+    "title": "Open-source components",
+    "intro": "KidsWallet uses a number of open-source projects.\nMany features of the app are based on free software maintained by developers all over the world. Many thanks to everyone involved.",
+    "version": "Version {{version}}",
+    "unknown": "License not specified",
+    "explainHint": "What does this license mean?",
+    "key": {
+      "title": "Key components",
+      "capacitor": "Turns the web app into an Android app and gives access to device features such as sharing files.",
+      "i18next": "Manages the translations and multiple languages of the app.",
+      "pwa": "Lets you install the web version like an app and use it offline.",
+      "vite": "Used to develop and build the app."
+    },
+    "showAll": "Show full list",
+    "hideAll": "Hide full list",
+    "count_one": "{{count}} package",
+    "count_other": "{{count}} packages",
+    "thanks": "KidsWallet would not be possible without open-source software. Many thanks to all projects and contributors who share their work with the community.",
+    "types": {
+      "mit": "MIT: A very permissive license. The software may be used, changed and shared freely as long as the copyright notice is kept.",
+      "apache": "Apache-2.0: A permissive license that allows use and further development and adds protection regarding patents.",
+      "isc": "ISC: A very short, permissive license – similar to MIT.",
+      "bsd": "BSD: A permissive license that allows use and sharing as long as the copyright notice is kept.",
+      "other": "An open-source license. The exact terms are in the project's license file.",
+      "unknown": "The project does not state a license in its package information."
+    },
+    "runtime": {
+      "title": "App and local server",
+      "text": "These components are part of the app, the Android version or the optional local server."
+    },
+    "development": {
+      "title": "Development and build",
+      "text": "These tools are only used to develop and build the app."
+    }
   },
   "settings": {
     "currencySaved": "Currency symbol saved.",

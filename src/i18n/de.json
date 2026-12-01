@@ -413,18 +413,103 @@
     "childBalance": "Guthaben: {{amount}}",
     "deleteChildLabel": "{{name}} löschen"
   },
+  "releaseNotes": {
+    "version": "Version {{version}}",
+    "welcome": "Willkommen bei Version {{version}}",
+    "newInVersion": "Neu in dieser Version",
+    "gotIt": "Alles klar",
+    "viewAll": "Alle Release Notes anzeigen",
+    "saveFailed": "Die Bestätigung konnte nicht gespeichert werden. Bitte versuche es erneut.",
+    "loadFailed": "Die Neuerungen konnten nicht geladen werden."
+  },
   "about": {
     "title": "Über KidsWallet",
-    "description": "KidsWallet unterstützt Familien dabei, Taschengeld, Sparziele, Vorschüsse und Verpflichtungen einfach und nachvollziehbar zu verwalten.\n\nDie Anwendung entstand ursprünglich als privates Familienprojekt und wurde kontinuierlich um neue Funktionen erweitert.",
+    "description": "KidsWallet entstand aus dem Wunsch, das Taschengeld unserer Kinder einfach und transparent zu verwalten.\n\nIm Laufe der Zeit kamen Sparziele, Taschengeld-Regeln, Vorschüsse, Verpflichtungen und viele weitere Funktionen hinzu.\n\nHeute unterstützt KidsWallet Familien dabei, Taschengeld nachvollziehbar und altersgerecht zu organisieren.",
+    "preRelease": "Vorabversion {{version}} · auf dem Weg zu Version 1.0",
     "technicalInfo": "Technische Informationen",
     "version": "Version",
     "build": "Build",
     "dataFormatVersion": "Datenformat-Version",
-    "installDate": "Installationsdatum",
     "moreInfo": "Weiterführende Informationen",
     "releaseNotes": "Release Notes",
     "privacy": "Datenschutzerklärung",
     "licenses": "Lizenzen"
+  },
+  "privacy": {
+    "intro": "KidsWallet ist eine lokale Familien-App. Hier erfährst du in einfachen Worten, welche Daten die App nutzt und wo sie bleiben.",
+    "summary": {
+      "label": "Auf einen Blick",
+      "noAccounts": "Keine Konten",
+      "noAds": "Keine Werbung",
+      "noTracking": "Kein Tracking",
+      "localStorage": "Lokale Datenspeicherung"
+    },
+    "local": {
+      "title": "Lokale Speicherung",
+      "text": "Alle Daten werden lokal auf dem Gerät gespeichert – im Speicher des Browsers bzw. der App.\nDazu gehören die Kinderprofile, Buchungen, Sparziele, Vorschüsse, Verpflichtungen, Taschengeld-Regeln sowie Einstellungen wie Sprache, Farben und der PIN-Schutz. Die PIN wird nur als Prüfwert (Hash) gespeichert."
+    },
+    "noTracking": {
+      "title": "Keine Konten, keine Werbung, kein Tracking",
+      "text": "KidsWallet benötigt kein Benutzerkonto und enthält weder Werbung noch Tracking oder Analyse-Dienste."
+    },
+    "noTransfer": {
+      "title": "Keine Datenübertragung",
+      "text": "Es erfolgt keine automatische Übertragung personenbezogener Daten. Es gibt keine Cloud-Synchronisation und keine Verbindung zu externen Servern, die deine Familiendaten erhalten."
+    },
+    "backup": {
+      "title": "Datensicherung",
+      "text": "Backups werden ausschließlich auf deine Anforderung erstellt. Es findet keine automatische Übertragung oder Sicherung von Daten statt.\nDie Sicherungsdatei landet dort, wo du sie speicherst oder mit wem du sie teilst. Sie ist nicht verschlüsselt – bewahre sie deshalb sorgfältig auf."
+    },
+    "web": {
+      "title": "Webversion und Löschen",
+      "text": "Auch die Webversion speichert ihre Daten lokal im Browser.\nBeim Aufruf der Webseite fallen beim Hosting-Anbieter technisch notwendige Verbindungsdaten an. Dazu können beispielsweise IP-Adresse, Browsertyp oder Zugriffszeitpunkt gehören. Familien-, Konto- und Taschengelddaten werden dabei nicht übertragen.\nDu kannst alle Daten jederzeit löschen, indem du die Websitedaten im Browser entfernst oder die App deinstallierst."
+    },
+    "changes": {
+      "title": "Änderungen",
+      "text": "Falls KidsWallet künftig neue Funktionen erhält, die personenbezogene Daten verarbeiten oder übertragen, wird diese Datenschutzerklärung entsprechend aktualisiert.\nÜber wesentliche Änderungen wirst du in den Release Notes informiert."
+    },
+    "contact": {
+      "title": "Kontakt",
+      "text": "Fragen, Hinweise oder Verbesserungsvorschläge zu KidsWallet kannst du über das Projekt-Repository melden.",
+      "unavailable": "Eine Kontaktmöglichkeit für Fragen und Hinweise zu KidsWallet wird hier ergänzt.",
+      "repository": "Projekt auf GitHub"
+    },
+    "asOf": "Stand: Version {{version}}"
+  },
+  "licenses": {
+    "title": "Verwendete Open-Source-Komponenten",
+    "intro": "KidsWallet verwendet verschiedene Open-Source-Projekte.\nViele Funktionen der App basieren auf freier Software, die von Entwicklerinnen und Entwicklern auf der ganzen Welt gepflegt wird. Vielen Dank an alle Beteiligten.",
+    "version": "Version {{version}}",
+    "unknown": "Lizenz nicht angegeben",
+    "explainHint": "Was bedeutet diese Lizenz?",
+    "key": {
+      "title": "Wichtige Komponenten",
+      "capacitor": "Macht aus der Web-App eine Android-App und ermöglicht den Zugriff auf Gerätefunktionen wie das Teilen von Dateien.",
+      "i18next": "Verwaltet die Übersetzungen und die Mehrsprachigkeit der App.",
+      "pwa": "Sorgt dafür, dass sich die Webversion wie eine App installieren lässt und auch offline funktioniert.",
+      "vite": "Wird zum Entwickeln und Erstellen der App verwendet."
+    },
+    "showAll": "Vollständige Liste anzeigen",
+    "hideAll": "Vollständige Liste ausblenden",
+    "count_one": "{{count}} Paket",
+    "count_other": "{{count}} Pakete",
+    "thanks": "KidsWallet wäre ohne Open-Source-Software nicht möglich. Vielen Dank an alle Projekte und Mitwirkenden, die ihre Arbeit mit der Gemeinschaft teilen.",
+    "types": {
+      "mit": "MIT: Eine sehr offene Lizenz. Die Software darf frei genutzt, verändert und weitergegeben werden, solange der Hinweis auf die Urheber erhalten bleibt.",
+      "apache": "Apache-2.0: Eine offene Lizenz, die Nutzung und Weiterentwicklung erlaubt und zusätzlich Schutz bei Patentfragen bietet.",
+      "isc": "ISC: Eine sehr kurze, offene Lizenz – inhaltlich vergleichbar mit MIT.",
+      "bsd": "BSD: Eine offene Lizenz, die Nutzung und Weitergabe erlaubt, solange der Hinweis auf die Urheber erhalten bleibt.",
+      "other": "Eine Open-Source-Lizenz. Die genauen Bedingungen stehen in der Lizenzdatei des jeweiligen Projekts.",
+      "unknown": "Das Projekt gibt keine Lizenz in seinen Paketinformationen an."
+    },
+    "runtime": {
+      "title": "App und lokaler Server",
+      "text": "Diese Komponenten sind Teil der App, der Android-Version oder des optionalen lokalen Servers."
+    },
+    "development": {
+      "title": "Entwicklung und Build",
+      "text": "Diese Werkzeuge werden nur zum Entwickeln und Erstellen der App verwendet."
+    }
   },
   "settings": {
     "currencySaved": "Währungssymbol gespeichert.",

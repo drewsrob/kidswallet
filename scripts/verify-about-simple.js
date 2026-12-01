@@ -52,27 +52,27 @@ check('AdminView.js: Navigation handler', fileContains('src/js/views/admin/Admin
 // Internationalisierung
 console.log('\n🌍 INTERNATIONALISIERUNG:');
 check('de.json: about.title', fileContains('src/i18n/de.json', '"title": "Über KidsWallet"'));
-check('de.json: about.description', fileContains('src/i18n/de.json', 'unterstützt Familien'));
+check('de.json: about.description', fileContains('src/i18n/de.json', 'entstand aus dem Wunsch'));
 check('de.json: management.aboutDesc', fileContains('src/i18n/de.json', '"aboutDesc": "Über diese Anwendung"'));
 check('en.json: about.title', fileContains('src/i18n/en.json', '"title": "About KidsWallet"'));
-check('en.json: about.description', fileContains('src/i18n/en.json', 'helps families'));
+check('en.json: about.description', fileContains('src/i18n/en.json', 'grew out of'));
 
 // View Logik
 console.log('\n📄 VIEW LOGIK:');
-check('AdminAboutView: _guardAuth', fileContains('src/js/views/admin/AdminAboutView.js', '_guardAuth'));
-check('AdminAboutView: _getInstallDate', fileContains('src/js/views/admin/AdminAboutView.js', '_getInstallDate'));
-check('AdminAboutView: APP_VERSION', fileContains('src/js/views/admin/AdminAboutView.js', "APP_VERSION = '1.0.0'"));
+check('AdminAboutView: isAdminUnlocked', fileContains('src/js/views/admin/AdminAboutView.js', 'isAdminUnlocked'));
+check('AdminAboutView: kein Installationsdatum', !fileContains('src/js/views/admin/AdminAboutView.js', 'InstallDate'));
+check('AdminAboutView: gemeinsame Versionsquelle', fileContains('src/js/views/admin/AdminAboutView.js', '../../appMetadata.js'));
 
 // Template
 console.log('\n📝 HTML TEMPLATE:');
-check('Template: Zurück-Link', fileContains('src/js/views/admin/AdminAboutView.html', 'href="#/admin"'));
+check('Template: nur Zurück in der Kopfzeile', !fileContains('src/js/views/admin/AdminAboutView.html', 'href="#/admin"'));
 check('Template: App-Name Rendering', fileContains('src/js/views/admin/AdminAboutView.html', 'appName'));
 check('Template: Info-Liste', fileContains('src/js/views/admin/AdminAboutView.html', 'version'));
 
 // CSS
 console.log('\n🎨 CSS & DESIGN:');
-check('CSS: Wasserzeichen-Klasse', fileContains('src/js/views/admin/AdminAbout.css', 'about-watermark'));
-check('CSS: Opacity 0.08', fileContains('src/js/views/admin/AdminAbout.css', 'opacity: 0.08'));
+check('CSS: kein Wasserzeichen', !fileContains('src/js/views/admin/AdminAbout.css', 'about-watermark'));
+check('Template: kein Wasserzeichen', !fileContains('src/js/views/admin/AdminAboutView.html', 'about-watermark'));
 check('CSS: Responsive Design', fileContains('src/js/views/admin/AdminAbout.css', '@media'));
 
 // Icons

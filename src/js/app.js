@@ -22,6 +22,7 @@ import { getHelpTopic, helpButtonLabel } from './helpTopics.js';
 import './components/InfoDialog.js';
 import { dismissTopModal, rerenderKeepingFocus } from './components/Modal.js';
 import { resolvePinMigration } from './components/PinPrompt.js';
+import { showWhatsNew } from './components/ReleaseNotes.js';
 import { Capacitor } from '@capacitor/core';
 import { skeletonHome, skeletonWallet, skeletonGoals, skeletonAdminList } from './skeletons.js';
 
@@ -118,6 +119,27 @@ const routes = [
     params: () => [],
     showHeader: true,
     titleKey: 'about.title',
+  },
+  {
+    pattern: /^#\/admin\/about\/release-notes$/,
+    load: () => import('./views/admin/AdminReleaseNotesView.js'),
+    params: () => [],
+    showHeader: true,
+    titleKey: 'about.releaseNotes',
+  },
+  {
+    pattern: /^#\/admin\/about\/privacy$/,
+    load: () => import('./views/admin/AdminPrivacyView.js'),
+    params: () => [],
+    showHeader: true,
+    titleKey: 'about.privacy',
+  },
+  {
+    pattern: /^#\/admin\/about\/licenses$/,
+    load: () => import('./views/admin/AdminLicensesView.js'),
+    params: () => [],
+    showHeader: true,
+    titleKey: 'about.licenses',
   },
 ];
 
@@ -348,11 +370,15 @@ async function init() {
     // Lade Seite
     window.addEventListener('hashchange', navigate);
     initialized = true;
-    navigate();
+    await navigate();
     showFlashMessage();
 
     // Bestandsinstallation mit früherer Standard-PIN: einmalig über den PIN-Schutz entscheiden
-    if (stateData.settings.pinMigrationPending) resolvePinMigration();
+    if (stateData.settings.pinMigrationPending) await resolvePinMigration();
+    showWhatsNew().catch(err => {
+      console.error('Release-Notes-Fehler:', err);
+      Toast.error(t('releaseNotes.loadFailed'));
+    });
 
   } catch (err) {
     console.error('Initialisierungsfehler:', err);

@@ -1,0 +1,91 @@
+[
+  {
+    "version": "0.9.0",
+    "date": "2026-11-30",
+    "headline": { "de": "Verpflichtungen eingeführt", "en": "Obligations added", "fr": "Nouveau : les obligations", "es": "Nuevo: obligaciones", "pt": "Novo: obrigações" },
+    "changes": [
+      { "de": "Buchungen können bearbeitet werden", "en": "Edit your transactions", "fr": "Modifier les opérations", "es": "Edita los movimientos", "pt": "Edita os movimentos" },
+      { "de": "Guthaben, Vorschüsse und Verpflichtungen auf einen Blick", "en": "Balance, advances and obligations at a glance", "fr": "Solde, avances et obligations en un coup d'œil", "es": "Saldo, anticipos y obligaciones de un vistazo", "pt": "Saldo, adiantamentos e obrigações num relance" },
+      { "de": "Backups sichern jetzt alle Daten", "en": "Backups now save all your data", "fr": "Les sauvegardes incluent toutes les données", "es": "Las copias guardan todos los datos", "pt": "As cópias guardam todos os dados" },
+      { "de": "Neuer Bereich „Über KidsWallet“", "en": "New “About KidsWallet” section", "fr": "Nouvelle section « À propos de KidsWallet »", "es": "Nueva sección «Acerca de KidsWallet»", "pt": "Nova secção «Sobre a KidsWallet»" }
+    ]
+  },
+  {
+    "version": "0.8.0",
+    "date": "2026-11-27",
+    "headline": { "de": "Vorschüsse eingeführt", "en": "Advances added", "fr": "Nouveau : les avances", "es": "Nuevo: anticipos", "pt": "Novo: adiantamentos" },
+    "changes": [
+      { "de": "Sparziele zum echten Kaufpreis abschließen", "en": "Complete goals at the real price", "fr": "Clôturer un objectif au prix réel", "es": "Cierra metas con el precio real", "pt": "Conclui metas com o preço real" },
+      { "de": "Taschengeld pausieren und fortsetzen", "en": "Pause and resume pocket money", "fr": "Suspendre et reprendre l'argent de poche", "es": "Pausa y reanuda la paga", "pt": "Pausa e retoma a mesada" }
+    ]
+  },
+  {
+    "version": "0.7.0",
+    "date": "2026-11-27",
+    "headline": { "de": "Neues Aktivitätsdiagramm", "en": "New activity chart", "fr": "Nouveau graphique d'activité", "es": "Nuevo gráfico de actividad", "pt": "Novo gráfico de atividade" },
+    "changes": [
+      { "de": "Zeitraum wählbar: 1, 3 oder 6 Monate", "en": "Choose 1, 3 or 6 months", "fr": "Période au choix : 1, 3 ou 6 mois", "es": "Elige 1, 3 o 6 meses", "pt": "Escolhe 1, 3 ou 6 meses" },
+      { "de": "Monatsübersicht bei den Buchungen", "en": "Monthly summary of transactions", "fr": "Résumé mensuel des opérations", "es": "Resumen mensual de movimientos", "pt": "Resumo mensal dos movimentos" }
+    ]
+  },
+  {
+    "version": "0.6.0",
+    "date": "2026-11-26",
+    "headline": { "de": "Datensicherung eingeführt", "en": "Backups added", "fr": "Nouveau : les sauvegardes", "es": "Nuevo: copias de seguridad", "pt": "Novo: cópias de segurança" },
+    "changes": [
+      { "de": "Backups mit Vorschau wiederherstellen", "en": "Restore backups with a preview", "fr": "Restaurer avec un aperçu", "es": "Restaura copias con vista previa", "pt": "Restaura cópias com pré-visualização" },
+      { "de": "Backups teilen oder speichern", "en": "Share or save backups", "fr": "Partager ou enregistrer les sauvegardes", "es": "Comparte o guarda copias", "pt": "Partilha ou guarda cópias" },
+      { "de": "Letzte Sicherung immer im Blick", "en": "See when you last backed up", "fr": "Voir la date de la dernière sauvegarde", "es": "Ve cuándo hiciste la última copia", "pt": "Vê quando fizeste a última cópia" }
+    ]
+  },
+  {
+    "version": "0.5.0",
+    "date": "2026-11-26",
+    "headline": { "de": "Hilfe direkt in der App", "en": "Help right where you need it", "fr": "De l'aide là où il en faut", "es": "Ayuda justo donde la necesitas", "pt": "Ajuda onde precisas dela" },
+    "changes": [
+      { "de": "In fünf Sprachen verfügbar", "en": "Available in five languages", "fr": "Disponible en cinq langues", "es": "Disponible en cinco idiomas", "pt": "Disponível em cinco línguas" },
+      { "de": "Eigene PIN – oder ganz ohne", "en": "Your own PIN – or none at all", "fr": "Votre propre code PIN – ou aucun", "es": "Tu propio PIN, o ninguno", "pt": "O teu próprio PIN – ou nenhum" }
+    ]
+  },
+  {
+    "version": "0.4.0",
+    "date": "2026-11-25",
+    "headline": { "de": "Alle Buchungen auf einer Seite", "en": "All transactions on one page", "fr": "Toutes les opérations sur une page", "es": "Todos los movimientos en una página", "pt": "Todos os movimentos numa página" },
+    "changes": [
+      { "de": "Viele neue Symbole für Sparziele", "en": "Lots of new goal icons", "fr": "Beaucoup de nouvelles icônes d'objectifs", "es": "Muchos iconos nuevos para metas", "pt": "Muitos ícones novos para metas" },
+      { "de": "Hell, dunkel oder wie das Gerät", "en": "Light, dark or like your device", "fr": "Clair, sombre ou comme l'appareil", "es": "Claro, oscuro o como el dispositivo", "pt": "Claro, escuro ou como o dispositivo" }
+    ]
+  },
+  {
+    "version": "0.3.0",
+    "date": "2026-11-25",
+    "headline": { "de": "Neue Startseite", "en": "New home screen", "fr": "Nouvel écran d'accueil", "es": "Nueva pantalla de inicio", "pt": "Novo ecrã inicial" },
+    "changes": [
+      { "de": "Kinder direkt auf der Startseite anlegen", "en": "Add children right from the home screen", "fr": "Ajouter des enfants depuis l'accueil", "es": "Añade niños desde el inicio", "pt": "Adiciona crianças no ecrã inicial" },
+      { "de": "Einfachere Eingabe von Geld und Zielen", "en": "Easier entry of money and goals", "fr": "Saisie plus simple de l'argent et des objectifs", "es": "Más fácil anotar dinero y metas", "pt": "Registo mais fácil de dinheiro e metas" },
+      { "de": "Besser bedienbar auf dem Smartphone", "en": "Easier to use on your phone", "fr": "Plus pratique sur smartphone", "es": "Más cómodo en el móvil", "pt": "Mais fácil de usar no telemóvel" }
+    ]
+  },
+  {
+    "version": "0.2.0",
+    "date": "2026-04-02",
+    "headline": { "de": "KidsWallet als Android-App", "en": "KidsWallet as an Android app", "fr": "KidsWallet en application Android", "es": "KidsWallet como app de Android", "pt": "KidsWallet como app Android" },
+    "changes": [
+      { "de": "Zuverlässig als Web-App installierbar", "en": "Reliable install as a web app", "fr": "Installation fiable comme application web", "es": "Instalación fiable como app web", "pt": "Instalação fiável como app web" },
+      { "de": "Dunkelmodus", "en": "Dark mode", "fr": "Mode sombre", "es": "Modo oscuro", "pt": "Modo escuro" },
+      { "de": "Eigene Akzentfarbe", "en": "Your own accent color", "fr": "Couleur d'accent au choix", "es": "Color de acento a tu gusto", "pt": "Cor de destaque à escolha" },
+      { "de": "Eigenes Währungssymbol", "en": "Your own currency symbol", "fr": "Symbole monétaire au choix", "es": "Símbolo de moneda a tu gusto", "pt": "Símbolo de moeda à escolha" }
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "date": "2026-04-01",
+    "headline": { "de": "Die erste Version von KidsWallet", "en": "The first version of KidsWallet", "fr": "La première version de KidsWallet", "es": "La primera versión de KidsWallet", "pt": "A primeira versão da KidsWallet" },
+    "changes": [
+      { "de": "Eigenes Konto für jedes Kind", "en": "An account for each child", "fr": "Un compte pour chaque enfant", "es": "Una cuenta para cada niño", "pt": "Uma conta para cada criança" },
+      { "de": "Taschengeld kommt automatisch", "en": "Pocket money arrives automatically", "fr": "L'argent de poche arrive automatiquement", "es": "La paga llega automáticamente", "pt": "A mesada chega automaticamente" },
+      { "de": "Sparziele anlegen und erreichen", "en": "Set and reach savings goals", "fr": "Créer et atteindre des objectifs d'épargne", "es": "Crea y alcanza metas de ahorro", "pt": "Cria e alcança metas de poupança" },
+      { "de": "Verwaltung mit PIN geschützt", "en": "Parent area protected by a PIN", "fr": "Espace parents protégé par un code PIN", "es": "Zona de padres protegida con PIN", "pt": "Área dos pais protegida por PIN" }
+    ]
+  }
+]
