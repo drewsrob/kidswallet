@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.13.0",
+    "date": "2026-12-01",
+    "headline": {
+      "de": "Neues Erscheinungsbild in KidsWallet-Blau",
+      "en": "A fresh look in KidsWallet blue",
+      "fr": "Un nouveau look aux couleurs de KidsWallet",
+      "es": "Nueva imagen con el azul de KidsWallet",
+      "pt": "Novo visual no azul do KidsWallet"
+    },
+    "changes": [
+      {
+        "de": "Neues App-Symbol, auch in klein gut erkennbar",
+        "en": "New app icon, easy to spot even when small",
+        "fr": "Nouvelle icône, bien visible même en petit",
+        "es": "Nuevo icono, fácil de reconocer incluso en pequeño",
+        "pt": "Novo ícone, fácil de reconhecer mesmo pequeno"
+      },
+      {
+        "de": "Kurzer Startbildschirm ohne Wartezeit",
+        "en": "Short start screen with no waiting",
+        "fr": "Écran de démarrage bref, sans attente",
+        "es": "Pantalla de inicio breve, sin esperas",
+        "pt": "Ecrã de arranque curto, sem esperas"
+      },
+      {
+        "de": "Übersichtlicheres Menü mit KidsWallet-Logo",
+        "en": "Clearer menu with the KidsWallet logo",
+        "fr": "Menu plus clair avec le logo KidsWallet",
+        "es": "Menú más claro con el logo de KidsWallet",
+        "pt": "Menu mais claro com o logótipo KidsWallet"
+      }
+    ]
+  },
+  {
     "version": "0.12.0",
     "date": "2026-12-01",
     "headline": {

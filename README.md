@@ -63,6 +63,7 @@ Interpretation: Die belegten Funktionsblöcke wurden plausibel auf einzelne Vers
 | 0.10.0 | 2026-12-01 | Kürzere Release Notes, Datenschutz-Zusammenfassung und Kontakt, verständliche Lizenzseite | Git |
 | 0.11.0 | 2026-12-01 | Ruhigere Formulare ohne Layout-Sprünge, gesperrte Vorschuss-Regeln bei offenem Vorschuss, einheitliche Status-Chips | Git |
 | 0.12.0 | 2026-12-01 | Android-Widget für das verfügbare Guthaben eines Kindes | Git |
+| 0.13.0 | 2026-12-01 | Neue Markenidentität: Wallet-App-Icon, KidsWallet-Blau, kurzer Splash-Screen, Sidenav mit Markenbereich | Git |
 
 Mit dem ersten öffentlichen Release folgt 1.0.0. Strategie, Kriterien für 1.0.0 und der
 Ablauf für neue Versionen stehen in [docs/VERSIONING.md](docs/VERSIONING.md).
