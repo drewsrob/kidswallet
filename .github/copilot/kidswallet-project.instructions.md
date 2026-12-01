@@ -12,7 +12,7 @@ Eltern verwalten Wallets im PIN-geschützten Admin-Bereich. Kinder sehen ihren K
 ## Tech-Stack (STRIKT einhalten)
 
 - **Backend:** Node.js + Express, JSON-Datei (`data/data.json`) als Datenbank
-- **Frontend:** HTML5 (semantisch) + Vanilla CSS (Custom Properties) + Vanilla JS (ES Modules)
+- **Frontend:** HTML5 (semantisch) + Vanilla CSS (Custom Properties) + TypeScript (`strict`, ES Modules, ohne Framework)
 - **VERBOTEN:** Kein React, Vue, Angular, Svelte, Tailwind, Bootstrap, Sass/SCSS, jQuery, lodash oder andere Frameworks/Libraries außer Express
 
 ## Projektstruktur
@@ -41,9 +41,10 @@ KidsWallet/
 │       ├── api.ts                # fetch()-Wrapper
 │       ├── state.ts              # Mini-State mit Event-Bus
 │       ├── utils.ts              # Hilfsfunktionen
+│       ├── types.ts              # Zentrales Datenmodell (Child, Transaction, Goal, …)
 │       ├── finance.ts
-│       ├── finance.test.js       # Tests liegen neben dem getesteten Modul
-│       ├── views/                # Je View ein Ordner: <name>.js, .html, .css
+│       ├── finance.test.ts       # Tests liegen neben dem getesteten Modul
+│       ├── views/                # Je View ein Ordner: <name>.ts, .html, .css
 │       │   ├── home-view/
 │       │   │   ├── home-view.ts
 │       │   │   ├── home-view.html
@@ -56,9 +57,9 @@ KidsWallet/
 │       │       ├── admin-children-view/
 │       │       └── admin-settings-view/
 │       └── components/           # Je Komponente ein Ordner
-│           ├── modal/modal.js
-│           ├── toast/toast.js
-│           ├── avatar-picker/avatar-picker.js
+│           ├── modal/modal.ts
+│           ├── toast/toast.ts
+│           ├── avatar-picker/avatar-picker.ts
 │           └── transaction-list/
 │               ├── transaction-list.ts
 │               ├── transaction-list.html
@@ -74,10 +75,19 @@ KidsWallet/
 
 ### Benennung
 
-- JS-Klassen: PascalCase (`WalletView`, `Modal`)
-- Views/Komponenten: eigener Ordner in kebab-case; JS, HTML, CSS und Tests darin heißen wie der Ordner (`wallet-view/wallet-view.js`, `.html`, `.css`, `.test.js`)
-- Übrige JS-Dateien: camelCase für Utilities
-- Tests: `<modul>.test.js` direkt neben dem Modul (`node --test` findet sie automatisch)
+- Klassen: PascalCase (`WalletView`, `Modal`)
+- Views/Komponenten: eigener Ordner in kebab-case; TS, HTML, CSS und Tests darin heißen wie der Ordner (`wallet-view/wallet-view.ts`, `.html`, `.css`, `.test.ts`)
+- Übrige TS-Dateien: camelCase für Utilities
+- Tests: `<modul>.test.ts` direkt neben dem Modul (`npm test` findet sie automatisch)
+- Tooling (`vite.config.js`, `scripts/`, `server.js`) bleibt JavaScript
+
+### TypeScript
+
+- `strict` ist Pflicht; `npm run typecheck` muss fehlerfrei sein (der Build prüft das ebenfalls)
+- Relative Imports immer mit Endung `.ts`; reine Typ-Importe mit `import type`
+- Nur entfernbare Syntax (`erasableSyntaxOnly`): keine `enum`s, `namespace`s oder Parameter-Properties – Node führt die Tests per Type-Stripping aus
+- Datenmodell-Typen kommen aus `src/js/types.ts`; Eingabe-Typen der API aus `api-local.ts`
+- Kein `any`; lieber `unknown` mit Narrowing, `querySelector<HTMLInputElement>()` für DOM-Zugriffe
 - CSS-Klassen: kebab-case (`.wallet-header`, `.btn-primary`)
 - CSS Custom Properties: `--kebab-case`
 

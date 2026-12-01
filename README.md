@@ -1,13 +1,14 @@
 # KidsWallet
 
-Taschengeld-Verwaltung für Kinder – Vanilla JavaScript, Vite und Capacitor (PWA und Android-App).
+Taschengeld-Verwaltung für Kinder – TypeScript ohne Framework, Vite und Capacitor (PWA und Android-App).
 
 ## Entwicklung
 
 ```bash
 npm install
 npm run dev        # Dev-Server: http://localhost:5173/kidswallet/
-npm run build      # Web-Build (PWA) nach dist/
+npm run build      # Typprüfung und Web-Build (PWA) nach dist/
+npm run typecheck  # Nur Typprüfung (tsc, strict)
 npm test          # Finanzregeln, Buchungen, Migration und Backups
 npm run icons      # App-Icons (PWA, iOS, Android) aus src/js/brand.ts neu erzeugen
 ```

@@ -1,70 +1,64 @@
 ---
-applyTo: "public/js/**"
+applyTo: "src/js/**"
 ---
 
-# KidsWallet – Vanilla JS SPA Patterns
+# KidsWallet – TypeScript SPA Patterns (ohne Framework)
+
+Allgemeine TypeScript-Regeln (strict, `.ts`-Imports, `import type`, keine Enums) stehen in
+`kidswallet-project.instructions.md`.
 
 ## Hash-Router (app.ts)
 
-```js
+```ts
 const routes = [
-  { pattern: /^(#\/)?$/, view: () => import("./views/home-view/home-view.js") },
-  {
-    pattern: /^#\/wallet\/([^/]+)$/,
-    view: () => import("./views/wallet-view/wallet-view.js"),
-  },
-  {
-    pattern: /^#\/wallet\/([^/]+)\/goals$/,
-    view: () => import("./views/goals-view/goals-view.js"),
-  },
-  { pattern: /^#\/admin$/, view: () => import("./views/admin/admin-view/admin-view.js") },
-  {
-    pattern: /^#\/admin\/children$/,
-    view: () => import("./views/admin/admin-children-view/admin-children-view.js"),
-  },
-  {
-    pattern: /^#\/admin\/children\/([^/]+)$/,
-    view: () => import("./views/admin/admin-child-edit-view/admin-child-edit-view.js"),
-  },
-  {
-    pattern: /^#\/admin\/settings$/,
-    view: () => import("./views/admin/admin-settings-view/admin-settings-view.js"),
-  },
+  { pattern: /^(#\/)?$/, load: () => import('./views/home-view/home-view.ts') },
+  { pattern: /^#\/wallet\/([^/]+)$/, load: () => import('./views/wallet-view/wallet-view.ts') },
+  { pattern: /^#\/wallet\/([^/]+)\/goals$/, load: () => import('./views/goals-view/goals-view.ts') },
+  { pattern: /^#\/admin$/, load: () => import('./views/admin/admin-view/admin-view.ts') },
+  // …
 ];
 ```
 
 ## View-Klassen-Muster (IMMER so aufbauen)
 
-```js
-import { parseBlocks, render } from '../../template.js';
+```ts
+import type { Goal } from '../../types.ts';
+import { parseBlocks, render } from '../../template.ts';
 import exampleHtml from './example-view.html?raw';
 
 const blocks = parseBlocks(exampleHtml);
 
+interface Handler {
+  el: EventTarget;
+  type: string;
+  fn: EventListener;
+}
+
 export default class ExampleView {
-  constructor(param) {
-    this.param = param;
-    this._handlers = []; // für Event-Listener Cleanup
+  childId: string;
+  items: Goal[] = [];
+  _handlers: Handler[] = []; // für Event-Listener Cleanup
+
+  constructor(childId: string) {
+    this.childId = childId;
   }
 
-  async render() {
+  async render(): Promise<string> {
     // 1. Daten laden
-    // 2. Markup aus der .html-Datei mit Daten rendern – kein HTML im JS
+    // 2. Markup aus der .html-Datei mit Daten rendern – kein HTML im TS
     return render(blocks.main, { items: this.items });
   }
 
-  mount() {
+  mount(): void {
     // Event-Listener registrieren, immer über _addHandler()
   }
 
-  unmount() {
-    this._handlers.forEach(({ el, type, fn }) =>
-      el.removeEventListener(type, fn),
-    );
+  unmount(): void {
+    this._handlers.forEach(({ el, type, fn }) => el.removeEventListener(type, fn));
     this._handlers = [];
   }
 
-  _addHandler(el, type, fn) {
+  _addHandler(el: EventTarget, type: string, fn: EventListener): void {
     el.addEventListener(type, fn);
     this._handlers.push({ el, type, fn });
   }
@@ -139,10 +133,10 @@ if (result === "confirm") {
 
 ## Toast-Benachrichtigungen
 
-```js
-import { Toast } from "./components/toast/toast.js";
-Toast.show("Gespeichert!", "success"); // success | error | info
-Toast.show("Fehler aufgetreten", "error");
+```ts
+import { Toast } from './components/toast/toast.ts';
+Toast.success(t('admin.saved'));
+Toast.error(t('errors.generic'), { duration: 6000 });
 ```
 
 ## Kind-Farbthema setzen
@@ -193,7 +187,7 @@ export function escapeHtml(str) {
 
 ## Wichtige Regeln
 
-- Markup gehört in die `.html`-Datei der View/Komponente (`<!-- @block: name -->`), nie als Template-Literal ins JS; das JS liefert nur Daten über `render(blocks.name, { … })` aus `template.ts`
+- Markup gehört in die `.html`-Datei der View/Komponente (`<!-- @block: name -->`), nie als Template-Literal ins TS; das TS liefert nur Daten über `render(blocks.name, { … })` aus `template.ts`
 - Helfer wie `t`, `icon`, `escapeHtml`, `formatCurrency` stehen in Templates global bereit (`TEMPLATE_GLOBALS` in `template.ts`); alles andere als Daten übergeben
 - `render()` nie auf Modul-Ebene aufrufen (zirkuläre Imports mit `template.ts`), nur `parseBlocks()`
 - Event-Listener IMMER über `_addHandler()` in mount(), nie in render()
