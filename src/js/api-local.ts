@@ -8,11 +8,59 @@ import {
   getFinancialStatus, bookFinanceTransaction, bookExpense, bookRepayment, bookAllowance, toCents,
   editManualTransaction, validateObligation, getOpenObligations,
 } from './finance.ts';
+import type { BookingDetails, ObligationInput } from './finance.ts';
+import type {
+  Allowance, AllowanceFrequency, AppSettings, Child, ChildState, ChildWithStatus, FinancialRules,
+  Goal, LocalDate, Obligation, StoredSettings, Transaction, WalletData,
+} from './types.ts';
+
+// ── Eingaben aus Formularen (Werte noch ungeprüft) ──────────────────────────
+
+export interface AllowanceInput {
+  amount: unknown;
+  frequency: unknown;
+  dayOfWeek?: unknown;
+  dayOfMonth?: unknown;
+  isActive?: unknown;
+}
+
+export interface ChildInput {
+  name: unknown;
+  avatar?: string;
+  colorPaletteIndex?: unknown;
+  balance?: unknown;
+  allowance?: { amount: unknown; dayOfWeek?: unknown };
+}
+
+export interface TransactionInput {
+  amount: unknown;
+  type?: unknown;
+  description?: string;
+  date?: unknown;
+}
+
+export interface GoalInput {
+  name?: unknown;
+  targetAmount?: unknown;
+  initialSaved?: unknown;
+  icon?: string;
+  purchaseGoal?: boolean;
+  purchasePrice?: unknown;
+  markPurchased?: boolean;
+}
+
+export interface SettingsInput {
+  currency?: string;
+  newPin?: string;
+  currentPin?: string;
+}
+
+export type WalletDataListener = (children: Child[], currency: string) => void;
 
 const STORAGE_KEY = 'kidswallet-data';
-const walletDataListeners = new Set();
+const walletDataListeners = new Set<WalletDataListener>();
 
-export function onWalletDataSaved(listener) {
+export function onWalletDataSaved(listener: WalletDataListener): () => boolean {
   walletDataListeners.add(listener);
   return () => walletDataListeners.delete(listener);
 }
@@ -20,7 +68,7 @@ export function onWalletDataSaved(listener) {
 // SHA-256 von '1234' – frühere Standard-PIN. Neue Installationen starten ohne PIN (adminPinHash: null).
 const LEGACY_DEFAULT_PIN_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
 
-function defaultData() {
+function defaultData(): WalletData {
   return {
     children: [],
     allowances: [],
@@ -35,13 +83,13 @@ function defaultData() {
   };
 }
 
-function childWithStatus(data, child) {
+function childWithStatus(data: WalletData, child: Child): ChildWithStatus {
   const openObligations = getOpenObligations(data, child.id);
   return { ...child, openObligations, financialStatus: getFinancialStatus(child, openObligations) };
 }
 
-function loadData() {
-  let data;
+function loadData(): WalletData {
+  let data: WalletData;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultData();
@@ -52,7 +100,7 @@ function loadData() {
     data.transactions ??= [];
     data.goals       ??= [];
     data.obligations ??= [];
-    data.settings    ??= { currency: '€' };
+    data.settings    ??= { currency: '€' } as StoredSettings;
     data.settings.adminPinHash ??= null;
   } catch {
     return defaultData();
@@ -70,17 +118,17 @@ function loadData() {
  * entschieden hat, ob der PIN-Schutz genutzt werden soll. Wer die PIN bereits selbst
  * geändert hat, hat sich bewusst für den Schutz entschieden und wird nicht gefragt.
  */
-function isPinMigrationPending(settings) {
+function isPinMigrationPending(settings: StoredSettings): boolean {
   return settings.adminPinHash === LEGACY_DEFAULT_PIN_HASH && settings.pinConfigured !== true;
 }
 
-function validateNewPin(pin) {
+function validateNewPin(pin: unknown): string {
   const value = String(pin ?? '').trim();
   if (!/^\d{4,12}$/.test(value)) throw new DomainError('pinLength');
   return value;
 }
 
-function saveData(data) {
+function saveData(data: WalletData): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   for (const listener of walletDataListeners) {
     listener(data.children, data.settings.currency);
@@ -88,18 +136,18 @@ function saveData(data) {
 }
 
 // SHA-256 via Web Crypto API → Hex-String
-async function hashPin(pin) {
+async function hashPin(pin: unknown): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(pin)));
   return Array.from(new Uint8Array(buf))
     .map(b => b.toString(16).padStart(2, '0'))
     .join('');
 }
 
-function sanitize(str) {
+function sanitize(str: unknown): string {
   return String(str).trim().replace(/[<>&"']/g, '');
 }
 
-function validateChild(body) {
+function validateChild(body: ChildInput): void {
   const name = String(body.name ?? '').trim();
   if (!name) throw new DomainError('nameMissing');
   if (name.length > 50) throw new DomainError('nameTooLong', { max: 50 });
@@ -111,10 +159,10 @@ function validateChild(body) {
   }
 }
 
-function validateAllowance(body) {
+function validateAllowance(body: AllowanceInput): asserts body is AllowanceInput & { frequency: AllowanceFrequency } {
   const amount = Number(body.amount);
   if (isNaN(amount) || amount <= 0 || amount > 9999.99) throw new DomainError('invalidAmountRange');
-  if (!['weekly', 'monthly'].includes(body.frequency)) throw new DomainError('invalidFrequency');
+  if (!['weekly', 'monthly'].includes(body.frequency as string)) throw new DomainError('invalidFrequency');
   if (body.frequency === 'weekly') {
     const d = Number(body.dayOfWeek);
     if (!Number.isInteger(d) || d < 0 || d > 6) throw new DomainError('invalidWeekday');
@@ -125,7 +173,7 @@ function validateAllowance(body) {
   }
 }
 
-function validateGoal(body) {
+function validateGoal(body: GoalInput): void {
   const name = String(body.name ?? '').trim();
   if (!name) throw new DomainError('nameMissing');
   if (name.length > 60) throw new DomainError('nameTooLong', { max: 60 });
@@ -134,16 +182,16 @@ function validateGoal(body) {
 }
 
 // Lokales Datum als "YYYY-MM-DD" (nicht UTC, damit Zahltage zur Ortszeit passen)
-function localDateStr(d) {
+function localDateStr(d: Date): LocalDate {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function parseLocalDate(s) {
+function parseLocalDate(s: string): Date {
   const [y, m, d] = s.slice(0, 10).split('-').map(Number);
   return new Date(y, m - 1, d);
 }
 
-function resolveEditedDate(input, originalIso) {
+function resolveEditedDate(input: unknown, originalIso: string): string {
   const value = String(input ?? '');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || localDateStr(parseLocalDate(value)) !== value) {
     throw new DomainError('invalidDate');
@@ -162,7 +210,7 @@ function resolveEditedDate(input, originalIso) {
   return (day > now ? now : day).toISOString();
 }
 
-function addDays(d, n) {
+function addDays(d: Date, n: number): Date {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 }
 
@@ -172,7 +220,7 @@ function addDays(d, n) {
  * wurde (bzw. dessen erste Buchung) – ab dort werden verpasste Zahltage nachgeholt.
  * @returns {boolean} true, wenn die Regel geändert wurde
  */
-function migrateLegacyAllowance(data, a, now) {
+function migrateLegacyAllowance(data: WalletData, a: Allowance, now: Date): boolean {
   if (a.createdAt) return false;
   const child = data.children.find(c => c.id === a.childId);
   const firstTx = data.transactions
@@ -191,21 +239,21 @@ function migrateLegacyAllowance(data, a, now) {
  * Abrechnungsstand (lastExecuted bzw. Aktivierungsdatum) bis einschließlich heute.
  * @returns {{ booked: number, dirty: boolean }} Anzahl gebuchter Zahlungen / Daten geändert
  */
-function runProcessAllowances(data, now = new Date()) {
+function runProcessAllowances(data: WalletData, now = new Date()): { booked: number; dirty: boolean } {
   const today     = localDateStr(now);
   let booked = 0;
   let dirty  = false;
-  const due = [];
+  const due: { a: Allowance; dateStr: LocalDate; details: BookingDetails }[] = [];
 
   for (const a of data.allowances) {
     if (migrateLegacyAllowance(data, a, now)) dirty = true;
     if (!a.isActive) continue;
 
     // Letzter bereits abgerechneter Tag (exklusiver Startpunkt)
-    const bounds = [];
+    const bounds: string[] = [];
     if (a.lastExecuted) bounds.push(a.lastExecuted.slice(0, 10));
     if (a.activeSince)  bounds.push(localDateStr(addDays(parseLocalDate(a.activeSince), -1)));
-    const start = bounds.sort().at(-1);
+    const start = bounds.sort().at(-1)!;
 
     for (let d = addDays(parseLocalDate(start), 1); localDateStr(d) <= today; d = addDays(d, 1)) {
       const isDue =
@@ -240,12 +288,18 @@ function runProcessAllowances(data, now = new Date()) {
 
 // ── Öffentliche API ────────────────────────────────────────────────────────────
 
+export interface TransactionResult {
+  transaction: Transaction;
+  newBalance: number;
+  child: ChildWithStatus;
+}
+
 export const api = {
 
   // Gesamter State (Kinder + aktive Ziele + Einstellungen ohne PIN-Hash)
-  getState() {
+  getState(): Promise<{ children: ChildState[]; settings: AppSettings }> {
     const data = loadData();
-    const activeGoalsByChild = {};
+    const activeGoalsByChild: Record<string, Goal[]> = {};
     for (const g of data.goals) {
       if (!g.completedAt && !g.purchasedAt) {
         (activeGoalsByChild[g.childId] ??= []).push(g);
@@ -271,7 +325,7 @@ export const api = {
   },
 
   // Admin-PIN überprüfen
-  async verifyPin(pin) {
+  async verifyPin(pin: string): Promise<{ valid: boolean }> {
     if (!pin) throw new DomainError('pinMissing');
     const data = loadData();
     if (!data.settings.adminPinHash) return { valid: false };
@@ -290,7 +344,7 @@ export const api = {
   },
 
   /** PIN-Schutz mit neuer PIN aktivieren – ein bestehender Schutz wird nur über „PIN ändern“ geändert */
-  async enablePin(newPin) {
+  async enablePin(newPin: string): Promise<{ pinEnabled: true }> {
     const data = loadData();
     if (data.settings.adminPinHash && !isPinMigrationPending(data.settings)) {
       throw new DomainError('pinAlreadyEnabled');
@@ -303,7 +357,7 @@ export const api = {
   },
 
   /** PIN-Schutz abschalten – erfordert die aktuelle PIN (außer bei der Erstentscheidung nach dem Update) */
-  async disablePin(currentPin) {
+  async disablePin(currentPin?: string | null): Promise<{ pinEnabled: false }> {
     const data = loadData();
     if (data.settings.adminPinHash && !isPinMigrationPending(data.settings)) {
       if (!currentPin) throw new DomainError('currentPinMissing');
@@ -324,12 +378,12 @@ export const api = {
     return Promise.resolve(data.children.map(c => childWithStatus(data, c)));
   },
 
-  createChild(body) {
+  createChild(body: ChildInput): Promise<Child> {
     validateChild(body);
     const data = loadData();
     const initialBalance = body.balance !== undefined ? +(Number(body.balance).toFixed(2)) : 0;
 
-    const child = {
+    const child: Child = {
       id: crypto.randomUUID(),
       name: sanitize(body.name),
       avatar: sanitize(body.avatar || '😊'),
@@ -357,7 +411,7 @@ export const api = {
       try {
         const aBody = {
           amount: +(Number(body.allowance.amount).toFixed(2)),
-          frequency: 'weekly',
+          frequency: 'weekly' as const,
           dayOfWeek: Number(body.allowance.dayOfWeek ?? 6),
           dayOfMonth: null,
         };
@@ -380,7 +434,7 @@ export const api = {
     return Promise.resolve(child);
   },
 
-  updateChild(id, body) {
+  updateChild(id: string, body: ChildInput): Promise<Child> {
     validateChild(body);
     const data = loadData();
     const child = data.children.find(c => c.id === id);
@@ -394,7 +448,7 @@ export const api = {
     return Promise.resolve(child);
   },
 
-  deleteChild(id) {
+  deleteChild(id: string): Promise<{ success: true }> {
     const data = loadData();
     const idx = data.children.findIndex(c => c.id === id);
     if (idx === -1) throw new DomainError('childNotFound');
@@ -411,20 +465,20 @@ export const api = {
 
   // ── Transaktionen ──────────────────────────────────────────────────────────
 
-  getObligations(childId) {
+  getObligations(childId: string): Promise<Obligation[]> {
     const data = loadData();
     if (!data.children.some(c => c.id === childId)) throw new DomainError('childNotFound');
     return Promise.resolve(data.obligations.filter(o => o.childId === childId)
-      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)));
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()));
   },
 
-  createObligation(childId, body) {
+  createObligation(childId: string, body: ObligationInput): Promise<Obligation> {
     const validated = validateObligation(body);
     const data = loadData();
     if (!data.children.some(c => c.id === childId)) throw new DomainError('childNotFound');
     // Verpasste Zahltage gehören noch zum Zustand vor der neuen Vereinbarung.
     runProcessAllowances(data);
-    const obligation = {
+    const obligation: Obligation = {
       ...validated, id: crypto.randomUUID(), childId,
       openAmount: validated.originalAmount, createdAt: new Date().toISOString(), completedAt: null,
     };
@@ -433,7 +487,7 @@ export const api = {
     return Promise.resolve(obligation);
   },
 
-  updateFinancialRules(childId, rules) {
+  updateFinancialRules(childId: string, rules: Partial<FinancialRules>): Promise<ChildWithStatus> {
     const validated = validateFinancialRules(rules);
     const data = loadData();
     const child = data.children.find(c => c.id === childId);
@@ -447,7 +501,7 @@ export const api = {
     return Promise.resolve(childWithStatus(data, child));
   },
 
-  repayDebt(childId, body) {
+  repayDebt(childId: string, body: { amount: unknown }): Promise<{ transaction: Transaction; child: ChildWithStatus }> {
     const amount = Number(body.amount);
     if (!Number.isFinite(amount) || amount <= 0 || Math.abs(amount * 100 - toCents(amount)) > 1e-7) {
       throw new DomainError('invalidRepayment');
@@ -461,16 +515,16 @@ export const api = {
     return Promise.resolve({ transaction, child: childWithStatus(data, child) });
   },
 
-  getTransactions(childId) {
+  getTransactions(childId: string): Promise<Transaction[]> {
     const data = loadData();
     if (!data.children.find(c => c.id === childId)) throw new DomainError('childNotFound');
     const txs = data.transactions
       .filter(t => t.childId === childId)
-      .sort((a, b) => new Date(b.date) - new Date(a.date));
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
     return Promise.resolve(txs);
   },
 
-  addTransaction(childId, body) {
+  addTransaction(childId: string, body: TransactionInput): Promise<TransactionResult> {
     const data = loadData();
     const child = data.children.find(c => c.id === childId);
     if (!child) throw new DomainError('childNotFound');
@@ -480,8 +534,9 @@ export const api = {
       || Math.abs(amount * 100 - toCents(amount)) > 1e-7) throw new DomainError('invalidAmount');
     if (Math.abs(amount) > 9999.99) throw new DomainError('amountTooLarge');
 
-    const validTypes = ['manual', 'goal_allocation'];
-    const type        = validTypes.includes(body.type) ? body.type : 'manual';
+    const validTypes = ['manual', 'goal_allocation'] as const;
+    const type        = validTypes.includes(body.type as typeof validTypes[number])
+      ? body.type as typeof validTypes[number] : 'manual';
     const description = sanitize(body.description || '').slice(0, 100);
 
     runProcessAllowances(data);
@@ -498,7 +553,7 @@ export const api = {
 
   // Datum einer bearbeiteten Buchung: 'YYYY-MM-DD' (Ortszeit) behält die Uhrzeit der Buchung,
   // der Tag der Buchung selbst bleibt unverändert. Zukünftige Tage sind nicht erlaubt.
-  updateTransaction(childId, transactionId, body) {
+  updateTransaction(childId: string, transactionId: string, body: TransactionInput): Promise<TransactionResult> {
     const data = loadData();
     const child = data.children.find(c => c.id === childId);
     if (!child) throw new DomainError('childNotFound');
@@ -526,18 +581,18 @@ export const api = {
 
   // ── Taschengeld-Regeln ─────────────────────────────────────────────────────
 
-  getAllowances(childId) {
+  getAllowances(childId: string): Promise<Allowance[]> {
     const data = loadData();
     if (!data.children.find(c => c.id === childId)) throw new DomainError('childNotFound');
     return Promise.resolve(data.allowances.filter(a => a.childId === childId));
   },
 
-  createAllowance(childId, body) {
+  createAllowance(childId: string, body: AllowanceInput): Promise<Allowance> {
     validateAllowance(body);
     const data = loadData();
     if (!data.children.find(c => c.id === childId)) throw new DomainError('childNotFound');
 
-    const allowance = {
+    const allowance: Allowance = {
       id: crypto.randomUUID(),
       childId,
       amount: +(Number(body.amount).toFixed(2)),
@@ -555,7 +610,7 @@ export const api = {
     return Promise.resolve(allowance);
   },
 
-  updateAllowance(id, body) {
+  updateAllowance(id: string, body: AllowanceInput): Promise<Allowance> {
     validateAllowance(body);
     const data = loadData();
     const allowance = data.allowances.find(a => a.id === id);
@@ -577,7 +632,7 @@ export const api = {
     return Promise.resolve(allowance);
   },
 
-  deleteAllowance(id) {
+  deleteAllowance(id: string): Promise<{ success: true }> {
     const data = loadData();
     const idx = data.allowances.findIndex(a => a.id === id);
     if (idx === -1) throw new DomainError('ruleNotFound');
@@ -586,7 +641,7 @@ export const api = {
     return Promise.resolve({ success: true });
   },
 
-  processAllowances() {
+  processAllowances(): Promise<{ processed: number; changed: boolean }> {
     const data = loadData();
     const { booked, dirty } = runProcessAllowances(data);
     if (dirty) saveData(data);
@@ -595,18 +650,18 @@ export const api = {
 
   // ── Sparziele ──────────────────────────────────────────────────────────────
 
-  getGoals(childId) {
+  getGoals(childId: string): Promise<Goal[]> {
     const data = loadData();
     if (!data.children.find(c => c.id === childId)) throw new DomainError('childNotFound');
     return Promise.resolve(data.goals.filter(g => g.childId === childId));
   },
 
-  createGoal(childId, body) {
+  createGoal(childId: string, body: GoalInput): Promise<Goal> {
     validateGoal(body);
     const data = loadData();
     if (!data.children.find(c => c.id === childId)) throw new DomainError('childNotFound');
 
-    const goal = {
+    const goal: Goal = {
       id: crypto.randomUUID(),
       childId,
       name: sanitize(body.name),
@@ -623,7 +678,7 @@ export const api = {
     return Promise.resolve(goal);
   },
 
-  updateGoal(id, body) {
+  updateGoal(id: string, body: GoalInput): Promise<{ goal: Goal; newBalance: number | undefined; child: ChildWithStatus | null }> {
     const data = loadData();
     const goal = data.goals.find(g => g.id === id);
     if (!goal) throw new DomainError('goalNotFound');
@@ -672,7 +727,7 @@ export const api = {
     });
   },
 
-  deleteGoal(id) {
+  deleteGoal(id: string): Promise<{ success: true }> {
     const data = loadData();
     const idx = data.goals.findIndex(g => g.id === id);
     if (idx === -1) throw new DomainError('goalNotFound');
@@ -683,7 +738,7 @@ export const api = {
 
   // ── Einstellungen ──────────────────────────────────────────────────────────
 
-  async updateSettings(body) {
+  async updateSettings(body: SettingsInput): Promise<{ currency: string }> {
     const data = loadData();
     const { currency, newPin, currentPin } = body;
 

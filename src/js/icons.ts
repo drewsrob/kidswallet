@@ -74,25 +74,27 @@ export const AVATAR_ICON_KEYS = [
 ];
 
 /** Bezeichnung eines Avatar-Icons in der aktuellen Sprache (für Screenreader, Fallback: Key) */
-export function iconLabel(key) {
+export function iconLabel(key: string | null | undefined): string {
   const i18nKey = `symbols.avatars.${key}`;
   return hasKey(i18nKey) ? t(i18nKey) : String(key ?? '');
 }
 
-const PATHS = {
+const PATHS: Record<string, string> = {
   ...Object.fromEntries(GOAL_SYMBOLS.map(s => [s.id, s.svg])),
   ...BASE_PATHS,
 };
 
+export interface IconOptions {
+  /** Kantenlänge in px (Standard 24) */
+  size?: number;
+  className?: string;
+}
+
 /**
  * SVG-Icon als HTML-String rendern
- * @param {string} name  Icon-Key
- * @param {object} [opts]
- * @param {number} [opts.size=24]
- * @param {string} [opts.className='']
- * @returns {string}
+ * @param name  Icon-Key
  */
-export function icon(name, { size = 24, className = '' } = {}) {
+export function icon(name: string, { size = 24, className = '' }: IconOptions = {}): string {
   const paths = PATHS[name] ?? PATHS['star'];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${className ? ` class="${className}"` : ''} aria-hidden="true">${paths}</svg>`;
 }

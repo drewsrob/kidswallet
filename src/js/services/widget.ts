@@ -5,20 +5,39 @@ import { getFinancialStatus } from '../finance.ts';
 import { onLanguageChange } from '../i18n.ts';
 import { getThemePreference } from '../theme.ts';
 import { formatCurrency, getPaletteColors } from '../utils.ts';
+import type { AppState, Child } from '../types.ts';
 
-const Widgets = registerPlugin('KidsWalletWidgets');
+/** Anzeige eines Kindes im Android-Widget (Farben als CSS-Farbwerte) */
+interface WidgetChildSnapshot {
+  id: string;
+  name: string;
+  balance: string;
+  startColor: string;
+  endColor: string;
+  textColor: string | null;
+}
+
+/** Natives Widget-Plugin der Android-App */
+interface KidsWalletWidgetsPlugin {
+  publishSnapshot(options: { children: WidgetChildSnapshot[] }): Promise<void>;
+}
+
+const Widgets = registerPlugin<KidsWalletWidgetsPlugin>('KidsWalletWidgets');
 const walletLink = 'io.github.drewsrob.kidswallet://widget/wallet?';
-const reportSyncError = err => console.error('Android-Widget konnte nicht aktualisiert werden:', err);
+const reportSyncError = (err: unknown) => console.error('Android-Widget konnte nicht aktualisiert werden:', err);
 
-export async function initializeAndroidWidgets(state, openWallet) {
+export async function initializeAndroidWidgets(
+  state: Pick<AppState, 'children' | 'settings'>,
+  openWallet: (childId: string) => void,
+): Promise<void> {
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
-  let lastSnapshot;
+  let lastSnapshot: string | undefined;
 
-  async function publish(children, currency) {
+  async function publish(children: Child[], currency: string) {
     const preference = getThemePreference();
     const dark = preference === 'dark' || (preference === 'system' && systemDark.matches);
     const darkInk = dark ? getComputedStyle(document.documentElement).getPropertyValue('--color-text').trim() : null;
-    const snapshot = children.map(child => {
+    const snapshot = children.map((child): WidgetChildSnapshot => {
       const { hero } = getPaletteColors(child.colorPaletteIndex);
       return {
         id: String(child.id),
@@ -40,7 +59,7 @@ export async function initializeAndroidWidgets(state, openWallet) {
     }
   }
 
-  const sync = (children, currency) => { publish(children, currency).catch(reportSyncError); };
+  const sync = (children: Child[], currency: string) => { publish(children, currency).catch(reportSyncError); };
   const refresh = async () => {
     const { children, settings } = await api.getState();
     await publish(children, settings.currency);
@@ -55,7 +74,7 @@ export async function initializeAndroidWidgets(state, openWallet) {
   sync(state.children, state.settings.currency);
 
   let receivedLink = false;
-  const handleLink = url => {
+  const handleLink = (url: string | undefined) => {
     if (!url?.startsWith(walletLink)) return;
     const childId = new URLSearchParams(url.slice(walletLink.length)).get('child');
     if (childId) {

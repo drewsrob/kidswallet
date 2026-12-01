@@ -5,11 +5,13 @@ declare const __APP_CONTACT__: { url: string | null; email: string | null };
 
 // Open-Source-Komponenten aus package.json (vite.config.js → openSourceLicenses)
 declare module 'virtual:licenses' {
-  const licenses: Array<{
+  export interface LicenseEntry {
     name: string;
     version: string;
-    license: string;
+    // null, wenn das Paket keine Lizenz angibt (scripts/app-info.mjs → licenseOf)
+    license: string | null;
     scope: 'runtime' | 'development';
-  }>;
+  }
+  const licenses: LicenseEntry[];
   export default licenses;
 }

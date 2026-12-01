@@ -1,25 +1,54 @@
 // status.ts – Berechnung von Statusinformationen (nächste Auszahlung, Ziel-Status, Dashboard-Hinweise)
 import { calcPercent, formatCurrency } from './utils.ts';
 import { t, getLocale } from './i18n.ts';
+import type { Allowance, Goal } from './types.ts';
+
+/** Für die Auszahlungsberechnung benötigte Felder einer Taschengeld-Regel */
+export type PayoutAllowance = Pick<Allowance, 'isActive' | 'lastExecuted' | 'activeSince' | 'frequency' | 'dayOfWeek' | 'dayOfMonth'>;
+
+export interface NextPayout {
+  date: Date;
+  inDays: number;
+  dateLabel: string;
+  relLabel: string;
+  text: string;
+}
+
+export interface GoalStatus {
+  state: 'reached' | 'almost' | 'progress';
+  pct: number;
+  rest: number;
+  text: string;
+}
+
+export type StatusTone = 'success' | 'info' | 'attention';
+
+/** Hinweis für Dashboard bzw. Statusliste */
+export interface DashboardStatus {
+  tone: StatusTone;
+  icon: string;
+  text: string;
+  href?: string;
+}
 
 // Ab diesem Fortschritt (in %) gilt ein Ziel als „fast erreicht“
 export const GOAL_ALMOST_THRESHOLD = 80;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-function startOfDay(d) {
+function startOfDay(d: Date): Date {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
 }
 
-function localDateStr(d) {
+function localDateStr(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function daysBetween(from, to) {
-  return Math.round((startOfDay(to) - startOfDay(from)) / DAY_MS);
+function daysBetween(from: Date, to: Date): number {
+  return Math.round((startOfDay(to).getTime() - startOfDay(from).getTime()) / DAY_MS);
 }
 
-function isDueOn(allowance, d) {
+function isDueOn(allowance: PayoutAllowance, d: Date): boolean {
   return allowance.frequency === 'weekly'
     ? allowance.dayOfWeek === d.getDay()
     : allowance.dayOfMonth === d.getDate();
@@ -27,9 +56,8 @@ function isDueOn(allowance, d) {
 
 /**
  * Nächster Auszahlungstag einer aktiven Regel (heute zählt, solange heute noch nicht ausgezahlt wurde).
- * @returns {Date|null}
  */
-export function getNextPayoutDate(allowance, now = new Date()) {
+export function getNextPayoutDate(allowance: PayoutAllowance | null | undefined, now: Date = new Date()): Date | null {
   if (!allowance?.isActive) return null;
   const today = startOfDay(now);
   const todayStr = localDateStr(today);
@@ -48,8 +76,8 @@ export function getNextPayoutDate(allowance, now = new Date()) {
 }
 
 /** Früheste nächste Auszahlung über alle aktiven Regeln. */
-export function getNextPayout(allowances, now = new Date()) {
-  const dates = allowances.map(a => getNextPayoutDate(a, now)).filter(Boolean);
+export function getNextPayout(allowances: PayoutAllowance[], now: Date = new Date()): NextPayout | null {
+  const dates = allowances.map(a => getNextPayoutDate(a, now)).filter((d): d is Date => Boolean(d));
   if (!dates.length) return null;
   const date = dates.reduce((min, d) => (d < min ? d : min));
   const inDays = daysBetween(now, date);
@@ -62,9 +90,8 @@ export function getNextPayout(allowances, now = new Date()) {
 
 /**
  * Status eines Sparziels relativ zum Guthaben.
- * @returns {{ state: 'reached'|'almost'|'progress', pct: number, rest: number, text: string }}
  */
-export function getGoalStatus(goal, balance, currency = '€') {
+export function getGoalStatus(goal: Pick<Goal, 'targetAmount'>, balance: number, currency: string = '€'): GoalStatus {
   const pct = Math.min(99, calcPercent(Math.min(balance, goal.targetAmount), goal.targetAmount));
   const rest = Math.max(0, +(goal.targetAmount - balance).toFixed(2));
   if (rest <= 0) return { state: 'reached', pct: 100, rest: 0, text: t('goal.reached') };
@@ -75,10 +102,16 @@ export function getGoalStatus(goal, balance, currency = '€') {
 
 /**
  * Wichtigste Hinweise für das Dashboard eines Kindes (nach Priorität, begrenzt).
- * tone: 'success' | 'info' | 'attention'
  */
-export function getDashboardStatuses({ childId, allowances, goals, balance, now = new Date(), limit = 2 }) {
-  const statuses = [];
+export function getDashboardStatuses({ childId, allowances, goals, balance, now = new Date(), limit = 2 }: {
+  childId: string;
+  allowances: PayoutAllowance[];
+  goals: Pick<Goal, 'purchasedAt' | 'targetAmount' | 'name' | 'createdAt'>[];
+  balance: number;
+  now?: Date;
+  limit?: number;
+}): DashboardStatus[] {
+  const statuses: DashboardStatus[] = [];
   const todayStr = localDateStr(now);
 
   const reached = goals.filter(g => !g.purchasedAt && balance >= g.targetAmount);

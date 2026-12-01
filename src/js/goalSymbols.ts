@@ -15,8 +15,15 @@
 
 import { t, hasKey, getLanguage } from './i18n.ts';
 
+/** Sparziel-Symbol der Bibliothek */
+export interface GoalSymbol {
+  id: string;
+  category: string;
+  svg: string;
+}
+
 /** Kategorie-IDs in Anzeigereihenfolge */
-export const GOAL_SYMBOL_CATEGORIES = [
+export const GOAL_SYMBOL_CATEGORIES: string[] = [
   'spielzeug',
   'forschen',
   'medien',
@@ -26,7 +33,7 @@ export const GOAL_SYMBOL_CATEGORIES = [
 
 export const DEFAULT_GOAL_SYMBOL = 'bike';
 
-export const GOAL_SYMBOLS = [
+export const GOAL_SYMBOLS: GoalSymbol[] = [
   // ── Spielzeug ────────────────────────────────────────────────────────────
   {
     id: 'blocks', category: 'spielzeug',
@@ -217,30 +224,30 @@ export const GOAL_SYMBOLS = [
 const BY_ID = new Map(GOAL_SYMBOLS.map(s => [s.id, s]));
 
 /** Symbol per ID (oder undefined) */
-export function getGoalSymbol(id) {
+export function getGoalSymbol(id: string): GoalSymbol | undefined {
   return BY_ID.get(id);
 }
 
 /** Sichtbare Bezeichnung eines Symbols in der aktuellen Sprache (Fallback: ID) */
-export function getSymbolName(id) {
+export function getSymbolName(id: string | null | undefined): string {
   const key = `symbols.items.${id}.name`;
   return hasKey(key) ? t(key) : String(id ?? '');
 }
 
 /** Suchbegriffe eines Symbols in der aktuellen Sprache (ein Text) */
-export function getSymbolKeywords(id) {
+export function getSymbolKeywords(id: string): string {
   const key = `symbols.items.${id}.keywords`;
   return hasKey(key) ? t(key) : '';
 }
 
 /** Kategoriename in der aktuellen Sprache (Fallback: ID) */
-export function getCategoryName(id) {
+export function getCategoryName(id: string | null | undefined): string {
   const key = `symbols.categories.${id}`;
   return hasKey(key) ? t(key) : String(id ?? '');
 }
 
 /** Klein, ohne Akzente/Umlaut-Punkte, ß → ss – damit „bar“ auch „Bär“ findet */
-export function normalizeSearch(text) {
+export function normalizeSearch(text: string | null | undefined): string {
   return String(text ?? '')
     .toLowerCase()
     .replace(/ß/g, 'ss')
@@ -250,9 +257,9 @@ export function normalizeSearch(text) {
 }
 
 // Suchindex je Sprache – wird beim ersten Suchen in einer Sprache aufgebaut
-const searchIndexes = new Map();
+const searchIndexes = new Map<string, Map<string, string>>();
 
-function searchIndex() {
+function searchIndex(): Map<string, string> {
   const lang = getLanguage();
   let index = searchIndexes.get(lang);
   if (!index) {
@@ -269,7 +276,7 @@ function searchIndex() {
  * Prüft, ob ein Symbol zur Suche passt. Alle Suchwörter müssen in Name,
  * Synonymen oder Kategorie vorkommen (Teilwort-Treffer, z. B. „rad“ → Fahrrad).
  */
-export function matchesGoalSymbol(symbol, query) {
+export function matchesGoalSymbol(symbol: Pick<GoalSymbol, 'id'>, query: string | null | undefined): boolean {
   const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
   if (!terms.length) return true;
   const haystack = searchIndex().get(symbol.id) ?? '';
@@ -277,6 +284,6 @@ export function matchesGoalSymbol(symbol, query) {
 }
 
 /** Symbole, die zur Suche passen (Reihenfolge der Bibliothek bleibt erhalten) */
-export function searchGoalSymbols(query) {
+export function searchGoalSymbols(query: string | null | undefined): GoalSymbol[] {
   return GOAL_SYMBOLS.filter(s => matchesGoalSymbol(s, query));
 }

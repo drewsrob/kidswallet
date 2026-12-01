@@ -5,15 +5,15 @@
 
 import { getState, setState } from './state.ts';
 
-export function isPinEnabled() {
+export function isPinEnabled(): boolean {
   return getState().settings?.pinEnabled === true;
 }
 
 /** Verwaltung zugänglich: ohne PIN-Schutz immer, sonst nach dem Entsperren */
-export function isAdminUnlocked() {
+export function isAdminUnlocked(): boolean {
   return !isPinEnabled() || getState().adminAuthenticated;
 }
 
-export function setPinEnabled(enabled) {
+export function setPinEnabled(enabled: boolean): void {
   setState({ settings: { ...getState().settings, pinEnabled: enabled, pinMigrationPending: false } });
 }

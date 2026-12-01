@@ -10,12 +10,10 @@ export { DomainError } from './domain-error.ts';
 /**
  * Fehler in eine verständliche Meldung übersetzen.
  * Fachliche Fehler werden als übersetztes Detail angehängt, technische Fehler nie direkt angezeigt.
- * @param {unknown} err
- * @param {string} fallback  Bereits übersetzte, aktionsbezogene Meldung, z. B. t('transaction.bookingFailed')
- * @returns {string}
+ * @param fallback  Bereits übersetzte, aktionsbezogene Meldung, z. B. t('transaction.bookingFailed')
  */
-export function describeError(err, fallback) {
-  if (err?.name === 'QuotaExceededError') return `${fallback} ${t('errors.storageFull')}`;
+export function describeError(err: unknown, fallback: string): string {
+  if ((err as { name?: unknown } | null | undefined)?.name === 'QuotaExceededError') return `${fallback} ${t('errors.storageFull')}`;
   if (err instanceof DomainError) {
     const detail = t(`errors.${err.code}`, err.params).replace(/[.!]$/, '');
     return t('errors.withDetail', { message: fallback, detail });

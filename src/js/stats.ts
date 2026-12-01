@@ -9,17 +9,73 @@
 // `premium: true` markieren – getAvailableRanges() blendet sie ohne Freischaltung aus.
 
 import { isFinancingTransfer } from './finance.ts';
+import type { Transaction } from './types.ts';
 
-/**
- * @typedef {Object} StatsRange
- * @property {string} id
- * @property {number} months         Länge des Zeitraums
- * @property {'week'|'month'} bucket Auflösung der Diagrammpunkte
- * @property {boolean} [premium]
- */
+export type StatsBucket = 'week' | 'month';
 
-/** @type {StatsRange[]} */
-export const STATS_RANGES = [
+export interface StatsRange {
+  id: string;
+  /** Länge des Zeitraums */
+  months: number;
+  /** Auflösung der Diagrammpunkte */
+  bucket: StatsBucket;
+  premium?: boolean;
+}
+
+/** Für die Statistik benötigte Felder einer Buchung */
+export type StatsTransaction = Pick<Transaction, 'amount' | 'type' | 'date'>;
+
+/** Summen eines Zeitraums in Währungseinheiten */
+export interface PeriodTotals {
+  income: number;
+  expense: number;
+  net: number;
+  count: number;
+  advances: number;
+  fees: number;
+  repayments: number;
+}
+
+export interface MonthGroup<T extends StatsTransaction = Transaction> extends PeriodTotals {
+  key: string;
+  date: Date;
+  items: T[];
+}
+
+export interface ActivityPoint extends PeriodTotals {
+  start: Date;
+}
+
+export interface ActivitySeries {
+  range: StatsRange;
+  points: ActivityPoint[];
+  income: number;
+  expense: number;
+  count: number;
+  hasEnoughData: boolean;
+}
+
+/** Zwischensummen in Cent */
+interface PeriodCents {
+  income: number;
+  expense: number;
+  count: number;
+  advances: number;
+  fees: number;
+  repayments: number;
+}
+
+interface MonthCents extends PeriodCents {
+  key: string;
+}
+
+interface StatsIndex {
+  months: Map<string, MonthCents>;
+  total: PeriodCents;
+  oldest: Date | null;
+}
+
+export const STATS_RANGES: StatsRange[] = [
   { id: '1m', months: 1, bucket: 'week' },
   { id: '3m', months: 3, bucket: 'week' },
   { id: '6m', months: 6, bucket: 'month' },
@@ -32,48 +88,50 @@ const MIN_TRANSACTIONS = 2;
 const MIN_BUCKETS = 2;
 
 /** Zeiträume, die angeboten werden (Premium-Zeiträume nur mit Freischaltung). */
-export function getAvailableRanges({ premium = false } = {}) {
+export function getAvailableRanges({ premium = false }: { premium?: boolean } = {}): StatsRange[] {
   return STATS_RANGES.filter(r => premium || !r.premium);
 }
 
-export function getRange(id) {
-  return STATS_RANGES.find(r => r.id === id) ?? STATS_RANGES.find(r => r.id === DEFAULT_RANGE_ID);
+export function getRange(id: string | null | undefined): StatsRange {
+  return STATS_RANGES.find(r => r.id === id) ?? STATS_RANGES.find(r => r.id === DEFAULT_RANGE_ID)!;
 }
 
 // ── Hilfsfunktionen ───────────────────────────────────────────────────────────
 
-const toCents = (amount) => Math.round(Number(amount) * 100) || 0;
-const fromCents = (cents) => cents / 100;
+const toCents = (amount: unknown): number => Math.round(Number(amount) * 100) || 0;
+const fromCents = (cents: number): number => cents / 100;
 
-const monthKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+const monthKey = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 
-function startOfWeek(d) {
+function startOfWeek(d: Date): Date {
   // Woche beginnt am Montag
   return new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
 }
 
-function startOfMonth(d) {
+function startOfMonth(d: Date): Date {
   return new Date(d.getFullYear(), d.getMonth(), 1);
 }
 
-function addBucket(d, bucket) {
+function addBucket(d: Date, bucket: StatsBucket): Date {
   return bucket === 'week'
     ? new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7)
     : new Date(d.getFullYear(), d.getMonth() + 1, 1);
 }
 
-const startOfBucket = (d, bucket) => (bucket === 'week' ? startOfWeek(d) : startOfMonth(d));
+const startOfBucket = (d: Date, bucket: StatsBucket): Date => (bucket === 'week' ? startOfWeek(d) : startOfMonth(d));
 
-function periodOut({ income, expense, count, advances = 0, fees = 0, repayments = 0 }) {
+function periodOut({ income, expense, count, advances = 0, fees = 0, repayments = 0 }: {
+  income: number; expense: number; count: number; advances?: number; fees?: number; repayments?: number;
+}): PeriodTotals {
   return {
     income: fromCents(income), expense: fromCents(expense), net: fromCents(income - expense), count,
     advances: fromCents(advances), fees: fromCents(fees), repayments: fromCents(repayments),
   };
 }
 
-const emptyPeriod = () => ({ income: 0, expense: 0, count: 0, advances: 0, fees: 0, repayments: 0 });
+const emptyPeriod = (): PeriodCents => ({ income: 0, expense: 0, count: 0, advances: 0, fees: 0, repayments: 0 });
 
-function accumulate(period, tx) {
+function accumulate(period: PeriodCents, tx: StatsTransaction): void {
   const cents = toCents(tx.amount);
   period.count++;
   if (tx.type === 'advance') period.advances += cents;
@@ -84,10 +142,9 @@ function accumulate(period, tx) {
 }
 // ── Cache ─────────────────────────────────────────────────────────────────────
 
-/** @type {WeakMap<object[], { index?: ReturnType<typeof buildIndex>, series: Map<string, object> }>} */
-const cache = new WeakMap();
+const cache = new WeakMap<readonly StatsTransaction[], { index?: StatsIndex; series: Map<string, ActivitySeries> }>();
 
-function entryFor(transactions) {
+function entryFor(transactions: readonly StatsTransaction[]) {
   let entry = cache.get(transactions);
   if (!entry) cache.set(transactions, (entry = { series: new Map() }));
   return entry;
@@ -97,10 +154,10 @@ function entryFor(transactions) {
  * Ein einziger Durchlauf über alle Buchungen: Summen je Monat, Gesamtsummen, älteste Buchung.
  * Einnahmen = positive Beträge, Ausgaben = negative Beträge (als positiver Wert).
  */
-function buildIndex(transactions) {
-  const months = new Map();
+function buildIndex(transactions: readonly StatsTransaction[]): StatsIndex {
+  const months = new Map<string, MonthCents>();
   const total = emptyPeriod();
-  let oldest = null;
+  let oldest: Date | null = null;
 
   for (const tx of transactions) {
     const date = new Date(tx.date);
@@ -116,7 +173,7 @@ function buildIndex(transactions) {
   return { months, total, oldest };
 }
 
-function indexFor(transactions) {
+function indexFor(transactions: readonly StatsTransaction[]): StatsIndex {
   const entry = entryFor(transactions);
   entry.index ??= buildIndex(transactions);
   return entry.index;
@@ -124,11 +181,8 @@ function indexFor(transactions) {
 
 // ── Öffentliche Auswertungen ──────────────────────────────────────────────────
 
-/**
- * Summen über alle Buchungen seit Bestehen des Kontos.
- * @returns {{ income: number, expense: number, net: number, count: number, since: Date|null }}
- */
-export function getTotals(transactions) {
+/** Summen über alle Buchungen seit Bestehen des Kontos. */
+export function getTotals(transactions: readonly StatsTransaction[]): PeriodTotals & { since: Date | null } {
   const { total, oldest } = indexFor(transactions);
   return { ...periodOut(total), since: oldest };
 }
@@ -136,41 +190,30 @@ export function getTotals(transactions) {
 /**
  * Buchungen nach Kalendermonat gruppieren – neueste Monate zuerst, inkl. Monatssummen.
  * Die Reihenfolge der Buchungen innerhalb eines Monats bleibt erhalten.
- * @returns {{ key: string, date: Date, income: number, expense: number, net: number, count: number, items: object[] }[]}
  */
-export function groupByMonth(transactions) {
+export function groupByMonth<T extends StatsTransaction>(transactions: readonly T[]): MonthGroup<T>[] {
   const { months } = indexFor(transactions);
-  const groups = new Map();
+  const groups = new Map<string, MonthGroup<T>>();
   for (const tx of transactions) {
     const date = new Date(tx.date);
     if (Number.isNaN(date.getTime())) continue;
     const key = monthKey(date);
     let g = groups.get(key);
     if (!g) {
-      g = { key, date: startOfMonth(date), ...periodOut(months.get(key)), items: [] };
+      g = { key, date: startOfMonth(date), ...periodOut(months.get(key)!), items: [] };
       groups.set(key, g);
     }
     g.items.push(tx);
   }
-  return [...groups.values()].sort((a, b) => b.date - a.date);
+  return [...groups.values()].sort((a, b) => b.date.getTime() - a.date.getTime());
 }
 
 /**
  * Verlauf von Einnahmen und Ausgaben für einen Zeitraum (aggregiert je Woche bzw. Monat).
  * Der Zeitraum beginnt frühestens mit der ältesten Buchung – vor Bestehen des Kontos
  * werden keine leeren Punkte erzeugt.
- *
- * @param {object[]} transactions
- * @param {string} rangeId
- * @param {Date} [now]
- * @returns {{
- *   range: StatsRange,
- *   points: { start: Date, income: number, expense: number, count: number }[],
- *   income: number, expense: number, count: number,
- *   hasEnoughData: boolean,
- * }}
  */
-export function getActivitySeries(transactions, rangeId, now = new Date()) {
+export function getActivitySeries(transactions: readonly StatsTransaction[], rangeId: string, now: Date = new Date()): ActivitySeries {
   const range = getRange(rangeId);
   const entry = entryFor(transactions);
   // Tagesgenau zwischenspeichern, damit sich die Werte über Mitternacht korrekt verschieben
@@ -187,7 +230,8 @@ export function getActivitySeries(transactions, rangeId, now = new Date()) {
   const firstStart = oldest && startOfBucket(oldest, bucket) > rangeStart ? startOfBucket(oldest, bucket) : rangeStart;
   const end = addBucket(startOfBucket(now, bucket), bucket);
 
-  const points = [];
+  // Erst Cent-Summen, am Ende per periodOut() in Währungseinheiten umgerechnet
+  const points: (PeriodCents & { start: Date })[] = [];
   for (let d = firstStart; d < end; d = addBucket(d, bucket)) {
     points.push({ start: d, ...emptyPeriod() });
   }
@@ -205,7 +249,7 @@ export function getActivitySeries(transactions, rangeId, now = new Date()) {
       const date = new Date(tx.date);
       if (!(date >= from) || date >= end) continue;
       // Sommer-/Winterzeit verschiebt um max. eine Stunde – Index per Rundung stabil
-      const i = Math.floor((startOfWeek(date) - from + WEEK_MS / 2) / WEEK_MS);
+      const i = Math.floor((startOfWeek(date).getTime() - from.getTime() + WEEK_MS / 2) / WEEK_MS);
       const p = points[i];
       if (!p) continue;
       accumulate(p, tx);
@@ -218,9 +262,9 @@ export function getActivitySeries(transactions, rangeId, now = new Date()) {
     Object.assign(p, periodOut(p));
   }
 
-  const result = {
+  const result: ActivitySeries = {
     range,
-    points,
+    points: points as ActivityPoint[],
     income: fromCents(income),
     expense: fromCents(expense),
     count,

@@ -2,30 +2,31 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { checkForReleaseUpdate, LAST_SEEN_VERSION_KEY, releaseChanges, releaseHeadline, sortReleases } from './ReleaseNotesService.ts';
+import type { Release, ReleaseNotesStorage } from './ReleaseNotesService.ts';
 import { compareVersions, parseVersion } from '../version.ts';
 
-const notes = [
+const notes: Release[] = [
   { version: '1.0.0', date: '2026-11-29', changes: ['First release'] },
   { version: '1.1.0', date: '2026-11-30', changes: ['New features'] },
 ];
 
-function memoryStorage() {
-  const values = new Map();
+function memoryStorage(): ReleaseNotesStorage {
+  const values = new Map<string, string>();
   return {
-    getItem: key => values.get(key) ?? null,
-    setItem: (key, value) => values.set(key, String(value)),
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => { values.set(key, String(value)); },
   };
 }
 
 test('first start waits for confirmation; repeat starts skip it, updates show it again', async () => {
   const storage = memoryStorage();
-  const shown = [];
-  const open = async (release, acknowledge) => {
+  const shown: string[] = [];
+  const open = async (release: Release, acknowledge: () => void) => {
     shown.push(release.version);
     assert.notEqual(storage.getItem(LAST_SEEN_VERSION_KEY), release.version);
     acknowledge();
   };
-  const run = version => checkForReleaseUpdate({ version, releases: notes, storage, open });
+  const run = (version: string) => checkForReleaseUpdate({ version, releases: notes, storage, open });
   await run('1.0.0');
   await run('1.0.0');
   await run('1.1.0');
@@ -49,9 +50,10 @@ test('dismissal without acknowledgement does not mark the version as seen', asyn
 
 test('storage errors propagate instead of pretending the confirmation succeeded', async () => {
   const error = new Error('Storage denied');
-  const options = { version: '1.1.0', releases: notes, open: async (_release, acknowledge) => acknowledge() };
+  const options = { version: '1.1.0', releases: notes,   open: async (_release: Release, acknowledge: () => void) => acknowledge() };
   await assert.rejects(checkForReleaseUpdate({
-    ...options, storage: { getItem() { throw error; } },
+      // Absichtlich unvollständiger Speicher: getItem wirft, setItem wird nie erreicht
+      ...options, storage: { getItem() { throw error; } } as unknown as ReleaseNotesStorage,
   }), error);
   await assert.rejects(checkForReleaseUpdate({
     ...options, storage: { getItem: () => null, setItem() { throw error; } },
@@ -97,9 +99,9 @@ test('release text follows the language with English/German fallback and support
 });
 
 test('published data: app version included, unique releases, valid dates, one headline plus short highlights', () => {
-  const readJson = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-  const releases = readJson('../../data/releaseNotes.json');
-  const { version } = readJson('../../../package.json');
+  const readJson = (path: string): unknown => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+  const releases = readJson('../../data/releaseNotes.json') as Release[];
+  const { version } = readJson('../../../package.json') as { version: string };
   const versions = releases.map(release => release.version);
   if (!parseVersion(version).preRelease) assert.ok(versions.includes(version), 'Current app needs release notes');
   assert.equal(new Set(versions).size, versions.length);

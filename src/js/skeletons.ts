@@ -5,26 +5,26 @@ import skeletonsHtml from './skeletons.html?raw';
 
 const blocks = parseBlocks(skeletonsHtml);
 
-const line = (size) => render(blocks.line, { size });
+const line = (size: string) => render(blocks.line, { size });
 const bar  = ()      => render(blocks.bar);
 const parts = { line, bar };
 
 // ── Startseite: Kind-Kacheln ──────────────────────────────────────────────
-export function skeletonHome() {
+export function skeletonHome(): string {
   return render(blocks.home, parts);
 }
 
 // ── Wallet: Hero + Buttons + Ziele + Buchungen ────────────────────────────
-export function skeletonWallet() {
+export function skeletonWallet(): string {
   return render(blocks.wallet, parts);
 }
 
 // ── Sparziele: Balance + Ziel-Karten ─────────────────────────────────────
-export function skeletonGoals() {
+export function skeletonGoals(): string {
   return render(blocks.goals, parts);
 }
 
 // ── Admin-Liste: Kinder / Taschengeld ────────────────────────────────────
-export function skeletonAdminList() {
+export function skeletonAdminList(): string {
   return render(blocks.adminList, parts);
 }

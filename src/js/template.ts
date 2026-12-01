@@ -61,39 +61,39 @@ const TEMPLATE_GLOBALS = {
  * Benannte Blöcke aus einer HTML-Template-Datei extrahieren.
  * Trennlinie: <!-- @block: blockName -->
  *
- * @param {string} html – Roher HTML-String (via ?raw import)
- * @returns {Object.<string, string>} – Map: Blockname → Template-String
+ * @param html – Roher HTML-String (via ?raw import)
+ * @returns Map: Blockname → Template-String
  */
-export function parseBlocks(html) {
-  const blocks = {};
+export function parseBlocks(html: string): Record<string, string> {
+  const blocks: Record<string, string> = {};
   const re = /<!--\s*@block:\s*(\w+)\s*-->([\s\S]*?)(?=<!--\s*@block:|$)/g;
-  let match;
+  let match: RegExpExecArray | null;
   while ((match = re.exec(html)) !== null) {
     blocks[match[1]] = match[2].trim();
   }
   return blocks;
 }
 
-const compiled = new Map();
+const compiled = new Map<string, (...args: unknown[]) => string>();
 
 /**
  * Template-String mit Daten rendern.
  * Der Template-String darf JavaScript-Template-Literal-Ausdrücke enthalten.
  * Globale Helfer aus TEMPLATE_GLOBALS sind automatisch verfügbar.
  *
- * @param {string} template – Template-String (Template-Literal-Inhalt ohne Backticks)
- * @param {Object} [data={}] – Zusätzliche Variablen, die im Template verfügbar sind
- * @returns {string} – Gerendertes HTML
+ * @param template – Template-String (Template-Literal-Inhalt ohne Backticks)
+ * @param data – Zusätzliche Variablen, die im Template verfügbar sind
+ * @returns Gerendertes HTML
  */
-export function render(template, data = {}) {
-  const ctx = { ...TEMPLATE_GLOBALS, ...data };
+export function render(template: string, data: Record<string, unknown> = {}): string {
+  const ctx: Record<string, unknown> = { ...TEMPLATE_GLOBALS, ...data };
   const names = Object.keys(ctx);
   // Kompilierte Templates je Template + Variablennamen wiederverwenden
   const key = `${names.join(',')}\0${template}`;
   let fn = compiled.get(key);
   if (!fn) {
     // eslint-disable-next-line no-new-func
-    fn = new Function(...names, `return \`${template}\``);
+    fn = new Function(...names, `return \`${template}\``) as (...args: unknown[]) => string;
     compiled.set(key, fn);
   }
   return fn(...Object.values(ctx));

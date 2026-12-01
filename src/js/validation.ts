@@ -3,11 +3,17 @@
 import { formatCurrency } from './utils.ts';
 import { t, getLocale } from './i18n.ts';
 
-/**
- * Betrag aus einem Textfeld lesen. Akzeptiert Komma und Punkt („2,50“, „2.50“, „1.000,50“).
- * @returns {{ empty: boolean, value: number, error: ''|'invalid'|'decimals'|'negative' }}
- */
-export function parseAmount(raw) {
+/** Prüfregel für ein Formularfeld: Fehlermeldung oder '' (gültig) */
+export type ValidationRule = (raw: string | null | undefined) => string;
+
+export interface ParsedAmount {
+  empty: boolean;
+  value: number;
+  error: '' | 'invalid' | 'decimals' | 'negative';
+}
+
+/** Betrag aus einem Textfeld lesen. Akzeptiert Komma und Punkt („2,50“, „2.50“, „1.000,50“). */
+export function parseAmount(raw: string | null | undefined): ParsedAmount {
   let s = String(raw ?? '').replace(/[\s€$£]/g, '');
   if (!s) return { empty: true, value: NaN, error: '' };
   if (/^[-−]/.test(s)) return { empty: false, value: NaN, error: 'negative' };
@@ -22,7 +28,7 @@ export function parseAmount(raw) {
 }
 
 /** Dezimaltrennzeichen der aktuellen Sprache („,“ oder „.“) */
-function decimalSeparator() {
+function decimalSeparator(): string {
   try {
     return new Intl.NumberFormat(getLocale()).formatToParts(1.5).find(p => p.type === 'decimal')?.value ?? '.';
   } catch {
@@ -31,13 +37,13 @@ function decimalSeparator() {
 }
 
 /** Betrag für ein Eingabefeld vorbelegen („2,50“ bzw. „2.50“ je nach Sprache). */
-export function formatAmountInput(amount) {
+export function formatAmountInput(amount: number | null | undefined): string {
   if (amount == null || isNaN(amount)) return '';
   return Number(amount).toFixed(2).replace('.', decimalSeparator());
 }
 
 /** Regel: Pflichtbetrag größer 0 und höchstens `max`. */
-export function amountRule({ max, currency = '€' }) {
+export function amountRule({ max, currency = '€' }: { max: number; currency?: string }): ValidationRule {
   return (raw) => {
     const { empty, value, error } = parseAmount(raw);
     if (empty) return t('validation.amountRequired');
@@ -51,7 +57,7 @@ export function amountRule({ max, currency = '€' }) {
 }
 
 /** Regel: Pflichtdatum (YYYY-MM-DD, wie von <input type="date">), nicht in der Zukunft. */
-export function dateRule({ max } = {}) {
+export function dateRule({ max }: { max?: string } = {}): ValidationRule {
   return (raw) => {
     const s = String(raw ?? '').trim();
     if (!s) return t('validation.dateRequired');
@@ -63,15 +69,15 @@ export function dateRule({ max } = {}) {
 }
 
 /** Regel: Pflichttext (nicht nur Leerzeichen). */
-export function requiredRule(message) {
+export function requiredRule(message?: string): ValidationRule {
   return (raw) => (String(raw ?? '').trim() ? '' : (message ?? t('validation.nameRequired')));
 }
 
 /**
  * Regel: ganze Zahl zwischen min und max.
- * @param {string|Function} message  Meldung oder Funktion, die sie zur Prüfzeit liefert
+ * @param message  Meldung oder Funktion, die sie zur Prüfzeit liefert
  */
-export function intRangeRule(min, max, message) {
+export function intRangeRule(min: number, max: number, message: string | (() => string)): ValidationRule {
   return (raw) => {
     const s = String(raw ?? '').trim();
     const n = Number(s);

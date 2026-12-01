@@ -2,8 +2,19 @@
 
 import { t, hasKey } from './i18n.ts';
 
+export interface HelpTopicMeta {
+  icon: string;
+  tone?: string;
+}
+
+export interface HelpTopic extends HelpTopicMeta {
+  title: string;
+  paragraphs: string[];
+  terms: { term: string; text: string }[];
+}
+
 /** Symbol aus icons.ts und optionaler Farbton je Hilfethema */
-export const HELP_TOPICS = {
+export const HELP_TOPICS: Record<string, HelpTopicMeta> = {
   home: { icon: 'users' },
   wallet: { icon: 'coin' },
   allowances: { icon: 'clock' },
@@ -26,16 +37,12 @@ export const HELP_TOPICS = {
   obligations: { icon: 'list' },
 };
 
-/**
- * Übersetztes Hilfethema oder null, falls unbekannt
- * @param {string} key
- * @returns {{ title: string, paragraphs: string[], terms: { term: string, text: string }[], icon: string, tone?: string } | null}
- */
-export function getHelpTopic(key) {
+/** Übersetztes Hilfethema oder null, falls unbekannt */
+export function getHelpTopic(key: string): HelpTopic | null {
   const meta = HELP_TOPICS[key];
   if (!meta || !hasKey(`help.${key}.title`)) return null;
-  const paragraphs = t(`help.${key}.paragraphs`, { returnObjects: true });
-  const terms = hasKey(`help.${key}.terms`) ? t(`help.${key}.terms`, { returnObjects: true }) : [];
+  const paragraphs = t<unknown>(`help.${key}.paragraphs`, { returnObjects: true });
+  const terms = hasKey(`help.${key}.terms`) ? t<unknown>(`help.${key}.terms`, { returnObjects: true }) : [];
   return {
     ...meta,
     title: t(`help.${key}.title`),
@@ -45,6 +52,6 @@ export function getHelpTopic(key) {
 }
 
 /** Screenreader-Beschriftung des Info-Buttons */
-export function helpButtonLabel(title) {
+export function helpButtonLabel(title: string): string {
   return t('help.buttonLabel', { title });
 }

@@ -16,9 +16,51 @@ export const BRAND_COLORS = {
   ink: '#ffffff',
 };
 
+export type BrandColor = keyof typeof BRAND_COLORS;
+
+interface Point {
+  x: number;
+  y: number;
+}
+
+/** Rechteck mit Radius; „tab“ ist nur links abgerundet */
+interface RectShape {
+  type: 'rect' | 'tab';
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  r: number;
+  rotate?: number;
+}
+
+interface CircleShape {
+  type: 'circle';
+  cx: number;
+  cy: number;
+  r: number;
+}
+
+type Shape = RectShape | CircleShape;
+
+interface MarkPart {
+  part: string;
+  fill: BrandColor;
+  mono: number;
+  shape: Shape;
+}
+
+/** Ein Pfad der Bildmarke (für SVG und Android-VectorDrawable) */
+export interface MarkPath {
+  d: string;
+  fill: string;
+  alpha: number;
+  evenOdd?: boolean;
+}
+
 // ── Geometrie (Entwurfsraster 100 × 100) ────────────────────────────────────
 // Nur flächige Formen, keine Linien – bleibt auch in 16–48 px erkennbar.
-const MARK = [
+const MARK: MarkPart[] = [
   { part: 'billBack',  fill: 'billTeal',  mono: 0.55, shape: { type: 'rect', x: 14, y: 17, w: 52, h: 34, r: 6, rotate: -12 } },
   { part: 'billFront', fill: 'billLight', mono: 0.8,  shape: { type: 'rect', x: 34, y: 12, w: 52, h: 34, r: 6, rotate: 9 } },
   { part: 'wallet',    fill: 'wallet',    mono: 1,    shape: { type: 'rect', x: 8, y: 38, w: 84, h: 50, r: 13 } },
@@ -28,24 +70,25 @@ const MARK = [
 // Optischer Mittelpunkt der Bildmarke im Entwurfsraster (die schwere Wallet-Fläche liegt unten)
 const MARK_CENTER = { x: 50, y: 51.5 };
 
-const fmt = (n) => String(Math.round(n * 100) / 100);
+const fmt = (n: number): string => String(Math.round(n * 100) / 100);
 
-function transformer({ scale, cx, cy, rotate = 0, pivot }) {
+function transformer({ scale, cx, cy, rotate = 0, pivot }: { scale: number; cx: number; cy: number; rotate?: number; pivot?: Point }): (x: number, y: number) => [number, number] {
   const rad = (rotate * Math.PI) / 180;
   const cos = Math.cos(rad), sin = Math.sin(rad);
   return (x, y) => {
     let px = x, py = y;
     if (rotate) {
-      const dx = x - pivot.x, dy = y - pivot.y;
-      px = pivot.x + dx * cos - dy * sin;
-      py = pivot.y + dx * sin + dy * cos;
+      // Bei Drehung ist immer ein Drehpunkt angegeben
+      const dx = x - pivot!.x, dy = y - pivot!.y;
+      px = pivot!.x + dx * cos - dy * sin;
+      py = pivot!.y + dx * sin + dy * cos;
     }
     return [cx + (px - MARK_CENTER.x) * scale, cy + (py - MARK_CENTER.y) * scale];
   };
 }
 
 /** Pfad aus Linien und Kreisbögen; Drehung/Skalierung erhalten Kreisbögen (gleichmäßige Skalierung). */
-function shapePath(shape, scale, cx, cy) {
+function shapePath(shape: Shape, scale: number, cx: number, cy: number): string {
   if (shape.type === 'circle') {
     const tf = transformer({ scale, cx, cy });
     const [x, y] = tf(shape.cx, shape.cy);
@@ -55,8 +98,8 @@ function shapePath(shape, scale, cx, cy) {
   const { x, y, w, h, r } = shape;
   const tf = transformer({ scale, cx, cy, rotate: shape.rotate, pivot: { x: x + w / 2, y: y + h / 2 } });
   const rr = fmt(r * scale);
-  const p = (px, py) => tf(px, py).map(fmt).join(',');
-  const arc = (px, py) => `A${rr},${rr} 0 0 1 ${p(px, py)}`;
+  const p = (px: number, py: number) => tf(px, py).map(fmt).join(',');
+  const arc = (px: number, py: number) => `A${rr},${rr} 0 0 1 ${p(px, py)}`;
   // „tab“: links abgerundet, rechts bündig mit der Wallet-Kante
   const rightRound = shape.type === 'rect';
   return [
@@ -68,26 +111,24 @@ function shapePath(shape, scale, cx, cy) {
   ].join('');
 }
 
-function insetShape(shape, d) {
+function insetShape(shape: RectShape, d: number): RectShape {
   return { ...shape, x: shape.x - d, y: shape.y - d, w: shape.w + d, h: shape.h + 2 * d, r: shape.r + d };
 }
 
 /**
  * Pfade der Bildmarke.
- * @param {{ size: number, markSize: number, mono?: boolean }} opts
  *   size = Kantenlänge der Zeichenfläche, markSize = Breite der 100er-Entwurfsfläche darin.
- * @returns {{ d: string, fill: string, alpha: number, evenOdd?: boolean }[]}
  */
-export function markPaths({ size, markSize, mono = false }) {
+export function markPaths({ size, markSize, mono = false }: { size: number; markSize: number; mono?: boolean }): MarkPath[] {
   const scale = markSize / 100;
   const c = size / 2;
-  const path = (shape) => shapePath(shape, scale, c, c);
+  const path = (shape: Shape) => shapePath(shape, scale, c, c);
   if (!mono) {
     return MARK.map(({ fill, shape }) => ({ d: path(shape), fill: BRAND_COLORS[fill], alpha: 1 }));
   }
   // Einfarbig (Android Themed Icons): Tiefe über Deckkraft, Lasche als Aussparung mit Fuge
-  const byPart = Object.fromEntries(MARK.map(m => [m.part, m]));
-  const strapGap = { ...insetShape(byPart.strap.shape, 3), type: 'tab' };
+  const byPart: Record<string, MarkPart> = Object.fromEntries(MARK.map(m => [m.part, m]));
+  const strapGap: RectShape = { ...insetShape(byPart.strap.shape as RectShape, 3), type: 'tab' };
   return [
     { d: path(byPart.billBack.shape), fill: '#000000', alpha: byPart.billBack.mono },
     { d: path(byPart.billFront.shape), fill: '#000000', alpha: byPart.billFront.mono },
@@ -96,17 +137,21 @@ export function markPaths({ size, markSize, mono = false }) {
   ];
 }
 
-function svgPaths(paths) {
+function svgPaths(paths: MarkPath[]): string {
   return paths.map(({ d, fill, alpha, evenOdd }) =>
     `<path d="${d}" fill="${fill}"${alpha < 1 ? ` fill-opacity="${alpha}"` : ''}${evenOdd ? ' fill-rule="evenodd"' : ''}/>`).join('');
 }
 
 /**
  * App-Icon als SVG (Fläche in KidsWallet-Blau + Wallet).
- * @param {{ size?: number, shape?: 'rounded'|'square'|'circle'|'none', markRatio?: number, attrs?: string }} [opts]
  *   markRatio = Breite der Bildmarke relativ zur Fläche.
  */
-export function brandIconSvg({ size = 512, shape = 'rounded', markRatio = 0.74, attrs = 'xmlns="http://www.w3.org/2000/svg"' } = {}) {
+export function brandIconSvg({ size = 512, shape = 'rounded', markRatio = 0.74, attrs = 'xmlns="http://www.w3.org/2000/svg"' }: {
+  size?: number;
+  shape?: 'rounded' | 'square' | 'circle' | 'none';
+  markRatio?: number;
+  attrs?: string;
+} = {}): string {
   const bg = {
     rounded: `<rect width="${size}" height="${size}" rx="${fmt(size * 0.225)}" fill="${BRAND_COLORS.blue}"/>`,
     square: `<rect width="${size}" height="${size}" fill="${BRAND_COLORS.blue}"/>`,
@@ -121,7 +166,7 @@ export function brandIconSvg({ size = 512, shape = 'rounded', markRatio = 0.74, 
  * Android-VectorDrawable (108 dp, Adaptive-Icon-Vordergrund). Die Bildmarke bleibt in der
  * sicheren Zone (Kreis Ø 66 dp), damit keine Launcher-Maske sie anschneidet.
  */
-export function androidVectorXml({ mono = false } = {}) {
+export function androidVectorXml({ mono = false }: { mono?: boolean } = {}): string {
   const paths = markPaths({ size: 108, markSize: 62, mono });
   const body = paths.map(({ d, fill, alpha, evenOdd }) => [
     '    <path',

@@ -1,6 +1,9 @@
 import { DomainError } from './domain-error.ts';
+import type {
+  Child, Debt, FinancialRules, FinancialStatus, Obligation, Transaction, WalletData,
+} from './types.ts';
 
-export const DEFAULT_FINANCIAL_RULES = Object.freeze({
+export const DEFAULT_FINANCIAL_RULES: Readonly<FinancialRules> = Object.freeze({
   allowAdvances: false,
   maxDebt: 10,
   feeModel: 'none',
@@ -8,19 +11,32 @@ export const DEFAULT_FINANCIAL_RULES = Object.freeze({
   repaymentPercent: 10,
 });
 
-export const toCents = amount => Math.round(amount * 100);
-const money = cents => cents / 100;
-const isMoney = value => typeof value === 'number' && Number.isFinite(value)
+export const toCents = (amount: number): number => Math.round(amount * 100);
+const money = (cents: number): number => cents / 100;
+const isMoney = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
   && value >= 0 && value <= 99999 && Math.abs(value * 100 - toCents(value)) < 1e-7;
 
-const isPercent = value => typeof value === 'number' && Number.isFinite(value)
+const isPercent = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
   && value >= 0 && value <= 100 && Math.abs(value * 100 - Math.round(value * 100)) < 1e-7;
 
+const byCreatedAt = (a: { createdAt: string }, b: { createdAt: string }) =>
+  new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+
 /** Zu ersetzender Betrag = Gesamtschaden × Beteiligung des Kindes, kaufmännisch auf Cent gerundet. */
-export const calculateObligationAmount = (damageAmount, sharePercent) =>
+export const calculateObligationAmount = (damageAmount: number, sharePercent: number): number =>
   money(Math.round(toCents(damageAmount) * Math.round(sharePercent * 100) / 10000));
 
-export function validateObligation(body) {
+export interface ObligationInput {
+  title?: unknown;
+  description?: unknown;
+  damageAmount?: unknown;
+  sharePercent?: unknown;
+}
+
+export type ValidatedObligation = Pick<Obligation,
+  'title' | 'description' | 'damageAmount' | 'sharePercent' | 'originalAmount'>;
+
+export function validateObligation(body: ObligationInput): ValidatedObligation {
   const title = String(body.title ?? '').trim();
   const description = String(body.description ?? '').trim();
   const { damageAmount, sharePercent } = body;
@@ -36,13 +52,13 @@ export function validateObligation(body) {
 }
 
 /** Offene Verpflichtungen eines Kindes in Tilgungsreihenfolge (FIFO: älteste zuerst). */
-export const getOpenObligations = (data, childId) =>
+export const getOpenObligations = (data: Pick<WalletData, 'obligations'>, childId: string): Obligation[] =>
   (data.obligations ?? []).filter(o => o.childId === childId && !o.completedAt && o.openAmount > 0)
-    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+    .sort(byCreatedAt);
 
-export function validateFinancialRules(rules) {
+export function validateFinancialRules(rules: Partial<FinancialRules> | null | undefined): FinancialRules {
   if (!rules || typeof rules.allowAdvances !== 'boolean'
-    || !['none', 'fixed', 'interest'].includes(rules.feeModel)
+    || !['none', 'fixed', 'interest'].includes(rules.feeModel as string)
     || !isMoney(rules.maxDebt) || (rules.allowAdvances && rules.maxDebt === 0)
     || !isMoney(rules.fixedFee)
     || typeof rules.repaymentPercent !== 'number' || !Number.isFinite(rules.repaymentPercent)
@@ -53,7 +69,13 @@ export function validateFinancialRules(rules) {
   return { ...DEFAULT_FINANCIAL_RULES, ...rules };
 }
 
-export function getFinancialStatus(child, openObligations = child.openObligations ?? []) {
+/** Kind mit optionalen Finanzfeldern: auch Datensätze aus älteren Versionen vor der Migration */
+type FinanceChild = Pick<Child, 'balance'> & Partial<Pick<Child, 'financialRules' | 'debt'>>
+  & { openObligations?: Obligation[] };
+
+export function getFinancialStatus(
+  child: FinanceChild, openObligations: Obligation[] = child.openObligations ?? [],
+): FinancialStatus {
   const rules = child.financialRules ?? DEFAULT_FINANCIAL_RULES;
   // Offene Verpflichtungen sperren neue Vorschüsse, ein bestehender Vorschuss bleibt unberührt.
   const advancesBlocked = openObligations.length > 0;
@@ -86,11 +108,13 @@ export function getFinancialStatus(child, openObligations = child.openObligation
  * Wirkung einer automatischen Taschengeldzahlung auf Guthaben und offenen Vorschuss – dieselbe
  * Rechnung wie beim Buchen, damit Vorschau (z. B. Kinderansicht) und Buchung übereinstimmen.
  */
-export function previewAllowanceRepayment(child, amount, openObligations = child.openObligations ?? []) {
+export function previewAllowanceRepayment(
+  child: FinanceChild, amount: number, openObligations: Obligation[] = child.openObligations ?? [],
+) {
   const status = getFinancialStatus(child, openObligations);
   // Verpflichtungen erhalten das volle Taschengeld, älteste zuerst; erst der Rest gleicht Vorschüsse aus.
   let remaining = toCents(amount);
-  const obligations = [];
+  const obligations: { id: string; repayment: number; after: number }[] = [];
   for (const obligation of openObligations) {
     if (remaining <= 0) break;
     const open = toCents(obligation.openAmount);
@@ -120,10 +144,10 @@ export function previewAllowanceRepayment(child, amount, openObligations = child
  * Verlauf des aktuellen Vorschussvorgangs (seit der offene Vorschuss zuletzt bei 0 lag):
  * insgesamt vorgestreckt (Vorschüsse + Gebühren) und bereits ausgeglichen.
  */
-export function getDebtProgress(transactions) {
+export function getDebtProgress(transactions: Transaction[]): { borrowed: number; repaid: number } {
   const movements = transactions
-    .filter(tx => tx.debtAfter && (tx.principalChange || tx.feeChange))
-    .sort((a, b) => new Date(a.date) - new Date(b.date));
+    .filter((tx): tx is Transaction & { debtAfter: Debt } => !!tx.debtAfter && !!(tx.principalChange || tx.feeChange))
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
   let borrowed = 0;
   let repaid = 0;
   for (const tx of movements) {
@@ -140,7 +164,7 @@ export function getDebtProgress(transactions) {
 }
 
 /** Status of the current debt episode: total = open + repaid (fees included). */
-export function getRepaymentProgress(child, transactions) {
+export function getRepaymentProgress(child: FinanceChild, transactions: Transaction[]) {
   const open = getFinancialStatus(child).totalDebt;
   if (open <= 0) return { open: 0, repaid: 0, total: 0, percent: 0 };
   const { repaid } = getDebtProgress(transactions);
@@ -149,12 +173,17 @@ export function getRepaymentProgress(child, transactions) {
 }
 
 /** Every movement records its cash effect and the two debt components separately. */
-export function bookFinanceTransaction(data, child, {
+export type BookingDetails = Partial<Omit<Transaction, 'id' | 'childId' | 'amount' | 'type'>>
+  & { type?: Transaction['type'] };
+
+export type FinanceBooking = BookingDetails & Pick<Transaction, 'amount' | 'type'>;
+
+export function bookFinanceTransaction(data: Pick<WalletData, 'transactions'>, child: Child, {
   amount, type, date = new Date().toISOString(), groupId = crypto.randomUUID(),
   principalChange = 0, feeChange = 0, cashChange = amount, ...details
-}) {
+}: FinanceBooking): Transaction {
   const createdAt = new Date().toISOString();
-  const tx = {
+  const tx: Transaction = {
     ...details, id: crypto.randomUUID(), childId: child.id, type, amount,
     description: details.description ?? '', date, groupId, cashChange, principalChange, feeChange,
     createdAt, updatedAt: createdAt,
@@ -169,10 +198,11 @@ export function bookFinanceTransaction(data, child, {
 }
 
 /** Nur manuell erfasste Einnahmen und Ausgaben sind nachträglich bearbeitbar. */
-export const isEditableTransaction = tx => tx?.type === 'manual' && !tx.migration;
+export const isEditableTransaction = (tx: Transaction | null | undefined): tx is Transaction =>
+  tx?.type === 'manual' && !tx.migration;
 
 /** Eine Ausgabe, die einen Vorschuss ausgelöst hat, teilt ihre groupId mit den Vorschuss-Buchungen. */
-export const hasLinkedTransactions = (data, tx) =>
+export const hasLinkedTransactions = (data: Pick<WalletData, 'transactions'>, tx: Transaction): boolean =>
   !!tx.groupId && data.transactions.some(other => other.id !== tx.id && other.groupId === tx.groupId);
 
 /**
@@ -180,7 +210,10 @@ export const hasLinkedTransactions = (data, tx) =>
  * Eine Betragsänderung verschiebt Guthaben und Zwischenstände (balanceAfter) aller späteren Buchungen
  * des Kindes um die Differenz; sie ist nur zulässig, wenn kein Stand dadurch negativ wird.
  */
-export function editManualTransaction(data, child, transactionId, { amount, description, date }) {
+export function editManualTransaction(
+  data: Pick<WalletData, 'transactions'>, child: Child, transactionId: string,
+  { amount, description, date }: Pick<Transaction, 'amount' | 'description' | 'date'>,
+): Transaction {
   const index = data.transactions.findIndex(tx => tx.id === transactionId && tx.childId === child.id);
   if (index < 0) throw new DomainError('transactionNotFound');
   const tx = data.transactions[index];
@@ -208,7 +241,11 @@ export function editManualTransaction(data, child, transactionId, { amount, desc
   return tx;
 }
 
-export function migrateChildFinance(data, child) {
+/** Ergänzt Finanzregeln und Vorschuss bei Kindern aus älteren Versionen. @returns true bei Änderung */
+export function migrateChildFinance(
+  data: Pick<WalletData, 'transactions'>,
+  child: Omit<Child, 'financialRules' | 'debt'> & Partial<Pick<Child, 'financialRules' | 'debt'>>,
+): boolean {
   let changed = false;
   if (!child.financialRules) {
     child.financialRules = { ...DEFAULT_FINANCIAL_RULES };
@@ -218,7 +255,7 @@ export function migrateChildFinance(data, child) {
     child.debt = { principal: 0, fees: 0 };
     if (child.balance < 0) {
       const amount = money(-toCents(child.balance));
-      bookFinanceTransaction(data, child, {
+      bookFinanceTransaction(data, child as Child, {
         amount, type: 'advance', principalChange: amount, migration: 'legacy_negative_balance',
       });
     }
@@ -227,7 +264,9 @@ export function migrateChildFinance(data, child) {
   return changed;
 }
 
-export function bookExpense(data, child, amount, details = {}) {
+export function bookExpense(
+  data: Pick<WalletData, 'transactions' | 'obligations'>, child: Child, amount: number, details: BookingDetails = {},
+): Transaction {
   const cents = toCents(amount);
   const shortfall = Math.max(0, cents - toCents(child.balance));
   const status = getFinancialStatus(child);
@@ -253,10 +292,13 @@ export function bookExpense(data, child, amount, details = {}) {
       amount: -money(fee), type: 'loan_fee', cashChange: 0, feeChange: money(fee), groupId, date,
     });
   }
-  return bookFinanceTransaction(data, child, { ...details, amount: -money(cents), groupId, date });
+  // Aufrufer geben den Buchungstyp in details mit (z. B. 'manual', 'goal_purchase')
+  return bookFinanceTransaction(data, child, { ...details, amount: -money(cents), groupId, date } as FinanceBooking);
 }
 
-export function bookRepayment(data, child, amount, details = {}) {
+export function bookRepayment(
+  data: Pick<WalletData, 'transactions'>, child: Child, amount: number, details: BookingDetails = {},
+): Transaction {
   const cents = toCents(amount);
   const status = getFinancialStatus(child);
   if (cents <= 0 || cents > toCents(child.balance) || cents > toCents(status.totalDebt)) {
@@ -269,13 +311,15 @@ export function bookRepayment(data, child, amount, details = {}) {
   });
 }
 
-export function bookAllowance(data, child, amount, details) {
+export function bookAllowance(
+  data: Pick<WalletData, 'transactions' | 'obligations'>, child: Child, amount: number, details: BookingDetails,
+): Transaction {
   const openObligations = getOpenObligations(data, child.id);
   const status = getFinancialStatus(child, openObligations);
   const { repayment, obligations } = previewAllowanceRepayment(child, amount, openObligations);
   const transaction = bookFinanceTransaction(data, child, { ...details, amount, type: 'allowance' });
   for (const { id, repayment: paid, after } of obligations) {
-    const obligation = openObligations.find(o => o.id === id);
+    const obligation = openObligations.find(o => o.id === id)!;
     obligation.openAmount = after;
     if (after === 0) obligation.completedAt = transaction.date;
     bookFinanceTransaction(data, child, {
@@ -294,6 +338,6 @@ export function bookAllowance(data, child, amount, details) {
 }
 
 // Financing transfers are neither earned income nor consumption.
-export function isFinancingTransfer(tx) {
+export function isFinancingTransfer(tx: Pick<Transaction, 'type'>): boolean {
   return tx.type === 'advance' || tx.type === 'debt_repayment';
 }

@@ -2,13 +2,13 @@
 
 import { t, getLocale } from './i18n.ts';
 import { BRAND_COLORS } from './brand.ts';
+import type { Allowance } from './types.ts';
 
 /**
  * Geldbetrag im Zahlenformat der aktuellen Sprache formatieren
- * @param {number} amount
- * @param {string} currency Währungssymbol (z.B. "€")
+ * @param currency Währungssymbol (z.B. "€")
  */
-export function formatCurrency(amount, currency = '€') {
+export function formatCurrency(amount: number, currency: string = '€'): string {
   const formatted = new Intl.NumberFormat(getLocale(), {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -17,11 +17,8 @@ export function formatCurrency(amount, currency = '€') {
   return t('format.currency', { amount: formatted, currency }).replace(/ /g, '\u202f');
 }
 
-/**
- * ISO-Datum im Datumsformat der aktuellen Sprache formatieren
- * @param {string} isoString
- */
-export function formatDate(isoString) {
+/** ISO-Datum im Datumsformat der aktuellen Sprache formatieren */
+export function formatDate(isoString: string): string {
   return new Date(isoString).toLocaleDateString(getLocale(), {
     day: '2-digit',
     month: '2-digit',
@@ -30,35 +27,29 @@ export function formatDate(isoString) {
 }
 
 /** Uhrzeit (Stunden:Minuten) im Format der aktuellen Sprache */
-export function formatTime(isoString) {
+export function formatTime(isoString: string): string {
   return new Date(isoString).toLocaleTimeString(getLocale(), { hour: '2-digit', minute: '2-digit' });
 }
 
 /** Datum mit Uhrzeit, z. B. „26.11.2026, 10:30 Uhr“ */
-export function formatDateTime(isoString) {
+export function formatDateTime(isoString: string): string {
   return t('format.dateTime', { date: formatDate(isoString), time: formatTime(isoString) });
 }
 
-/**
- * Wochentag-Namen der aktuellen Sprache (Index 0 = Sonntag)
- * @param {'long'|'short'} [width]
- */
-export function getDayNames(width = 'long') {
+/** Wochentag-Namen der aktuellen Sprache (Index 0 = Sonntag) */
+export function getDayNames(width: 'long' | 'short' = 'long'): string[] {
   const fmt = new Intl.DateTimeFormat(getLocale(), { weekday: width });
   // 2023-01-01 war ein Sonntag
   return Array.from({ length: 7 }, (_, i) => fmt.format(new Date(2023, 0, 1 + i)));
 }
 
-/**
- * Datum als relative Zeit formatieren (heute, gestern, ...)
- * @param {string} isoString
- */
-export function formatRelativeDate(isoString) {
+/** Datum als relative Zeit formatieren (heute, gestern, ...) */
+export function formatRelativeDate(isoString: string): string {
   const date = new Date(isoString);
   const now = new Date();
   // Kalendertage vergleichen, nicht 24-h-Blöcke (gestern 22 Uhr ≠ „Heute“)
-  const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  const diffDays = Math.round((startOfDay(now) - startOfDay(date)) / (1000 * 60 * 60 * 24));
+  const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const diffDays = Math.round((startOfDay(now).getTime() - startOfDay(date).getTime()) / (1000 * 60 * 60 * 24));
 
   if (diffDays <= 0) return t('format.today');
   if (diffDays === 1) return t('format.yesterday');
@@ -66,11 +57,8 @@ export function formatRelativeDate(isoString) {
   return formatDate(isoString);
 }
 
-/**
- * HTML-Sonderzeichen escapen (verhindert XSS in Template-Literals)
- * @param {*} str
- */
-export function escapeHtml(str) {
+/** HTML-Sonderzeichen escapen (verhindert XSS in Template-Literals) */
+export function escapeHtml(str: unknown): string {
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -81,9 +69,9 @@ export function escapeHtml(str) {
 
 /**
  * Kind-Farbthema auf :root setzen
- * @param {number} paletteIndex 0–7
+ * @param paletteIndex 0–7
  */
-export function applyChildTheme(paletteIndex) {
+export function applyChildTheme(paletteIndex: number): void {
   const idx = Math.max(0, Math.min(7, Number(paletteIndex) || 0));
   const root = document.documentElement;
   root.style.setProperty('--child-primary', `var(--palette-${idx}-primary)`);
@@ -95,7 +83,7 @@ export function applyChildTheme(paletteIndex) {
 /**
  * Kind-Farbthema zurücksetzen auf den gewählten bzw. Standard-Akzent (KidsWallet-Blau)
  */
-export function resetChildTheme() {
+export function resetChildTheme(): void {
   const accent = localStorage.getItem('kidswallet-accent') || BRAND_COLORS.accent;
   document.documentElement.style.setProperty('--child-primary', accent);
   document.documentElement.style.setProperty('--child-light', `color-mix(in srgb, ${accent} 15%, transparent)`);
@@ -104,29 +92,35 @@ export function resetChildTheme() {
 
 // ── Barrierefreie Farbableitung (WCAG 2.x) ──────────────────────────────────
 // Feste Theme-Flächen aus variables.css, gegen die Text geprüft wird.
-const THEME_SURFACES = {
+const THEME_SURFACES: {
+  light: { bg: string; surfaces: string[]; inverse: string; heroInks: string[] };
+  dark: { bg: string; surfaces: string[]; inverse: string; heroInk: string };
+} = {
   light: { bg: '#ffffff', surfaces: ['#ffffff', '#f4f6fb'], inverse: '#ffffff', heroInks: ['#1f2328', '#000000'] },
   dark:  { bg: '#22272e', surfaces: ['#22272e', '#2d333b', '#373e47'], inverse: '#22272e', heroInk: '#edf2f7' },
 };
 const AA_TEXT = 4.5;
 const MAX_FILL_SHIFT = 0.2;
 
-function _rgb(hex) {
+type Rgb = number[];
+type Hsl = [number, number, number];
+
+function _rgb(hex: string): Rgb {
   let h = String(hex).trim().replace('#', '');
   if (h.length === 3) h = h.split('').map(c => c + c).join('');
   return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) || 0);
 }
 
-function _hex(rgb) {
+function _hex(rgb: Rgb): string {
   return '#' + rgb.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
 }
 
-function _mix(a, b, t) {
+function _mix(a: string, b: string, t: number): string {
   const x = _rgb(a), y = _rgb(b);
   return _hex(x.map((v, i) => v * (1 - t) + y[i] * t));
 }
 
-function _luminance(hex) {
+function _luminance(hex: string): number {
   const [r, g, b] = _rgb(hex).map(v => {
     const c = v / 255;
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
@@ -134,13 +128,13 @@ function _luminance(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-export function contrastRatio(a, b) {
+export function contrastRatio(a: string, b: string): number {
   const la = _luminance(a), lb = _luminance(b);
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
 /** Verschiebt `hex` schrittweise Richtung `toward`, bis alle Hintergründe ≥ min erreichen. */
-function _shiftUntil(hex, toward, backgrounds, min = AA_TEXT) {
+function _shiftUntil(hex: string, toward: string, backgrounds: string[], min: number = AA_TEXT): { color: string; shift: number } {
   for (let t = 0; t <= 1; t += 0.01) {
     const c = _mix(hex, toward, t);
     if (backgrounds.every(bg => contrastRatio(c, bg) >= min)) return { color: c, shift: t };
@@ -148,7 +142,7 @@ function _shiftUntil(hex, toward, backgrounds, min = AA_TEXT) {
   return { color: toward, shift: 1 };
 }
 
-function _toHsl(hex) {
+function _toHsl(hex: string): Hsl {
   const [r, g, b] = _rgb(hex).map(v => v / 255);
   const max = Math.max(r, g, b), min = Math.min(r, g, b);
   const l = (max + min) / 2;
@@ -159,11 +153,11 @@ function _toHsl(hex) {
   return [h / 6, s, l];
 }
 
-function _fromHsl([h, s, l]) {
+function _fromHsl([h, s, l]: Hsl): string {
   if (s === 0) return _hex([l, l, l].map(v => v * 255));
   const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
   const p = 2 * l - q;
-  const ch = (t) => {
+  const ch = (t: number) => {
     t = (t + 1) % 1;
     if (t < 1 / 6) return p + (q - p) * 6 * t;
     if (t < 1 / 2) return q;
@@ -174,13 +168,13 @@ function _fromHsl([h, s, l]) {
 }
 
 /** Gleicher Farbton, Helligkeit um `delta` verschoben, Sättigung optional gedeckelt – nie neutral. */
-function _shade(hex, delta, maxSat = 1) {
+function _shade(hex: string, delta: number, maxSat: number = 1): string {
   const [h, s, l] = _toHsl(hex);
   return _fromHsl([h, Math.min(s, maxSat), Math.min(0.95, Math.max(0.05, l + delta))]);
 }
 
 /** Dunkelt `hex` um höchstens `maxDelta` ab, solange `ink` darauf AA-Kontrast behält. */
-function _darkenWhile(hex, maxDelta, ink) {
+function _darkenWhile(hex: string, maxDelta: number, ink: string): string {
   let best = hex;
   for (let d = 0.01; d <= maxDelta + 1e-9; d += 0.01) {
     const c = _shade(hex, -d);
@@ -200,7 +194,15 @@ const HERO_DARK_MAX_SAT = 0.7;
  * Dunkel: Kinderfarbe wird zunächst so weit abgedunkelt, bis helle Schrift AA erreicht.
  * `inkL` ist die Schrift im hellen Theme mit AA-Kontrast auf beiden Stopps.
  */
-export function heroGradient(hex) {
+export interface HeroGradient {
+  startL: string;
+  endL: string;
+  startD: string;
+  endD: string;
+  inkL: string;
+}
+
+export function heroGradient(hex: string): HeroGradient {
   const { light, dark } = THEME_SURFACES;
   const startL = _shade(hex, HERO_DEPTH / 2);
   const endL = _darkenWhile(hex, HERO_DEPTH / 2, '#000000');
@@ -213,7 +215,7 @@ export function heroGradient(hex) {
 }
 
 /** Füllfarbe + Schriftfarbe für Buttons; bevorzugt die Theme-Schrift, sonst die Gegenfarbe. */
-function _fillPair(hex, preferredInk, otherInk) {
+function _fillPair(hex: string, preferredInk: string, otherInk: string): { fill: string; ink: string } {
   const towardAway = contrastRatio(preferredInk, '#ffffff') > contrastRatio(preferredInk, '#000000') ? '#ffffff' : '#000000';
   const preferred = _shiftUntil(hex, towardAway, [preferredInk]);
   if (preferred.shift <= MAX_FILL_SHIFT) return { fill: preferred.color, ink: preferredInk };
@@ -225,13 +227,11 @@ function _fillPair(hex, preferredInk, otherInk) {
  * Leitet aus einer Basisfarbe lesbare Varianten für helles und dunkles Theme ab und
  * setzt sie als --{prefix}-text-l/-d, --{prefix}-fill-l/-d, --{prefix}-on-fill-l/-d,
  * --{prefix}-hero-ink-l und --{prefix}-hero-start/-end-l/-d auf :root.
- * @param {'child'|'accent'} prefix
- * @param {string} hex
  */
-export function applyColorTokens(prefix, hex) {
+export function applyColorTokens(prefix: 'child' | 'accent', hex: string): void {
   if (!/^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(String(hex).trim())) return;
   const { light, dark } = THEME_SURFACES;
-  const tint = (bg, t) => _mix(bg, hex, t);
+  const tint = (bg: string, t: number) => _mix(bg, hex, t);
 
   const textL = _shiftUntil(hex, '#000000', [...light.surfaces, tint('#f4f6fb', 0.15), tint('#ffffff', 0.2)]).color;
   const textD = _shiftUntil(hex, '#ffffff', [...dark.surfaces, tint('#2d333b', 0.15), tint('#373e47', 0.15)]).color;
@@ -253,12 +253,15 @@ export function applyColorTokens(prefix, hex) {
   style.setProperty(`--${prefix}-hero-end-d`, hero.endD);
 }
 
-/**
- * Palette-Farbe direkt aus CSS-Variablen auslesen
- * @param {number} paletteIndex
- * @returns {{ primary: string, light: string }}
- */
-export function getPaletteColors(paletteIndex) {
+export interface PaletteColors {
+  primary: string;
+  light: string;
+  ink: string;
+  hero: HeroGradient;
+}
+
+/** Palette-Farbe direkt aus CSS-Variablen auslesen */
+export function getPaletteColors(paletteIndex: number): PaletteColors {
   const idx = Math.max(0, Math.min(7, Number(paletteIndex) || 0));
   const style = getComputedStyle(document.documentElement);
   const primary = style.getPropertyValue(`--palette-${idx}-primary`).trim();
@@ -271,42 +274,31 @@ export function getPaletteColors(paletteIndex) {
 }
 
 /** Lesbarste Schriftfarbe (weiß oder fast schwarz) auf einer Fläche in `hex`. */
-export function inkOn(hex) {
+export function inkOn(hex: string): string {
   return contrastRatio('#ffffff', hex) >= contrastRatio('#1f2328', hex) ? '#ffffff' : '#1f2328';
 }
 
-/**
- * Taschengeld-Regel als lesbaren String formatieren
- * @param {object} allowance
- */
-export function formatAllowanceSchedule(allowance) {
+/** Taschengeld-Regel als lesbaren String formatieren */
+export function formatAllowanceSchedule(allowance: Pick<Allowance, 'frequency' | 'dayOfWeek' | 'dayOfMonth'>): string {
   if (allowance.frequency === 'weekly') {
-    return t('allowance.scheduleWeekly', { day: getDayNames()[allowance.dayOfWeek] });
+    return t('allowance.scheduleWeekly', { day: getDayNames()[allowance.dayOfWeek!] });
   }
   return t('allowance.scheduleMonthly', { day: allowance.dayOfMonth });
 }
 
-/**
- * Prozentsatz berechnen (0–100, geclampt)
- * @param {number} current
- * @param {number} total
- */
-export function calcPercent(current, total) {
+/** Prozentsatz berechnen (0–100, geclampt) */
+export function calcPercent(current: number, total: number): number {
   if (!total || total <= 0) return 0;
   return Math.min(100, Math.round((current / total) * 100));
 }
 
 /**
  * Geldbetrag animiert von `from` bis `to` hochzählen
- * @param {HTMLElement} el
- * @param {number} from
- * @param {number} to
- * @param {string} currency
- * @param {number} duration in ms
+ * @param duration in ms
  */
-export function animateCountUp(el, from, to, currency, duration = 800) {
+export function animateCountUp(el: HTMLElement, from: number, to: number, currency: string, duration: number = 800): void {
   const start = performance.now();
-  function tick(now) {
+  function tick(now: number) {
     const progress = Math.min(Math.max((now - start) / duration, 0), 1);
     const eased = 1 - Math.pow(1 - progress, 3);
     el.textContent = formatCurrency(from + (to - from) * eased, currency);

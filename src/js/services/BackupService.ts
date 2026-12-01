@@ -20,15 +20,59 @@
 export const BACKUP_APP = 'KidsWallet';
 import { validateFinancialRules, validateObligation, toCents } from '../finance.ts';
 import { DomainError } from '../domain-error.ts';
+import type {
+  Allowance, Child, Debt, Goal, Obligation, StoredSettings, Transaction,
+} from '../types.ts';
 
 export const BACKUP_VERSION = 2;
 export const SUPPORTED_BACKUP_VERSIONS = [1, 2];
 
-const ENTITY_KEYS = ['children', 'allowances', 'transactions', 'goals'];
+const ENTITY_KEYS = ['children', 'allowances', 'transactions', 'goals'] as const;
+
+/** Geräteeinstellungen im Backup; `language` fehlt in älteren Backups */
+export interface BackupPreferences {
+  theme: string | null;
+  accent: string | null;
+  language?: string | null;
+}
+
+/** Fachliche Daten eines Backups (Format siehe oben) */
+export interface BackupData {
+  children: Child[];
+  allowances: Allowance[];
+  transactions: Transaction[];
+  goals: Goal[];
+  obligations: Obligation[];
+  settings: StoredSettings;
+  preferences: BackupPreferences;
+}
+
+export interface Backup {
+  version: number;
+  createdAt: string;
+  app: string;
+  data: BackupData;
+}
+
+export interface BackupMeta {
+  lastBackupAt?: string;
+  version?: number;
+}
+
+/** Austauschbare Speicherschicht für Export und Wiederherstellung */
+export interface BackupStorageAdapter {
+  read(): BackupData;
+  write(data: BackupData): void;
+  readMeta(): BackupMeta | null;
+  writeMeta(meta: BackupMeta): void;
+}
+
+export type BackupErrorCode = 'invalid' | 'unsupportedVersion' | 'corrupt';
 
 export class BackupError extends Error {
-  /** @param {'invalid' | 'unsupportedVersion' | 'corrupt'} code */
-  constructor(code, message) {
+  declare code: BackupErrorCode;
+
+  constructor(code: BackupErrorCode, message?: string) {
     super(message ?? code);
     this.name = 'BackupError';
     this.code = code;
@@ -44,15 +88,16 @@ const LS_KEYS = {
   meta: 'kidswallet-backup-meta',
 };
 
-export const localStorageAdapter = {
+export const localStorageAdapter: BackupStorageAdapter = {
   /** Aktuellen Datenbestand im Backup-Datenformat liefern */
   read() {
-    let stored = {};
+    let stored: Record<string, unknown> = {};
     try { stored = JSON.parse(localStorage.getItem(LS_KEYS.data) ?? '{}') ?? {}; } catch { stored = {}; }
-    const data = { ...stored };
+    // Ungeprüfte Speicherdaten – geprüft wird erst beim Import (validateBackup)
+    const data = { ...stored } as unknown as BackupData;
     for (const key of ENTITY_KEYS) data[key] = Array.isArray(stored[key]) ? stored[key] : [];
-    data.obligations = stored.obligations ?? [];
-    data.settings = isPlainObject(stored.settings) ? stored.settings : {};
+    data.obligations = (stored.obligations ?? []) as Obligation[];
+    data.settings = (isPlainObject(stored.settings) ? stored.settings : {}) as unknown as StoredSettings;
     data.preferences = {
       theme: localStorage.getItem(LS_KEYS.theme),
       accent: localStorage.getItem(LS_KEYS.accent),
@@ -66,7 +111,7 @@ export const localStorageAdapter = {
   write(data) {
     const { preferences, ...appData } = data;
     const keys = [LS_KEYS.data, LS_KEYS.theme, LS_KEYS.accent, LS_KEYS.language];
-    const previous = keys.map(k => [k, localStorage.getItem(k)]);
+    const previous = keys.map((k): [string, string | null] => [k, localStorage.getItem(k)]);
     try {
       localStorage.setItem(LS_KEYS.data, JSON.stringify(appData));
       setOrRemove(LS_KEYS.theme, preferences?.theme);
@@ -88,7 +133,7 @@ export const localStorageAdapter = {
   },
 };
 
-function setOrRemove(key, value) {
+function setOrRemove(key: string, value: string | null | undefined): void {
   if (value === null || value === undefined) localStorage.removeItem(key);
   else localStorage.setItem(key, value);
 }
@@ -96,7 +141,7 @@ function setOrRemove(key, value) {
 // ── Export ──────────────────────────────────────────────────────────────────
 
 /** Vollständiges Backup-Objekt aus dem aktuellen Datenbestand erzeugen */
-export function createBackup({ adapter = localStorageAdapter, now = new Date() } = {}) {
+export function createBackup({ adapter = localStorageAdapter, now = new Date() }: { adapter?: BackupStorageAdapter; now?: Date } = {}): Backup {
   return {
     version: BACKUP_VERSION,
     createdAt: now.toISOString(),
@@ -105,25 +150,24 @@ export function createBackup({ adapter = localStorageAdapter, now = new Date() }
   };
 }
 
-export function serializeBackup(backup) {
+export function serializeBackup(backup: Backup): string {
   return JSON.stringify(backup, null, 2);
 }
 
 /** Dateiname nach Schema kidswallet-backup-YYYY-MM-DD.json (lokales Datum) */
-export function backupFileName(date = new Date()) {
-  const pad = (n) => String(n).padStart(2, '0');
+export function backupFileName(date: Date = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
   return `kidswallet-backup-${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}.json`;
 }
 
 /** Erfolgreichen Export vermerken (Datum + Version für die Übersicht) */
-export function recordBackupCreated(backup, { adapter = localStorageAdapter } = {}) {
-  const meta = { ...(adapter.readMeta() ?? {}), lastBackupAt: backup.createdAt, version: backup.version };
+export function recordBackupCreated(backup: Pick<Backup, 'createdAt' | 'version'>, { adapter = localStorageAdapter }: { adapter?: BackupStorageAdapter } = {}): BackupMeta {
+  const meta: BackupMeta = { ...(adapter.readMeta() ?? {}), lastBackupAt: backup.createdAt, version: backup.version };
   adapter.writeMeta(meta);
   return meta;
 }
 
-/** @returns {{ lastBackupAt?: string, version?: number } | null} */
-export function getBackupInfo({ adapter = localStorageAdapter } = {}) {
+export function getBackupInfo({ adapter = localStorageAdapter }: { adapter?: BackupStorageAdapter } = {}): BackupMeta | null {
   return adapter.readMeta();
 }
 
@@ -131,12 +175,11 @@ export function getBackupInfo({ adapter = localStorageAdapter } = {}) {
 
 /**
  * Dateiinhalt einlesen und vollständig prüfen.
- * @param {string} text
- * @returns {object} geprüftes Backup
+ * @returns geprüftes Backup
  * @throws {BackupError}
  */
-export function parseBackup(text) {
-  let parsed;
+export function parseBackup(text: string): Backup {
+  let parsed: unknown;
   try {
     parsed = JSON.parse(String(text).replace(/^\uFEFF/, ''));
   } catch {
@@ -150,23 +193,24 @@ export function parseBackup(text) {
  * Struktur und Version prüfen.
  * @throws {BackupError}
  */
-export function validateBackup(backup) {
+export function validateBackup(backup: unknown): Backup {
   if (!isPlainObject(backup) || backup.app !== BACKUP_APP) throw new BackupError('invalid');
-  if (!Number.isInteger(backup.version) || !SUPPORTED_BACKUP_VERSIONS.includes(backup.version)) {
+  if (!Number.isInteger(backup.version) || !SUPPORTED_BACKUP_VERSIONS.includes(backup.version as number)) {
     throw new BackupError('unsupportedVersion');
   }
   if (typeof backup.createdAt !== 'string' || Number.isNaN(Date.parse(backup.createdAt))) {
     throw new BackupError('corrupt', 'createdAt');
   }
 
-  const { data } = backup;
+  // Ab hier werden die Felder einzeln geprüft; der Typ beschreibt die erwartete Struktur
+  const { data } = backup as { data: BackupData };
   if (!isPlainObject(data)) throw new BackupError('corrupt', 'data');
 
   for (const key of ENTITY_KEYS) {
     if (!Array.isArray(data[key])) throw new BackupError('corrupt', key);
   }
-  const check = (list, name, fields) => {
-    const ids = new Set();
+  const check = (list: readonly unknown[], name: string, fields: Record<string, (v: unknown) => boolean>) => {
+    const ids = new Set<unknown>();
     for (const item of list) {
       if (!isPlainObject(item) || !isId(item.id) || ids.has(item.id)) throw new BackupError('corrupt', name);
       ids.add(item.id);
@@ -226,8 +270,8 @@ export function validateBackup(backup) {
         && t.childId === tx.childId && t.groupId === tx.groupId && t.date === tx.date);
       if (!obligation || !source
         || ![tx.amount, tx.cashChange, tx.balanceAfter, tx.obligationAfter].every(isMoney)
-        || tx.amount >= 0 || tx.cashChange !== tx.amount || tx.balanceAfter < 0
-        || tx.obligationAfter < 0 || tx.obligationAfter > obligation.originalAmount
+        || tx.amount >= 0 || tx.cashChange !== tx.amount || tx.balanceAfter! < 0
+        || tx.obligationAfter! < 0 || tx.obligationAfter! > obligation.originalAmount
         || tx.principalChange !== 0 || tx.feeChange !== 0 || !isDebt(tx.debtAfter) || !isId(tx.groupId)) {
         throw new BackupError('corrupt', 'transactions.obligation');
       }
@@ -235,10 +279,10 @@ export function validateBackup(backup) {
     }
     if (!['advance', 'loan_fee', 'debt_repayment'].includes(tx.type)) continue;
     if (![tx.amount, tx.cashChange, tx.principalChange, tx.feeChange, tx.balanceAfter].every(isMoney)
-      || !isDebt(tx.debtAfter) || tx.balanceAfter < 0 || !isId(tx.groupId)) {
+      || !isDebt(tx.debtAfter) || tx.balanceAfter! < 0 || !isId(tx.groupId)) {
       throw new BackupError('corrupt', 'transactions.finance');
     }
-    const [amount, cash, principal, fees] = [tx.amount, tx.cashChange, tx.principalChange, tx.feeChange].map(toCents);
+    const [amount, cash, principal, fees] = ([tx.amount, tx.cashChange, tx.principalChange, tx.feeChange] as number[]).map(toCents);
     const valid = tx.type === 'advance'
       ? amount > 0 && cash === amount && principal === amount && fees === 0
       : tx.type === 'loan_fee'
@@ -260,26 +304,26 @@ export function validateBackup(backup) {
     || !(preferences.language == null || /^[a-z]{2,3}$/.test(preferences.language))) {
     throw new BackupError('corrupt', 'preferences');
   }
-  return backup;
+  return backup as unknown as Backup;
 }
 
 /**
  * Geprüftes Backup wiederherstellen – ersetzt den aktuellen Datenbestand vollständig.
  * @throws {BackupError}
  */
-export function restoreBackup(backup, { adapter = localStorageAdapter } = {}) {
+export function restoreBackup(backup: Backup, { adapter = localStorageAdapter }: { adapter?: BackupStorageAdapter } = {}): void {
   validateBackup(backup);
   adapter.write(backup.data);
 }
 
 // ── Hilfsfunktionen ─────────────────────────────────────────────────────────
-function isPlainObject(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
-function isString(v) { return typeof v === 'string' && v.trim() !== ''; }
-function isNumber(v) { return typeof v === 'number' && Number.isFinite(v); }
-function isId(v) { return isString(v) || Number.isInteger(v); }
-function isMoney(v) {
+function isPlainObject(v: unknown): v is Record<string, unknown> { return v !== null && typeof v === 'object' && !Array.isArray(v); }
+function isString(v: unknown): v is string { return typeof v === 'string' && v.trim() !== ''; }
+function isNumber(v: unknown): v is number { return typeof v === 'number' && Number.isFinite(v); }
+function isId(v: unknown): v is string | number { return isString(v) || Number.isInteger(v); }
+function isMoney(v: unknown): v is number {
   return isNumber(v) && Number.isSafeInteger(toCents(v)) && Math.abs(v * 100 - toCents(v)) < 1e-7;
 }
-function isDebt(v) {
+function isDebt(v: unknown): v is Debt {
   return isPlainObject(v) && isMoney(v.principal) && isMoney(v.fees) && v.principal >= 0 && v.fees >= 0;
 }

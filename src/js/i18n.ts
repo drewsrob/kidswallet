@@ -5,6 +5,7 @@
 // Statisches HTML: data-i18n="key" (Textinhalt), data-i18n-attr="aria-label:key;title:key2"
 
 import i18next from 'i18next';
+import type { TOptions } from 'i18next';
 import de from '../i18n/de.json';
 import en from '../i18n/en.json';
 import fr from '../i18n/fr.json';
@@ -25,10 +26,13 @@ export const SUPPORTED_LANGUAGES = [
 ];
 
 const RESOURCES = { de, en, fr, es, pt };
-const isSupported = (code) => SUPPORTED_LANGUAGES.some(l => l.code === code);
-const baseCode = (tag) => String(tag || '').toLowerCase().split(/[-_]/)[0];
+const isSupported = (code: string | null | undefined): boolean => SUPPORTED_LANGUAGES.some(l => l.code === code);
+const baseCode = (tag: string | null | undefined): string => String(tag || '').toLowerCase().split(/[-_]/)[0];
 
-function storedLanguage() {
+/** Optionen bzw. Interpolationswerte für t() */
+export type TranslateOptions = Record<string, unknown>;
+
+function storedLanguage(): string | null {
   try {
     const code = localStorage.getItem(LANGUAGE_STORAGE_KEY);
     return isSupported(code) ? code : null;
@@ -38,8 +42,8 @@ function storedLanguage() {
 }
 
 /** Gerätesprache → unterstützte Sprache, sonst Englisch */
-export function detectDeviceLanguage() {
-  const tags = (typeof navigator !== 'undefined' && (navigator.languages?.length ? navigator.languages : [navigator.language])) || [];
+export function detectDeviceLanguage(): string {
+  const tags: readonly string[] = (typeof navigator !== 'undefined' && (navigator.languages?.length ? navigator.languages : [navigator.language])) || [];
   for (const tag of tags) {
     const code = baseCode(tag);
     if (isSupported(code)) return code;
@@ -47,7 +51,7 @@ export function detectDeviceLanguage() {
   return FALLBACK_LANGUAGE;
 }
 
-const missingReported = new Set();
+const missingReported = new Set<string>();
 
 i18next.init({
   resources: Object.fromEntries(Object.entries(RESOURCES).map(([code, translation]) => [code, { translation }])),
@@ -68,34 +72,40 @@ i18next.init({
 
 document.documentElement.lang = i18next.language;
 
-/** Text zum Schlüssel in der aktuellen Sprache */
-export const t = (key, options) => i18next.t(key, options);
+/**
+ * Text zum Schlüssel in der aktuellen Sprache.
+ * Mit `{ returnObjects: true }` liefert t() die rohe Struktur (z. B. ein Array), Typ über `T` angeben.
+ */
+export const t = ((key: string, options?: TranslateOptions) => i18next.t(key, options as TOptions)) as {
+  <T = unknown>(key: string, options: TranslateOptions & { returnObjects: true }): T;
+  (key: string, options?: TranslateOptions): string;
+};
 
 /** Prüft, ob ein Schlüssel existiert (z. B. für Altdaten-Zuordnungen) */
-export const hasKey = (key) => i18next.exists(key);
+export const hasKey = (key: string): boolean => i18next.exists(key);
 
-export function getLanguage() {
-  return isSupported(i18next.resolvedLanguage) ? i18next.resolvedLanguage : FALLBACK_LANGUAGE;
+export function getLanguage(): string {
+  return isSupported(i18next.resolvedLanguage) ? i18next.resolvedLanguage! : FALLBACK_LANGUAGE;
 }
 
 /** Locale für Intl-Formatierungen; regionale Gerätevariante bleibt erhalten (z. B. de-AT, pt-BR) */
-export function getLocale() {
+export function getLocale(): string {
   const code = getLanguage();
   const device = typeof navigator !== 'undefined' ? navigator.language : '';
   if (device && baseCode(device) === code) return device;
-  return SUPPORTED_LANGUAGES.find(l => l.code === code).locale;
+  return SUPPORTED_LANGUAGES.find(l => l.code === code)!.locale;
 }
 
 /** true, wenn die Sprache manuell gewählt wurde (überschreibt die Gerätesprache) */
-export function isLanguageManual() {
+export function isLanguageManual(): boolean {
   return storedLanguage() !== null;
 }
 
 /**
  * Sprache wechseln und dauerhaft speichern.
- * @param {string|null} code  Sprachcode oder null für „wie Gerät“
+ * @param code  Sprachcode oder null für „wie Gerät“
  */
-export async function setLanguage(code) {
+export async function setLanguage(code: string | null): Promise<void> {
   if (code && !isSupported(code)) throw new Error(`Unsupported language: ${code}`);
   try {
     if (code) localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
@@ -110,7 +120,7 @@ export function reloadLanguage() {
 }
 
 /** Callback bei Sprachwechsel; liefert eine Abmeldefunktion */
-export function onLanguageChange(callback) {
+export function onLanguageChange(callback: (lng: string) => void): () => void {
   i18next.on('languageChanged', callback);
   return () => i18next.off('languageChanged', callback);
 }
@@ -118,12 +128,12 @@ export function onLanguageChange(callback) {
 i18next.on('languageChanged', (lng) => { document.documentElement.lang = lng; });
 
 /** Statisches Markup mit data-i18n / data-i18n-attr übersetzen */
-export function translateDom(root = document) {
-  root.querySelectorAll('[data-i18n]').forEach(el => {
-    el.textContent = t(el.dataset.i18n);
+export function translateDom(root: ParentNode = document): void {
+  root.querySelectorAll<HTMLElement>('[data-i18n]').forEach(el => {
+    el.textContent = t(el.dataset.i18n!);
   });
-  root.querySelectorAll('[data-i18n-attr]').forEach(el => {
-    el.dataset.i18nAttr.split(';').forEach(pair => {
+  root.querySelectorAll<HTMLElement>('[data-i18n-attr]').forEach(el => {
+    el.dataset.i18nAttr!.split(';').forEach(pair => {
       const [attr, key] = pair.split(':').map(s => s.trim());
       if (attr && key) el.setAttribute(attr, t(key));
     });

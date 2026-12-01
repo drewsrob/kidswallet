@@ -5,30 +5,46 @@ import { DEFAULT_FINANCIAL_RULES, bookAllowance, getDebtProgress, getFinancialSt
 import { getTotals, groupByMonth, getActivitySeries } from './stats.ts';
 import { createBackup, parseBackup, restoreBackup } from './services/BackupService.ts';
 import { readFileSync } from 'node:fs';
+import type { Allowance, Child, FeeModel, FinancialRules, Obligation, Transaction, WalletData } from './types.ts';
+import type { Backup, BackupData } from './services/BackupService.ts';
+
+interface HelpSection { paragraphs: string[]; terms: { term: string; text: string }[] }
+interface Translation {
+  finance: Record<string, unknown> & { models: { interest: string } };
+  obligations: Record<string, unknown>;
+  goal: Record<string, unknown>;
+  errors: Record<string, unknown>;
+  help: { finance: HelpSection; obligations: HelpSection };
+}
 
 const key = 'kidswallet-data';
-const stored = () => JSON.parse(localStorage.getItem(key));
-const persistedChild = id => stored().children.find(c => c.id === id);
-const rules = overrides => ({ ...DEFAULT_FINANCIAL_RULES, allowAdvances: true, ...overrides });
-const createMila = balance => api.createChild({ name: 'Mila', balance });
-const expectCode = (action, code) => assert.throws(action, error => error.code === code);
-const localDate = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+const stored = (): WalletData => JSON.parse(localStorage.getItem(key)!);
+const persistedChild = (id: string): Child => stored().children.find(c => c.id === id)!;
+const rules = (overrides: Partial<FinancialRules>): FinancialRules => ({ ...DEFAULT_FINANCIAL_RULES, allowAdvances: true, ...overrides });
+const createMila = (balance: number) => api.createChild({ name: 'Mila', balance });
+const expectCode = (action: () => unknown, code: string) =>
+  assert.throws(action, (error: unknown) => (error as { code?: unknown }).code === code);
+const localDate = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+// Bewusst minimales Kind: nur die Felder, die die Finanzlogik liest
+const financeChild = (fields: Pick<Child, 'id' | 'balance' | 'debt' | 'financialRules'>): Child => fields as Child;
+const emptyTransactions = (): Transaction[] => [];
 
 beforeEach(() => {
-  const values = new Map();
+  const values = new Map<string, string>();
+  // Minimaler Speicher-Mock ohne length/clear/key
   globalThis.localStorage = {
-    getItem: k => values.get(k) ?? null,
-    setItem: (k, v) => values.set(k, String(v)),
-    removeItem: k => values.delete(k),
-  };
+    getItem: (k: string) => values.get(k) ?? null,
+    setItem: (k: string, v: string) => values.set(k, String(v)),
+    removeItem: (k: string) => values.delete(k),
+  } as unknown as Storage;
 });
 
 test('widget receives committed balances after money moves and child deletion', async t => {
   const mila = await createMila(2);
   const other = await api.createChild({ name: 'Paul', balance: 8.5 });
-  const balances = [];
+  const balances: [string, number][][] = [];
   t.after(onWalletDataSaved(children => {
-    const amounts = children.map(c => [c.id, getFinancialStatus(c).availableBalance]);
+    const amounts = children.map((c): [string, number] => [c.id, getFinancialStatus(c).availableBalance]);
     assert.deepEqual(amounts, stored().children.map(c => [c.id, c.balance]));
     balances.push(amounts);
   }));
@@ -123,8 +139,8 @@ test('automatic 10% repayment actually reduces 5 euros debt to 4.75 and credits 
   assert.equal(persistedChild(mila.id).balance, 2.25);
   assert.equal(persistedChild(mila.id).debt.principal, 4.75);
   const txs = await api.getTransactions(mila.id);
-  const payment = txs.find(tx => tx.type === 'allowance');
-  const repayment = txs.find(tx => tx.type === 'debt_repayment');
+  const payment = txs.find(tx => tx.type === 'allowance')!;
+  const repayment = txs.find(tx => tx.type === 'debt_repayment')!;
   assert.equal(payment.amount, 2.5);
   assert.equal(repayment.amount, -0.25);
   assert.equal(repayment.principalChange, -0.25);
@@ -160,27 +176,28 @@ test('repayment is capped at 10 cents remaining debt; surplus stays available', 
   await api.processAllowances();
   assert.equal(persistedChild(mila.id).balance, 2.4);
   assert.deepEqual(persistedChild(mila.id).debt, { principal: 0, fees: 0 });
-  assert.equal((await api.getTransactions(mila.id)).find(tx => tx.type === 'debt_repayment').amount, -0.1);
+  assert.equal((await api.getTransactions(mila.id)).find(tx => tx.type === 'debt_repayment')!.amount, -0.1);
 });
 
 test('0%, fractional percentages, rounding, 100%, and no debt produce correct cash and debt', () => {
   for (const [percent, amount, expected] of [[0, 2.5, 0], [10, 0.05, 0.01], [33.33, 2.5, 0.83], [100, 2.5, 2.5]]) {
-    const child = { id: 'mila', balance: 0, debt: { principal: 5, fees: 0 }, financialRules: rules({ feeModel: 'interest', repaymentPercent: percent }) };
-    const data = { transactions: [] };
+    const child = financeChild({ id: 'mila', balance: 0, debt: { principal: 5, fees: 0 }, financialRules: rules({ feeModel: 'interest', repaymentPercent: percent }) });
+    // Ältere Datenstände ohne obligations
+    const data = { transactions: emptyTransactions() } as Pick<WalletData, 'transactions' | 'obligations'>;
     bookAllowance(data, child, amount, {});
     assert.equal(child.balance, (toCents(amount) - toCents(expected)) / 100);
     assert.equal(child.debt.principal, (500 - toCents(expected)) / 100);
     assert.equal(data.transactions.filter(tx => tx.type === 'debt_repayment').length, expected > 0 ? 1 : 0);
   }
-  const child = { id: 'mila', balance: 0, debt: { principal: 0, fees: 0 }, financialRules: rules({ feeModel: 'interest' }) };
-  const data = { transactions: [] };
+  const child = financeChild({ id: 'mila', balance: 0, debt: { principal: 0, fees: 0 }, financialRules: rules({ feeModel: 'interest' }) });
+  const data = { transactions: emptyTransactions() } as Pick<WalletData, 'transactions' | 'obligations'>;
   bookAllowance(data, child, 2.5, {});
   assert.equal(child.balance, 2.5);
   assert.equal(data.transactions.length, 1);
 });
 
 test('child-view data: status explains debt and the allowance preview matches the actual booking', () => {
-  const make = () => ({ id: 'mila', balance: 2.25, debt: { principal: 5, fees: 0.5 }, financialRules: rules({ feeModel: 'interest', repaymentPercent: 10 }) });
+  const make = () => financeChild({ id: 'mila', balance: 2.25, debt: { principal: 5, fees: 0.5 }, financialRules: rules({ feeModel: 'interest', repaymentPercent: 10 }) });
   const status = getFinancialStatus(make());
   assert.equal(status.totalDebt, 5.5);
   assert.equal(status.fees, 0.5);
@@ -191,14 +208,14 @@ test('child-view data: status explains debt and the allowance preview matches th
   const preview = previewAllowanceRepayment(child, 2.5);
   assert.deepEqual(preview, { allowance: 2.5, repayment: 0.25, feesRepaid: 0.25, principalRepaid: 0, credited: 2.25, debtAfter: 5.25,
     obligationRepayment: 0, obligationsAfter: 0, obligations: [] });
-  bookAllowance({ transactions: [] }, child, 2.5, {});
+  bookAllowance({ transactions: emptyTransactions() } as Pick<WalletData, 'transactions' | 'obligations'>, child, 2.5, {});
   assert.equal(child.balance, 2.25 + preview.credited);
   assert.equal(getFinancialStatus(child).totalDebt, preview.debtAfter);
   assert.equal(getFinancialStatus({ ...make(), financialRules: rules({ feeModel: 'fixed' }) }).repaymentMode, 'full');
 });
 
 test('no-fee and fixed-fee models repay with full allowance; fees first, never charged again on payday', async () => {
-  for (const model of ['none', 'fixed']) {
+  for (const model of ['none', 'fixed'] as const) {
     const mila = await createMila(0);
     await api.updateFinancialRules(mila.id, rules({ feeModel: model }));
     await api.addTransaction(mila.id, { amount: -5 });
@@ -236,7 +253,7 @@ test('active advances freeze every rule, including after partial repayment, with
   const initial = rules({ feeModel: 'fixed', fixedFee: 0.5 });
   await api.updateFinancialRules(mila.id, initial);
   await api.addTransaction(mila.id, { amount: -5 });
-  const changes = [
+  const changes: Partial<FinancialRules>[] = [
     { allowAdvances: false }, { maxDebt: 20 }, { feeModel: 'interest' },
     { fixedFee: 2 }, { repaymentPercent: 50 },
   ];
@@ -289,7 +306,8 @@ test('invalid rules and non-cent or non-finite amounts do not write data', async
   for (const value of [NaN, Infinity, -Infinity, 0, 0.001, -0.001, -1.001]) {
     expectCode(() => api.addTransaction(mila.id, { amount: value }), 'invalidAmount');
   }
-  for (const invalid of [{ maxDebt: 0 }, { fixedFee: -1 }, { repaymentPercent: 100.01 }, { feeModel: 'unknown' }]) {
+  // Ungültiges feeModel absichtlich
+  for (const invalid of [{ maxDebt: 0 }, { fixedFee: -1 }, { repaymentPercent: 100.01 }, { feeModel: 'unknown' }] as unknown as Partial<FinancialRules>[]) {
     expectCode(() => api.updateFinancialRules(mila.id, rules(invalid)), 'invalidFinancialRules');
   }
   assert.equal(localStorage.getItem(key), before);
@@ -307,7 +325,7 @@ test('rules and debt are isolated per child', async () => {
 test('negative legacy balance migrates visibly and persistently exactly once, preserving net value', async () => {
   const mila = await createMila(0);
   const legacy = stored();
-  const child = legacy.children[0];
+  const child: Partial<Child> = legacy.children[0];
   delete child.debt;
   delete child.financialRules;
   child.balance = -4.5;
@@ -332,9 +350,10 @@ test('overdue allowances across multiple rules are booked chronologically and ex
   const start = new Date();
   start.setDate(start.getDate() - 15);
   const data = stored();
-  for (const [id, amount, day] of [['z', 2.5, 1], ['a', 1, 4]]) {
+  for (const [id, amount, day] of [['z', 2.5, 1], ['a', 1, 4]] as [string, number, number][]) {
+    // Ohne dayOfMonth, wie wöchentliche Regeln älterer Versionen
     data.allowances.push({ id, childId: mila.id, amount, frequency: 'weekly', dayOfWeek: day,
-      createdAt: start.toISOString(), activeSince: localDate(start), lastExecuted: null, isActive: true });
+      createdAt: start.toISOString(), activeSince: localDate(start), lastExecuted: null, isActive: true } as Allowance);
   }
   localStorage.setItem(key, JSON.stringify(data));
   const result = await api.processAllowances();
@@ -388,7 +407,7 @@ test('version 2 backup round-trip retains financial history and rejects corrupte
   corrupt.data.children[0].debt.fees = -1;
   expectCode(() => parseBackup(JSON.stringify(corrupt)), 'corrupt');
   const corruptTx = structuredClone(backup);
-  corruptTx.data.transactions.find(tx => tx.type === 'advance').principalChange = 0;
+  corruptTx.data.transactions.find(tx => tx.type === 'advance')!.principalChange = 0;
   expectCode(() => parseBackup(JSON.stringify(corruptTx)), 'corrupt');
 });
 
@@ -396,8 +415,10 @@ test('version 1 backup imports remain compatible and migrate negative balances w
   const mila = await createMila(0);
   const legacy = createBackup();
   legacy.version = 1;
-  delete legacy.data.children[0].financialRules;
-  delete legacy.data.children[0].debt;
+  // Version-1-Kinder hatten weder Finanzregeln noch Vorschuss
+  const legacyChild: Partial<Child> = legacy.data.children[0];
+  delete legacyChild.financialRules;
+  delete legacyChild.debt;
   legacy.data.children[0].balance = -3;
   restoreBackup(parseBackup(JSON.stringify(legacy)));
   const state = await api.getState();
@@ -416,7 +437,7 @@ test('goal purchase books the actual price, uses advances when allowed and is re
 
   await api.updateGoal(helmet.id, { purchaseGoal: true, purchasePrice: 29 });
   assert.equal(persistedChild(mila.id).balance, 6);
-  const purchase = (await api.getTransactions(mila.id)).find(tx => tx.type === 'goal_purchase');
+  const purchase = (await api.getTransactions(mila.id)).find(tx => tx.type === 'goal_purchase')!;
   assert.equal(purchase.amount, -29);
   assert.equal(purchase.plannedAmount, 35);
   assert.equal(stored().goals[0].purchasePrice, 29);
@@ -425,15 +446,15 @@ test('goal purchase books the actual price, uses advances when allowed and is re
   await api.updateFinancialRules(jonas.id, rules({}));
   const bike = await api.createGoal(jonas.id, { name: 'Fahrradhelm', targetAmount: 35 });
   const { child } = await api.updateGoal(bike.id, { purchaseGoal: true, purchasePrice: 39 });
-  assert.equal(child.balance, 0);
-  assert.equal(child.financialStatus.totalDebt, 4);
-  assert.deepEqual((await api.getTransactions(jonas.id)).map(tx => [tx.type, tx.amount]).filter(([type]) => type !== 'initial')
+  assert.equal(child!.balance, 0);
+  assert.equal(child!.financialStatus.totalDebt, 4);
+  assert.deepEqual((await api.getTransactions(jonas.id)).map((tx): [string, number] => [tx.type, tx.amount]).filter(([type]) => type !== 'initial')
     .sort(([a], [b]) => a.localeCompare(b)), [['advance', 4], ['goal_purchase', -39]]);
 });
 
 test('all supported languages provide every new finance, help, and error key', () => {
-  const read = language => JSON.parse(readFileSync(new URL(`../i18n/${language}.json`, import.meta.url), 'utf8'));
-  const keys = (value, prefix = '') => Object.entries(value).flatMap(([key, item]) =>
+  const read = (language: string): Translation => JSON.parse(readFileSync(new URL(`../i18n/${language}.json`, import.meta.url), 'utf8'));
+  const keys = (value: unknown, prefix = ''): string[] => Object.entries(value as Record<string, unknown>).flatMap(([key, item]) =>
     item && typeof item === 'object' && !Array.isArray(item) ? keys(item, `${prefix}${key}.`) : [`${prefix}${key}`]);
   const de = read('de');
   for (const language of ['en', 'fr', 'es', 'pt']) {
@@ -455,12 +476,12 @@ test('all supported languages provide every new finance, help, and error key', (
 });
 
 test('advance wording: visible texts use family-friendly advance language instead of debt terms', () => {
-  const read = language => JSON.parse(readFileSync(new URL(`../i18n/${language}.json`, import.meta.url), 'utf8'));
+  const read = (language: string): Translation => JSON.parse(readFileSync(new URL(`../i18n/${language}.json`, import.meta.url), 'utf8'));
   const debtTerms = {
     de: /schuld|leihgeb|geliehen|nettostand/i, en: /debt|borrow|loan/i, fr: /dette|emprunt/i,
     es: /deuda|préstamo/i, pt: /dívida|empréstimo|emprestad/i,
   };
-  const values = value => typeof value === 'string' ? [value] : Object.values(value).flatMap(values);
+  const values = (value: unknown): string[] => typeof value === 'string' ? [value] : Object.values(value as object).flatMap(values);
   for (const [language, pattern] of Object.entries(debtTerms)) {
     const { finance, errors, goal, help } = read(language);
     for (const text of values([finance, errors, goal, help.finance, help.obligations])) {
@@ -479,7 +500,8 @@ test('obligation: 50 % of 20 euros damage becomes 10 euros, repaid with the full
   });
   assert.deepEqual([obligation.damageAmount, obligation.sharePercent, obligation.originalAmount, obligation.openAmount],
     [20, 50, 10, 10]);
-  assert.equal(obligation.repaymentPercent, undefined, 'no configurable repayment rate');
+  // Das frühere Feld repaymentPercent darf nicht mehr gesetzt werden
+  assert.equal((obligation as Obligation & { repaymentPercent?: number }).repaymentPercent, undefined, 'no configurable repayment rate');
   assert.equal(persistedChild(mila.id).balance, 0, 'creating an obligation does not move money');
   assert.deepEqual(persistedChild(mila.id).debt, { principal: 0, fees: 0 });
   assert.deepEqual((await api.getState()).children[0].openObligations.map(o => o.id), [obligation.id]);
@@ -487,8 +509,8 @@ test('obligation: 50 % of 20 euros damage becomes 10 euros, repaid with the full
   assert.equal(persistedChild(mila.id).balance, 0, 'the child receives nothing while the obligation is open');
   assert.equal((await api.getObligations(mila.id))[0].openAmount, 7.5);
   const txs = await api.getTransactions(mila.id);
-  const allowance = txs.find(t => t.type === 'allowance');
-  const repayment = txs.find(t => t.type === 'obligation_repayment');
+  const allowance = txs.find(t => t.type === 'allowance')!;
+  const repayment = txs.find(t => t.type === 'obligation_repayment')!;
   assert.equal(allowance.amount, 2.5);
   assert.equal(repayment.amount, -2.5);
   assert.equal(repayment.obligationId, obligation.id);
@@ -507,14 +529,15 @@ test('obligation: 50 % of 20 euros damage becomes 10 euros, repaid with the full
 });
 
 test('several obligations are repaid oldest first, one booking per obligation, then completed', () => {
-  const child = { id: 'mila', balance: 0, debt: { principal: 0, fees: 0 }, financialRules: { ...DEFAULT_FINANCIAL_RULES } };
-  const obligation = (id, amount, createdAt) => ({ id, childId: child.id, title: id, damageAmount: amount,
-    sharePercent: 100, originalAmount: amount, openAmount: amount, createdAt, completedAt: null });
+  const child = financeChild({ id: 'mila', balance: 0, debt: { principal: 0, fees: 0 }, financialRules: { ...DEFAULT_FINANCIAL_RULES } });
+  // Ohne description, wie Verpflichtungen ohne Beschreibung
+  const obligation = (id: string, amount: number, createdAt: string) => ({ id, childId: child.id, title: id, damageAmount: amount,
+    sharePercent: 100, originalAmount: amount, openAmount: amount, createdAt, completedAt: null }) as Obligation;
   // Bewusst nicht in Erstellungsreihenfolge gespeichert.
   const toy = obligation('Spielzeug', 10, '2024-02-01T00:00:00.000Z');
   const bottle = obligation('Trinkflasche', 5, '2024-01-01T00:00:00.000Z');
   const book = obligation('Buch', 3, '2024-03-01T00:00:00.000Z');
-  const data = { transactions: [], obligations: [toy, bottle, book] };
+  const data = { transactions: emptyTransactions(), obligations: [toy, bottle, book] };
   assert.deepEqual(getOpenObligations(data, child.id).map(o => o.id), ['Trinkflasche', 'Spielzeug', 'Buch']);
 
   const preview = previewAllowanceRepayment(child, 7, getOpenObligations(data, child.id));
@@ -541,12 +564,12 @@ test('several obligations are repaid oldest first, one booking per obligation, t
 });
 
 test('allowance order: obligations first, then the advance, then the balance', () => {
-  for (const [model, credited] of [['none', 0], ['fixed', 0], ['interest', 1.35]]) {
-    const child = { id: 'mila', balance: 0, debt: { principal: 5, fees: model === 'fixed' ? 0.5 : 0 },
-      financialRules: rules({ feeModel: model }) };
+  for (const [model, credited] of [['none', 0], ['fixed', 0], ['interest', 1.35]] as [FeeModel, number][]) {
+    const child = financeChild({ id: 'mila', balance: 0, debt: { principal: 5, fees: model === 'fixed' ? 0.5 : 0 },
+      financialRules: rules({ feeModel: model }) });
     const obligation = { id: 'bottle', childId: child.id, title: 'Flasche', damageAmount: 1, sharePercent: 100,
-      originalAmount: 1, openAmount: 1, createdAt: '2024-01-01T00:00:00.000Z', completedAt: null };
-    const data = { transactions: [], obligations: [obligation] };
+      originalAmount: 1, openAmount: 1, createdAt: '2024-01-01T00:00:00.000Z', completedAt: null } as Obligation;
+    const data = { transactions: emptyTransactions(), obligations: [obligation] };
     const preview = previewAllowanceRepayment(child, 2.5, [obligation]);
     bookAllowance(data, child, 2.5, {});
     assert.equal(obligation.openAmount, 0, model);
@@ -609,7 +632,7 @@ test('obligation creation settles overdue allowances before the new agreement', 
   const lastWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7);
   data.allowances.push({ id: 'weekly', childId: mila.id, amount: 2.5, frequency: 'weekly',
     dayOfWeek: now.getDay(), isActive: true, createdAt: lastWeek.toISOString(),
-    activeSince: localDate(lastWeek), lastExecuted: localDate(lastWeek) });
+    activeSince: localDate(lastWeek), lastExecuted: localDate(lastWeek) } as Allowance);
   localStorage.setItem(key, JSON.stringify(data));
   await api.createObligation(mila.id, { title: 'Flasche', damageAmount: 20, sharePercent: 100 });
   assert.equal(persistedChild(mila.id).balance, 2.5);
@@ -630,12 +653,12 @@ test('obligation backup round-trip retains open and completed history and reject
   assert.deepEqual(stored().obligations, backup.data.obligations);
   assert.deepEqual(stored().transactions, backup.data.transactions);
   for (const corrupt of [
-    b => { b.data.obligations[1].openAmount = 8.01; },
-    b => { b.data.obligations[0].completedAt = null; },
-    b => { b.data.obligations[1].originalAmount = 9; },
-    b => { b.data.obligations[1].sharePercent = 101; },
-    b => { b.data.transactions.find(t => t.type === 'obligation_repayment').obligationId = 'missing'; },
-    b => { b.data.transactions.find(t => t.type === 'obligation_repayment').principalChange = -0.1; },
+    (b: Backup) => { b.data.obligations[1].openAmount = 8.01; },
+    (b: Backup) => { b.data.obligations[0].completedAt = null; },
+    (b: Backup) => { b.data.obligations[1].originalAmount = 9; },
+    (b: Backup) => { b.data.obligations[1].sharePercent = 101; },
+    (b: Backup) => { b.data.transactions.find(t => t.type === 'obligation_repayment')!.obligationId = 'missing'; },
+    (b: Backup) => { b.data.transactions.find(t => t.type === 'obligation_repayment')!.principalChange = -0.1; },
   ]) {
     const invalid = structuredClone(backup);
     corrupt(invalid);
@@ -643,7 +666,7 @@ test('obligation backup round-trip retains open and completed history and reject
   }
   // Verpflichtungen aus dem früheren Tilgungssatz-Modell werden jetzt mit dem vollen Taschengeld getilgt.
   const legacy = structuredClone(backup);
-  for (const o of legacy.data.obligations) {
+  for (const o of legacy.data.obligations as (Partial<Obligation> & { repaymentPercent?: number })[]) {
     delete o.damageAmount;
     delete o.sharePercent;
     o.repaymentPercent = 10;
@@ -655,7 +678,7 @@ test('obligation backup round-trip retains open and completed history and reject
   for (const version of [1, 2]) {
     const old = structuredClone(backup);
     old.version = version;
-    delete old.data.obligations;
+    delete (old.data as Partial<BackupData>).obligations;
     old.data.transactions = old.data.transactions.filter(t => t.type !== 'obligation_repayment');
     restoreBackup(parseBackup(JSON.stringify(old)));
     assert.deepEqual(await api.getObligations(mila.id), []);
@@ -673,18 +696,18 @@ test('manual transactions can be edited in place; automatic ones cannot', async 
   const count = stored().transactions.length;
 
   await api.updateTransaction(mila.id, earn.id, { amount: 4.5, description: 'Opa', date: '2020-01-02' });
-  const edited = stored().transactions.find(tx => tx.id === earn.id);
+  const edited = stored().transactions.find(tx => tx.id === earn.id)!;
   assert.equal(stored().transactions.length, count, 'no correction transaction is created');
   assert.deepEqual([edited.amount, edited.cashChange, edited.description], [4.5, 4.5, 'Opa']);
   assert.equal(new Date(edited.date).getFullYear(), 2020);
   assert.equal(edited.createdAt, earn.createdAt);
   assert.equal(persistedChild(mila.id).balance, 11.5);
-  assert.equal(stored().transactions.find(tx => tx.id === spend.id).balanceAfter, 11.5);
+  assert.equal(stored().transactions.find(tx => tx.id === spend.id)!.balanceAfter, 11.5);
 
   await api.updateTransaction(mila.id, earn.id, { amount: -1, description: 'Opa', date: '2020-01-02' });
   assert.equal(persistedChild(mila.id).balance, 6);
 
-  const initial = stored().transactions.find(tx => tx.type === 'initial');
+  const initial = stored().transactions.find(tx => tx.type === 'initial')!;
   expectCode(() => api.updateTransaction(mila.id, initial.id, { amount: 1, date: '2020-01-02' }), 'transactionNotEditable');
   expectCode(() => api.updateTransaction(mila.id, earn.id, { amount: 0, date: '2020-01-02' }), 'invalidAmount');
   expectCode(() => api.updateTransaction(mila.id, earn.id, { amount: 1, date: 'gestern' }), 'invalidDate');
@@ -697,14 +720,14 @@ test('editing a manual transaction never overdraws the balance or touches advanc
   await api.updateFinancialRules(mila.id, rules({}));
   await api.addTransaction(mila.id, { amount: 3, type: 'manual' });
   await api.addTransaction(mila.id, { amount: -5, type: 'manual' });
-  const earn = stored().transactions.find(tx => tx.type === 'manual' && tx.amount === 3);
+  const earn = stored().transactions.find(tx => tx.type === 'manual' && tx.amount === 3)!;
   const before = localStorage.getItem(key);
   expectCode(() => api.updateTransaction(mila.id, earn.id, { amount: 1, date: '2020-01-02' }), 'editWouldOverdraw');
   assert.equal(localStorage.getItem(key), before);
 
   await api.addTransaction(mila.id, { amount: -4, type: 'manual' });
-  const linked = stored().transactions.find(tx => tx.type === 'manual' && tx.amount === -4);
+  const linked = stored().transactions.find(tx => tx.type === 'manual' && tx.amount === -4)!;
   expectCode(() => api.updateTransaction(mila.id, linked.id, { amount: -3, date: '2020-01-02' }), 'transactionAmountLocked');
   await api.updateTransaction(mila.id, linked.id, { amount: -4, description: 'Kino', date: '2020-01-02' });
-  assert.equal(stored().transactions.find(tx => tx.id === linked.id).description, 'Kino');
+  assert.equal(stored().transactions.find(tx => tx.id === linked.id)!.description, 'Kino');
 });

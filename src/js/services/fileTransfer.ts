@@ -7,6 +7,11 @@
 
 import { Capacitor } from '@capacitor/core';
 
+export interface PickedTextFile {
+  name: string;
+  text: string;
+}
+
 export class FileTransferCancelled extends Error {
   constructor() { super('cancelled'); this.name = 'FileTransferCancelled'; }
 }
@@ -15,7 +20,7 @@ export class FileTransferCancelled extends Error {
  * Textdatei auf dem Gerät speichern.
  * @throws {FileTransferCancelled} wenn der Nutzer das Teilen abbricht
  */
-export async function saveTextFile(fileName, text, { mimeType = 'application/json', title } = {}) {
+export async function saveTextFile(fileName: string, text: string, { mimeType = 'application/json', title }: { mimeType?: string; title?: string } = {}): Promise<void> {
   if (Capacitor.isNativePlatform()) {
     const [{ Filesystem, Directory, Encoding }, { Share }] = await Promise.all([
       import('@capacitor/filesystem'),
@@ -27,7 +32,7 @@ export async function saveTextFile(fileName, text, { mimeType = 'application/jso
     try {
       await Share.share({ title: title ?? fileName, files: [uri], dialogTitle: title ?? fileName });
     } catch (err) {
-      if (/cancel/i.test(err?.message ?? '')) throw new FileTransferCancelled();
+      if (/cancel/i.test((err as { message?: string } | null | undefined)?.message ?? '')) throw new FileTransferCancelled();
       throw err;
     }
     return;
@@ -43,13 +48,13 @@ export async function saveTextFile(fileName, text, { mimeType = 'application/jso
 
 /**
  * Datei auswählen und als Text einlesen.
- * @returns {Promise<{ name: string, text: string } | null>} null, wenn nichts ausgewählt wurde
+ * @returns null, wenn nichts ausgewählt wurde
  */
-export function pickTextFile({ accept = 'application/json,.json' } = {}) {
-  return new Promise((resolve, reject) => {
+export function pickTextFile({ accept = 'application/json,.json' }: { accept?: string } = {}): Promise<PickedTextFile | null> {
+  return new Promise<PickedTextFile | null>((resolve, reject) => {
     const input = Object.assign(document.createElement('input'), { type: 'file', accept, hidden: true });
     let settled = false;
-    const done = (fn, value) => {
+    const done = <T>(fn: (value: T) => void, value: T) => {
       if (settled) return;
       settled = true;
       input.remove();
