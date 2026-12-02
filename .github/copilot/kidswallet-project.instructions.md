@@ -27,7 +27,11 @@ KidsWallet/
 │   ├── index.html                # SPA-Shell
 │   ├── css/                      # Nur globale Styles (Import-Reihenfolge in app.ts!)
 │   │   ├── reset.css
-│   │   ├── variables.css         # Theme-unabhängige Design-Tokens
+│   │   ├── tokens/
+│   │   │   ├── typography.css    # Schriftfamilie, -größen und -gewichte
+│   │   │   ├── spacing.css       # Abstandsskala
+│   │   │   ├── layout.css        # Radien, Größen, Z-Index und responsive Layoutwerte
+│   │   │   └── motion.css        # Übergangsdauern und Easing-Werte
 │   │   ├── palette.css           # Grundfarben und Kinderpaletten
 │   │   ├── theme-light.css       # Helle Farben und Standard-Farbwerte
 │   │   ├── theme-dark.css        # Token-Overrides für [data-theme="dark"]

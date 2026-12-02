@@ -1,0 +1,80 @@
+/* Layout-, Größen- und Ebenen-Tokens */
+:root {
+  /* Hero-Form */
+  --hero-shape: 130% 110% at 15% 0%;
+
+  /* Border-Radius */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-full: 9999px;
+
+  /* Touch */
+  --touch-min: 48px;
+
+  /* Z-Index-Skala */
+  --z-base:    0;
+  --z-sticky:  10;
+  --z-overlay: 50;
+  --z-modal:   100;
+  --z-toast:   200;
+
+  /* Responsive Layout-Tokens */
+  --app-padding:       var(--space-lg);
+  --section-gap:       var(--space-lg);
+  --card-padding:      var(--space-lg);
+  --modal-padding:     var(--space-xl);
+  --list-item-padding: var(--space-md);
+  --list-item-gap:     var(--space-md);
+  --touch-sm:          36px;   /* Mindesthöhe kleiner Buttons */
+  --touch-target:      44px;   /* Mindest-Trefferfläche für Icon- und Kopf-Aktionen */
+  --card-title-size:   var(--text-xl);
+
+  --hero-padding-y:    var(--space-xl);
+  --hero-padding-x:    var(--space-xl);
+
+  --quick-action-direction: column;
+  --quick-action-padding:   var(--space-lg);
+
+  --actions-direction: row;    /* Button-Gruppen (z. B. in Empty States) */
+  --actions-align:     center;
+
+  /* Kinder-Übersicht: mehrspaltiges Grid, auf Smartphones einspaltig */
+  --children-columns: repeat(auto-fill, minmax(200px, 1fr));
+  --children-gap:     var(--space-lg);
+}
+
+/* ══ Breakpoints (zentral) ═══════════════════════════════════════════════════
+   tablet-sm: max-width 600px  – kleine Tablets / große Smartphones quer
+   phone:     max-width 480px  – Smartphones (ca. 360–430px)
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 600px) {
+  :root {
+    --app-padding: var(--space-md);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --section-gap:       var(--space-md);
+    --card-padding:      var(--space-md);
+    --modal-padding:     var(--space-lg);
+    --list-item-padding: var(--space-ms);
+    --list-item-gap:     var(--space-ms);
+    --touch-sm:          44px;
+    --card-title-size:   var(--text-lg);
+
+    --hero-padding-y:    var(--space-lg);
+    --hero-padding-x:    var(--space-md);
+
+    --quick-action-direction: row;
+    --quick-action-padding:   var(--space-sm) var(--space-md);
+
+    --actions-direction: column;
+    --actions-align:     stretch;
+
+    --children-columns: 1fr;
+    --children-gap:     var(--space-md);
+  }
+}

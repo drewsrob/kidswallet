@@ -1,0 +1,16 @@
+/* Typografie-Tokens */
+:root {
+  --text-xs:   clamp(0.7rem,  1.2vw, 0.75rem);
+  --text-sm:   clamp(0.8rem,  1.5vw, 0.875rem);
+  --text-base: clamp(0.95rem, 2vw,   1rem);
+  --text-lg:   clamp(1.1rem,  2.5vw, 1.25rem);
+  --text-xl:   clamp(1.3rem,  3vw,   1.5rem);
+  --text-2xl:  clamp(1.6rem,  4vw,   2rem);
+  --text-3xl:  clamp(2rem,    5vw,   2.5rem);
+
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-bold:   700;
+  --line-height: 1.5;
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
