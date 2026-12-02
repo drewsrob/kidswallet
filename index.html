@@ -13,7 +13,7 @@
   <title>KidsWallet</title>
 
   <!-- Splash-Screen: kritisches CSS inline, damit er vor dem JS-Bundle sichtbar ist.
-       Farben = src/js/brand.js (KidsWallet-Blau, Weiß ≥ 4.5:1). Ausblenden: app.js → hideSplash() -->
+       Farben = src/js/brand.ts (KidsWallet-Blau, Weiß ≥ 4.5:1). Ausblenden: app.ts → hideSplash() -->
   <style>
     .splash {
       position: fixed;
@@ -62,19 +62,20 @@
   </style>
 
   <!-- CSS wird vollständig über Vite/JS-Imports eingebunden -->
-  <!-- Globale Styles: src/js/app.js → import '../css/...' -->
-  <!-- View-Styles: src/js/views/HomeView.js → import './HomeView.css' -->
-  <script type="module" crossorigin src="/kidswallet/assets/index-Dlkibk_0.js"></script>
-  <link rel="modulepreload" crossorigin href="/kidswallet/assets/utils-DIXslHkT.js">
-  <link rel="modulepreload" crossorigin href="/kidswallet/assets/domain-error-DGRCTePZ.js">
-  <link rel="modulepreload" crossorigin href="/kidswallet/assets/finance-HCsepqwF.js">
-  <link rel="modulepreload" crossorigin href="/kidswallet/assets/api-local-Dog8WFzd.js">
-  <link rel="modulepreload" crossorigin href="/kidswallet/assets/api-DdEZi3tr.js">
-  <link rel="modulepreload" crossorigin href="/kidswallet/assets/icons-DYfqzC2T.js">
-  <link rel="modulepreload" crossorigin href="/kidswallet/assets/security-Dyplg02h.js">
-  <link rel="modulepreload" crossorigin href="/kidswallet/assets/Modal-CWGz-Te8.js">
-  <link rel="modulepreload" crossorigin href="/kidswallet/assets/errors-CEqShfM7.js">
-  <link rel="stylesheet" crossorigin href="/kidswallet/assets/index-7-WNw08Z.css">
+  <!-- Globale Styles: src/js/app.ts → import '../css/...' -->
+  <!-- View-Styles: src/js/views/home-view/home-view.ts → import './home-view.css' -->
+  <script type="module" crossorigin src="/kidswallet/assets/index-16p17sdR.js"></script>
+  <link rel="modulepreload" crossorigin href="/kidswallet/assets/utils-N-pe7lM1.js">
+  <link rel="modulepreload" crossorigin href="/kidswallet/assets/domain-error-DtZXVoHM.js">
+  <link rel="modulepreload" crossorigin href="/kidswallet/assets/finance-B1HQrOdM.js">
+  <link rel="modulepreload" crossorigin href="/kidswallet/assets/api-local-DAokPebY.js">
+  <link rel="modulepreload" crossorigin href="/kidswallet/assets/api-DNlN7OFn.js">
+  <link rel="modulepreload" crossorigin href="/kidswallet/assets/empty-state-vYACvdxL.js">
+  <link rel="modulepreload" crossorigin href="/kidswallet/assets/security-C8XA576a.js">
+  <link rel="modulepreload" crossorigin href="/kidswallet/assets/modal-DmycZZKY.js">
+  <link rel="modulepreload" crossorigin href="/kidswallet/assets/errors-CcLVvcE2.js">
+  <link rel="stylesheet" crossorigin href="/kidswallet/assets/empty-state-Ds52dr8z.css">
+  <link rel="stylesheet" crossorigin href="/kidswallet/assets/index-BnLmP7tH.css">
 <link rel="manifest" href="/kidswallet/manifest.json"><script id="vite-plugin-pwa:register-sw" src="/kidswallet/registerSW.js"></script></head>
 <body>
 

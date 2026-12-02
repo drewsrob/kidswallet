@@ -1,0 +1,75 @@
+import{S as e,_ as t,a as n,l as r,s as i,u as a}from"./utils-N-pe7lM1.js";import{c as o,d as s,f as c,m as l}from"./finance-B1HQrOdM.js";import{t as u}from"./api-local-DAokPebY.js";import"./api-DNlN7OFn.js";import{i as d}from"./security-C8XA576a.js";import{c as f,i as p,r as m,s as h,u as g}from"./empty-state-vYACvdxL.js";import{r as _,t as v}from"./errors-CcLVvcE2.js";import{t as y}from"./modal-DmycZZKY.js";import{u as b}from"./index-16p17sdR.js";var x=m(`<!-- @block: transactionList -->
+<ul class="\${className}" aria-label="\${label}">
+  \${items.map((tx, i) => \`
+    <li class="transaction-item\${tx.milestone ? ' transaction-item--completed' : ''}" data-transaction-id="\${escapeHtml(String(tx.transactionId))}" data-group-id="\${escapeHtml(tx.groupId)}" style="animation-delay: \${Math.min(i, 10) * 45}ms">
+      <div class="transaction-icon transaction-icon--\${tx.tone}" aria-hidden="true">\${icon(tx.icon, { size: 20 })}</div>
+      <div class="transaction-meta">
+        <div class="transaction-desc">\${escapeHtml(tx.title)}</div>
+        \${tx.detail ? \`<div class="transaction-finance-detail">\${escapeHtml(tx.detail)}</div>\` : ''}
+        <div class="transaction-sub">
+          \${tx.showLabel ? \`<span class="transaction-type">\${tx.label}</span><span aria-hidden="true">·</span>\` : ''}
+          <time class="transaction-date" datetime="\${tx.date}">\${tx.dateLabel}</time>
+        </div>
+      </div>
+      <div class="transaction-amount \${tx.amountClass}">\${tx.amountText}</div>
+      \${tx.editLabel ? \`<button class="btn btn-ghost btn-icon btn-sm transaction-edit" type="button" data-action="edit-transaction" data-transaction-id="\${escapeHtml(String(tx.transactionId))}" aria-label="\${escapeHtml(tx.editLabel)}">\${icon('edit', { size: 18 })}</button>\` : ''}
+      \${tx.details.length > 0 ? \`
+        <details class="transaction-details">
+          <summary>\${t('transaction.details')}</summary>
+          <dl>
+            \${tx.details.map(d => \`<div><dt>\${escapeHtml(d.label)}</dt><dd>\${escapeHtml(d.value)}</dd></div>\`).join('')}
+          </dl>
+        </details>\` : ''}
+    </li>
+  \`).join('')}
+</ul>`),S={earn:{icon:`plus-circle`,tone:`pos`},spend:{icon:`minus-circle`,tone:`neg`},allowance:{icon:`coin`,tone:`accent`},initial:{icon:`gift`,tone:`accent`},goal:{icon:`target`,tone:`accent`},correction:{icon:`edit`,tone:`accent`},advance:{icon:`coin`,tone:`accent`},loan_fee:{icon:`minus-circle`,tone:`neg`},debt_repayment:{icon:`exchange`,tone:`accent`},obligation_repayment:{icon:`exchange`,tone:`accent`},obligation_completed:{icon:`check-circle`,tone:`pos`}},C=`obligation_completed`;function w(e,t){let n=t.filter(e=>e.completedAt);if(n.length===0)return e;let r=[...e];for(let e of n){let t={id:`${C}-${e.id}`,type:C,amount:0,date:e.completedAt,obligationTitle:e.title,originalAmount:e.originalAmount},n=r.findIndex(t=>t.type===`obligation_repayment`&&t.obligationId===e.id&&!(t.obligationAfter>0));n<0&&(n=r.findIndex(t=>new Date(t.date)<=new Date(e.completedAt))),r.splice(n<0?r.length:n,0,t)}return r}var T=new Set([``,`einnahme`,`ausgabe`,`grundbetrag`,`startguthaben`,`manuelle buchung`,`manuelle einnahme`,`manuelle ausgabe`,`taschengeld`]),E=[`So`,`Mo`,`Di`,`Mi`,`Do`,`Fr`,`Sa`],ee=/^Taschengeld \((?:(So|Mo|Di|Mi|Do|Fr|Sa)|(\d{1,2})\. des Monats)\)$/,te=/^Gekauft: (.+)$/;function ne(e){switch(e.type){case`advance`:case`loan_fee`:case`debt_repayment`:case`obligation_repayment`:case C:return e.type;case`allowance`:return`allowance`;case`initial`:return`initial`;case`goal_purchase`:case`goal_allocation`:return`goal`;case`correction`:return`correction`;default:return e.amount<0?`spend`:`earn`}}function re(e,t){if(e.schedule)return e.schedule;let n=ee.exec(t);return n?n[1]?{frequency:`weekly`,dayOfWeek:E.indexOf(n[1])}:{frequency:`monthly`,dayOfMonth:Number(n[2])}:null}function D(t,n,r){if(n===`obligation_repayment`)return e(`obligations.bookingLabel`);if(n===C)return t.obligationTitle||e(`obligations.bookingLabel`);if([`advance`,`loan_fee`,`debt_repayment`].includes(n))return e(t.migration?`finance.legacyAdvance`:`finance.types.${n}`);let i=e(`transaction.kinds.${n}.generic`);if(n===`allowance`){let n=re(t,r);if(n?.frequency===`weekly`)return e(`transaction.allowanceWeekly`,{day:a(`short`)[n.dayOfWeek]});if(n?.frequency===`monthly`)return e(`transaction.allowanceMonthly`,{day:n.dayOfMonth})}return t.type===`goal_purchase`&&r?e(`transaction.goalPurchase`,{name:te.exec(r)?.[1]??r}):T.has(r.toLowerCase())?i:r}function O(t,n,r,a){return n===C?e(`obligations.replacedAmount`,{amount:i(t.originalAmount,a)}):r&&t.debtAfter?e(`finance.debtAfter`,{amount:i((l(t.debtAfter.principal)+l(t.debtAfter.fees))/100,a)}):t.type===`goal_purchase`&&t.plannedAmount?e(`goal.plannedPriceDetail`,{amount:i(t.plannedAmount,a)}):``}function ie(n,r,a){return[{label:e(`obligations.titleLabel`),value:n.obligationTitle||r?.title},r&&{label:e(`obligations.detailOriginal`),value:i(r.originalAmount,a)},Number.isFinite(n.obligationAfter)&&{label:e(`obligations.detailOpen`),value:i(n.obligationAfter,a)},r&&{label:e(`obligations.detailCreated`),value:new Intl.DateTimeFormat(t()).format(new Date(r.createdAt))}].filter(e=>!!(e&&e.value))}function k(t,n,a=new Map){let o=ne(t),c=D(t,o,String(t.description??``).trim()),l=[`advance`,`loan_fee`,`debt_repayment`].includes(o),u=e(o===`obligation_repayment`?`obligations.bookingLabel`:o===C?`obligations.completedBooking`:l?`finance.types.${o}`:`transaction.kinds.${o}.label`),d=!c.toLowerCase().includes(u.toLowerCase()),f=t.amount<0;return{...S[o],label:u,title:c,showLabel:d,milestone:o===C,date:t.date,dateLabel:r(t.date),amountClass:f?`amount-negative`:`amount-positive`,amountText:o===C?``:`${f?`−`:`+`}${i(Math.abs(t.amount),n)}`,detail:O(t,o,l,n),details:o===`obligation_repayment`?ie(t,a.get(t.obligationId),n):[],groupId:t.groupId??``,transactionId:t.id,editLabel:s(t)?e(`transaction.editAction`,{title:c}):``}}function A(t,n,r=e(`transaction.listLabel`),{variant:i=`cards`,obligations:a=[]}={}){let o=new Map(a.map(e=>[e.id,e])),s=t.map(e=>k(e,n,o)),c=i===`rows`?`transactions-list transactions-list--rows`:`transactions-list`;return p(x.transactionList,{items:s,label:r,className:c})}var j=m(`<!-- @block: createForm -->\r
+<div class="form-group form-group--primary">\r
+  <label class="form-label" for="tx-amount">\${t('transaction.amountLabel', { currency: escapeHtml(currency) })}</label>\r
+  <div class="input-affix">\r
+    <input class="form-input form-input--amount" id="tx-amount" type="text" inputmode="decimal"\r
+      enterkeyhint="done" aria-required="true" placeholder="\${formatAmountInput(0)}" autocomplete="off"\r
+      \${isSpend ? 'aria-describedby="tx-amount-hint"' : ''}>\r
+    <span class="input-affix__unit" aria-hidden="true">\${escapeHtml(currency)}</span>\r
+  </div>\r
+  \${isSpend\r
+    ? \`<p class="form-hint" id="tx-amount-hint">\${t('transaction.available', { amount: \`<strong>\${formatCurrency(balance, currency)}</strong>\` })}\r
+        \${finance.allowAdvances && finance.advancesBlocked\r
+          ? t('finance.blockedByObligations')\r
+          : t('finance.borrowingAvailable', { amount: formatCurrency(finance.remainingAdvance, currency) })}</p>\`\r
+    : ''}\r
+</div>\r
+<div class="form-group">\r
+  <label class="form-label" for="tx-desc">\${t('transaction.descriptionLabel')} <span class="form-optional">(\${t('common.optional')})</span></label>\r
+  <input class="form-input" id="tx-desc" type="text" enterkeyhint="done"\r
+    maxlength="60" placeholder="\${t(\`transaction.\${kind}Placeholder\`)}" autocomplete="off">\r
+</div>\r
+\r
+<!-- @block: editForm -->\r
+<div class="form-group">\r
+  <label class="form-label" for="tx-kind">\${t('transaction.kindLabel')}</label>\r
+  <select class="form-select" id="tx-kind"\${linked ? ' disabled' : ''}>\r
+    <option value="earn"\${isSpend ? '' : ' selected'}>\${t('transaction.kinds.earn.label')}</option>\r
+    <option value="spend"\${isSpend ? ' selected' : ''}>\${t('transaction.kinds.spend.label')}</option>\r
+  </select>\r
+</div>\r
+<div class="form-group form-group--primary">\r
+  <label class="form-label" for="tx-amount">\${t('transaction.amountLabel', { currency: escapeHtml(currency) })}</label>\r
+  <div class="input-affix">\r
+    <input class="form-input form-input--amount" id="tx-amount" type="text" inputmode="decimal"\r
+      enterkeyhint="done" aria-required="true" autocomplete="off"\r
+      value="\${formatAmountInput(amount)}"\${linked ? ' disabled aria-describedby="tx-locked-hint"' : ''}>\r
+    <span class="input-affix__unit" aria-hidden="true">\${escapeHtml(currency)}</span>\r
+  </div>\r
+  \${linked ? \`<p class="form-hint" id="tx-locked-hint">\${t('transaction.amountLocked')}</p>\` : ''}\r
+</div>\r
+<div class="form-group">\r
+  <label class="form-label" for="tx-desc">\${t('transaction.descriptionLabel')} <span class="form-optional">(\${t('common.optional')})</span></label>\r
+  <input class="form-input" id="tx-desc" type="text" enterkeyhint="done" maxlength="60"\r
+    value="\${escapeHtml(description)}" autocomplete="off">\r
+</div>\r
+<div class="form-group">\r
+  <label class="form-label" for="tx-date">\${t('transaction.dateLabel')}</label>\r
+  <input class="form-input" id="tx-date" type="date" max="\${today}" aria-required="true"\r
+    value="\${date}">\r
+</div>\r
+`),M=9999.99;async function N(t,r){let{settings:a,children:s}=d(),c=a.currency??`€`,l=s.find(e=>e.id===t);if(!l)return!1;let f=r===`spend`,m=o(l),x=e=>g(e.querySelector(`#tx-amount`)?.value).value,S=new y({title:e(`transaction.${r}Title`),subtitle:e(`transaction.${r}Subtitle`,{name:n(l.name)}),icon:f?`minus`:`plus`,tone:r,help:r,sheet:!0,content:p(j.createForm,{currency:c,isSpend:f,kind:r,finance:m,balance:l.balance}),actions:[{label:e(`common.cancel`),value:`cancel`,variant:`secondary`},{label:e(`common.record`),value:`confirm`,variant:`primary`,pin:!0}],fields:{"tx-amount":h({max:M,currency:c})},submit:async(n,r)=>{if(!await b(e(f?`pin.reasons.spend`:`pin.reasons.earn`)))return!1;let i=x(r.root),a=r.root.querySelector(`#tx-desc`)?.value?.trim()||``,o=await u.addTransaction(t,{amount:f?-i:i,type:`manual`,description:a});return Object.assign(l,o.child),i},errorMessage:t=>v(t,e(`transaction.bookingFailed`))});if(await S.open()!==`confirm`)return!1;let C=i(S.result,c);return _.success(e(f?`transaction.spendSaved`:`transaction.earnSaved`,{amount:C})),!0}var P=e=>`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,`0`)}-${String(e.getDate()).padStart(2,`0`)}`;async function F(t,r){let{settings:i,children:a}=d(),o=i.currency??`€`,c=a.find(e=>e.id===t);if(!c)return!1;let l;try{l=await u.getTransactions(t)}catch(t){return console.error(t),_.error(v(t,e(`errors.loadFailed`))),!1}let m=l.find(e=>e.id===r);if(!m||!s(m))return!1;let x=P(new Date),S=!!m.groupId&&l.some(e=>e.id!==m.id&&e.groupId===m.groupId),C=m.amount<0,w=e=>g(e.querySelector(`#tx-amount`)?.value).value;return await new y({title:e(`transaction.editTitle`),subtitle:e(`transaction.editSubtitle`,{name:n(c.name)}),icon:`edit`,tone:C?`spend`:`earn`,sheet:!0,content:p(j.editForm,{currency:o,isSpend:C,linked:S,today:x,amount:Math.abs(m.amount),description:m.description??``,date:P(new Date(m.date))}),actions:[{label:e(`common.cancel`),value:`cancel`,variant:`secondary`},{label:e(`common.save`),value:`confirm`,variant:`primary`,pin:!0}],fields:{"tx-amount":h({max:M,currency:o}),"tx-date":f({max:x})},submit:async(n,r)=>{if(!await b(e(`pin.reasons.transactionEdit`)))return!1;let i=w(r.root),a=r.root.querySelector(`#tx-kind`).value===`spend`,o=await u.updateTransaction(t,m.id,{amount:a?-i:i,description:r.root.querySelector(`#tx-desc`)?.value?.trim()||``,date:r.root.querySelector(`#tx-date`).value});return Object.assign(c,o.child),!0},errorMessage:t=>v(t,e(`transaction.updateFailed`))}).open()===`confirm`?(_.success(e(`transaction.updated`)),!0):!1}function ae(e,t,n){let r=async r=>{let i=r.target.closest(`[data-action="edit-transaction"]`);!i||!e.contains(i)||await F(t,i.dataset.transactionId)&&await n()};return e.addEventListener(`click`,r),()=>e.removeEventListener(`click`,r)}var I=[{id:`1m`,months:1,bucket:`week`},{id:`3m`,months:3,bucket:`week`},{id:`6m`,months:6,bucket:`month`}],L=2,R=2;function z({premium:e=!1}={}){return I.filter(t=>e||!t.premium)}function B(e){return I.find(t=>t.id===e)??I.find(e=>e.id===`1m`)}var V=e=>Math.round(Number(e)*100)||0,H=e=>e/100,U=e=>`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,`0`)}`;function W(e){return new Date(e.getFullYear(),e.getMonth(),e.getDate()-(e.getDay()+6)%7)}function G(e){return new Date(e.getFullYear(),e.getMonth(),1)}function K(e,t){return t===`week`?new Date(e.getFullYear(),e.getMonth(),e.getDate()+7):new Date(e.getFullYear(),e.getMonth()+1,1)}var q=(e,t)=>t===`week`?W(e):G(e);function J({income:e,expense:t,count:n,advances:r=0,fees:i=0,repayments:a=0}){return{income:H(e),expense:H(t),net:H(e-t),count:n,advances:H(r),fees:H(i),repayments:H(a)}}var Y=()=>({income:0,expense:0,count:0,advances:0,fees:0,repayments:0});function X(e,t){let n=V(t.amount);e.count++,t.type===`advance`&&(e.advances+=n),t.type===`debt_repayment`&&(e.repayments-=n),t.type===`loan_fee`&&(e.fees-=n),!c(t)&&(n>=0?e.income+=n:e.expense-=n)}var Z=new WeakMap;function Q(e){let t=Z.get(e);return t||Z.set(e,t={series:new Map}),t}function oe(e){let t=new Map,n=Y(),r=null;for(let i of e){let e=new Date(i.date);if(Number.isNaN(e.getTime()))continue;let a=U(e),o=t.get(a);o||t.set(a,o={key:a,...Y()});for(let e of[o,n])X(e,i);(!r||e<r)&&(r=e)}return{months:t,total:n,oldest:r}}function $(e){let t=Q(e);return t.index??=oe(e),t.index}function se(e){let{total:t,oldest:n}=$(e);return{...J(t),since:n}}function ce(e){let{months:t}=$(e),n=new Map;for(let r of e){let e=new Date(r.date);if(Number.isNaN(e.getTime()))continue;let i=U(e),a=n.get(i);a||(a={key:i,date:G(e),...J(t.get(i)),items:[]},n.set(i,a)),a.items.push(r)}return[...n.values()].sort((e,t)=>t.date.getTime()-e.date.getTime())}function le(e,t,n=new Date){let r=B(t),i=Q(e),a=`${r.id}|${n.getFullYear()}-${n.getMonth()}-${n.getDate()}`,o=i.series.get(a);if(o)return o;let{months:s,oldest:c}=$(e),{bucket:l}=r,u=l===`month`?new Date(n.getFullYear(),n.getMonth()-r.months+1,1):W(new Date(n.getFullYear(),n.getMonth(),n.getDate()-Math.round(r.months*30.44))),d=c&&q(c,l)>u?q(c,l):u,f=K(q(n,l),l),p=[];for(let e=d;e<f;e=K(e,l))p.push({start:e,...Y()});if(l===`month`)for(let e of p){let t=s.get(U(e.start));t&&Object.assign(e,t,{start:e.start})}else if(p.length){let t=p[0].start,n=10080*60*1e3;for(let r of e){let e=new Date(r.date);if(!(e>=t)||e>=f)continue;let i=p[Math.floor((W(e).getTime()-t.getTime()+n/2)/n)];i&&X(i,r)}}let m=0,h=0,g=0;for(let e of p)m+=e.income,h+=e.expense,g+=e.count,Object.assign(e,J(e));let _={range:r,points:p,income:H(m),expense:H(h),count:g,hasEnoughData:p.length>=R&&g>=L};return i.series.set(a,_),_}export{ae as a,w as c,ce as i,z as n,N as o,se as r,A as s,le as t};

@@ -1,0 +1,1 @@
+var e=class extends Error{code;params;constructor(e,t){super(e),this.name=`DomainError`,this.code=e,this.params=t}};export{e as t};
