@@ -389,12 +389,6 @@
     "chipAdvance": "Adelanto: {{amount}}",
     "chipObligations": "Obligaciones: {{amount}}"
   },
-  "datePicker": {
-    "calendar": "Calendario",
-    "previousMonth": "Mes anterior",
-    "nextMonth": "Mes siguiente",
-    "today": "Hoy"
-  },
   "dialog": {
     "discardTitle": "¿Descartar cambios?",
     "discardMessage": "Tus datos aún no se han guardado y se perderán al cerrar.",

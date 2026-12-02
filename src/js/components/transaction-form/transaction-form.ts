@@ -11,8 +11,6 @@ import { amountRule, dateRule, parseAmount } from '../../domain/validation.ts';
 import { confirmWithPin } from '../pin-prompt/pin-prompt.ts';
 import { getFinancialStatus, isEditableTransaction } from '../../domain/finance.ts';
 import { parseBlocks, render } from '../../ui/template.ts';
-import { renderDatePicker, mountDatePicker } from '../date-picker/date-picker.ts';
-import { toIsoDay } from '../date-picker/calendar.ts';
 import transactionFormHtml from './transaction-form.html?raw';
 import type { Transaction } from '../../domain/types.ts';
 
@@ -74,6 +72,9 @@ export async function openTransactionForm(childId: string, kind: TransactionKind
   return true;
 }
 
+const localDay = (date: Date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
 /**
  * Manuell erfasste Einnahme/Ausgabe nachträglich korrigieren (dieselbe Buchung wird aktualisiert).
  * @returns true, wenn gespeichert wurde
@@ -95,7 +96,7 @@ export async function openTransactionEditForm(childId: string, transactionId: st
   const tx = transactions.find(item => item.id === transactionId);
   if (!tx || !isEditableTransaction(tx)) return false;
 
-  const today = toIsoDay(new Date());
+  const today = localDay(new Date());
   const linked = !!tx.groupId && transactions.some(other => other.id !== tx.id && other.groupId === tx.groupId);
   const isSpend = tx.amount < 0;
   const readAmount = (root: ParentNode) => parseAmount(root.querySelector<HTMLInputElement>('#tx-amount')?.value).value;
@@ -107,10 +108,10 @@ export async function openTransactionEditForm(childId: string, transactionId: st
     tone: isSpend ? 'spend' : 'earn',
     sheet: true,
     content: render(blocks.editForm, {
-      currency, isSpend, linked, today, renderDatePicker,
+      currency, isSpend, linked, today,
       amount: Math.abs(tx.amount),
       description: tx.description ?? '',
-      date: toIsoDay(new Date(tx.date)),
+      date: localDay(new Date(tx.date)),
     }),
     actions: [
       { label: t('common.cancel'), value: 'cancel', variant: 'secondary' },
@@ -127,7 +128,7 @@ export async function openTransactionEditForm(childId: string, transactionId: st
       const res = await api.updateTransaction(childId, tx.id, {
         amount: spend ? -amount : amount,
         description: ctx.root.querySelector<HTMLInputElement>('#tx-desc')?.value?.trim() || '',
-        date: ctx.root.querySelector<HTMLButtonElement>('#tx-date')!.value,
+        date: ctx.root.querySelector<HTMLInputElement>('#tx-date')!.value,
       });
       Object.assign(child, res.child);
       return true;
@@ -135,12 +136,7 @@ export async function openTransactionEditForm(childId: string, transactionId: st
     errorMessage: (e) => describeError(e, t('transaction.updateFailed')),
   });
 
-  // Das Modal-DOM existiert nach open() bereits – Datumsauswahl direkt einhängen
-  const result = modal.open();
-  const cleanupDate = mountDatePicker(document, 'tx-date');
-  const choice = await result;
-  cleanupDate();
-  if (choice !== 'confirm') return false;
+  if (await modal.open() !== 'confirm') return false;
 
   Toast.success(t('transaction.updated'));
   return true;

@@ -389,12 +389,6 @@
     "chipAdvance": "Avance : {{amount}}",
     "chipObligations": "Obligations : {{amount}}"
   },
-  "datePicker": {
-    "calendar": "Calendrier",
-    "previousMonth": "Mois précédent",
-    "nextMonth": "Mois suivant",
-    "today": "Aujourd’hui"
-  },
   "dialog": {
     "discardTitle": "Abandonner les saisies ?",
     "discardMessage": "Tes saisies n'ont pas encore été enregistrées et seront perdues à la fermeture.",

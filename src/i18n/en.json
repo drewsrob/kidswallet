@@ -373,12 +373,6 @@
     "chipAdvance": "Advance: {{amount}}",
     "chipObligations": "Obligations: {{amount}}"
   },
-  "datePicker": {
-    "calendar": "Calendar",
-    "previousMonth": "Previous month",
-    "nextMonth": "Next month",
-    "today": "Today"
-  },
   "dialog": {
     "discardTitle": "Discard changes?",
     "discardMessage": "Your changes haven't been saved yet and will be lost when you close.",
