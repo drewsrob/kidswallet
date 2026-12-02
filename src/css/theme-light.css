@@ -49,7 +49,7 @@
   --color-text-muted: var(--palette-neutral-600);
   --color-text-inverse: var(--palette-neutral-white);
   /* Select-Pfeil: Strichfarbe = --color-text (Data-URLs können keine CSS-Variablen auflösen) */
-  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a5058' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2349515b' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
   /* Statusfarben: Basis = Flächen/Balken/Buttons, *-text = Schrift & Icons */
   --color-success: var(--palette-green-600);

@@ -141,23 +141,16 @@ Toast.error(t('errors.generic'), { duration: 6000 });
 
 ## Kind-Farbthema setzen
 
-```js
-// utils.ts → applyChildTheme()
-export function applyChildTheme(paletteIndex) {
-  document.documentElement.style.setProperty(
-    "--child-primary",
-    `var(--palette-${paletteIndex}-primary)`,
-  );
-  document.documentElement.style.setProperty(
-    "--child-light",
-    `var(--palette-${paletteIndex}-light)`,
-  );
-}
-export function resetChildTheme() {
-  document.documentElement.style.removeProperty("--child-primary");
-  document.documentElement.style.removeProperty("--child-light");
-}
+```ts
+import { applyChildTheme, resetChildTheme } from './utils.ts';
+
+applyChildTheme(2);
+resetChildTheme();
 ```
+
+Die Kinderfarbe wird aus der CSS-Palette gelesen und für die Kontrastberechnung
+über `cssColorToHex` nach sRGB umgewandelt. `resetChildTheme` stellt den gewählten
+oder den Standard-Akzent wieder her.
 
 ## Utilities (utils.ts)
 

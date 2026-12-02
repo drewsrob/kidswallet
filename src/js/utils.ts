@@ -2,6 +2,7 @@
 
 import { t, getLocale } from './i18n.ts';
 import { BRAND_COLORS } from './brand.ts';
+import { cssColorToHex, rgbToHex } from './color.ts';
 import type { Allowance } from './types.ts';
 
 /**
@@ -76,7 +77,7 @@ export function applyChildTheme(paletteIndex: number): void {
   const root = document.documentElement;
   root.style.setProperty('--child-primary', `var(--palette-${idx}-primary)`);
   root.style.setProperty('--child-light', `var(--palette-${idx}-light)`);
-  const hex = getComputedStyle(root).getPropertyValue(`--palette-${idx}-primary`).trim();
+  const hex = cssColorToHex(getComputedStyle(root).getPropertyValue(`--palette-${idx}-primary`));
   applyColorTokens('child', hex);
 }
 
@@ -96,8 +97,8 @@ const THEME_SURFACES: {
   light: { bg: string; surfaces: string[]; inverse: string; heroInks: string[] };
   dark: { bg: string; surfaces: string[]; inverse: string; heroInk: string };
 } = {
-  light: { bg: '#ffffff', surfaces: ['#ffffff', '#f4f6fb'], inverse: '#ffffff', heroInks: ['#1f2328', '#000000'] },
-  dark:  { bg: '#22272e', surfaces: ['#22272e', '#2d333b', '#373e47'], inverse: '#22272e', heroInk: '#edf2f7' },
+  light: { bg: '#ffffff', surfaces: ['#ffffff', '#f2f5fc'], inverse: '#ffffff', heroInks: ['#1f2328', '#000000'] },
+  dark:  { bg: '#23272b', surfaces: ['#23272b', '#2c333d', '#363e48'], inverse: '#23272b', heroInk: '#edf2f8' },
 };
 const AA_TEXT = 4.5;
 const MAX_FILL_SHIFT = 0.2;
@@ -111,13 +112,9 @@ function _rgb(hex: string): Rgb {
   return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) || 0);
 }
 
-function _hex(rgb: Rgb): string {
-  return '#' + rgb.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
-}
-
 function _mix(a: string, b: string, t: number): string {
   const x = _rgb(a), y = _rgb(b);
-  return _hex(x.map((v, i) => v * (1 - t) + y[i] * t));
+  return rgbToHex(x.map((v, i) => v * (1 - t) + y[i] * t));
 }
 
 function _luminance(hex: string): number {
@@ -154,7 +151,7 @@ function _toHsl(hex: string): Hsl {
 }
 
 function _fromHsl([h, s, l]: Hsl): string {
-  if (s === 0) return _hex([l, l, l].map(v => v * 255));
+  if (s === 0) return rgbToHex([l, l, l].map(v => v * 255));
   const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
   const p = 2 * l - q;
   const ch = (t: number) => {
@@ -164,7 +161,7 @@ function _fromHsl([h, s, l]: Hsl): string {
     if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
     return p;
   };
-  return _hex([ch(h + 1 / 3), ch(h), ch(h - 1 / 3)].map(v => v * 255));
+  return rgbToHex([ch(h + 1 / 3), ch(h), ch(h - 1 / 3)].map(v => v * 255));
 }
 
 /** Gleicher Farbton, Helligkeit um `delta` verschoben, Sättigung optional gedeckelt – nie neutral. */
@@ -233,8 +230,8 @@ export function applyColorTokens(prefix: 'child' | 'accent', hex: string): void 
   const { light, dark } = THEME_SURFACES;
   const tint = (bg: string, t: number) => _mix(bg, hex, t);
 
-  const textL = _shiftUntil(hex, '#000000', [...light.surfaces, tint('#f4f6fb', 0.15), tint('#ffffff', 0.2)]).color;
-  const textD = _shiftUntil(hex, '#ffffff', [...dark.surfaces, tint('#2d333b', 0.15), tint('#373e47', 0.15)]).color;
+  const textL = _shiftUntil(hex, '#000000', [...light.surfaces, tint(light.surfaces[1], 0.15), tint(light.bg, 0.2)]).color;
+  const textD = _shiftUntil(hex, '#ffffff', [...dark.surfaces, tint(dark.surfaces[1], 0.15), tint(dark.surfaces[2], 0.15)]).color;
   const fillL = _fillPair(hex, light.inverse, '#1f2328');
   const fillD = _fillPair(hex, dark.inverse, '#ffffff');
   const hero = heroGradient(hex);
@@ -265,11 +262,12 @@ export function getPaletteColors(paletteIndex: number): PaletteColors {
   const idx = Math.max(0, Math.min(7, Number(paletteIndex) || 0));
   const style = getComputedStyle(document.documentElement);
   const primary = style.getPropertyValue(`--palette-${idx}-primary`).trim();
+  const hex = cssColorToHex(primary);
   return {
     primary,
     light: style.getPropertyValue(`--palette-${idx}-light`).trim(),
-    ink: inkOn(primary),
-    hero: heroGradient(primary),
+    ink: inkOn(hex),
+    hero: heroGradient(hex),
   };
 }
 

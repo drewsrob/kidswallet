@@ -5,6 +5,7 @@ import { getFinancialStatus } from '../finance.ts';
 import { onLanguageChange } from '../i18n.ts';
 import { getThemePreference } from '../theme.ts';
 import { formatCurrency, getPaletteColors } from '../utils.ts';
+import { cssColorToHex } from '../color.ts';
 import type { AppState, Child } from '../types.ts';
 
 /** Anzeige eines Kindes im Android-Widget (Farben als CSS-Farbwerte) */
@@ -36,7 +37,7 @@ export async function initializeAndroidWidgets(
   async function publish(children: Child[], currency: string) {
     const preference = getThemePreference();
     const dark = preference === 'dark' || (preference === 'system' && systemDark.matches);
-    const darkInk = dark ? getComputedStyle(document.documentElement).getPropertyValue('--color-text').trim() : null;
+    const darkInk = dark ? cssColorToHex(getComputedStyle(document.documentElement).getPropertyValue('--color-text')) : null;
     const snapshot = children.map((child): WidgetChildSnapshot => {
       const { hero } = getPaletteColors(child.colorPaletteIndex);
       return {

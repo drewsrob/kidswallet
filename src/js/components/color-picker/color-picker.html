@@ -4,7 +4,7 @@
     <button
       type="button"
       class="color-swatch${p.index === selectedIndex ? ' selected' : ''}"
-      style="background-color: ${p.primary};"
+      style="background-color: var(--palette-${p.index}-primary);"
       data-palette-index="${p.index}"
       data-picker="${pickerId}"
       aria-label="${escapeHtml(paletteName(p))}"
