@@ -25,23 +25,11 @@
 
     <!-- Preset swatches -->
     <div class="appearance-presets" role="group" aria-label="${t('appearance.presetsLabel')}">
-      ${presets.map(p => `
-        <button
-          class="appearance-preset${p.hex.toLowerCase() === current.toLowerCase() ? ' active' : ''}"
-          data-color="${p.hex}"
-          style="--swatch-color: ${p.hex}"
-          type="button"
-          aria-label="${p.label}"
-          aria-pressed="${p.hex.toLowerCase() === current.toLowerCase()}"
-        >
-          <span class="appearance-preset-dot"></span>
-          <span class="appearance-preset-label">${p.label}</span>
-        </button>
-      `).join('')}
+      ${presetMarkup}
     </div>
 
     <button class="appearance-wheel-row" id="appearance-color-button" type="button" aria-haspopup="dialog">
-      <span class="appearance-wheel-swatch" id="appearance-wheel-swatch" style="background: ${current}"></span>
+      <span class="appearance-wheel-swatch" id="appearance-wheel-swatch" style="background: ${custom ?? current}"></span>
       <span class="appearance-wheel-text">${t('appearance.customColor')}</span>
       <span class="appearance-wheel-arrow" aria-hidden="true">›</span>
     </button>
@@ -59,7 +47,7 @@
       </div>
     </div>
 
-    <p class="appearance-hint">${t('appearance.instantHint')}</p>
+    <p class="appearance-hint">${t('appearance.accentHint')}</p>
   </div>
 
   <div class="appearance-card card">
@@ -77,3 +65,18 @@
     <p class="appearance-hint" id="appearance-language-hint">${t('appearance.instantHint')}</p>
   </div>
 </section>
+
+<!-- @block: presets -->
+${presets.map(p => `
+  <button
+    class="appearance-preset${p.hex.toLowerCase() === current.toLowerCase() ? ' active' : ''}"
+    data-color="${p.hex}"
+    style="--swatch-color: ${p.hex}"
+    type="button"
+    aria-label="${p.label}"
+    aria-pressed="${p.hex.toLowerCase() === current.toLowerCase()}"
+  >
+    <span class="appearance-preset-dot"></span>
+    <span class="appearance-preset-label">${p.label}</span>
+  </button>
+`).join('')}

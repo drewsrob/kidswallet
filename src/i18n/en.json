@@ -812,7 +812,8 @@
       "title": "Accent colour",
       "paragraphs": [
         "The accent colour gives the app its personal touch.",
-        "It highlights important buttons and progress without changing the children's colours."
+        "It highlights important buttons and progress without changing the children's colours.",
+        "Colours from the list apply instantly. A custom colour is only applied when you choose Save and can then be selected again as My colour. Saving again replaces this slot."
       ]
     },
     "language": {
@@ -865,6 +866,9 @@
       "grey": "Grey"
     },
     "customColor": "Custom colour …",
+    "savedCustomColor": "My colour",
+    "customColorHint": "Your selection is only applied when you choose Save.",
+    "accentHint": "Colours from the list apply instantly. A custom colour is only applied when you choose Save.",
     "colorPickerLabel": "Colour picker",
     "hue": "Hue",
     "saturation": "Saturation",

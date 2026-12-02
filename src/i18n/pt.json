@@ -730,7 +730,8 @@
       "title": "Cor de destaque",
       "paragraphs": [
         "A cor de destaque dá à app o seu carácter pessoal.",
-        "Realça botões importantes e o progresso, sem alterar as cores das crianças."
+        "Realça botões importantes e o progresso, sem alterar as cores das crianças.",
+        "As cores da lista são aplicadas de imediato. Uma cor personalizada só é aplicada ao escolher Guardar e pode depois ser selecionada em A minha cor. Guardar outra cor substitui a anterior."
       ]
     },
     "language": {
@@ -783,6 +784,9 @@
       "grey": "Cinzento"
     },
     "customColor": "Outra cor …",
+    "savedCustomColor": "A minha cor",
+    "customColorHint": "A tua seleção só é aplicada ao escolher Guardar.",
+    "accentHint": "As cores da lista são aplicadas de imediato. Uma cor personalizada só é aplicada ao escolher Guardar.",
     "colorPickerLabel": "Seletor de cor",
     "hue": "Tonalidade",
     "saturation": "Saturação",

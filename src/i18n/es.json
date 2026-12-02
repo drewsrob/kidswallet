@@ -730,7 +730,8 @@
       "title": "Color de acento",
       "paragraphs": [
         "El color de acento da a la app su toque personal.",
-        "Resalta los botones importantes y el progreso sin cambiar los colores de los niños."
+        "Resalta los botones importantes y el progreso sin cambiar los colores de los niños.",
+        "Los colores de la lista se aplican al instante. Un color personalizado solo se aplica al pulsar Guardar y después puede volver a seleccionarse como Mi color. Al guardar otro color, se sustituye el anterior."
       ]
     },
     "language": {
@@ -783,6 +784,9 @@
       "grey": "Gris"
     },
     "customColor": "Otro color…",
+    "savedCustomColor": "Mi color",
+    "customColorHint": "Tu selección solo se aplica al pulsar Guardar.",
+    "accentHint": "Los colores de la lista se aplican al instante. Un color personalizado solo se aplica al pulsar Guardar.",
     "colorPickerLabel": "Selector de color",
     "hue": "Tono",
     "saturation": "Saturación",

@@ -9,24 +9,28 @@ const blocks = parseBlocks(pickerHtml);
 const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 const FULL_HEX = /^#[0-9a-f]{6}$/i;
 
-export async function openCustomColorPicker(initialColor: string, onChange: (hex: string) => void): Promise<void> {
+export async function openCustomColorPicker(initialColor: string, onSave: (hex: string) => void | Promise<void>): Promise<void> {
   const color = cssColorToHex(initialColor);
   const modal = new Modal({
     title: t('appearance.colorPickerLabel'),
-    subtitle: t('appearance.instantHint'),
+    subtitle: t('appearance.customColorHint'),
+    sheet: true,
+    initialFocus: '#custom-color-hue',
     content: render(blocks.picker),
-    actions: [{ label: t('common.close'), value: 'done', variant: 'primary' }],
+    actions: [
+      { label: t('common.cancel'), value: 'cancel', variant: 'secondary' },
+      { label: t('common.save'), value: 'save', variant: 'primary' },
+    ],
     validate: (_value, ctx) => {
       const input = ctx.root.querySelector<HTMLInputElement>('#custom-color-hex')!;
       if (!HEX.test(input.value.trim())) {
         ctx.fieldError(input.id, t('appearance.hexError'));
         return false;
       }
-      const normalized = cssColorToHex(input.value);
-      if (input.value.trim().length === 4) applyHex(normalized);
-      input.value = normalized;
       return true;
     },
+    submit: (_value, ctx) => onSave(cssColorToHex(ctx.root.querySelector<HTMLInputElement>('#custom-color-hex')!.value)),
+    errorMessage: () => t('errors.saveFailed'),
   });
   const closed = modal.open();
   const root = document.getElementById('custom-color-picker')!;
@@ -58,7 +62,6 @@ export async function openCustomColorPicker(initialColor: string, onChange: (hex
     syncSliders(normalized);
     updatePreview(normalized);
     clearFieldError(root, hex.id);
-    onChange(normalized);
   };
 
   syncSliders(color);
@@ -71,7 +74,6 @@ export async function openCustomColorPicker(initialColor: string, onChange: (hex
       hex.value = value;
       clearFieldError(root, hex.id);
       updatePreview(value);
-      onChange(value);
     });
     control.addEventListener('keydown', event => {
       if (!['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'].includes(event.key)) return;
