@@ -373,6 +373,12 @@
     "chipAdvance": "Vorschuss: {{amount}}",
     "chipObligations": "Verpflichtungen: {{amount}}"
   },
+  "datePicker": {
+    "calendar": "Kalender",
+    "previousMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "today": "Heute"
+  },
   "dialog": {
     "discardTitle": "Eingaben verwerfen?",
     "discardMessage": "Deine Eingaben wurden noch nicht gespeichert und gehen beim Schließen verloren.",

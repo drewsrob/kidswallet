@@ -86,7 +86,8 @@ const DISMISS_VALUES = new Set<string | undefined>(['cancel', 'close', 'backdrop
 
 // Formularzustand eines Sheets: Eingabewerte und Auswahl in Pickern (Suchfelder zählen nicht)
 function formSnapshot(root: ParentNode): string {
-  const els = root.querySelectorAll<HTMLInputElement>('input:not([type="search"]), select, textarea, [aria-pressed]');
+  // button[value]: wertführende Auslöser wie die Datumsauswahl
+  const els = root.querySelectorAll<HTMLInputElement>('input:not([type="search"]), select, textarea, [aria-pressed], button[value]');
   return JSON.stringify([...els].map(el => {
     if (el.matches('[aria-pressed]')) return el.getAttribute('aria-pressed');
     return el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value;
