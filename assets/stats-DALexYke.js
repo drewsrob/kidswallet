@@ -1,0 +1,109 @@
+import{E as e,a as t,b as n,l as r,s as i,u as a}from"./utils-DNhBo443.js";import{c as o,d as s,f as c,m as l}from"./finance-B08RQFmt.js";import{t as u}from"./api-local-Cu5q2K-X.js";import"./api-BlGNJYRB.js";import{t as d}from"./state-BfvwiNnZ.js";import{c as f,i as p,r as m,s as h,u as g}from"./empty-state-CFoMAgZk.js";import{n as _}from"./toast-DiUngfVI.js";import{t as v}from"./modal-CrehhE4F.js";import{t as y}from"./errors-BmGQVTQA.js";import{a as b}from"./index-DNvaffdl.js";var x=m(`<!-- @block: transactionList -->
+<ul class="\${className}" aria-label="\${label}">
+  \${items.map((tx, i) => \`
+    <li class="transaction-item\${tx.milestone ? ' transaction-item--completed' : ''}" data-transaction-id="\${escapeHtml(String(tx.transactionId))}" data-group-id="\${escapeHtml(tx.groupId)}" style="animation-delay: \${Math.min(i, 10) * 45}ms">
+      <div class="transaction-icon transaction-icon--\${tx.tone}" aria-hidden="true">\${icon(tx.icon, { size: 20 })}</div>
+      <div class="transaction-meta">
+        <div class="transaction-desc">\${escapeHtml(tx.title)}</div>
+        \${tx.detail ? \`<div class="transaction-finance-detail">\${escapeHtml(tx.detail)}</div>\` : ''}
+        <div class="transaction-sub">
+          \${tx.showLabel ? \`<span class="transaction-type">\${tx.label}</span><span aria-hidden="true">·</span>\` : ''}
+          <time class="transaction-date" datetime="\${tx.date}">\${tx.dateLabel}</time>
+        </div>
+      </div>
+      <div class="transaction-amount \${tx.amountClass}">\${tx.amountText}</div>
+      \${tx.editLabel ? \`<button class="btn btn-ghost btn-icon btn-sm transaction-edit" type="button" data-action="edit-transaction" data-transaction-id="\${escapeHtml(String(tx.transactionId))}" aria-label="\${escapeHtml(tx.editLabel)}">\${icon('edit', { size: 18 })}</button>\` : ''}
+      \${tx.details.length > 0 ? \`
+        <details class="transaction-details">
+          <summary>\${t('transaction.details')}</summary>
+          <dl>
+            \${tx.details.map(d => \`<div><dt>\${escapeHtml(d.label)}</dt><dd>\${escapeHtml(d.value)}</dd></div>\`).join('')}
+          </dl>
+        </details>\` : ''}
+    </li>
+  \`).join('')}
+</ul>`),S={earn:{icon:`plus-circle`,tone:`pos`},spend:{icon:`minus-circle`,tone:`neg`},allowance:{icon:`coin`,tone:`accent`},initial:{icon:`gift`,tone:`accent`},goal:{icon:`target`,tone:`accent`},correction:{icon:`edit`,tone:`accent`},advance:{icon:`coin`,tone:`accent`},loan_fee:{icon:`minus-circle`,tone:`neg`},debt_repayment:{icon:`exchange`,tone:`accent`},obligation_repayment:{icon:`exchange`,tone:`accent`},obligation_completed:{icon:`check-circle`,tone:`pos`}},C=`obligation_completed`;function w(e,t){let n=t.filter(e=>e.completedAt);if(n.length===0)return e;let r=[...e];for(let e of n){let t={id:`${C}-${e.id}`,type:C,amount:0,date:e.completedAt,obligationTitle:e.title,originalAmount:e.originalAmount},n=r.findIndex(t=>t.type===`obligation_repayment`&&t.obligationId===e.id&&!(t.obligationAfter>0));n<0&&(n=r.findIndex(t=>new Date(t.date)<=new Date(e.completedAt))),r.splice(n<0?r.length:n,0,t)}return r}var T=new Set([``,`einnahme`,`ausgabe`,`grundbetrag`,`startguthaben`,`manuelle buchung`,`manuelle einnahme`,`manuelle ausgabe`,`taschengeld`]),E=[`So`,`Mo`,`Di`,`Mi`,`Do`,`Fr`,`Sa`],D=/^Taschengeld \((?:(So|Mo|Di|Mi|Do|Fr|Sa)|(\d{1,2})\. des Monats)\)$/,ee=/^Gekauft: (.+)$/;function O(e){switch(e.type){case`advance`:case`loan_fee`:case`debt_repayment`:case`obligation_repayment`:case C:return e.type;case`allowance`:return`allowance`;case`initial`:return`initial`;case`goal_purchase`:case`goal_allocation`:return`goal`;case`correction`:return`correction`;default:return e.amount<0?`spend`:`earn`}}function te(e,t){if(e.schedule)return e.schedule;let n=D.exec(t);return n?n[1]?{frequency:`weekly`,dayOfWeek:E.indexOf(n[1])}:{frequency:`monthly`,dayOfMonth:Number(n[2])}:null}function ne(t,n,r){if(n===`obligation_repayment`)return e(`obligations.bookingLabel`);if(n===C)return t.obligationTitle||e(`obligations.bookingLabel`);if([`advance`,`loan_fee`,`debt_repayment`].includes(n))return e(t.migration?`finance.legacyAdvance`:`finance.types.${n}`);let i=e(`transaction.kinds.${n}.generic`);if(n===`allowance`){let n=te(t,r);if(n?.frequency===`weekly`)return e(`transaction.allowanceWeekly`,{day:a(`short`)[n.dayOfWeek]});if(n?.frequency===`monthly`)return e(`transaction.allowanceMonthly`,{day:n.dayOfMonth})}return t.type===`goal_purchase`&&r?e(`transaction.goalPurchase`,{name:ee.exec(r)?.[1]??r}):T.has(r.toLowerCase())?i:r}function re(t,n,r,a){return n===C?e(`obligations.replacedAmount`,{amount:i(t.originalAmount,a)}):r&&t.debtAfter?e(`finance.debtAfter`,{amount:i((l(t.debtAfter.principal)+l(t.debtAfter.fees))/100,a)}):t.type===`goal_purchase`&&t.plannedAmount?e(`goal.plannedPriceDetail`,{amount:i(t.plannedAmount,a)}):``}function ie(t,r,a){return[{label:e(`obligations.titleLabel`),value:t.obligationTitle||r?.title},r&&{label:e(`obligations.detailOriginal`),value:i(r.originalAmount,a)},Number.isFinite(t.obligationAfter)&&{label:e(`obligations.detailOpen`),value:i(t.obligationAfter,a)},r&&{label:e(`obligations.detailCreated`),value:new Intl.DateTimeFormat(n()).format(new Date(r.createdAt))}].filter(e=>!!(e&&e.value))}function ae(t,n,a=new Map){let o=O(t),c=ne(t,o,String(t.description??``).trim()),l=[`advance`,`loan_fee`,`debt_repayment`].includes(o),u=e(o===`obligation_repayment`?`obligations.bookingLabel`:o===C?`obligations.completedBooking`:l?`finance.types.${o}`:`transaction.kinds.${o}.label`),d=!c.toLowerCase().includes(u.toLowerCase()),f=t.amount<0;return{...S[o],label:u,title:c,showLabel:d,milestone:o===C,date:t.date,dateLabel:r(t.date),amountClass:f?`amount-negative`:`amount-positive`,amountText:o===C?``:`${f?`−`:`+`}${i(Math.abs(t.amount),n)}`,detail:re(t,o,l,n),details:o===`obligation_repayment`?ie(t,a.get(t.obligationId),n):[],groupId:t.groupId??``,transactionId:t.id,editLabel:s(t)?e(`transaction.editAction`,{title:c}):``}}function oe(t,n,r=e(`transaction.listLabel`),{variant:i=`cards`,obligations:a=[]}={}){let o=new Map(a.map(e=>[e.id,e])),s=t.map(e=>ae(e,n,o)),c=i===`rows`?`transactions-list transactions-list--rows`:`transactions-list`;return p(x.transactionList,{items:s,label:r,className:c})}var k=e=>String(e).padStart(2,`0`);function A(e){return`${e.getFullYear()}-${k(e.getMonth()+1)}-${k(e.getDate())}`}function j(e){let[t,n,r]=e.split(`-`).map(Number);return new Date(t,n-1,r,12)}function M(e,t){let n=j(e);return n.setDate(n.getDate()+t),A(n)}function N(e,t){let n=j(e),r=n.getDate();return n.setDate(1),n.setMonth(n.getMonth()+t),n.setDate(Math.min(r,P(n.getFullYear(),n.getMonth()))),A(n)}function P(e,t){return new Date(e,t+1,0).getDate()}function F(e){try{let t=new Intl.Locale(e),n=(t.getWeekInfo?.()??t.weekInfo)?.firstDay;if(n)return n%7}catch{}return 1}function se(e,t,n){let r=(new Date(e,t,1).getDay()-n+7)%7,i=Array.from({length:r},()=>null);for(let n=1;n<=P(e,t);n++)i.push(n);for(;i.length%7;)i.push(null);let a=[];for(let e=0;e<i.length;e+=7)a.push(i.slice(e,e+7));return a}var I=m(`<!-- @block: picker -->\r
+<div class="date-picker" data-date-picker data-max="\${escapeHtml(max)}">\r
+  <button class="form-input date-picker__trigger" id="\${escapeHtml(id)}" type="button" value="\${escapeHtml(value)}"\r
+    aria-expanded="false" aria-controls="\${escapeHtml(id)}-calendar">\r
+    \${icon('calendar', { size: 20, className: 'date-picker__icon' })}\r
+    <span class="date-picker__value">\${escapeHtml(label)}</span>\r
+    \${icon('chevron-down', { size: 20, className: 'date-picker__chevron' })}\r
+  </button>\r
+  <div class="date-picker__panel" id="\${escapeHtml(id)}-calendar" role="group" aria-label="\${t('datePicker.calendar')}" popover="manual" hidden></div>\r
+</div>\r
+\r
+<!-- @block: calendar -->\r
+<div class="date-picker__header">\r
+  <button class="date-picker__nav" type="button" data-nav="-1" aria-label="\${t('datePicker.previousMonth')}">\r
+    \${icon('chevron-left', { size: 20 })}\r
+  </button>\r
+  <p class="date-picker__month" aria-live="polite">\${escapeHtml(monthLabel)}</p>\r
+  <button class="date-picker__nav" type="button" data-nav="1" aria-label="\${t('datePicker.nextMonth')}"\${nextDisabled ? ' disabled' : ''}>\r
+    \${icon('chevron-right', { size: 20 })}\r
+  </button>\r
+</div>\r
+<table class="date-picker__grid" role="grid" aria-label="\${escapeHtml(monthLabel)}">\r
+  <thead>\r
+    <tr>\${weekdays.map(w => \`<th scope="col" abbr="\${escapeHtml(w.long)}">\${escapeHtml(w.short)}</th>\`).join('')}</tr>\r
+  </thead>\r
+  <tbody>\r
+    \${weeks.map(week => \`<tr>\${week.map(d => d\r
+      ? \`<td role="gridcell" aria-selected="\${d.selected}"><button class="date-picker__day" type="button" data-day="\${d.iso}"\r
+          tabindex="\${d.focus ? 0 : -1}" aria-label="\${escapeHtml(d.label)}"\${d.today ? ' aria-current="date"' : ''}\${d.disabled ? ' disabled' : ''}>\${d.day}</button></td>\`\r
+      : '<td role="gridcell"></td>').join('')}</tr>\`).join('')}\r
+  </tbody>\r
+</table>\r
+<div class="date-picker__footer">\r
+  <button class="btn btn-ghost btn-sm date-picker__today" type="button" data-day="\${today}"\${todayDisabled ? ' disabled' : ''}>\${t('datePicker.today')}</button>\r
+</div>\r
+`);function L(e){return new Intl.DateTimeFormat(n(),{weekday:`short`,day:`2-digit`,month:`2-digit`,year:`numeric`}).format(j(e))}function ce({id:e,value:t,max:n=``}){return p(I.picker,{id:e,value:t,max:n,label:t?L(t):``})}function le(e,t){let r=e.querySelector(`#${t}`),i=r?.closest(`[data-date-picker]`),a=i?.querySelector(`.date-picker__panel`);if(!r||!i||!a)return()=>{};let o=i.dataset.max||``,s=e=>o&&e>o?o:e,c=r.value||s(A(new Date)),l=()=>{let e=n(),t=F(e),i=A(new Date),s=j(c),l=s.getFullYear(),u=s.getMonth(),f=new Intl.DateTimeFormat(e,{weekday:`long`,day:`numeric`,month:`long`,year:`numeric`}),h=new Intl.DateTimeFormat(e,{weekday:`short`}),g=new Intl.DateTimeFormat(e,{weekday:`long`}),_=Array.from({length:7},(e,n)=>{let r=new Date(2023,0,1+(t+n)%7,12);return{short:h.format(r),long:g.format(r)}}),v=se(l,u,t).map(e=>e.map(e=>{if(e===null)return null;let t=A(new Date(l,u,e));return{day:e,iso:t,label:f.format(new Date(l,u,e,12)),selected:t===r.value,today:t===i,focus:t===c,disabled:!!o&&t>o}})),y=new Intl.DateTimeFormat(e,{month:`long`,year:`numeric`}).format(s),b=!!o&&N(A(new Date(l,u,1)),1)>o;a.innerHTML=p(I.calendar,{monthLabel:y,weekdays:_,weeks:v,nextDisabled:b,today:i,todayDisabled:!!o&&i>o}),d()&&m()},u=()=>a.querySelector(`[data-day="${c}"].date-picker__day`)?.focus(),d=()=>!a.hidden,f=typeof a.showPopover==`function`,m=()=>{let e=r.getBoundingClientRect(),t=window.visualViewport,n=t?.offsetTop??0,i=t?.height??window.innerHeight,o=document.documentElement.clientWidth;a.style.maxHeight=``;let s=Math.min(e.width,o-16);a.style.width=`${s}px`,a.style.left=`${Math.max(8,Math.min(e.left,o-s-8))}px`;let c=a.offsetHeight,l=n+i-e.bottom-6-8,u=e.top-n-6-8,d=c>l&&u>l,f=d?u:l;c>f&&(a.style.maxHeight=`${Math.max(f,160)}px`);let p=Math.min(c,Math.max(f,160));a.style.top=`${d?e.top-6-p:e.bottom+6}px`,a.dataset.placement=d?`top`:`bottom`},h=0,g=()=>{cancelAnimationFrame(h),h=requestAnimationFrame(()=>{d()&&m()})},_=({returnFocus:e=!1}={})=>{d()&&(f&&a.matches(`:popover-open`)&&a.hidePopover(),a.hidden=!0,r.setAttribute(`aria-expanded`,`false`),document.removeEventListener(`pointerdown`,v),window.removeEventListener(`scroll`,g,!0),window.removeEventListener(`resize`,g),window.visualViewport?.removeEventListener(`resize`,g),e&&r.focus())},v=e=>{i.contains(e.target)||_()},y=()=>{c=r.value||s(A(new Date)),l(),a.hidden=!1,f&&a.showPopover(),m(),r.setAttribute(`aria-expanded`,`true`),document.addEventListener(`pointerdown`,v),window.addEventListener(`scroll`,g,!0),window.addEventListener(`resize`,g),window.visualViewport?.addEventListener(`resize`,g),u()},b=e=>{let t=r.value!==e;r.value=e,r.querySelector(`.date-picker__value`).textContent=L(e),_({returnFocus:!0}),t&&(r.dispatchEvent(new Event(`input`,{bubbles:!0})),r.dispatchEvent(new Event(`change`,{bubbles:!0})))},x=e=>{let t=s(e),n=t.slice(0,7)!==c.slice(0,7);c=t,n?l():a.querySelectorAll(`.date-picker__day`).forEach(e=>{e.tabIndex=e.dataset.day===c?0:-1}),u()},S=e=>{let t=e.target;if(t.closest(`.date-picker__trigger`)){d()?_():y();return}let n=t.closest(`[data-nav]`);if(n){let e=Number(n.dataset.nav);c=s(N(c,e)),l();let t=a.querySelector(`[data-nav="${e}"]`);t&&!t.disabled?t.focus():u();return}let r=t.closest(`[data-day]`);r&&!r.disabled&&b(r.dataset.day)},C=e=>{if(!d())return;if(e.key===`Escape`){e.preventDefault(),_({returnFocus:!0});return}if(!e.target.matches(`.date-picker__day`))return;let t=F(n()),r=(j(c).getDay()-t+7)%7,i={ArrowLeft:()=>M(c,-1),ArrowRight:()=>M(c,1),ArrowUp:()=>M(c,-7),ArrowDown:()=>M(c,7),Home:()=>M(c,-r),End:()=>M(c,6-r),PageUp:()=>N(c,e.shiftKey?-12:-1),PageDown:()=>N(c,e.shiftKey?12:1)}[e.key];i&&(e.preventDefault(),x(i()))},w=e=>{let t=e.relatedTarget;t&&!i.contains(t)&&_()};return i.addEventListener(`click`,S),i.addEventListener(`keydown`,C),i.addEventListener(`focusout`,w),()=>{_(),i.removeEventListener(`click`,S),i.removeEventListener(`keydown`,C),i.removeEventListener(`focusout`,w)}}var R=m(`<!-- @block: createForm -->\r
+<div class="form-group form-group--primary">\r
+  <label class="form-label" for="tx-amount">\${t('transaction.amountLabel', { currency: escapeHtml(currency) })}</label>\r
+  <div class="input-affix">\r
+    <input class="form-input form-input--amount" id="tx-amount" type="text" inputmode="decimal"\r
+      enterkeyhint="done" aria-required="true" placeholder="\${formatAmountInput(0)}" autocomplete="off"\r
+      \${isSpend ? 'aria-describedby="tx-amount-hint"' : ''}>\r
+    <span class="input-affix__unit" aria-hidden="true">\${escapeHtml(currency)}</span>\r
+  </div>\r
+  \${isSpend\r
+    ? \`<p class="form-hint" id="tx-amount-hint">\${t('transaction.available', { amount: \`<strong>\${formatCurrency(balance, currency)}</strong>\` })}\r
+        \${finance.allowAdvances && finance.advancesBlocked\r
+          ? t('finance.blockedByObligations')\r
+          : t('finance.borrowingAvailable', { amount: formatCurrency(finance.remainingAdvance, currency) })}</p>\`\r
+    : ''}\r
+</div>\r
+<div class="form-group">\r
+  <label class="form-label" for="tx-desc">\${t('transaction.descriptionLabel')} <span class="form-optional">(\${t('common.optional')})</span></label>\r
+  <input class="form-input" id="tx-desc" type="text" enterkeyhint="done"\r
+    maxlength="60" placeholder="\${t(\`transaction.\${kind}Placeholder\`)}" autocomplete="off">\r
+</div>\r
+\r
+<!-- @block: editForm -->\r
+<div class="form-group">\r
+  <label class="form-label" for="tx-kind">\${t('transaction.kindLabel')}</label>\r
+  <select class="form-select" id="tx-kind"\${linked ? ' disabled' : ''}>\r
+    <option value="earn"\${isSpend ? '' : ' selected'}>\${t('transaction.kinds.earn.label')}</option>\r
+    <option value="spend"\${isSpend ? ' selected' : ''}>\${t('transaction.kinds.spend.label')}</option>\r
+  </select>\r
+</div>\r
+<div class="form-group form-group--primary">\r
+  <label class="form-label" for="tx-amount">\${t('transaction.amountLabel', { currency: escapeHtml(currency) })}</label>\r
+  <div class="input-affix">\r
+    <input class="form-input form-input--amount" id="tx-amount" type="text" inputmode="decimal"\r
+      enterkeyhint="done" aria-required="true" autocomplete="off"\r
+      value="\${formatAmountInput(amount)}"\${linked ? ' disabled aria-describedby="tx-locked-hint"' : ''}>\r
+    <span class="input-affix__unit" aria-hidden="true">\${escapeHtml(currency)}</span>\r
+  </div>\r
+  \${linked ? \`<p class="form-hint" id="tx-locked-hint">\${t('transaction.amountLocked')}</p>\` : ''}\r
+</div>\r
+<div class="form-group">\r
+  <label class="form-label" for="tx-desc">\${t('transaction.descriptionLabel')} <span class="form-optional">(\${t('common.optional')})</span></label>\r
+  <input class="form-input" id="tx-desc" type="text" enterkeyhint="done" maxlength="60"\r
+    value="\${escapeHtml(description)}" autocomplete="off">\r
+</div>\r
+<div class="form-group">\r
+  <label class="form-label" for="tx-date">\${t('transaction.dateLabel')}</label>\r
+  \${renderDatePicker({ id: 'tx-date', value: date, max: today })}\r
+</div>\r
+`),z=9999.99;async function ue(n,r){let{settings:a,children:s}=d(),c=a.currency??`€`,l=s.find(e=>e.id===n);if(!l)return!1;let f=r===`spend`,m=o(l),x=e=>g(e.querySelector(`#tx-amount`)?.value).value,S=new v({title:e(`transaction.${r}Title`),subtitle:e(`transaction.${r}Subtitle`,{name:t(l.name)}),icon:f?`minus`:`plus`,tone:r,help:r,sheet:!0,content:p(R.createForm,{currency:c,isSpend:f,kind:r,finance:m,balance:l.balance}),actions:[{label:e(`common.cancel`),value:`cancel`,variant:`secondary`},{label:e(`common.record`),value:`confirm`,variant:`primary`,pin:!0}],fields:{"tx-amount":h({max:z,currency:c})},submit:async(t,r)=>{if(!await b(e(f?`pin.reasons.spend`:`pin.reasons.earn`)))return!1;let i=x(r.root),a=r.root.querySelector(`#tx-desc`)?.value?.trim()||``,o=await u.addTransaction(n,{amount:f?-i:i,type:`manual`,description:a});return Object.assign(l,o.child),i},errorMessage:t=>y(t,e(`transaction.bookingFailed`))});if(await S.open()!==`confirm`)return!1;let C=i(S.result,c);return _.success(e(f?`transaction.spendSaved`:`transaction.earnSaved`,{amount:C})),!0}async function de(n,r){let{settings:i,children:a}=d(),o=i.currency??`€`,c=a.find(e=>e.id===n);if(!c)return!1;let l;try{l=await u.getTransactions(n)}catch(t){return console.error(t),_.error(y(t,e(`errors.loadFailed`))),!1}let m=l.find(e=>e.id===r);if(!m||!s(m))return!1;let x=A(new Date),S=!!m.groupId&&l.some(e=>e.id!==m.id&&e.groupId===m.groupId),C=m.amount<0,w=e=>g(e.querySelector(`#tx-amount`)?.value).value,T=new v({title:e(`transaction.editTitle`),subtitle:e(`transaction.editSubtitle`,{name:t(c.name)}),icon:`edit`,tone:C?`spend`:`earn`,sheet:!0,content:p(R.editForm,{currency:o,isSpend:C,linked:S,today:x,renderDatePicker:ce,amount:Math.abs(m.amount),description:m.description??``,date:A(new Date(m.date))}),actions:[{label:e(`common.cancel`),value:`cancel`,variant:`secondary`},{label:e(`common.save`),value:`confirm`,variant:`primary`,pin:!0}],fields:{"tx-amount":h({max:z,currency:o}),"tx-date":f({max:x})},submit:async(t,r)=>{if(!await b(e(`pin.reasons.transactionEdit`)))return!1;let i=w(r.root),a=r.root.querySelector(`#tx-kind`).value===`spend`,o=await u.updateTransaction(n,m.id,{amount:a?-i:i,description:r.root.querySelector(`#tx-desc`)?.value?.trim()||``,date:r.root.querySelector(`#tx-date`).value});return Object.assign(c,o.child),!0},errorMessage:t=>y(t,e(`transaction.updateFailed`))}).open(),E=le(document,`tx-date`),D=await T;return E(),D===`confirm`?(_.success(e(`transaction.updated`)),!0):!1}function B(e,t,n){let r=async r=>{let i=r.target.closest(`[data-action="edit-transaction"]`);!i||!e.contains(i)||await de(t,i.dataset.transactionId)&&await n()};return e.addEventListener(`click`,r),()=>e.removeEventListener(`click`,r)}var V=[{id:`1m`,months:1,bucket:`week`},{id:`3m`,months:3,bucket:`week`},{id:`6m`,months:6,bucket:`month`}],fe=2,pe=2;function me({premium:e=!1}={}){return V.filter(t=>e||!t.premium)}function he(e){return V.find(t=>t.id===e)??V.find(e=>e.id===`1m`)}var ge=e=>Math.round(Number(e)*100)||0,H=e=>e/100,U=e=>`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,`0`)}`;function W(e){return new Date(e.getFullYear(),e.getMonth(),e.getDate()-(e.getDay()+6)%7)}function G(e){return new Date(e.getFullYear(),e.getMonth(),1)}function K(e,t){return t===`week`?new Date(e.getFullYear(),e.getMonth(),e.getDate()+7):new Date(e.getFullYear(),e.getMonth()+1,1)}var q=(e,t)=>t===`week`?W(e):G(e);function J({income:e,expense:t,count:n,advances:r=0,fees:i=0,repayments:a=0}){return{income:H(e),expense:H(t),net:H(e-t),count:n,advances:H(r),fees:H(i),repayments:H(a)}}var Y=()=>({income:0,expense:0,count:0,advances:0,fees:0,repayments:0});function X(e,t){let n=ge(t.amount);e.count++,t.type===`advance`&&(e.advances+=n),t.type===`debt_repayment`&&(e.repayments-=n),t.type===`loan_fee`&&(e.fees-=n),!c(t)&&(n>=0?e.income+=n:e.expense-=n)}var Z=new WeakMap;function Q(e){let t=Z.get(e);return t||Z.set(e,t={series:new Map}),t}function _e(e){let t=new Map,n=Y(),r=null;for(let i of e){let e=new Date(i.date);if(Number.isNaN(e.getTime()))continue;let a=U(e),o=t.get(a);o||t.set(a,o={key:a,...Y()});for(let e of[o,n])X(e,i);(!r||e<r)&&(r=e)}return{months:t,total:n,oldest:r}}function $(e){let t=Q(e);return t.index??=_e(e),t.index}function ve(e){let{total:t,oldest:n}=$(e);return{...J(t),since:n}}function ye(e){let{months:t}=$(e),n=new Map;for(let r of e){let e=new Date(r.date);if(Number.isNaN(e.getTime()))continue;let i=U(e),a=n.get(i);a||(a={key:i,date:G(e),...J(t.get(i)),items:[]},n.set(i,a)),a.items.push(r)}return[...n.values()].sort((e,t)=>t.date.getTime()-e.date.getTime())}function be(e,t,n=new Date){let r=he(t),i=Q(e),a=`${r.id}|${n.getFullYear()}-${n.getMonth()}-${n.getDate()}`,o=i.series.get(a);if(o)return o;let{months:s,oldest:c}=$(e),{bucket:l}=r,u=l===`month`?new Date(n.getFullYear(),n.getMonth()-r.months+1,1):W(new Date(n.getFullYear(),n.getMonth(),n.getDate()-Math.round(r.months*30.44))),d=c&&q(c,l)>u?q(c,l):u,f=K(q(n,l),l),p=[];for(let e=d;e<f;e=K(e,l))p.push({start:e,...Y()});if(l===`month`)for(let e of p){let t=s.get(U(e.start));t&&Object.assign(e,t,{start:e.start})}else if(p.length){let t=p[0].start,n=10080*60*1e3;for(let r of e){let e=new Date(r.date);if(!(e>=t)||e>=f)continue;let i=p[Math.floor((W(e).getTime()-t.getTime()+n/2)/n)];i&&X(i,r)}}let m=0,h=0,g=0;for(let e of p)m+=e.income,h+=e.expense,g+=e.count,Object.assign(e,J(e));let _={range:r,points:p,income:H(m),expense:H(h),count:g,hasEnoughData:p.length>=pe&&g>=fe};return i.series.set(a,_),_}export{B as a,w as c,ye as i,me as n,ue as o,ve as r,oe as s,be as t};
