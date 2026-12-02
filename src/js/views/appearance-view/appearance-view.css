@@ -158,6 +158,9 @@
   cursor: pointer;
   transition: background 150ms ease;
   position: relative;
+  width: 100%;
+  text-align: left;
+  font: inherit;
 }
 
 .appearance-wheel-row:hover {
@@ -184,18 +187,6 @@
   font-size: 22px;
   color: var(--color-text-muted);
   line-height: 1;
-}
-
-/* Hidden native color input that the label clicks through to */
-.appearance-color-input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  border: none;
-  padding: 0;
 }
 
 /* ── Live preview ─────────────────────────────────────────────────────────── */

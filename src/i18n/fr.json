@@ -730,7 +730,8 @@
       "title": "Couleur d'accent",
       "paragraphs": [
         "La couleur d'accent donne à l'appli sa touche personnelle.",
-        "Elle met en valeur les boutons importants et les progressions, sans changer les couleurs des enfants."
+        "Elle met en valeur les boutons importants et les progressions, sans changer les couleurs des enfants.",
+        "Les couleurs de la liste s'appliquent immédiatement. Une couleur personnalisée ne s'applique qu'après avoir choisi Enregistrer et peut ensuite être sélectionnée via Ma couleur. Un nouvel enregistrement remplace cette couleur."
       ]
     },
     "language": {
@@ -783,7 +784,16 @@
       "grey": "Gris"
     },
     "customColor": "Autre couleur …",
+    "savedCustomColor": "Ma couleur",
+    "customColorHint": "Ta sélection ne sera appliquée qu'après avoir choisi Enregistrer.",
+    "accentHint": "Les couleurs de la liste s'appliquent immédiatement. Une couleur personnalisée ne s'applique qu'après avoir choisi Enregistrer.",
     "colorPickerLabel": "Sélecteur de couleur",
+    "hue": "Teinte",
+    "saturation": "Saturation",
+    "lightness": "Luminosité",
+    "hexLabel": "Code couleur hexadécimal",
+    "hexHint": "Par exemple #118ab2 ou #123.",
+    "hexError": "Saisis un code couleur hexadécimal valide, par exemple #118ab2.",
     "preview": "Aperçu",
     "previewButton": "Bouton d'exemple",
     "previewBadge": "Badge",

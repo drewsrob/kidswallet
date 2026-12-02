@@ -7,31 +7,26 @@ import { isAdminUnlocked } from '../../security.ts';
 import { getThemePreference, setThemePreferenceWithTransition, THEME_PREFERENCES } from '../../theme.ts';
 import { describeError } from '../../errors.ts';
 import { t, getLanguage, setLanguage, SUPPORTED_LANGUAGES } from '../../i18n.ts';
-import { BRAND_COLORS } from '../../brand.ts';
-
-const ACCENT_KEY = 'kidswallet-accent';
-const DEFAULT_ACCENT = BRAND_COLORS.accent;
-
-// Beschriftungen werden erst beim Rendern übersetzt; das Markenblau steht als Standard vorn
-const PRESETS = [
-  { hex: '#118ab2', key: 'blue' },
-  { hex: '#6c63ff', key: 'purple' },
-  { hex: '#9b5de5', key: 'violet' },
-  { hex: '#ef476f', key: 'pink' },
-  { hex: '#ff6b6b', key: 'coral' },
-  { hex: '#f9a826', key: 'orange' },
-  { hex: '#43aa8b', key: 'green' },
-  { hex: '#60656b', key: 'grey' },
-];
+import { openCustomColorPicker } from '../../components/custom-color-picker/custom-color-picker.ts';
+import { ACCENT_KEY, ACCENT_PRESETS, loadAccentSettings, saveCustomAccent } from './accent-settings.ts';
 
 export default class AppearanceView {
   _current: string;
+  _custom: string | null;
   _blocks: Record<string, string>;
   _blocked?: boolean;
 
   constructor() {
-    this._current = (localStorage.getItem(ACCENT_KEY) || DEFAULT_ACCENT).trim();
+    const { current, custom } = loadAccentSettings();
+    this._current = current;
+    this._custom = custom;
     this._blocks = parseBlocks(template);
+  }
+
+  _renderPresets(): string {
+    const presets = ACCENT_PRESETS.map(p => ({ hex: p.hex, label: t(`appearance.colors.${p.key}`) }));
+    if (this._custom !== null) presets.push({ hex: this._custom, label: t('appearance.savedCustomColor') });
+    return render(this._blocks.presets, { current: this._current, presets });
   }
 
   render(): string {
@@ -43,7 +38,8 @@ export default class AppearanceView {
     }
     return render(this._blocks.layout, {
       current: this._current,
-      presets: PRESETS.map(p => ({ ...p, label: t(`appearance.colors.${p.key}`) })),
+      presetMarkup: this._renderPresets(),
+      custom: this._custom,
       themes: THEME_PREFERENCES.map(value => ({ value, label: t(`appearance.themes.${value}`) })),
       theme: getThemePreference(),
       languages: SUPPORTED_LANGUAGES,
@@ -73,12 +69,11 @@ export default class AppearanceView {
         Toast.error(describeError(err, t('errors.saveFailed')));
       }
     });
-    const input = document.getElementById('appearance-color-input') as HTMLInputElement;
     const swatch = document.getElementById('appearance-wheel-swatch')!;
     const previewBadge = document.getElementById('appearance-preview-badge')!;
     const view = document.querySelector<HTMLElement>('.appearance-view')!;
 
-    const updateLive = (hex: string) => {
+    const applyAccent = (hex: string) => {
       this._current = hex;
       // Update CSS custom properties live on the whole app
       document.documentElement.style.setProperty('--color-primary', hex);
@@ -87,8 +82,7 @@ export default class AppearanceView {
       applyColorTokens('accent', hex);
       applyColorTokens('child', hex);
       // Update swatch
-      swatch.style.background = hex;
-      input.value = hex;
+      swatch.style.background = this._custom ?? hex;
       // Update preset active states
       view.querySelectorAll<HTMLElement>('.appearance-preset').forEach(btn => {
         const isActive = btn.dataset.color!.toLowerCase() === hex.toLowerCase();
@@ -98,6 +92,10 @@ export default class AppearanceView {
       // Update preview badge (btn-primary auto-updates via --child-primary on :root)
       previewBadge.style.background = `color-mix(in srgb, ${hex} 15%, transparent)`;
       previewBadge.style.color = 'var(--accent-text)';
+    };
+
+    const updateLive = (hex: string) => {
+      applyAccent(hex);
       try {
         localStorage.setItem(ACCENT_KEY, hex);
       } catch (err) {
@@ -112,9 +110,17 @@ export default class AppearanceView {
       if (preset) updateLive(preset.dataset.color!);
     });
 
-    // Color wheel
-    input.addEventListener('input', (e) => updateLive((e.target as HTMLInputElement).value));
-    input.addEventListener('change', (e) => updateLive((e.target as HTMLInputElement).value));
+    document.getElementById('appearance-color-button')!.addEventListener('click', () => {
+      openCustomColorPicker(this._custom ?? this._current, hex => {
+        saveCustomAccent(hex);
+        this._custom = hex;
+        applyAccent(hex);
+        view.querySelector<HTMLElement>('.appearance-presets')!.innerHTML = this._renderPresets();
+      }).catch(err => {
+        console.error(err);
+        Toast.error(describeError(err, t('errors.actionFailed')));
+      });
+    });
 
     // Sprache: Die Ansicht wird von app.ts nach dem Sprachwechsel neu gerendert
     const languageGroup = view.querySelector('.appearance-languages');

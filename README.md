@@ -21,9 +21,13 @@ definiert. Daraus entstehen Favicon, PWA- und Apple-Touch-Icon, das Android-Laun
 KidsWallet“. Nach Änderungen an `brand.ts` einmal `npm run icons` ausführen.
 Die Markenfarbe ist unabhängig von der Nutzer- und Kinderfarbe.
 
-Unter **Verwaltung → Darstellung** werden Farbschema und Akzentfarbe sofort übernommen
-und lokal gespeichert, auch bei einer frei gewählten Farbe. Ein zusätzlicher
-Speichern-Schritt ist nicht nötig.
+Unter **Verwaltung → Darstellung** werden Farbschema und Farben aus der Auswahlliste
+sofort übernommen und lokal gespeichert. Eine eigene Farbe lässt sich über Farbton,
+Sättigung und Helligkeit oder als Hex-Farbcode entwerfen und erst mit **Speichern**
+übernehmen. Sie erscheint danach als **Eigene Farbe** in der Auswahlliste und bleibt
+beim Wechsel zu einem Farbvorschlag erhalten. Erneutes Speichern ersetzt diesen einen
+eigenen Farbplatz. Die Farbauswahl öffnet bis 600 CSS-Pixel Breite als Bottom-Sheet,
+darüber als Dialog; **Abbrechen** übernimmt den Entwurf nicht.
 
 ## Release Notes und Neuerungen nach Updates
 

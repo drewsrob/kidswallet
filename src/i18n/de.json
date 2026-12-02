@@ -812,7 +812,8 @@
       "title": "Akzentfarbe",
       "paragraphs": [
         "Die Akzentfarbe gibt der Anwendung ihren persönlichen Charakter.",
-        "Sie hebt wichtige Schaltflächen und Fortschritte hervor, ohne die Farben der Kinder zu verändern."
+        "Sie hebt wichtige Schaltflächen und Fortschritte hervor, ohne die Farben der Kinder zu verändern.",
+        "Farben aus der Auswahl gelten sofort. Eine eigene Farbe wird erst mit „Speichern“ übernommen und kann danach über „Eigene Farbe“ wieder ausgewählt werden. Erneutes Speichern ersetzt diesen Farbplatz."
       ]
     },
     "language": {
@@ -865,7 +866,16 @@
       "grey": "Grau"
     },
     "customColor": "Beliebige Farbe …",
+    "savedCustomColor": "Eigene Farbe",
+    "customColorHint": "Deine Auswahl wird erst mit „Speichern“ übernommen.",
+    "accentHint": "Farben aus der Auswahl werden sofort übernommen. Eine eigene Farbe erst mit „Speichern“.",
     "colorPickerLabel": "Farbauswahl",
+    "hue": "Farbton",
+    "saturation": "Sättigung",
+    "lightness": "Helligkeit",
+    "hexLabel": "Hex-Farbcode",
+    "hexHint": "Zum Beispiel #118ab2 oder #123.",
+    "hexError": "Gib einen gültigen Hex-Farbcode ein, zum Beispiel #118ab2.",
     "preview": "Vorschau",
     "previewButton": "Beispiel-Button",
     "previewBadge": "Badge",
