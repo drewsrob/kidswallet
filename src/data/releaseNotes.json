@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.10.7",
+    "date": "2026-12-02",
+    "headline": {
+      "de": "Passender Kalender beim Bearbeiten von Buchungen",
+      "en": "A matching calendar when editing transactions",
+      "fr": "Un calendrier adapté pour modifier les opérations",
+      "es": "Un calendario acorde al editar movimientos",
+      "pt": "Um calendário a condizer ao editar movimentos"
+    },
+    "changes": [
+      {
+        "de": "Datum auswählen, ohne dass das Formular springt",
+        "en": "Choose a date without the form jumping",
+        "fr": "Choisir une date sans faire bouger le formulaire",
+        "es": "Elegir una fecha sin que salte el formulario",
+        "pt": "Escolher uma data sem que o formulário salte"
+      },
+      {
+        "de": "Der Kalender bleibt sichtbar und passt sich dem Platz an",
+        "en": "The calendar stays visible and adapts to available space",
+        "fr": "Le calendrier reste visible et s’adapte à l’espace",
+        "es": "El calendario permanece visible y se adapta al espacio",
+        "pt": "O calendário fica visível e adapta-se ao espaço"
+      },
+      {
+        "de": "Datum auch mit der Tastatur auswählen",
+        "en": "Choose a date using the keyboard too",
+        "fr": "Choisir une date aussi avec le clavier",
+        "es": "Elegir una fecha también con el teclado",
+        "pt": "Escolher uma data também com o teclado"
+      }
+    ]
+  },
+  {
     "version": "0.10.6",
     "date": "2026-12-02",
     "headline": {
