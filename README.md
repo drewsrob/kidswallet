@@ -13,6 +13,13 @@ npm test          # Finanzregeln, Buchungen, Migration und Backups
 npm run icons      # App-Icons (PWA, iOS, Android) aus src/js/ui/brand.ts neu erzeugen
 ```
 
+Lighthouse-Messungen sollten den Produktions-Build verwenden: `npm run build` und
+anschließend `npm run preview` starten und `http://localhost:4173/kidswallet/` prüfen.
+Der Entwicklungsserver liefert nicht dieselben optimierten Dateien aus.
+
+Deutsch und Englisch stehen als Fallback bereit; weitere Sprachen werden bei Bedarf
+geladen und für den Offline-Betrieb vom PWA-Service-Worker vorgehalten.
+
 ## Projektstruktur und Dokumentation
 
 Unter `src/js/` bleiben nur `app.ts` (Start und Router) und `app.html` direkt liegen.

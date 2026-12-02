@@ -26,7 +26,7 @@ import '../css/animations.css';
 import '../css/skeleton.css';
 
 // i18n zuerst initialisieren, damit alle Views und Komponenten übersetzte Texte erhalten
-import { t, translateDom, onLanguageChange } from './core/i18n.ts';
+import { t, translateDom, onLanguageChange, initializeLanguage, getLanguage } from './core/i18n.ts';
 import { api } from './data/api.ts';
 import { getState, setState } from './core/state.ts';
 import { restoreTheme } from './ui/theme.ts';
@@ -40,7 +40,6 @@ import { getHelpTopic, helpButtonLabel } from './ui/helpTopics.ts';
 import './components/info-dialog/info-dialog.ts';
 import { dismissTopModal, rerenderKeepingFocus } from './components/modal/modal.ts';
 import { resolvePinMigration } from './components/pin-prompt/pin-prompt.ts';
-import { showWhatsNew } from './components/release-notes/release-notes.ts';
 import { Capacitor } from '@capacitor/core';
 import { registerPwa } from './core/pwa.ts';
 import { skeletonHome, skeletonWallet, skeletonGoals, skeletonAdminList } from './ui/skeletons.ts';
@@ -445,7 +444,8 @@ async function init(): Promise<void> {
 
     // Bestandsinstallation mit früherer Standard-PIN: einmalig über den PIN-Schutz entscheiden
     if (stateData.settings.pinMigrationPending) await resolvePinMigration();
-    showWhatsNew().catch(err => {
+    // Versionshinweise erst nach dem ersten Rendern laden, damit sie nicht den Start verzögern
+    import('./components/release-notes/release-notes.ts').then(({ showWhatsNew }) => showWhatsNew()).catch(err => {
       console.error('Release-Notes-Fehler:', err);
       Toast.error(t('releaseNotes.loadFailed'));
     });
@@ -482,11 +482,6 @@ async function handleLanguageChange(): Promise<void> {
   window.scrollTo(0, scrollY);
 }
 
-translateDom(document);
-onLanguageChange(() => {
-  handleLanguageChange().catch(err => console.error('Sprachwechsel-Fehler:', err));
-});
-
 // ── Einmalige Meldung nach einem Neuladen (z. B. nach dem Wiederherstellen) ──
 function showFlashMessage(): void {
   const raw = sessionStorage.getItem(FLASH_KEY);
@@ -498,9 +493,29 @@ function showFlashMessage(): void {
   } catch { /* ungültige Meldung ignorieren */ }
 }
 
-// Start wenn DOM bereit ist
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
+async function start(): Promise<void> {
+  try {
+    await initializeLanguage();
+  } catch (err) {
+    console.error('Sprachinitialisierung fehlgeschlagen:', err);
+    initFailed = true;
+    document.documentElement.lang = getLanguage();
+    translateDom(document);
+    renderOfflineState();
+    hideSplash();
+    return;
+  }
+
+  translateDom(document);
+  onLanguageChange(() => {
+    handleLanguageChange().catch(err => console.error('Sprachwechsel-Fehler:', err));
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    await init();
+  }
 }
+
+void start();

@@ -3,8 +3,8 @@ import './home-view.css';
 
 import { api } from '../../data/api.ts';
 import { getState, setState } from '../../core/state.ts';
+import { t } from '../../core/i18n.ts';
 import { Toast } from '../../components/toast/toast.ts';
-import { openChildForm } from '../../components/child-form/child-form.ts';
 import { getPaletteColors, animateCountUp } from '../../ui/utils.ts';
 import { getHeroStatusChips, renderHeroStatusChips } from '../../components/hero-status-chips/hero-status-chips.ts';
 import { parseBlocks, render } from '../../ui/template.ts';
@@ -21,9 +21,13 @@ interface BoundHandler {
 
 export default class HomeView {
   _handlers: BoundHandler[];
+  _mounted: boolean;
+  _openingChildForm: boolean;
 
   constructor() {
     this._handlers = [];
+    this._mounted = false;
+    this._openingChildForm = false;
   }
 
   async render(): Promise<string> {
@@ -47,6 +51,7 @@ export default class HomeView {
   }
 
   mount(): void {
+    this._mounted = true;
     const { settings } = getState();
     const currency = settings.currency ?? '€';
     document.querySelectorAll<HTMLElement>('.child-card__balance[data-balance]').forEach(el => {
@@ -83,17 +88,34 @@ export default class HomeView {
   }
 
   async _addChild(): Promise<void> {
-    const created = await openChildForm();
-    if (!created) return;
+    if (this._openingChildForm) return;
+    this._openingChildForm = true;
+    try {
+      const { openChildForm } = await import('../../components/child-form/child-form.ts');
+      if (!this._mounted) return;
+      const created = await openChildForm();
+      if (!created || !this._mounted) return;
 
-    const app = document.getElementById('app')!;
-    const html = await this.render();
-    this.unmount();
-    app.innerHTML = html;
-    this.mount();
+      const app = document.getElementById('app')!;
+      const html = await this.render();
+      if (!this._mounted) return;
+      this.unmount();
+      app.innerHTML = html;
+      this.mount();
+    } catch (err) {
+      console.error('Kindformular konnte nicht geöffnet werden:', err);
+      if (this._mounted) {
+        Toast.error(t('errors.actionFailed'), {
+          action: { label: t('common.reload'), onClick: () => location.reload() },
+        });
+      }
+    } finally {
+      this._openingChildForm = false;
+    }
   }
 
   unmount(): void {
+    this._mounted = false;
     this._handlers.forEach(({ el, type, fn }) => el.removeEventListener(type, fn));
     this._handlers = [];
   }
