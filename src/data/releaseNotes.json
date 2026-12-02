@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.10.6",
+    "date": "2026-12-02",
+    "headline": {
+      "de": "Schnellerer Start",
+      "en": "Faster start-up",
+      "fr": "Démarrage plus rapide",
+      "es": "Inicio más rápido",
+      "pt": "Arranque mais rápido"
+    },
+    "changes": [
+      {
+        "de": "Die App öffnet schneller",
+        "en": "The app opens faster",
+        "fr": "L’application s’ouvre plus vite",
+        "es": "La app se abre más rápido",
+        "pt": "A app abre mais depressa"
+      },
+      {
+        "de": "Kein Springen der Inhalte beim Laden",
+        "en": "No jumping content while loading",
+        "fr": "Le contenu ne saute plus au chargement",
+        "es": "El contenido ya no salta al cargar",
+        "pt": "O conteúdo já não salta ao carregar"
+      },
+      {
+        "de": "Weitere Sprachen laden bei Bedarf, auch offline",
+        "en": "Other languages load when needed, even offline",
+        "fr": "Autres langues chargées au besoin, même hors ligne",
+        "es": "Otros idiomas se cargan al usarlos, incluso sin conexión",
+        "pt": "Outros idiomas carregam quando precisa, mesmo offline"
+      }
+    ]
+  },
+  {
     "version": "0.10.5",
     "date": "2026-12-02",
     "headline": {
