@@ -187,10 +187,20 @@ Tilgungsbuchungen. Verpflichtungen aus dem früheren Tilgungssatz-Modell (ohne `
 `sharePercent`) bleiben importierbar und werden ab sofort ebenfalls mit dem vollen Taschengeld
 getilgt. Ersatzleistungen zählen in den Auswertungen als Ausgaben.
 
-## Web-Veröffentlichung
+## Entwicklungsablauf & Web-Veröffentlichung
 
-Jeder Push auf `main` baut die PWA per GitHub Actions und veröffentlicht sie auf `gh-pages`.
-Die Live-Seite ist unter https://drewsrob.github.io/kidswallet/ erreichbar. Der Workflow lässt sich
+Neue Arbeit entsteht auf einem Feature-Branch (z. B. `feature/css-aufteilung`, `fix/...`) und kommt
+per Pull Request nach `main`:
+
+1. Branch anlegen, committen, pushen.
+2. Jeder Push auf einen Branch startet den Workflow **CI** (`.github/workflows/ci.yml`):
+   `npm ci` → `npm run typecheck` → `npm test` → `vite build` – auf Linux, also mit
+   Beachtung der Groß-/Kleinschreibung von Dateinamen.
+3. Pull Request nach `main` öffnen; gemergt wird erst, wenn **Typecheck, Tests & Build** grün ist.
+4. Jeder Push auf `main` (also jeder Merge) führt dieselbe CI erneut aus und veröffentlicht die PWA
+   anschließend auf `gh-pages` (`.github/workflows/deploy.yml`).
+
+Die Live-Seite ist unter https://drewsrob.github.io/kidswallet/ erreichbar. Beide Workflows lassen sich
 außerdem im GitHub-Reiter **Actions** manuell starten.
 
 ## Android Build
