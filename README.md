@@ -10,12 +10,28 @@ npm run dev        # Dev-Server: http://localhost:5173/kidswallet/
 npm run build      # Typprüfung und Web-Build (PWA) nach dist/
 npm run typecheck  # Nur Typprüfung (tsc, strict)
 npm test          # Finanzregeln, Buchungen, Migration und Backups
-npm run icons      # App-Icons (PWA, iOS, Android) aus src/js/brand.ts neu erzeugen
+npm run icons      # App-Icons (PWA, iOS, Android) aus src/js/ui/brand.ts neu erzeugen
 ```
+
+## Projektstruktur und Dokumentation
+
+Unter `src/js/` bleiben nur `app.ts` (Start und Router) und `app.html` direkt liegen.
+Die übrigen Module sind nach Aufgabe gruppiert:
+
+| Ordner | Inhalt |
+|---|---|
+| `core/` | App-Metadaten, Version, Sprache, State, Sicherheit und Fehleranzeige |
+| `data/` | Lokale API und deren öffentlicher Einstieg |
+| `domain/` | Datenmodell, Finanzregeln, Validierung, Status und Auswertungen |
+| `ui/` | Gemeinsame Darstellung: Marke, Farben, Theme, Icons, Templates, Skeletons und Hilfe |
+| `services/` | Backups, Release Notes, Dateitransfer und Android-Widget |
+| `components/`, `views/` | Wiederverwendbare Komponenten bzw. Seiten, jeweils mit eigenem Template und CSS |
+
+Tests bleiben direkt neben dem zugehörigen Modul.
 
 ## Markenidentität
 
-Markenfarben und Wallet-Bildmarke sind zentral in [`src/js/brand.ts`](src/js/brand.ts)
+Markenfarben und Wallet-Bildmarke sind zentral in [`src/js/ui/brand.ts`](src/js/ui/brand.ts)
 definiert. Daraus entstehen Favicon, PWA- und Apple-Touch-Icon, das Android-Launcher-Icon
 (inkl. monochromer Variante), der Splash-Screen und das Logo in Sidenav und „Über
 KidsWallet“. Nach Änderungen an `brand.ts` einmal `npm run icons` ausführen.

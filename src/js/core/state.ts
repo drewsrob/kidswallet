@@ -1,5 +1,5 @@
 // state.ts – Zentraler App-State mit Event-Bus
-import type { AppState } from './types.ts';
+import type { AppState } from '../domain/types.ts';
 
 type Listener<K extends keyof AppState> = (value: AppState[K]) => void;
 type Listeners = { [K in keyof AppState]?: Listener<K>[] };

@@ -1,15 +1,15 @@
 // views/admin/admin-about-view/admin-about-view.ts – Über KidsWallet
 
 import '../admin-about.css';
-import { isAdminUnlocked } from '../../../security.ts';
-import { t } from '../../../i18n.ts';
-import { parseBlocks, render } from '../../../template.ts';
-import { icon } from '../../../icons.ts';
-import { brandIconSvg } from '../../../brand.ts';
-import { escapeHtml } from '../../../utils.ts';
-import { APP_VERSION, APP_BUILD, RELEASE_STAGE } from '../../../appMetadata.ts';
+import { isAdminUnlocked } from '../../../core/security.ts';
+import { t } from '../../../core/i18n.ts';
+import { parseBlocks, render } from '../../../ui/template.ts';
+import { icon } from '../../../ui/icons.ts';
+import { brandIconSvg } from '../../../ui/brand.ts';
+import { escapeHtml } from '../../../ui/utils.ts';
+import { APP_VERSION, APP_BUILD, RELEASE_STAGE } from '../../../core/appMetadata.ts';
 import { BACKUP_VERSION } from '../../../services/BackupService.ts';
-import type { ReleaseStage } from '../../../version.ts';
+import type { ReleaseStage } from '../../../core/version.ts';
 import aboutHtml from './admin-about-view.html?raw';
 
 const blocks = parseBlocks(aboutHtml);

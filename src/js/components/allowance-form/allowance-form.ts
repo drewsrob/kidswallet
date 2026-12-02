@@ -1,18 +1,18 @@
 // components/allowance-form/allowance-form.ts – Modal zum Erstellen/Bearbeiten einer Taschengeld-Regel
 
-import { api } from '../../api.ts';
-import { getState } from '../../state.ts';
-import { escapeHtml } from '../../utils.ts';
+import { api } from '../../data/api.ts';
+import { getState } from '../../core/state.ts';
+import { escapeHtml } from '../../ui/utils.ts';
 import { Modal } from '../modal/modal.ts';
 import { Toast } from '../toast/toast.ts';
-import { t } from '../../i18n.ts';
-import { describeError } from '../../errors.ts';
-import { amountRule, intRangeRule, parseAmount } from '../../validation.ts';
+import { t } from '../../core/i18n.ts';
+import { describeError } from '../../core/errors.ts';
+import { amountRule, intRangeRule, parseAmount } from '../../domain/validation.ts';
 import { confirmWithPin } from '../pin-prompt/pin-prompt.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import allowanceFormHtml from './allowance-form.html?raw';
-import type { Allowance } from '../../types.ts';
-import type { AllowanceInput } from '../../api-local.ts';
+import type { Allowance } from '../../domain/types.ts';
+import type { AllowanceInput } from '../../data/api-local.ts';
 
 const blocks = parseBlocks(allowanceFormHtml);
 

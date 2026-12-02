@@ -1,18 +1,18 @@
-import { api } from '../../api.ts';
-import { getState, setState } from '../../state.ts';
-import { calculateObligationAmount } from '../../finance.ts';
-import { t } from '../../i18n.ts';
-import { describeError } from '../../errors.ts';
-import { escapeHtml, formatCurrency } from '../../utils.ts';
-import { amountRule, parseAmount, requiredRule } from '../../validation.ts';
+import { api } from '../../data/api.ts';
+import { getState, setState } from '../../core/state.ts';
+import { calculateObligationAmount } from '../../domain/finance.ts';
+import { t } from '../../core/i18n.ts';
+import { describeError } from '../../core/errors.ts';
+import { escapeHtml, formatCurrency } from '../../ui/utils.ts';
+import { amountRule, parseAmount, requiredRule } from '../../domain/validation.ts';
 import { Modal, clearFieldError } from '../modal/modal.ts';
 import { confirmWithPin } from '../pin-prompt/pin-prompt.ts';
 import { Toast } from '../toast/toast.ts';
 import { renderSegmentedControl, bindSegmentedControl } from '../segmented-control/segmented-control.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import obligationFormHtml from './obligation-form.html?raw';
-import type { ParsedAmount } from '../../validation.ts';
-import type { AppState } from '../../types.ts';
+import type { ParsedAmount } from '../../domain/validation.ts';
+import type { AppState } from '../../domain/types.ts';
 
 const blocks = parseBlocks(obligationFormHtml);
 

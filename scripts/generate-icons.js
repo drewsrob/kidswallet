@@ -1,11 +1,11 @@
-// scripts/generate-icons.js – erzeugt alle Marken-Assets aus src/js/brand.ts:
+// scripts/generate-icons.js – erzeugt alle Marken-Assets aus src/js/ui/brand.ts:
 // Favicon, PWA-Icons (any + maskable), Apple-Touch-Icon, Android-Launcher (Adaptive + Legacy) und Markenfarben.
 // Aufruf: npm run icons
 import sharp from 'sharp';
 import { writeFileSync, mkdirSync, rmSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { BRAND_COLORS, brandIconSvg, androidVectorXml } from '../src/js/brand.ts';
+import { BRAND_COLORS, brandIconSvg, androidVectorXml } from '../src/js/ui/brand.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = join(root, 'public');
@@ -45,7 +45,7 @@ await png(appleIcon, 180, join(publicDir, 'apple-touch-icon.png'));
 
 // ── Android ─────────────────────────────────────────────────────────────────
 write(join(resDir, 'values', 'kidswallet_brand.xml'), `<?xml version="1.0" encoding="utf-8"?>
-<!-- Generiert von scripts/generate-icons.js aus src/js/brand.ts – nicht von Hand bearbeiten. -->
+<!-- Generiert von scripts/generate-icons.js aus src/js/ui/brand.ts – nicht von Hand bearbeiten. -->
 <resources>
     <color name="kidswallet_brand_blue">${BRAND_COLORS.blue.toUpperCase()}</color>
 </resources>

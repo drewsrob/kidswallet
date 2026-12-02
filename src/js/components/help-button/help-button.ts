@@ -1,8 +1,8 @@
 // components/help-button/help-button.ts – Info-Icon (ⓘ), das den Zweck eines Bereichs erklärt
 
 import './help-button.css';
-import { getHelpTopic, helpButtonLabel } from '../../helpTopics.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { getHelpTopic, helpButtonLabel } from '../../ui/helpTopics.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import helpButtonHtml from './help-button.html?raw';
 
 const blocks = parseBlocks(helpButtonHtml);

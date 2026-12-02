@@ -1,8 +1,8 @@
 // components/color-picker/color-picker.ts – Farbpaletten-Auswahl (8 Farben)
 
 import './color-picker.css';
-import { t } from '../../i18n.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { t } from '../../core/i18n.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import pickerHtml from './color-picker.html?raw';
 
 const blocks = parseBlocks(pickerHtml);

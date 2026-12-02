@@ -33,7 +33,7 @@ Faustregeln:
 | `1.x.y` | Weiterentwicklung nach dem ersten Release. |
 | `2.0.0` | Nächster großer Schritt, z. B. Cloud-Synchronisation oder Familienkonten. |
 
-**Über KidsWallet** zeigt die Phase automatisch (`RELEASE_STAGE` in `src/js/appMetadata.ts`):
+**Über KidsWallet** zeigt die Phase automatisch (`RELEASE_STAGE` in `src/js/core/appMetadata.ts`):
 bei `0.x` „Vorabversion … auf dem Weg zu Version 1.0“, bei Vorabversionen mit Suffix
 „Testversion … noch nicht final“, ab `1.0.0` keinen Hinweis.
 
@@ -60,14 +60,14 @@ Die **einzige** Versionsquelle ist `version` in `package.json`. Alles andere wir
 
 | Anzeige | Woher |
 |---------|-------|
-| Über KidsWallet (Version, Build, Phasenhinweis) | `APP_VERSION`, `APP_BUILD`, `RELEASE_STAGE` aus `src/js/appMetadata.ts`, von Vite beim Build gesetzt |
+| Über KidsWallet (Version, Build, Phasenhinweis) | `APP_VERSION`, `APP_BUILD`, `RELEASE_STAGE` aus `src/js/core/appMetadata.ts`, von Vite beim Build gesetzt |
 | What's New nach einem Update | Eintrag mit genau `APP_VERSION` in `src/data/releaseNotes.json` |
 | Release Notes (Archiv) | alle Einträge aus `src/data/releaseNotes.json`, sortiert nach Datum und SemVer |
 | Android `versionName` / `versionCode` | `android/app/build.gradle` liest `package.json` |
 | Build-Nummer | Anzahl der Git-Commits, überschreibbar mit `APP_BUILD` |
 
 Die SemVer-Logik (Parsen, Vergleichen, Phase, Android-versionCode) liegt zentral in
-`src/js/version.ts` und wird von App, Build und Tests gemeinsam verwendet. Der Vite-Build
+`src/js/core/version.ts` und wird von App, Build und Tests gemeinsam verwendet. Der Vite-Build
 bricht mit einer Fehlermeldung ab, wenn die Version nicht diesem Schema entspricht.
 
 ## Vorabversionen (vorbereitet, noch nicht aktiv)
@@ -88,7 +88,7 @@ Die Architektur unterstützt Vorabversionen mit Suffix. Sie werden aktuell **nic
 - Android-`versionCode` = `MAJOR·1 000 000 + MINOR·10 000 + PATCH·100 + Kanal`
   mit Kanal `dev 0–9`, `alpha 10–29`, `beta 30–59`, `rc 60–98`, final `99`.
   Dadurch ist jede neuere Version – auch `1.0.0-rc1 → 1.0.0` – ein gültiges Update.
-  MINOR und PATCH dürfen höchstens 99 sein. Die Berechnung existiert in `src/js/version.ts`
+  MINOR und PATCH dürfen höchstens 99 sein. Die Berechnung existiert in `src/js/core/version.ts`
   und (für Android Studio ohne Node) in `android/app/build.gradle`; beide müssen übereinstimmen.
 
 ## Beispielabläufe

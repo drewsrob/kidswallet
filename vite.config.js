@@ -2,8 +2,8 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath } from 'node:url';
 import { readPackage, readBuildInfo, readContact, collectLicenses } from './scripts/app-info.mjs';
-import { BRAND_COLORS, brandIconSvg } from './src/js/brand.ts';
-import { androidVersionCode } from './src/js/version.ts';
+import { BRAND_COLORS, brandIconSvg } from './src/js/ui/brand.ts';
+import { androidVersionCode } from './src/js/core/version.ts';
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
 const pkg = readPackage(rootDir);
@@ -25,7 +25,7 @@ function openSourceLicenses() {
 
 const isAndroid = process.env.BUILD_TARGET === 'android';
 
-// Ersetzt <!--brand-icon:css-klasse--> in index.html durch das Marken-Icon aus src/js/brand.ts
+// Ersetzt <!--brand-icon:css-klasse--> in index.html durch das Marken-Icon aus src/js/ui/brand.ts
 function brandIcon() {
   return {
     name: 'kidswallet-brand-icon',

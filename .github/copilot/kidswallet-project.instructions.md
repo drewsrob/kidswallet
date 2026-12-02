@@ -23,8 +23,10 @@ KidsWallet/
 ├── server.js                     # Express-Backend & API
 ├── data/
 │   └── data.json                 # Persistenz
-├── public/
-│   ├── index.html                # SPA-Shell
+├── index.html                   # SPA-Shell
+├── public/                      # Statische Icons und Hosting-Dateien
+├── docs/                        # Aktuelle Dokumentation; archive/ für historische Berichte
+├── src/
 │   ├── css/                      # Nur globale Styles (Import-Reihenfolge in app.ts!)
 │   │   ├── reset.css
 │   │   ├── tokens/
@@ -52,12 +54,12 @@ KidsWallet/
 │   │       └── finance-facts.css
 │   └── js/
 │       ├── app.ts                # Einstiegspunkt, Hash-Router
-│       ├── api.ts                # fetch()-Wrapper
-│       ├── state.ts              # Mini-State mit Event-Bus
-│       ├── utils.ts              # Hilfsfunktionen
-│       ├── types.ts              # Zentrales Datenmodell (Child, Transaction, Goal, …)
-│       ├── finance.ts
-│       ├── finance.test.ts       # Tests liegen neben dem getesteten Modul
+│       ├── app.html              # Router- und Shell-Templates
+│       ├── core/                 # Metadaten, Version, Sprache, State, Sicherheit, PWA
+│       ├── data/                 # api.ts und api-local.ts (lokale Datenschicht)
+│       ├── domain/               # types.ts, finance.ts, Validierung, Status, Statistik
+│       ├── ui/                   # Gemeinsame Marke, Farben, Theme, Templates und Helfer
+│       ├── services/             # Backup, Release Notes, Dateitransfer und Widget
 │       ├── views/                # Je View ein Ordner: <name>.ts, .html, .css
 │       │   ├── home-view/
 │       │   │   ├── home-view.ts
@@ -102,7 +104,7 @@ KidsWallet/
 - `strict` ist Pflicht; `npm run typecheck` muss fehlerfrei sein (der Build prüft das ebenfalls)
 - Relative Imports immer mit Endung `.ts`; reine Typ-Importe mit `import type`
 - Nur entfernbare Syntax (`erasableSyntaxOnly`): keine `enum`s, `namespace`s oder Parameter-Properties – Node führt die Tests per Type-Stripping aus
-- Datenmodell-Typen kommen aus `src/js/types.ts`; Eingabe-Typen der API aus `api-local.ts`
+- Datenmodell-Typen kommen aus `src/js/domain/types.ts`; Eingabe-Typen der API aus `src/js/data/api-local.ts`
 - Kein `any`; lieber `unknown` mit Narrowing, `querySelector<HTMLInputElement>()` für DOM-Zugriffe
 - CSS-Klassen: kebab-case (`.wallet-header`, `.btn-primary`)
 - CSS Custom Properties: `--kebab-case`

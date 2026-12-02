@@ -1,13 +1,13 @@
 // views/admin/admin-backup-view/admin-backup-view.ts – Datensicherung (Backup erstellen / wiederherstellen)
 
 import '../admin.css';
-import { isAdminUnlocked } from '../../../security.ts';
+import { isAdminUnlocked } from '../../../core/security.ts';
 import { Modal } from '../../../components/modal/modal.ts';
 import { Toast, queueFlashToast } from '../../../components/toast/toast.ts';
-import { describeError } from '../../../errors.ts';
-import { t, reloadLanguage } from '../../../i18n.ts';
-import { formatDateTime } from '../../../utils.ts';
-import { parseBlocks, render } from '../../../template.ts';
+import { describeError } from '../../../core/errors.ts';
+import { t, reloadLanguage } from '../../../core/i18n.ts';
+import { formatDateTime } from '../../../ui/utils.ts';
+import { parseBlocks, render } from '../../../ui/template.ts';
 import {
   BACKUP_VERSION, BackupError, createBackup, serializeBackup, backupFileName,
   recordBackupCreated, getBackupInfo, parseBackup, restoreBackup,

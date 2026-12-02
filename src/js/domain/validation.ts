@@ -1,7 +1,7 @@
 // validation.ts – Gemeinsame Eingabeprüfung für Formulardialoge
 // Regeln liefern eine Fehlermeldung oder '' (gültig) und werden vom Modal live am Feld ausgewertet.
-import { formatCurrency } from './utils.ts';
-import { t, getLocale } from './i18n.ts';
+import { formatCurrency } from '../ui/utils.ts';
+import { t, getLocale } from '../core/i18n.ts';
 
 /** Prüfregel für ein Formularfeld: Fehlermeldung oder '' (gültig) */
 export type ValidationRule = (raw: string | null | undefined) => string;

@@ -1,15 +1,15 @@
 // views/home-view/home-view.ts – Logik & State-Verwaltung (Startseite)
 import './home-view.css';
 
-import { api } from '../../api.ts';
-import { getState, setState } from '../../state.ts';
+import { api } from '../../data/api.ts';
+import { getState, setState } from '../../core/state.ts';
 import { Toast } from '../../components/toast/toast.ts';
 import { openChildForm } from '../../components/child-form/child-form.ts';
-import { getPaletteColors, animateCountUp } from '../../utils.ts';
+import { getPaletteColors, animateCountUp } from '../../ui/utils.ts';
 import { getHeroStatusChips, renderHeroStatusChips } from '../../components/hero-status-chips/hero-status-chips.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import homeHtml from './home-view.html?raw';
-import type { ChildState } from '../../types.ts';
+import type { ChildState } from '../../domain/types.ts';
 
 const blocks = parseBlocks(homeHtml);
 

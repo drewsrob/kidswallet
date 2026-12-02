@@ -94,7 +94,7 @@ families/{familyId}/goals/...
    - Button „Synchronisierung aktivieren" → öffnet Modal mit E-Mail + Passwort
    - `linkWithCredential()` auf anonymen Account → bei Erfolg: Onboarding-Flow
    - Button „Abmelden" (nur wenn Sync aktiv) → `signOut()` + Redirect
-9. `src/js/state.ts` — Felder `user` + `family` ergänzen
+9. `src/js/core/state.ts` — Felder `user` + `family` ergänzen
 
 ### Phase 4 — Onboarding (Familie gründen oder beitreten)
 
@@ -121,7 +121,7 @@ families/{familyId}/goals/...
 13. `src/js/api-firebase.js` **(NEU)** — exakt dieselbe Schnittstelle wie `api-local.ts`
     - Alle Operationen auf `families/{familyId}/...`
     - Methoden: `getState`, `verifyPin`, `getChildren`, `createChild`, `updateChild`, `deleteChild`, `getTransactions`, `addTransaction`, `getAllowances`, `createAllowance`, `updateAllowance`, `deleteAllowance`, `processAllowances`, `getGoals`, `createGoal`, `updateGoal`, `getSettings`, `updateSettings`
-14. `src/js/api.ts` — einzeilige Umleitung von `api-local` auf `api-firebase`
+14. `src/js/data/api.ts` — einzeilige Umleitung von `api-local` auf `api-firebase`
 
 ### Phase 7 — Echtzeit-Updates
 
@@ -174,9 +174,9 @@ service cloud.firestore {
 | `package.json` | ändern | `firebase` dependency hinzufügen |
 | `src/js/firebase.js` | **NEU** | App-Init, Persistence, Anonymous Auth |
 | `src/js/api-firebase.js` | **NEU** | ~500 Zeilen, vollständige Firestore-API |
-| `src/js/api.ts` | ändern | 1-Zeilen-Umleitung auf `api-firebase` |
+| `src/js/data/api.ts` | ändern | 1-Zeilen-Umleitung auf `api-firebase` |
 | `src/js/app.ts` | ändern | `onAuthStateChanged`-Guard, Onboarding-Routing |
-| `src/js/state.ts` | ändern | Felder `user` + `family` |
+| `src/js/core/state.ts` | ändern | Felder `user` + `family` |
 | `src/js/views/auth/onboarding-view/onboarding-view.{js,html,css}` | **NEU** | Familie gründen / beitreten |
 | `src/js/views/admin/admin-settings-view/admin-settings-view.ts` | ändern | Sync-Aktivieren-Bereich |
 | `src/js/views/admin/admin-family-view/admin-family-view.{js,html,css}` | **NEU** | Mitglieder + Beitrittsanfragen |

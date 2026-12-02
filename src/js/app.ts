@@ -25,24 +25,24 @@ import '../css/animations.css';
 import '../css/skeleton.css';
 
 // i18n zuerst initialisieren, damit alle Views und Komponenten übersetzte Texte erhalten
-import { t, translateDom, onLanguageChange } from './i18n.ts';
-import { api } from './api.ts';
-import { getState, setState } from './state.ts';
-import { restoreTheme } from './theme.ts';
-import { resetChildTheme, applyColorTokens } from './utils.ts';
-import { BRAND_COLORS } from './brand.ts';
-import { icon } from './icons.ts';
+import { t, translateDom, onLanguageChange } from './core/i18n.ts';
+import { api } from './data/api.ts';
+import { getState, setState } from './core/state.ts';
+import { restoreTheme } from './ui/theme.ts';
+import { resetChildTheme, applyColorTokens } from './ui/utils.ts';
+import { BRAND_COLORS } from './ui/brand.ts';
+import { icon } from './ui/icons.ts';
 import { renderEmptyState } from './components/empty-state/empty-state.ts';
 import { Toast, FLASH_KEY } from './components/toast/toast.ts';
 import type { ToastType } from './components/toast/toast.ts';
-import { getHelpTopic, helpButtonLabel } from './helpTopics.ts';
+import { getHelpTopic, helpButtonLabel } from './ui/helpTopics.ts';
 import './components/info-dialog/info-dialog.ts';
 import { dismissTopModal, rerenderKeepingFocus } from './components/modal/modal.ts';
 import { resolvePinMigration } from './components/pin-prompt/pin-prompt.ts';
 import { showWhatsNew } from './components/release-notes/release-notes.ts';
 import { Capacitor } from '@capacitor/core';
-import { skeletonHome, skeletonWallet, skeletonGoals, skeletonAdminList } from './skeletons.ts';
-import { parseBlocks, render } from './template.ts';
+import { skeletonHome, skeletonWallet, skeletonGoals, skeletonAdminList } from './ui/skeletons.ts';
+import { parseBlocks, render } from './ui/template.ts';
 import appHtml from './app.html?raw';
 
 const blocks = parseBlocks(appHtml);

@@ -18,11 +18,11 @@
 // }
 
 export const BACKUP_APP = 'KidsWallet';
-import { validateFinancialRules, validateObligation, toCents } from '../finance.ts';
-import { DomainError } from '../domain-error.ts';
+import { validateFinancialRules, validateObligation, toCents } from '../domain/finance.ts';
+import { DomainError } from '../domain/domain-error.ts';
 import type {
   Allowance, Child, Debt, Goal, Obligation, StoredSettings, Transaction,
-} from '../types.ts';
+} from '../domain/types.ts';
 
 export const BACKUP_VERSION = 2;
 export const SUPPORTED_BACKUP_VERSIONS = [1, 2];

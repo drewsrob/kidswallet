@@ -1,29 +1,29 @@
 // views/wallet-view/wallet-view.ts – Logik & State-Verwaltung (Wallet-Dashboard)
 import './wallet-view.css';
 
-import { api } from '../../api.ts';
-import { getState } from '../../state.ts';
-import { applyChildTheme, animateCountUp } from '../../utils.ts';
+import { api } from '../../data/api.ts';
+import { getState } from '../../core/state.ts';
+import { applyChildTheme, animateCountUp } from '../../ui/utils.ts';
 import { openTransactionForm, bindTransactionEditing } from '../../components/transaction-form/transaction-form.ts';
 import { openChildForm } from '../../components/child-form/child-form.ts';
 import { openAllowanceForm } from '../../components/allowance-form/allowance-form.ts';
 import { openGoalForm } from '../../components/goal-form/goal-form.ts';
 import { openFinancialRulesForm, openDebtRepaymentForm } from '../../components/financial-rules-form/financial-rules-form.ts';
 import { openObligationForm } from '../../components/obligation-form/obligation-form.ts';
-import { getFinancialStatus, getRepaymentProgress, toCents } from '../../finance.ts';
+import { getFinancialStatus, getRepaymentProgress, toCents } from '../../domain/finance.ts';
 import { renderTransactionList, withObligationMilestones } from '../../components/transaction-list/transaction-list.ts';
 import { renderChildNotFound } from '../../components/empty-state/empty-state.ts';
 import { renderActivityChart, renderActivityRangeControl } from '../../components/activity-chart/activity-chart.ts';
 import { bindSegmentedControl } from '../../components/segmented-control/segmented-control.ts';
-import { DEFAULT_RANGE_ID } from '../../stats.ts';
-import { getDashboardStatuses, getGoalStatus, getNextPayout } from '../../status.ts';
+import { DEFAULT_RANGE_ID } from '../../domain/stats.ts';
+import { getDashboardStatuses, getGoalStatus, getNextPayout } from '../../domain/status.ts';
 import { getHeroStatusChips, renderHeroStatusChips } from '../../components/hero-status-chips/hero-status-chips.ts';
-import { t, getLocale } from '../../i18n.ts';
+import { t, getLocale } from '../../core/i18n.ts';
 import { Toast } from '../../components/toast/toast.ts';
 import { rerenderKeepingFocus } from '../../components/modal/modal.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import walletHtml from './wallet-view.html?raw';
-import type { Allowance, ChildState, Goal, Obligation, Transaction } from '../../types.ts';
+import type { Allowance, ChildState, Goal, Obligation, Transaction } from '../../domain/types.ts';
 import type { TransactionKind } from '../../components/transaction-form/transaction-form.ts';
 import type { TransactionListEntry } from '../../components/transaction-list/transaction-list.ts';
 

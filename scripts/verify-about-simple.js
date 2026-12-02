@@ -77,7 +77,7 @@ check('CSS: Responsive Design', fileContains('src/js/views/admin/admin-about.css
 
 // Icons
 console.log('\n🎨 ICONS:');
-check('arrow-right Icon hinzugefügt', fileContains('src/js/icons.ts', 'arrow-right'));
+check('arrow-right Icon hinzugefügt', fileContains('src/js/ui/icons.ts', 'arrow-right'));
 
 // Ergebnis
 console.log('\n' + '='.repeat(60));

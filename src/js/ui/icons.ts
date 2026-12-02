@@ -7,7 +7,7 @@
 // sind in goalSymbols.ts definiert und werden hier in die Registry übernommen.
 
 import { GOAL_SYMBOLS } from './goalSymbols.ts';
-import { t, hasKey } from './i18n.ts';
+import { t, hasKey } from '../core/i18n.ts';
 
 const BASE_PATHS = {
   // ── Avatar-Icons (für Kinder-Profile) ──────────────────────────────────

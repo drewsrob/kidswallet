@@ -61,12 +61,12 @@ check('Englische "description"', fileContains('src/i18n/en.json', 'KidsWallet gr
 
 // === ICONS ===
 console.log('\n🎨 Icons:');
-check('arrow-right Icon hinzugefügt', fileContains('src/js/icons.ts', "'arrow-right'"));
+check('arrow-right Icon hinzugefügt', fileContains('src/js/ui/icons.ts', "'arrow-right'"));
 
 // === INHALT DER ABOUT-VIEW ===
 console.log('\n📄 Inhalt der About-View:');
 check('Authentifizierungsprüfung', fileContains('src/js/views/admin/admin-about-view/admin-about-view.ts', 'isAdminUnlocked'));
-check('Kein unklares Installationsdatum', !fileContains('src/js/appMetadata.ts', 'InstallDate'));
+check('Kein unklares Installationsdatum', !fileContains('src/js/core/appMetadata.ts', 'InstallDate'));
 check('Kein Git-Hash in der Anzeige', !fileContains('src/js/views/admin/admin-about-view/admin-about-view.html', 'commit'));
 check('Version definiert', fileContains('src/js/views/admin/admin-about-view/admin-about-view.ts', 'APP_VERSION'));
 

@@ -1,8 +1,8 @@
 // components/activity-chart/activity-chart.ts – Aktivitäts-Verlauf (Einnahmen / Ausgaben) für das Kinder-Dashboard
-import { formatCurrency } from '../../utils.ts';
-import { t, getLocale } from '../../i18n.ts';
-import { getActivitySeries, getAvailableRanges } from '../../stats.ts';
-import type { StatsTransaction } from '../../stats.ts';
+import { formatCurrency } from '../../ui/utils.ts';
+import { t, getLocale } from '../../core/i18n.ts';
+import { getActivitySeries, getAvailableRanges } from '../../domain/stats.ts';
+import type { StatsTransaction } from '../../domain/stats.ts';
 import { renderChart } from '../chart/chart.ts';
 import { renderEmptyState } from '../empty-state/empty-state.ts';
 import { renderSegmentedControl } from '../segmented-control/segmented-control.ts';

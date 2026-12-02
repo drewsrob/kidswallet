@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { BRAND_COLORS } from './brand.ts';
 import { cssColorToHex, hexToHsl, hslToHex } from './color.ts';
 
-const css = readFileSync(new URL('../css/palette.css', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../../css/palette.css', import.meta.url), 'utf8');
 const [palette, fallback] = css.split('@supports not (color: oklch(0% 0 0))');
 const colors = (source: string, value: string): Map<string, string> =>
   new Map([...source.matchAll(new RegExp(`(--palette-[\\w-]+):\\s*(${value})`, 'gi'))]

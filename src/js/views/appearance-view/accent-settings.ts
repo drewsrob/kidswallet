@@ -1,5 +1,5 @@
-import { BRAND_COLORS } from '../../brand.ts';
-import { cssColorToHex } from '../../color.ts';
+import { BRAND_COLORS } from '../../ui/brand.ts';
+import { cssColorToHex } from '../../ui/color.ts';
 
 export const ACCENT_KEY = 'kidswallet-accent';
 const CUSTOM_ACCENT_KEY = 'kidswallet-custom-accent';

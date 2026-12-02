@@ -4,8 +4,8 @@
 // Erst beim Anzeigen wird die Meldung in die aktuelle Sprache übersetzt.
 
 import { t } from './i18n.ts';
-import { DomainError } from './domain-error.ts';
-export { DomainError } from './domain-error.ts';
+import { DomainError } from '../domain/domain-error.ts';
+export { DomainError } from '../domain/domain-error.ts';
 
 /**
  * Fehler in eine verständliche Meldung übersetzen.

@@ -2,9 +2,9 @@
 
 import './info-dialog.css';
 import { Modal } from '../modal/modal.ts';
-import { getHelpTopic } from '../../helpTopics.ts';
-import { t } from '../../i18n.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { getHelpTopic } from '../../ui/helpTopics.ts';
+import { t } from '../../core/i18n.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import infoDialogHtml from './info-dialog.html?raw';
 
 const blocks = parseBlocks(infoDialogHtml);

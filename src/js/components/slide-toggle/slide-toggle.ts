@@ -1,7 +1,7 @@
 // components/slide-toggle/slide-toggle.ts – Ein/Aus-Schalter für boolesche Einstellungen
 
 import './slide-toggle.css';
-import { parseBlocks, render } from '../../template.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import toggleHtml from './slide-toggle.html?raw';
 
 const blocks = parseBlocks(toggleHtml);

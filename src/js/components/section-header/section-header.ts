@@ -7,7 +7,7 @@
 // so verdrängen sich Titel, Aktion und Info auf keiner Bildschirmbreite.
 
 import './section-header.css';
-import { parseBlocks, render } from '../../template.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import sectionHeaderHtml from './section-header.html?raw';
 
 const blocks = parseBlocks(sectionHeaderHtml);

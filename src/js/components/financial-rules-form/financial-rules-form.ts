@@ -1,18 +1,18 @@
 import './financial-rules-form.css';
-import { api } from '../../api.ts';
-import { getState, setState } from '../../state.ts';
-import { DEFAULT_FINANCIAL_RULES, getFinancialStatus } from '../../finance.ts';
-import { t } from '../../i18n.ts';
-import { describeError } from '../../errors.ts';
-import { escapeHtml, formatCurrency } from '../../utils.ts';
-import { amountRule, parseAmount } from '../../validation.ts';
+import { api } from '../../data/api.ts';
+import { getState, setState } from '../../core/state.ts';
+import { DEFAULT_FINANCIAL_RULES, getFinancialStatus } from '../../domain/finance.ts';
+import { t } from '../../core/i18n.ts';
+import { describeError } from '../../core/errors.ts';
+import { escapeHtml, formatCurrency } from '../../ui/utils.ts';
+import { amountRule, parseAmount } from '../../domain/validation.ts';
 import { Modal } from '../modal/modal.ts';
 import { confirmWithPin } from '../pin-prompt/pin-prompt.ts';
 import { Toast } from '../toast/toast.ts';
 import { renderSlideToggle, bindSlideToggle } from '../slide-toggle/slide-toggle.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import financialRulesFormHtml from './financial-rules-form.html?raw';
-import type { ChildWithStatus, FeeModel } from '../../types.ts';
+import type { ChildWithStatus, FeeModel } from '../../domain/types.ts';
 
 const blocks = parseBlocks(financialRulesFormHtml);
 

@@ -1,12 +1,12 @@
 import template from './appearance-view.html?raw';
 import './appearance-view.css';
-import { parseBlocks, render } from '../../template.ts';
-import { applyColorTokens } from '../../utils.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
+import { applyColorTokens } from '../../ui/utils.ts';
 import { Toast } from '../../components/toast/toast.ts';
-import { isAdminUnlocked } from '../../security.ts';
-import { getThemePreference, setThemePreferenceWithTransition, THEME_PREFERENCES } from '../../theme.ts';
-import { describeError } from '../../errors.ts';
-import { t, getLanguage, setLanguage, SUPPORTED_LANGUAGES } from '../../i18n.ts';
+import { isAdminUnlocked } from '../../core/security.ts';
+import { getThemePreference, setThemePreferenceWithTransition, THEME_PREFERENCES } from '../../ui/theme.ts';
+import { describeError } from '../../core/errors.ts';
+import { t, getLanguage, setLanguage, SUPPORTED_LANGUAGES } from '../../core/i18n.ts';
 import { openCustomColorPicker } from '../../components/custom-color-picker/custom-color-picker.ts';
 import { ACCENT_KEY, ACCENT_PRESETS, loadAccentSettings, saveCustomAccent } from './accent-settings.ts';
 

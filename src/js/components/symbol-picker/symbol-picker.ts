@@ -4,14 +4,14 @@
 // einklappbare Kategorien, Pfeiltasten-Navigation und dauerhaft sichtbare Auswahl.
 
 import './symbol-picker.css';
-import { icon } from '../../icons.ts';
-import { t } from '../../i18n.ts';
+import { icon } from '../../ui/icons.ts';
+import { t } from '../../core/i18n.ts';
 import {
   GOAL_SYMBOLS, GOAL_SYMBOL_CATEGORIES, DEFAULT_GOAL_SYMBOL,
   getGoalSymbol, matchesGoalSymbol, getSymbolName, getCategoryName,
-} from '../../goalSymbols.ts';
-import type { GoalSymbol } from '../../goalSymbols.ts';
-import { parseBlocks, render } from '../../template.ts';
+} from '../../ui/goalSymbols.ts';
+import type { GoalSymbol } from '../../ui/goalSymbols.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import symbolPickerHtml from './symbol-picker.html?raw';
 
 const blocks = parseBlocks(symbolPickerHtml);

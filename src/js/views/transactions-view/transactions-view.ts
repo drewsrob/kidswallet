@@ -1,20 +1,20 @@
 // views/transactions-view/transactions-view.ts – Buchungen: Gesamtübersicht, Monatszusammenfassungen und Verlauf (Route: #/wallet/:id/transactions)
 import './transactions-view.css';
 
-import { api } from '../../api.ts';
-import { getState } from '../../state.ts';
-import { applyChildTheme } from '../../utils.ts';
+import { api } from '../../data/api.ts';
+import { getState } from '../../core/state.ts';
+import { applyChildTheme } from '../../ui/utils.ts';
 import { Toast } from '../../components/toast/toast.ts';
 import { rerenderKeepingFocus } from '../../components/modal/modal.ts';
-import { t, getLocale } from '../../i18n.ts';
+import { t, getLocale } from '../../core/i18n.ts';
 import { renderTransactionList, withObligationMilestones } from '../../components/transaction-list/transaction-list.ts';
-import { getFinancialStatus, toCents } from '../../finance.ts';
+import { getFinancialStatus, toCents } from '../../domain/finance.ts';
 import { renderChildNotFound } from '../../components/empty-state/empty-state.ts';
 import { openTransactionForm, bindTransactionEditing } from '../../components/transaction-form/transaction-form.ts';
-import { getTotals, groupByMonth } from '../../stats.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { getTotals, groupByMonth } from '../../domain/stats.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import transactionsHtml from './transactions-view.html?raw';
-import type { Obligation, Transaction } from '../../types.ts';
+import type { Obligation, Transaction } from '../../domain/types.ts';
 import type { TransactionKind } from '../../components/transaction-form/transaction-form.ts';
 import type { TransactionListEntry } from '../../components/transaction-list/transaction-list.ts';
 

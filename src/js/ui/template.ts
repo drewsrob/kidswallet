@@ -21,15 +21,15 @@ import {
   formatRelativeDate,
 } from './utils.ts';
 import { icon, AVATAR_ICON_KEYS } from './icons.ts';
-import { renderAvatarPicker } from './components/avatar-picker/avatar-picker.ts';
-import { renderColorPicker } from './components/color-picker/color-picker.ts';
-import { renderEmptyState } from './components/empty-state/empty-state.ts';
-import { renderStatusHint, renderStatusList } from './components/status-hint/status-hint.ts';
-import { renderStatGroup, renderPeriodStats, formatSignedCurrency } from './components/stat-tile/stat-tile.ts';
-import { t } from './i18n.ts';
-import { formatAmountInput } from './validation.ts';
-import { helpButton } from './components/help-button/help-button.ts';
-import { sectionHeader } from './components/section-header/section-header.ts';
+import { renderAvatarPicker } from '../components/avatar-picker/avatar-picker.ts';
+import { renderColorPicker } from '../components/color-picker/color-picker.ts';
+import { renderEmptyState } from '../components/empty-state/empty-state.ts';
+import { renderStatusHint, renderStatusList } from '../components/status-hint/status-hint.ts';
+import { renderStatGroup, renderPeriodStats, formatSignedCurrency } from '../components/stat-tile/stat-tile.ts';
+import { t } from '../core/i18n.ts';
+import { formatAmountInput } from '../domain/validation.ts';
+import { helpButton } from '../components/help-button/help-button.ts';
+import { sectionHeader } from '../components/section-header/section-header.ts';
 
 // Alle Hilfsfunktionen, die in Templates ohne expliziten Import verfügbar sind.
 // Sprachabhängige Werte sind Getter, damit sie bei jedem Rendern neu ermittelt werden.

@@ -176,7 +176,7 @@ export function androidVectorXml({ mono = false }: { mono?: boolean } = {}): str
     `        android:pathData="${d}" />`,
   ].filter(Boolean).join('\n')).join('\n');
   return `<?xml version="1.0" encoding="utf-8"?>
-<!-- Generiert von scripts/generate-icons.js aus src/js/brand.ts – nicht von Hand bearbeiten. -->
+<!-- Generiert von scripts/generate-icons.js aus src/js/ui/brand.ts – nicht von Hand bearbeiten. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"

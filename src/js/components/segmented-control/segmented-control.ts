@@ -1,6 +1,6 @@
 // components/segmented-control/segmented-control.ts – Kompakte Umschaltung zwischen wenigen Optionen (z. B. 1M / 3M / 6M)
 import './segmented-control.css';
-import { parseBlocks, render } from '../../template.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import controlHtml from './segmented-control.html?raw';
 
 const blocks = parseBlocks(controlHtml);
