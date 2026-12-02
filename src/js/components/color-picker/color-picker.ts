@@ -1,5 +1,6 @@
 // components/color-picker/color-picker.ts – Farbpaletten-Auswahl (8 Farben)
 
+import './color-picker.css';
 import { t } from '../../i18n.ts';
 import { parseBlocks, render } from '../../template.ts';
 import pickerHtml from './color-picker.html?raw';
@@ -9,20 +10,18 @@ const blocks = parseBlocks(pickerHtml);
 export interface Palette {
   index: number;
   nameKey: string;
-  primary: string;
-  light: string;
 }
 
 /** Farbpaletten-Definitionen (Name über symbols.colors.<nameKey>) */
 export const PALETTES: Palette[] = [
-  { index: 0, nameKey: 'purple',     primary: '#6c63ff', light: '#ede9ff' },
-  { index: 1, nameKey: 'coral',      primary: '#ff6b6b', light: '#fff0f0' },
-  { index: 2, nameKey: 'green',      primary: '#43aa8b', light: '#e8f8f1' },
-  { index: 3, nameKey: 'orange',     primary: '#f9a826', light: '#fff8e1' },
-  { index: 4, nameKey: 'pink',       primary: '#ef476f', light: '#fce4ec' },
-  { index: 5, nameKey: 'blue',       primary: '#118ab2', light: '#e1f5fe' },
-  { index: 6, nameKey: 'lightGreen', primary: '#8ac926', light: '#f1f8e9' },
-  { index: 7, nameKey: 'violet',     primary: '#9b5de5', light: '#f3e5ff' },
+  { index: 0, nameKey: 'purple' },
+  { index: 1, nameKey: 'coral' },
+  { index: 2, nameKey: 'green' },
+  { index: 3, nameKey: 'orange' },
+  { index: 4, nameKey: 'pink' },
+  { index: 5, nameKey: 'blue' },
+  { index: 6, nameKey: 'lightGreen' },
+  { index: 7, nameKey: 'violet' },
 ];
 
 /** Name einer Farbpalette in der aktuellen Sprache */

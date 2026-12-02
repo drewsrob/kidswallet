@@ -1,11 +1,26 @@
 // app.ts – Einstiegspunkt, Hash-Router, Lifecycle
 
-// Globale CSS-Styles (Vite verarbeitet und bündelt diese)
+// Globale CSS-Styles in fester Reihenfolge (Kaskade!) – komponentenspezifisches CSS importiert die jeweilige Komponente selbst
 import '../css/reset.css';
-import '../css/variables.css';
+import '../css/tokens/typography.css';
+import '../css/tokens/spacing.css';
+import '../css/tokens/layout.css';
+import '../css/tokens/motion.css';
+import '../css/palette.css';
+import '../css/theme-light.css';
+import '../css/theme-dark.css';
+import '../css/theme-transitions.css';
 import '../css/base.css';
 import '../css/layout.css';
-import '../css/components.css';
+import '../css/utilities.css';
+import '../css/ui/buttons.css';
+import '../css/ui/cards.css';
+import '../css/ui/forms.css';
+import '../css/ui/progress.css';
+import '../css/ui/badges.css';
+import '../css/ui/divider.css';
+import '../css/ui/toggle-switch.css';
+import '../css/ui/finance-facts.css';
 import '../css/animations.css';
 import '../css/skeleton.css';
 

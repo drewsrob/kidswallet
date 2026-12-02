@@ -1,3 +1,4 @@
+import './financial-rules-form.css';
 import { api } from '../../api.ts';
 import { getState, setState } from '../../state.ts';
 import { DEFAULT_FINANCIAL_RULES, getFinancialStatus } from '../../finance.ts';

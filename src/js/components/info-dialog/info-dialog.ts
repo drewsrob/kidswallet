@@ -1,5 +1,6 @@
 // components/info-dialog/info-dialog.ts – Kontexthilfe: kurzer Info-Dialog (mobil als Bottom-Sheet)
 
+import './info-dialog.css';
 import { Modal } from '../modal/modal.ts';
 import { getHelpTopic } from '../../helpTopics.ts';
 import { t } from '../../i18n.ts';

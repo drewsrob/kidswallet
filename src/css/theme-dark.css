@@ -1,0 +1,65 @@
+/* theme-dark.css – Dunkle Farbrollen aus der Palette (überschreiben theme-light.css) */
+
+/* Gilt bei Auswahl „Dunkel“. Für „System“ erzeugt vite.config.js automatisch dieselben Regeln
+   in @media (prefers-color-scheme: dark) – dunkle Styles daher immer über [data-theme="dark"] schreiben. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg:             var(--palette-neutral-900);
+  --color-surface:        var(--palette-neutral-850);
+  --color-surface-raised: var(--palette-neutral-800);
+  --color-border:         var(--palette-neutral-750);
+  --color-text:           var(--palette-neutral-100);
+  --color-text-muted:     var(--palette-neutral-400);
+  --color-text-inverse:   var(--palette-neutral-900);
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23edf2f8' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  /* Helle Pastellflächen der Kinderpaletten würden im Dark Mode hellen Text verschlucken */
+  --palette-0-light: color-mix(in srgb, var(--palette-0-primary) 15%, transparent);
+  --palette-1-light: color-mix(in srgb, var(--palette-1-primary) 15%, transparent);
+  --palette-2-light: color-mix(in srgb, var(--palette-2-primary) 15%, transparent);
+  --palette-3-light: color-mix(in srgb, var(--palette-3-primary) 15%, transparent);
+  --palette-4-light: color-mix(in srgb, var(--palette-4-primary) 15%, transparent);
+  --palette-5-light: color-mix(in srgb, var(--palette-5-primary) 15%, transparent);
+  --palette-6-light: color-mix(in srgb, var(--palette-6-primary) 15%, transparent);
+  --palette-7-light: color-mix(in srgb, var(--palette-7-primary) 15%, transparent);
+
+  --child-text:    var(--child-text-d);
+  --child-fill:    var(--child-fill-d);
+  --child-on-fill: var(--child-on-fill-d);
+  --accent-text:    var(--accent-text-d);
+  --accent-fill:    var(--accent-fill-d);
+  --accent-on-fill: var(--accent-on-fill-d);
+
+  --hero-start: var(--child-hero-start-d);
+  --hero-end:   var(--child-hero-end-d);
+  --hero-ink:   var(--color-text);
+
+  --color-success: var(--palette-green-400);
+  --color-success-text: var(--palette-green-300);
+  --color-danger: var(--palette-red-400);
+  --color-danger-text: var(--palette-red-300);
+  --color-warning: var(--palette-amber-300);
+  --color-warning-text: var(--palette-amber-300);
+  --color-info: var(--palette-blue-400);
+  --color-info-text: var(--palette-blue-300);
+
+  --color-success-light: var(--palette-green-900);
+  --color-danger-light:  var(--palette-red-900);
+  --color-warning-light: var(--palette-amber-900);
+  --color-info-light:    var(--palette-blue-900);
+
+  /* Hauptaktionen: helle Fläche, dunkle Schrift (weiß wäre zu kontrastarm) */
+  --action-earn-bg:        var(--color-success);
+  --action-earn-bg-hover:  var(--palette-green-300);
+  --action-earn-bg-active: var(--palette-green-500);
+  --action-earn-ink:       var(--palette-green-950);
+  --action-spend-bg:        var(--color-danger);
+  --action-spend-bg-hover:  var(--palette-red-300);
+  --action-spend-bg-active: var(--palette-red-500);
+  --action-spend-ink:       var(--palette-red-950);
+  --action-focus-ring:      var(--color-text);
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.25);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.30), 0 2px 4px rgba(0,0,0,0.20);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.40), 0 4px 8px rgba(0,0,0,0.25);
+}

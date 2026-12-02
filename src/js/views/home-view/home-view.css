@@ -65,7 +65,7 @@
 [data-theme="dark"] .child-card {
   --card-start: var(--card-start-d, var(--card-primary, var(--color-primary)));
   --card-end: var(--card-end-d, var(--card-primary, var(--color-primary)));
-  --card-on-primary: #edf2f7;
+  --card-on-primary: var(--color-text);
 }
 
 .child-card__avatar {

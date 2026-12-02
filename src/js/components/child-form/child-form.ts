@@ -1,5 +1,6 @@
 // components/child-form/child-form.ts – Modal zum Erstellen/Bearbeiten eines Kindes
 
+import './child-form.css';
 import { api } from '../../api.ts';
 import { getState, setState } from '../../state.ts';
 import { escapeHtml, formatCurrency } from '../../utils.ts';

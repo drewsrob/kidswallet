@@ -25,17 +25,31 @@ KidsWallet/
 │   └── data.json                 # Persistenz
 ├── public/
 │   ├── index.html                # SPA-Shell
-│   ├── css/
+│   ├── css/                      # Nur globale Styles (Import-Reihenfolge in app.ts!)
 │   │   ├── reset.css
-│   │   ├── variables.css         # Alle Design-Tokens
-│   │   ├── base.css
-│   │   ├── layout.css
-│   │   ├── components.css        # Buttons, Cards, Modals, Inputs, Toast
-│   │   └── views/
-│   │       ├── home.css
-│   │       ├── wallet.css
-│   │       ├── admin.css
-│   │       └── goals.css
+│   │   ├── tokens/
+│   │   │   ├── typography.css    # Schriftfamilie, -größen und -gewichte
+│   │   │   ├── spacing.css       # Abstandsskala
+│   │   │   ├── layout.css        # Radien, Größen, Z-Index und responsive Layoutwerte
+│   │   │   └── motion.css        # Übergangsdauern und Easing-Werte
+│   │   ├── palette.css           # Grundfarben und Kinderpaletten
+│   │   ├── theme-light.css       # Helle Farben und Standard-Farbwerte
+│   │   ├── theme-dark.css        # Token-Overrides für [data-theme="dark"]
+│   │   ├── theme-transitions.css # Animation bei bewusster Theme-Auswahl
+│   │   ├── base.css              # Element-Defaults (body, h1–h6, hr …)
+│   │   ├── layout.css            # App-Shell: Toolbar, Sidenav, Container
+│   │   ├── utilities.css         # Grid-/Flex-/Abstands-Helfer, .sr-only
+│   │   ├── animations.css
+│   │   ├── skeleton.css
+│   │   └── ui/                   # Wiederverwendbare Bausteine ohne eigene TS-Komponente
+│   │       ├── buttons.css
+│   │       ├── cards.css
+│   │       ├── forms.css         # Inputs, Selects, PIN-Eingabe, Fehlermeldungen
+│   │       ├── progress.css
+│   │       ├── badges.css
+│   │       ├── divider.css
+│   │       ├── toggle-switch.css
+│   │       └── finance-facts.css
 │   └── js/
 │       ├── app.ts                # Einstiegspunkt, Hash-Router
 │       ├── api.ts                # fetch()-Wrapper
@@ -56,9 +70,11 @@ KidsWallet/
 │       │       ├── admin-view/
 │       │       ├── admin-children-view/
 │       │       └── admin-settings-view/
-│       └── components/           # Je Komponente ein Ordner
-│           ├── modal/modal.ts
-│           ├── toast/toast.ts
+│       └── components/           # Je Komponente ein Ordner: <name>.ts, .html, .css, .test.ts
+│           ├── modal/
+│           │   ├── modal.ts      # importiert './modal.css' als ersten Import
+│           │   └── modal.css
+│           ├── toast/
 │           ├── avatar-picker/avatar-picker.ts
 │           └── transaction-list/
 │               ├── transaction-list.ts

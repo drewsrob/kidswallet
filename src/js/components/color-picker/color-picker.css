@@ -1,0 +1,23 @@
+/* components/color-picker/color-picker.css – Farbauswahl */
+
+.color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.color-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.color-swatch:active { transform: scale(0.9); }
+
+.color-swatch.selected {
+  border-color: var(--color-text);
+  transform: scale(1.15);
+}

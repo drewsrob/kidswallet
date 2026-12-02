@@ -1,0 +1,161 @@
+/* palette.css – Grundfarben für Themes und Kinderpaletten */
+/* Raster: ganze Prozent, Chroma in 0,01-Schritten, Farbton in 5-Grad-Schritten.
+   Markenblau und -akzent bleiben passend zu brand.ts etwas präziser. */
+:root {
+  /* Neutrale Farben */
+  --palette-neutral-white: oklch(100% 0 0);
+  --palette-neutral-50: oklch(97% 0.01 270);
+  --palette-neutral-100: oklch(96% 0.01 250);
+  --palette-neutral-200: oklch(93% 0.01 255);
+  --palette-neutral-400: oklch(75% 0.03 250);
+  --palette-neutral-600: oklch(50% 0.02 250);
+  --palette-neutral-700: oklch(43% 0.02 255);
+  --palette-neutral-750: oklch(41% 0.02 255);
+  --palette-neutral-800: oklch(36% 0.02 255);
+  --palette-neutral-850: oklch(32% 0.02 255);
+  --palette-neutral-900: oklch(27% 0.01 255);
+  --palette-neutral-black: oklch(0% 0 0);
+
+  /* Markenfarben und Farb-Fallbacks für den Standard-Akzent (siehe auch brand.ts) */
+  --palette-brand-blue: oklch(55.7% 0.105 228);
+  --palette-brand-accent: oklch(59.2% 0.112 228);
+  --palette-brand-pastel: oklch(96% 0.02 225);
+  --palette-brand-text-light: oklch(50% 0.09 230);
+  --palette-brand-text-dark: oklch(76% 0.08 220);
+  --palette-brand-fill-light: oklch(56% 0.11 230);
+  --palette-brand-fill-dark: oklch(64% 0.11 225);
+  --palette-brand-hero-light: oklch(64% 0.12 230);
+  --palette-brand-hero-dark: oklch(53% 0.09 225);
+  --palette-brand-hero-dark-end: oklch(44% 0.08 225);
+
+  /* Kind-Farbpaletten (8 Stück, Index 0–7) */
+  --palette-0-primary: oklch(60% 0.22 280);
+  --palette-0-light: oklch(94% 0.03 295); /* Lila */
+  --palette-1-primary: oklch(71% 0.18 25);
+  --palette-1-light: oklch(97% 0.01 15); /* Rot/Koralle */
+  --palette-2-primary: oklch(67% 0.11 170);
+  --palette-2-light: oklch(97% 0.02 170); /* Grün */
+  --palette-3-primary: oklch(79% 0.16 70);
+  --palette-3-light: oklch(98% 0.03 95); /* Orange/Gelb */
+  --palette-4-primary: oklch(65% 0.2 10);
+  --palette-4-light: oklch(94% 0.03 355); /* Pink */
+  --palette-5-primary: var(--palette-brand-accent);
+  --palette-5-light: var(--palette-brand-pastel); /* Blau */
+  --palette-6-primary: oklch(76% 0.19 130);
+  --palette-6-light: oklch(97% 0.02 125); /* Hellgrün */
+  --palette-7-primary: oklch(61% 0.2 300);
+  --palette-7-light: oklch(94% 0.03 310); /* Violett */
+
+  /* Statusfarben */
+  --palette-green-50: oklch(98% 0.02 155);
+  --palette-green-300: oklch(79% 0.14 155);
+  --palette-green-400: oklch(71% 0.14 155);
+  --palette-green-500: oklch(63% 0.13 155);
+  --palette-green-600: oklch(55% 0.11 160);
+  --palette-green-700: oklch(46% 0.08 160);
+  --palette-green-800: oklch(40% 0.07 160);
+  --palette-green-900: oklch(32% 0.04 160);
+  --palette-green-950: oklch(26% 0.05 155);
+
+  --palette-red-50: oklch(97% 0.01 15);
+  --palette-red-300: oklch(80% 0.11 20);
+  --palette-red-400: oklch(74% 0.15 20);
+  --palette-red-500: oklch(69% 0.18 25);
+  --palette-red-600: oklch(54% 0.19 25);
+  --palette-red-700: oklch(50% 0.17 25);
+  --palette-red-800: oklch(47% 0.15 25);
+  --palette-red-850: oklch(41% 0.13 25);
+  --palette-red-900: oklch(27% 0.04 20);
+  --palette-red-950: oklch(24% 0.07 25);
+
+  --palette-amber-50: oklch(99% 0.02 105);
+  --palette-amber-300: oklch(80% 0.13 70);
+  --palette-amber-600: oklch(63% 0.12 70);
+  --palette-amber-700: oklch(49% 0.1 65);
+  --palette-amber-900: oklch(33% 0.04 95);
+
+  --palette-blue-50: oklch(97% 0.01 230);
+  --palette-blue-300: oklch(82% 0.08 235);
+  --palette-blue-400: oklch(74% 0.12 240);
+  --palette-blue-600: oklch(52% 0.13 250);
+  --palette-blue-700: oklch(46% 0.11 255);
+  --palette-blue-900: oklch(29% 0.03 240);
+}
+
+/* Gleichwertige sRGB-Farben für Browser ohne OKLCH-Unterstützung. */
+@supports not (color: oklch(0% 0 0)) {
+  :root {
+    --palette-neutral-white: #ffffff;
+    --palette-neutral-50: #f2f5fc;
+    --palette-neutral-100: #edf2f8;
+    --palette-neutral-200: #e3e8ef;
+    --palette-neutral-400: #a0b0c1;
+    --palette-neutral-600: #5b646f;
+    --palette-neutral-700: #49515b;
+    --palette-neutral-750: #434b55;
+    --palette-neutral-800: #363e48;
+    --palette-neutral-850: #2c333d;
+    --palette-neutral-900: #23272b;
+    --palette-neutral-black: #000000;
+
+    --palette-brand-blue: #107fa4;
+    --palette-brand-accent: #118ab2;
+    --palette-brand-pastel: #e4f5fc;
+    --palette-brand-text-light: #1b6c8c;
+    --palette-brand-text-dark: #74bdd4;
+    --palette-brand-fill-light: #077fa8;
+    --palette-brand-fill-dark: #299abe;
+    --palette-brand-hero-light: #1f99c7;
+    --palette-brand-hero-dark: #207693;
+    --palette-brand-hero-dark-end: #0a5b74;
+
+    --palette-0-primary: #6d65fe;
+    --palette-0-light: #ece8fe;
+    --palette-1-primary: #fe6c66;
+    --palette-1-light: #fcf3f3;
+    --palette-2-primary: #3fab8b;
+    --palette-2-light: #e9faf3;
+    --palette-3-primary: #fba62a;
+    --palette-3-light: #fff9e2;
+    --palette-4-primary: #ee4a73;
+    --palette-4-light: #fde3ec;
+    --palette-6-primary: #88c72a;
+    --palette-6-light: #f2f8e9;
+    --palette-7-primary: #985ee7;
+    --palette-7-light: #f1e6fb;
+
+    --palette-green-50: #effdf3;
+    --palette-green-300: #66d592;
+    --palette-green-400: #4abb7a;
+    --palette-green-500: #38a065;
+    --palette-green-600: #25855b;
+    --palette-green-700: #286648;
+    --palette-green-800: #1f533a;
+    --palette-green-900: #20392c;
+    --palette-green-950: #0c2b19;
+
+    --palette-red-50: #fcf3f3;
+    --palette-red-300: #fda1a0;
+    --palette-red-400: #fb8083;
+    --palette-red-500: #f76560;
+    --palette-red-600: #c52b30;
+    --palette-red-700: #b02a2d;
+    --palette-red-800: #9e2c2c;
+    --palette-red-850: #832323;
+    --palette-red-900: #381e1e;
+    --palette-red-950: #3a0e0d;
+
+    --palette-amber-50: #fdfdee;
+    --palette-amber-300: #f3ae58;
+    --palette-amber-600: #b77b29;
+    --palette-amber-700: #875315;
+    --palette-amber-900: #3c351d;
+
+    --palette-blue-50: #eff7fb;
+    --palette-blue-300: #90cdf1;
+    --palette-blue-400: #5cb4ef;
+    --palette-blue-600: #1f6cb0;
+    --palette-blue-700: #285994;
+    --palette-blue-900: #1d2d39;
+  }
+}
