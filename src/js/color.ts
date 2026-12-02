@@ -3,6 +3,35 @@ export function rgbToHex(rgb: number[]): string {
   return '#' + rgb.map(value => Math.round(value).toString(16).padStart(2, '0')).join('');
 }
 
+export type Hsl = [number, number, number];
+
+export function hexToHsl(hex: string): Hsl {
+  const value = hex.trim();
+  const color = cssColorToHex(/^(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value) ? `#${value}` : value);
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  if (max === min) return [0, 0, l];
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  const h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h / 6, s, l];
+}
+
+export function hslToHex([h, s, l]: Hsl): string {
+  if (s === 0) return rgbToHex([l, l, l].map(v => v * 255));
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+  const p = 2 * l - q;
+  const ch = (t: number) => {
+    t = (t + 1) % 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  };
+  return rgbToHex([ch(h + 1 / 3), ch(h), ch(h - 1 / 3)].map(v => v * 255));
+}
+
 /**
  * Konvertiert opake Hex- oder numerische OKLCH-Farben aus der CSS-Palette nach sRGB.
  * Die Palette bleibt im sRGB-Gamut, damit native Android-Farben und Kontraste übereinstimmen.

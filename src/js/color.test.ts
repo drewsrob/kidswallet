@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { BRAND_COLORS } from './brand.ts';
-import { cssColorToHex } from './color.ts';
+import { cssColorToHex, hexToHsl, hslToHex } from './color.ts';
 
 const css = readFileSync(new URL('../css/palette.css', import.meta.url), 'utf8');
 const [palette, fallback] = css.split('@supports not (color: oklch(0% 0 0))');
@@ -34,6 +34,18 @@ test('invalid, transparent and out-of-sRGB colors are not silently converted', (
   assert.throws(() => cssColorToHex(`oklch(50% 0.1 ${'9'.repeat(400)})`), /Invalid OKLCH color/);
   assert.throws(() => cssColorToHex(`oklch(50% ${'9'.repeat(150)} 200)`), /outside the sRGB gamut/);
   assert.throws(() => cssColorToHex('oklch(70% 0.4 150)'), /outside the sRGB gamut/);
+});
+
+test('HSL conversion preserves representative RGB colors and hue wraparound', () => {
+  for (const color of ['#000000', '#ffffff', '#808080', '#ff0000', '#00ff00', '#0000ff', '#118ab2', '#abcdef']) {
+    assert.equal(hslToHex(hexToHsl(color)), color);
+  }
+  assert.equal(hslToHex(hexToHsl('  abc  ')), '#aabbcc');
+  assert.equal(hslToHex([0, 1, 0.5]), '#ff0000');
+  assert.equal(hslToHex([1, 1, 0.5]), '#ff0000');
+  assert.equal(hslToHex([2 / 3, 1, 0]), '#000000');
+  assert.equal(hslToHex([2 / 3, 1, 1]), '#ffffff');
+  assert.equal(hslToHex([2 / 3, 1, 0.5]), '#0000ff');
 });
 
 test('every OKLCH palette color matches its browser fallback', () => {

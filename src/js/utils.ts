@@ -2,7 +2,7 @@
 
 import { t, getLocale } from './i18n.ts';
 import { BRAND_COLORS } from './brand.ts';
-import { cssColorToHex, rgbToHex } from './color.ts';
+import { cssColorToHex, rgbToHex, hexToHsl, hslToHex } from './color.ts';
 import type { Allowance } from './types.ts';
 
 /**
@@ -104,7 +104,6 @@ const AA_TEXT = 4.5;
 const MAX_FILL_SHIFT = 0.2;
 
 type Rgb = number[];
-type Hsl = [number, number, number];
 
 function _rgb(hex: string): Rgb {
   let h = String(hex).trim().replace('#', '');
@@ -139,35 +138,10 @@ function _shiftUntil(hex: string, toward: string, backgrounds: string[], min: nu
   return { color: toward, shift: 1 };
 }
 
-function _toHsl(hex: string): Hsl {
-  const [r, g, b] = _rgb(hex).map(v => v / 255);
-  const max = Math.max(r, g, b), min = Math.min(r, g, b);
-  const l = (max + min) / 2;
-  if (max === min) return [0, 0, l];
-  const d = max - min;
-  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-  const h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  return [h / 6, s, l];
-}
-
-function _fromHsl([h, s, l]: Hsl): string {
-  if (s === 0) return rgbToHex([l, l, l].map(v => v * 255));
-  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-  const p = 2 * l - q;
-  const ch = (t: number) => {
-    t = (t + 1) % 1;
-    if (t < 1 / 6) return p + (q - p) * 6 * t;
-    if (t < 1 / 2) return q;
-    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
-    return p;
-  };
-  return rgbToHex([ch(h + 1 / 3), ch(h), ch(h - 1 / 3)].map(v => v * 255));
-}
-
 /** Gleicher Farbton, Helligkeit um `delta` verschoben, Sättigung optional gedeckelt – nie neutral. */
 function _shade(hex: string, delta: number, maxSat: number = 1): string {
-  const [h, s, l] = _toHsl(hex);
-  return _fromHsl([h, Math.min(s, maxSat), Math.min(0.95, Math.max(0.05, l + delta))]);
+  const [h, s, l] = hexToHsl(hex);
+  return hslToHex([h, Math.min(s, maxSat), Math.min(0.95, Math.max(0.05, l + delta))]);
 }
 
 /** Dunkelt `hex` um höchstens `maxDelta` ab, solange `ink` darauf AA-Kontrast behält. */
