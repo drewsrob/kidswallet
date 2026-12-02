@@ -19,7 +19,7 @@
     width: 100%;
     min-height: var(--touch-min);
     padding: var(--space-sm) var(--space-md);
-    border: 2px solid var(--color-border);
+    border: 2px solid var(--color-control-border);
     border-radius: var(--radius-md);
     font-size: var(--text-base); /* WICHTIG: ≥16px verhindert iOS-Zoom */
     font-family: var(--font-family);
@@ -39,6 +39,7 @@
 
   .form-input::placeholder {
     color: var(--color-text-muted);
+    opacity: 1;
   }
 
   .form-input:disabled,

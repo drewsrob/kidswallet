@@ -10,6 +10,7 @@ import '../css/tokens/motion.css';
 import '../css/palette.css';
 import '../css/theme-light.css';
 import '../css/theme-dark.css';
+import '../css/theme-contrast.css';
 import '../css/theme-transitions.css';
 import '../css/base.css';
 import '../css/layout.css';

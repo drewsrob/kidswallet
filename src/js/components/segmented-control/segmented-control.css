@@ -29,9 +29,10 @@
     color: var(--color-text);
   }
 
+  /* Aktive Option gefüllt: hebt sich in beiden Themes klar vom Track ab */
   .segmented__option[aria-pressed="true"] {
-    background: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
-    color: var(--accent-text);
+    background: var(--accent-fill);
+    color: var(--accent-on-fill);
     font-weight: var(--font-bold);
   }
 

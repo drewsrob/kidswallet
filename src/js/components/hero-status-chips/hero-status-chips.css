@@ -17,14 +17,11 @@
     max-width: 100%;
     padding: 2px var(--space-sm);
     border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.35);
+    background: color-mix(in srgb, var(--hero-overlay) 35%, transparent);
     font-size: var(--text-sm);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
 
-  [data-theme="dark"] .hero-status-chip {
-    background: rgba(0, 0, 0, 0.25);
-  }
 }

@@ -97,8 +97,8 @@ const THEME_SURFACES: {
   light: { bg: string; surfaces: string[]; inverse: string; heroInks: string[] };
   dark: { bg: string; surfaces: string[]; inverse: string; heroInk: string };
 } = {
-  light: { bg: '#ffffff', surfaces: ['#ffffff', '#f2f5fc'], inverse: '#ffffff', heroInks: ['#1f2328', '#000000'] },
-  dark:  { bg: '#23272b', surfaces: ['#23272b', '#2c333d', '#363e48'], inverse: '#23272b', heroInk: '#edf2f8' },
+  light: { bg: '#e3e8ef', surfaces: ['#e3e8ef', '#ffffff'], inverse: '#ffffff', heroInks: ['#1f2328', '#000000'] },
+  dark:  { bg: '#181b1f', surfaces: ['#181b1f', '#2c333d', '#363e48'], inverse: '#23272b', heroInk: '#edf2f8' },
 };
 const AA_TEXT = 4.5;
 const MAX_FILL_SHIFT = 0.2;
@@ -171,18 +171,23 @@ export interface HeroGradient {
   startD: string;
   endD: string;
   inkL: string;
+  overlayL: string;
 }
 
 export function heroGradient(hex: string): HeroGradient {
   const { light, dark } = THEME_SURFACES;
-  const startL = _shade(hex, HERO_DEPTH / 2);
-  const endL = _darkenWhile(hex, HERO_DEPTH / 2, '#000000');
-  const inkL = light.heroInks.find(ink => [startL, endL].every(c => contrastRatio(ink, c) >= AA_TEXT)) || '#000000';
+  let startL = _shade(hex, HERO_DEPTH / 2);
+  let endL = _darkenWhile(hex, HERO_DEPTH / 2, '#000000');
+  const inkL = [...light.heroInks, '#ffffff']
+    .find(ink => [startL, endL].every(c => contrastRatio(ink, c) >= AA_TEXT)) || '#ffffff';
+  // Bei mittleren Tönen kann der Verlauf die Schwarz/Weiß-Kontrastgrenze kreuzen.
+  startL = _shiftUntil(startL, '#000000', [inkL]).color;
+  endL = _shiftUntil(endL, '#000000', [inkL]).color;
 
   let startD = _shade(hex, 0, HERO_DARK_MAX_SAT);
   for (let d = 0; d <= 1 && contrastRatio(startD, dark.heroInk) < AA_TEXT; d += 0.01) startD = _shade(hex, -d, HERO_DARK_MAX_SAT);
   const endD = _shade(startD, -HERO_DEPTH);
-  return { startL, endL, startD, endD, inkL };
+  return { startL, endL, startD, endD, inkL, overlayL: inkL === '#ffffff' ? '#000000' : '#ffffff' };
 }
 
 /** Füllfarbe + Schriftfarbe für Buttons; bevorzugt die Theme-Schrift, sonst die Gegenfarbe. */
@@ -218,6 +223,7 @@ export function applyColorTokens(prefix: 'child' | 'accent', hex: string): void 
   style.setProperty(`--${prefix}-fill-d`, fillD.fill);
   style.setProperty(`--${prefix}-on-fill-d`, fillD.ink);
   style.setProperty(`--${prefix}-hero-ink-l`, hero.inkL);
+  style.setProperty(`--${prefix}-hero-overlay-l`, hero.overlayL);
   style.setProperty(`--${prefix}-hero-start-l`, hero.startL);
   style.setProperty(`--${prefix}-hero-start-d`, hero.startD);
   style.setProperty(`--${prefix}-hero-end-l`, hero.endL);
@@ -245,9 +251,9 @@ export function getPaletteColors(paletteIndex: number): PaletteColors {
   };
 }
 
-/** Lesbarste Schriftfarbe (weiß oder fast schwarz) auf einer Fläche in `hex`. */
+/** Lesbarste Schriftfarbe (weiß oder schwarz) auf einer Fläche in `hex`. */
 export function inkOn(hex: string): string {
-  return contrastRatio('#ffffff', hex) >= contrastRatio('#1f2328', hex) ? '#ffffff' : '#1f2328';
+  return contrastRatio('#ffffff', hex) >= contrastRatio('#000000', hex) ? '#ffffff' : '#000000';
 }
 
 /** Taschengeld-Regel als lesbaren String formatieren */

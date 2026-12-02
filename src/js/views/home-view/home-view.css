@@ -55,6 +55,7 @@
     --card-end: var(--card-end-l, var(--card-primary, var(--color-primary)));
     --card-on-primary: var(--card-ink-l, #000000);
     --hero-status-ink: var(--card-on-primary);
+    --hero-overlay: var(--card-overlay-l, var(--palette-neutral-white));
     background: radial-gradient(var(--hero-shape), var(--card-start) 0%, var(--card-end) 100%);
   }
 
@@ -67,13 +68,14 @@
     --card-start: var(--card-start-d, var(--card-primary, var(--color-primary)));
     --card-end: var(--card-end-d, var(--card-primary, var(--color-primary)));
     --card-on-primary: var(--color-text);
+    --hero-overlay: var(--palette-neutral-black);
   }
 
   .child-card__avatar {
     width: 72px;
     height: 72px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.25);
+    background: color-mix(in srgb, var(--hero-overlay) 25%, transparent);
     color: var(--card-on-primary);
     display: grid;
     place-items: center;
@@ -96,7 +98,8 @@
   /* â”€â”€ Kind-erstellen-Kachel â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   .child-card--add {
     background: transparent;
-    border: 2px dashed var(--color-border);
+    /* Gestrichelte Kante ist die einzige Begrenzung: Bedienelement-Kontrast (≥ 3:1) */
+    border: 2px dashed var(--color-control-border);
     box-shadow: none;
     color: var(--color-text-muted);
     font-family: var(--font-family);

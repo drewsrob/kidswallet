@@ -46,7 +46,7 @@
 
   .release-headline__icon {
     flex-shrink: 0;
-    color: var(--child-primary);
+    color: var(--child-text);
     fill: currentColor;
   }
 
@@ -61,7 +61,7 @@
   }
 
   .release-changes li::marker {
-    color: var(--child-primary);
+    color: var(--child-text);
   }
 
   .modal-overlay--sheet:has(.whats-new) {
