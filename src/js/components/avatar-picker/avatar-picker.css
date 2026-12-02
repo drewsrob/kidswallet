@@ -1,0 +1,32 @@
+/* components/avatar-picker/avatar-picker.css – Avatar-Auswahl */
+
+.avatar-picker {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-sm);
+  max-height: 240px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.avatar-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+}
+
+.avatar-option:active { transform: scale(0.9); }
+
+.avatar-option.selected {
+  border-color: var(--child-primary);
+  background: var(--child-light);
+  color: var(--child-text);
+}

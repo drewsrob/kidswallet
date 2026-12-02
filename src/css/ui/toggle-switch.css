@@ -1,0 +1,42 @@
+/* ui/toggle-switch.css – Schalter (role="switch") */
+
+.toggle-switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: background 200ms ease;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+/* Trefferfläche auf mindestens 44px Höhe erweitern */
+.toggle-switch::before {
+  content: '';
+  position: absolute;
+  inset: -9px -4px;
+}
+
+.toggle-switch[aria-checked="true"] {
+  background: var(--color-primary);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: var(--space-xs);
+  left: var(--space-xs);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 200ms ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.toggle-switch[aria-checked="true"] .toggle-thumb {
+  transform: translateX(20px);
+}

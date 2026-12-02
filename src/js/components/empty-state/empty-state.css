@@ -1,4 +1,28 @@
-/* components/empty-state/empty-state.css – Ergänzt .empty-state aus base.css */
+/* components/empty-state/empty-state.css – Leerer Zustand (Seite, Card, Fehler) */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  gap: var(--space-md);
+  color: var(--color-text-muted);
+}
+
+.empty-state .empty-icon {
+  /* gedämpft, aber ≥ 3:1 (WCAG Nicht-Text-Kontrast) */
+  color: color-mix(in srgb, var(--color-text-muted) 80%, var(--color-surface));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state p {
+  font-size: var(--text-base);
+  max-width: 280px;
+}
 
 .empty-state__title {
   margin: 0;
@@ -26,7 +50,7 @@
   gap: var(--space-xs);
 }
 
-/* .empty-state im Selektor: base.css (.empty-state .empty-icon) kann im Build nach dieser Datei laden */
+/* .empty-state im Selektor: muss .empty-state .empty-icon (gleiche Datei, weiter oben) überstimmen */
 .empty-state.empty-state--page .empty-icon {
   /* gedämpft, aber ≥ 3:1 (WCAG Nicht-Text-Kontrast) */
   color: color-mix(in srgb, var(--child-text) 80%, var(--color-surface));

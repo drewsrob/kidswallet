@@ -1,0 +1,254 @@
+/* components/modal/modal.css – Dialoge, Bottom-Sheet und Tonalität */
+
+/* Hintergrund nicht scrollbar, solange ein Modal offen ist */
+html.modal-open,
+html.modal-open body {
+  overflow: hidden;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: grid;
+  place-items: center;
+  z-index: var(--z-modal);
+  padding: var(--app-padding);
+  animation: overlayIn var(--transition-fast) ease;
+  backdrop-filter: blur(2px);
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+.modal,
+.modal-scroll {
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--modal-padding);
+  width: min(100%, 520px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: var(--shadow-xl);
+  animation: modalIn var(--transition) ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+  margin-bottom: var(--space-lg);
+}
+
+.modal-header h2 {
+  font-size: var(--text-xl);
+}
+
+/* Header mit Symbol: Zweck des Dialogs auf einen Blick */
+.modal-header--icon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-ms);
+}
+
+.modal-heading { min-width: 0; }
+
+.modal-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--modal-accent-bg);
+  color: var(--modal-accent-ink);
+}
+
+.modal-subtitle {
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.modal-header .help-btn {
+  margin-inline-start: auto;
+  align-self: flex-start;
+}
+
+/* Info-Dialog: auf schmalen Bildschirmen als Bottom-Sheet */
+@media (max-width: 600px) {
+  .modal-overlay--sheet {
+    place-items: end stretch;
+    padding: 0;
+  }
+
+  .modal-overlay--sheet {
+    animation: overlayIn var(--sheet-duration-in) ease-out;
+  }
+
+  .modal-overlay--sheet .modal {
+    width: 100%;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    padding-bottom: calc(var(--modal-padding) + env(safe-area-inset-bottom, 0px));
+    animation: sheetIn var(--sheet-duration-in) var(--sheet-ease-in) both;
+  }
+
+  /* Schließen: Sheet gleitet zurück nach unten, Abdunklung blendet aus */
+  .modal-overlay--sheet.modal-overlay--leaving {
+    pointer-events: none;
+    animation: overlayOut var(--sheet-duration-out) ease-in forwards;
+  }
+
+  .modal-overlay--sheet.modal-overlay--leaving .modal {
+    animation: sheetOut var(--sheet-duration-out) var(--sheet-ease-out) forwards;
+  }
+
+  .modal-overlay--sheet .modal-actions .btn {
+    flex: 1;
+  }
+}
+
+@keyframes sheetIn {
+  from { transform: translateY(100%); opacity: 0.6; }
+  60%  { opacity: 1; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes sheetOut {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+
+@keyframes overlayOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay--sheet,
+  .modal-overlay--sheet .modal,
+  .modal-overlay--sheet.modal-overlay--leaving,
+  .modal-overlay--sheet.modal-overlay--leaving .modal { animation: none; }
+}
+
+/* Tonalität: Akzentfarben für Symbol, Fokus und Primäraktion */
+.modal {
+  --modal-accent: var(--child-primary);
+  --modal-accent-bg: var(--child-light);
+  --modal-accent-ink: var(--child-text);
+}
+
+.modal--earn {
+  --modal-accent: var(--color-success);
+  --modal-accent-bg: var(--color-success-light);
+  --modal-accent-ink: var(--color-success-text);
+}
+
+.modal--spend {
+  --modal-accent: var(--color-danger);
+  --modal-accent-bg: var(--color-danger-light);
+  --modal-accent-ink: var(--color-danger-text);
+}
+
+.modal .form-input:focus,
+.modal .form-select:focus {
+  border-color: var(--modal-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--modal-accent) 22%, transparent);
+}
+
+/* Fehler schlägt Akzent – auch im fokussierten Feld */
+.modal .form-input[aria-invalid="true"],
+.modal .form-select[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.modal .form-input[aria-invalid="true"]:focus,
+.modal .form-select[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger) 22%, transparent);
+}
+
+/* Primäraktion in der Farbe der Hauptaktions-Buttons (Einnahme/Ausgabe) */
+.modal--earn .modal-actions .btn-primary {
+  background: var(--action-earn-bg);
+  color: var(--action-earn-ink);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--action-earn-bg) 35%, transparent);
+}
+
+.modal--spend .modal-actions .btn-primary {
+  background: var(--action-spend-bg);
+  color: var(--action-spend-ink);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--action-spend-bg) 35%, transparent);
+}
+
+@media (hover: hover) {
+  .modal--earn .modal-actions .btn-primary:hover { background: var(--action-earn-bg-hover); }
+  .modal--spend .modal-actions .btn-primary:hover { background: var(--action-spend-bg-hover); }
+}
+
+.modal-content {
+  margin-bottom: var(--space-lg);
+}
+
+.modal-actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.modal-actions .btn {
+  flex: 1;
+  /* Nie schmaler als die Beschriftung – bei Platzmangel umbrechen statt überlaufen */
+  min-width: max-content;
+}
+
+/* ── Hilfselemente für Dialoginhalte ─────────────────────────────────────── */
+.modal-scroll {
+  max-height: 60vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+}
+
+.modal-save-info {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-lg);
+}
+
+.modal-content p + p {
+  margin-top: var(--space-sm);
+}
+
+/* Fehlermeldung im Dialog (z. B. Speichern fehlgeschlagen) */
+.modal-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding: var(--space-ms) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-light);
+  color: var(--color-danger-text);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+}
+
+.modal-error svg { flex-shrink: 0; margin-top: 1px; }

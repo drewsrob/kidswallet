@@ -6,6 +6,7 @@
 // Die Aktion steht immer in einer eigenen Zeile darunter, rechtsbündig –
 // so verdrängen sich Titel, Aktion und Info auf keiner Bildschirmbreite.
 
+import './section-header.css';
 import { parseBlocks, render } from '../../template.ts';
 import sectionHeaderHtml from './section-header.html?raw';
 

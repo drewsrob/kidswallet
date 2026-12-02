@@ -1,0 +1,29 @@
+/* components/help-button/help-button.css – Info-Icon (ⓘ) für Kontexthilfe */
+
+/* Info-Icon (ⓘ): 44px Touch-Ziel, optisch bündig mit dem Rand, ohne den Zeilenfluss aufzublähen */
+.help-btn {
+  flex-shrink: 0;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  margin-block: calc(-1 * var(--space-sm));
+  margin-inline-end: calc(-1 * var(--space-ms));
+  display: inline-grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.help-btn:active {
+  background: color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+
+@media (hover: hover) {
+  .help-btn:hover {
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
+    color: var(--color-text);
+  }
+}

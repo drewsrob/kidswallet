@@ -1,0 +1,12 @@
+/* components/child-form/child-form.css – Kind anlegen/bearbeiten */
+
+/* Zweispaltiges Layout im Kind-Anlegen-Formular (Betrag + Wochentag) */
+.allowance-inline-row {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+.allowance-inline-row .form-group {
+  flex: 1;
+  min-width: 120px;
+}

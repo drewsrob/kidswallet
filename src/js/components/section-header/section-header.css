@@ -1,0 +1,69 @@
+/* components/section-header/section-header.css – Bereichskopf
+   [Titel ............ ] [Aktion] [ⓘ]
+   Werkzeuge bilden eine Gruppe mit dem Info-Icon als letztem Element. Reicht die
+   Breite nicht, bricht die Gruppe geschlossen um und bleibt rechtsbündig. */
+
+.section-header {
+  margin-bottom: var(--list-item-gap);
+}
+
+.section-header--h1 {
+  margin-bottom: var(--section-gap);
+}
+
+.section-header__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.section-header__row > .help-btn {
+  margin-inline-start: auto;
+}
+
+.section-header__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.section-header--h2 .section-header__title {
+  font-size: var(--card-title-size);
+}
+
+.section-header__subtitle {
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Aktionen: eigene Zeile unter dem Titel, rechtsbündig */
+.section-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+/* .btn im Selektor: ui/buttons.css (.btn, .btn-sm) kann im Build nach dieser Datei laden */
+.btn.section-header__action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  white-space: nowrap;
+}
+
+.section-header__action.btn-sm {
+  min-height: var(--touch-target);
+  padding-inline: var(--space-sm);
+}
+
+/* Ghost-Aktion schließt bündig mit dem Rand ab */
+.section-header__action.btn-ghost:last-child {
+  margin-inline-end: calc(-1 * var(--space-sm));
+}
