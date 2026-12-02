@@ -3,32 +3,29 @@
 @layer ui {
   /* ── Shimmer-Keyframe ────────────────────────────────────────────────────── */
   @keyframes shimmer {
-    0%   { background-position: -200% 0; }
-    100% { background-position:  200% 0; }
+    0%   { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
   }
 
   /* ── Basis-Element ───────────────────────────────────────────────────────── */
   .skel {
-    background: linear-gradient(
-      90deg,
-      var(--color-border) 25%,
-      var(--color-surface) 50%,
-      var(--color-border) 75%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 1.5s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+    background: var(--color-border);
     border-radius: var(--radius-md);
     flex-shrink: 0;
   }
 
+  .skel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 25%, var(--color-surface) 50%, transparent 75%);
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
   [data-theme="dark"] .skel {
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--color-bg) 60%, var(--color-surface)) 25%,
-      var(--color-surface) 50%,
-      color-mix(in srgb, var(--color-bg) 60%, var(--color-surface)) 75%
-    );
-    background-size: 200% 100%;
+    background: color-mix(in srgb, var(--color-bg) 60%, var(--color-surface));
   }
 
   /* ── Zeilen-Shapes ───────────────────────────────────────────────────────── */
@@ -165,8 +162,8 @@
   /* Raster für Kind-Kacheln im Home-Skeleton */
   .skeleton-child-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: var(--space-lg);
+    grid-template-columns: var(--children-columns);
+    gap: var(--children-gap);
   }
 
   /* ── Admin-Listenreihe ───────────────────────────────────────────────────── */
@@ -182,6 +179,6 @@
 
   /* ── Barrierefreiheit ────────────────────────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    .skel { animation: none; }
+    .skel::after { animation: none; transform: none; }
   }
 }

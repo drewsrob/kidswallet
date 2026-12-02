@@ -6,11 +6,8 @@
 
 import i18next from 'i18next';
 import type { TOptions } from 'i18next';
-import de from '../../i18n/de.json';
-import en from '../../i18n/en.json';
-import fr from '../../i18n/fr.json';
-import es from '../../i18n/es.json';
-import pt from '../../i18n/pt.json';
+import de from '../../i18n/de.json' with { type: 'json' };
+import en from '../../i18n/en.json' with { type: 'json' };
 
 export const LANGUAGE_STORAGE_KEY = 'kidswallet-language';
 export const REFERENCE_LANGUAGE = 'de';
@@ -25,7 +22,13 @@ export const SUPPORTED_LANGUAGES = [
   { code: 'pt', label: 'Português', locale: 'pt-PT' },
 ];
 
-const RESOURCES = { de, en, fr, es, pt };
+const RESOURCES = { de, en };
+// Die Sprachmodule importieren JSON statisch, damit Vite und die Node-Tests dieselben Daten laden.
+const LANGUAGE_LOADERS: Record<string, (() => Promise<{ default: object }>) | undefined> = {
+  fr: () => import('../../i18n/fr.ts'),
+  es: () => import('../../i18n/es.ts'),
+  pt: () => import('../../i18n/pt.ts'),
+};
 const isSupported = (code: string | null | undefined): boolean => SUPPORTED_LANGUAGES.some(l => l.code === code);
 const baseCode = (tag: string | null | undefined): string => String(tag || '').toLowerCase().split(/[-_]/)[0];
 
@@ -52,16 +55,17 @@ export function detectDeviceLanguage(): string {
 }
 
 const missingReported = new Set<string>();
+const initialLanguage = storedLanguage() || detectDeviceLanguage();
 
 i18next.init({
   resources: Object.fromEntries(Object.entries(RESOURCES).map(([code, translation]) => [code, { translation }])),
-  lng: storedLanguage() || detectDeviceLanguage(),
+  lng: initialLanguage,
   fallbackLng: [FALLBACK_LANGUAGE, REFERENCE_LANGUAGE],
   supportedLngs: SUPPORTED_LANGUAGES.map(l => l.code),
   initAsync: false,
   interpolation: { escapeValue: false },
   returnNull: false,
-  saveMissing: import.meta.env.DEV,
+  saveMissing: import.meta.env?.DEV ?? false,
   missingKeyHandler: (lngs, _ns, key) => {
     const id = `${lngs.join(',')}:${key}`;
     if (missingReported.has(id)) return;
@@ -71,6 +75,20 @@ i18next.init({
 });
 
 document.documentElement.lang = i18next.language;
+
+async function ensureLanguage(code: string): Promise<void> {
+  if (i18next.hasResourceBundle(code, 'translation')) return;
+  const load = LANGUAGE_LOADERS[code];
+  if (!load) throw new Error(`Missing language resource: ${code}`);
+  const { default: translation } = await load();
+  i18next.addResourceBundle(code, 'translation', translation);
+}
+
+/** Die Gerätesprache bzw. gespeicherte Sprache vor dem ersten Rendern laden. */
+export async function initializeLanguage(): Promise<void> {
+  await ensureLanguage(initialLanguage);
+  if (i18next.resolvedLanguage !== initialLanguage) await i18next.changeLanguage(initialLanguage);
+}
 
 /**
  * Text zum Schlüssel in der aktuellen Sprache.
@@ -101,22 +119,39 @@ export function isLanguageManual(): boolean {
   return storedLanguage() !== null;
 }
 
+let languageChangeQueue = Promise.resolve();
+
+function enqueueLanguageChange(change: () => Promise<void>): Promise<void> {
+  // Ein fehlgeschlagener Ladevorgang darf spätere Sprachwechsel nicht blockieren.
+  const next = languageChangeQueue.then(change, change);
+  languageChangeQueue = next;
+  return next;
+}
+
 /**
  * Sprache wechseln und dauerhaft speichern.
  * @param code  Sprachcode oder null für „wie Gerät“
  */
 export async function setLanguage(code: string | null): Promise<void> {
   if (code && !isSupported(code)) throw new Error(`Unsupported language: ${code}`);
-  try {
-    if (code) localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
-    else localStorage.removeItem(LANGUAGE_STORAGE_KEY);
-  } catch { /* Speicher nicht verfügbar – Sprache gilt nur für diese Sitzung */ }
-  await i18next.changeLanguage(code || detectDeviceLanguage());
+  await enqueueLanguageChange(async () => {
+    const language = code || detectDeviceLanguage();
+    await ensureLanguage(language);
+    try {
+      if (code) localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+      else localStorage.removeItem(LANGUAGE_STORAGE_KEY);
+    } catch { /* Speicher nicht verfügbar – Sprache gilt nur für diese Sitzung */ }
+    await i18next.changeLanguage(language);
+  });
 }
 
 /** Gespeicherte Sprache erneut anwenden (z. B. nach dem Wiederherstellen eines Backups) */
 export function reloadLanguage() {
-  return i18next.changeLanguage(storedLanguage() || detectDeviceLanguage());
+  return enqueueLanguageChange(async () => {
+    const language = storedLanguage() || detectDeviceLanguage();
+    await ensureLanguage(language);
+    await i18next.changeLanguage(language);
+  });
 }
 
 /** Callback bei Sprachwechsel; liefert eine Abmeldefunktion */

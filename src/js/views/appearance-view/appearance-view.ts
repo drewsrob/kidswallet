@@ -126,7 +126,7 @@ export default class AppearanceView {
     const languageGroup = view.querySelector('.appearance-languages');
     languageGroup?.addEventListener('change', async (e) => {
       const code = (e.target as HTMLElement).closest<HTMLInputElement>('input[name="app-language"]')?.value;
-      if (!code || code === getLanguage()) return;
+      if (!code) return;
       try {
         await setLanguage(code);
         Toast.success(t('appearance.languageSaved'));
@@ -134,7 +134,9 @@ export default class AppearanceView {
         console.error(err);
         const current = document.getElementById(`appearance-language-${getLanguage()}`) as HTMLInputElement | null;
         if (current) current.checked = true;
-        Toast.error(describeError(err, t('errors.saveFailed')));
+        Toast.error(describeError(err, t('errors.saveFailed')), {
+          action: { label: t('common.reload'), onClick: () => location.reload() },
+        });
       }
     });
   }
