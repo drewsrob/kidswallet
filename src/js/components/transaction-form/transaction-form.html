@@ -45,6 +45,5 @@
 </div>
 <div class="form-group">
   <label class="form-label" for="tx-date">${t('transaction.dateLabel')}</label>
-  <input class="form-input" id="tx-date" type="date" max="${today}" aria-required="true"
-    value="${date}">
+  ${renderDatePicker({ id: 'tx-date', value: date, max: today })}
 </div>
