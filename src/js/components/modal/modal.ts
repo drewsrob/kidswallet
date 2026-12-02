@@ -186,6 +186,8 @@ export interface ModalOptions<R = unknown> {
   /** HTML-String */
   content: string;
   actions?: ModalAction[];
+  /** Selektor für den initialen Fokus; standardmäßig erstes Textfeld oder erste Aktion. */
+  initialFocus?: string;
   /**
    * Feldregeln (Input-ID → Fehlermeldung oder ''). Werden live während der Eingabe,
    * beim Verlassen des Feldes und vor dem Speichern geprüft; ausgeblendete/deaktivierte Felder zählen nicht.
@@ -229,6 +231,7 @@ export class Modal<R = unknown> {
   dismissible: boolean;
   content: string;
   actions: ModalAction[];
+  initialFocus: string | null;
   fields: Record<string, ModalFieldRule>;
   validate: ModalOptions<R>['validate'] | null;
   submit: ModalOptions<R>['submit'] | null;
@@ -236,7 +239,7 @@ export class Modal<R = unknown> {
   /** Rückgabewert von submit() nach erfolgreichem Speichern */
   result: R | undefined;
 
-  constructor({ title, subtitle, icon: headerIcon, tone, content, actions, fields, validate, submit, errorMessage, help, sheet, describeContent, dismissible }: ModalOptions<R>) {
+  constructor({ title, subtitle, icon: headerIcon, tone, content, actions, initialFocus, fields, validate, submit, errorMessage, help, sheet, describeContent, dismissible }: ModalOptions<R>) {
     this.title = title;
     this.subtitle = subtitle ?? '';
     this.headerIcon = headerIcon ?? null;
@@ -247,6 +250,7 @@ export class Modal<R = unknown> {
     this.dismissible = dismissible ?? true;
     this.content = content;
     this.actions = actions ?? [{ label: t('common.close'), value: 'close', variant: 'secondary' }];
+    this.initialFocus = initialFocus ?? null;
     this.fields = fields ?? {};
     this.validate = validate ?? null;
     this.submit = submit ?? null;
@@ -498,8 +502,9 @@ export class Modal<R = unknown> {
 
       // Sofort fokussieren (nicht per requestAnimationFrame – das wird in Hintergrund-Tabs
       // ausgesetzt und lässt den Fokus sonst auf dem auslösenden Button stehen).
-      // Erstes Eingabefeld, sonst den ersten Button (in Bestätigungen „Abbrechen“)
-      const target = modalEl.querySelector<HTMLElement>('.form-input, .form-select') ?? buttons[0];
+      // Ohne explizites Ziel: erstes Eingabefeld, sonst erste Aktion (in Bestätigungen „Abbrechen“).
+      const target = (this.initialFocus ? modalEl.querySelector<HTMLElement>(this.initialFocus) : null)
+        ?? modalEl.querySelector<HTMLElement>('.form-input, .form-select') ?? buttons[0];
       target?.focus({ preventScroll: true });
     });
   }
