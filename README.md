@@ -22,8 +22,9 @@ KidsWallet“. Nach Änderungen an `brand.ts` einmal `npm run icons` ausführen.
 Die Markenfarbe ist unabhängig von der Nutzer- und Kinderfarbe.
 
 Unter **Verwaltung → Darstellung** werden Farbschema und Akzentfarbe sofort übernommen
-und lokal gespeichert, auch bei einer frei gewählten Farbe. Ein zusätzlicher
-Speichern-Schritt ist nicht nötig.
+und lokal gespeichert. Neben den Farbvorschlägen lässt sich eine eigene Farbe über
+Farbton, Sättigung und Helligkeit oder als Hex-Farbcode wählen. Die Farbauswahl sieht
+auf Desktop und Mobilgeräten gleich aus; ein zusätzlicher Speichern-Schritt ist nicht nötig.
 
 ## Release Notes und Neuerungen nach Updates
 

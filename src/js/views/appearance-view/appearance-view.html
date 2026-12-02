@@ -40,19 +40,11 @@
       `).join('')}
     </div>
 
-    <!-- Beliebige Farbe via Color Wheel -->
-    <label class="appearance-wheel-row" for="appearance-color-input">
+    <button class="appearance-wheel-row" id="appearance-color-button" type="button" aria-haspopup="dialog">
       <span class="appearance-wheel-swatch" id="appearance-wheel-swatch" style="background: ${current}"></span>
       <span class="appearance-wheel-text">${t('appearance.customColor')}</span>
       <span class="appearance-wheel-arrow" aria-hidden="true">›</span>
-      <input
-        type="color"
-        id="appearance-color-input"
-        class="appearance-color-input"
-        value="${current}"
-        aria-label="${t('appearance.colorPickerLabel')}"
-      >
-    </label>
+    </button>
 
     <!-- Live-Vorschau -->
     <div class="appearance-preview">
