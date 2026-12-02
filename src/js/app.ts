@@ -3,6 +3,7 @@
 // Globale CSS-Styles in fester Reihenfolge (Kaskade!) – komponentenspezifisches CSS importiert die jeweilige Komponente selbst
 import '../css/reset.css';
 import '../css/variables.css';
+import '../css/palette.css';
 import '../css/theme-light.css';
 import '../css/theme-dark.css';
 import '../css/base.css';

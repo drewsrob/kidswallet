@@ -91,7 +91,7 @@ export function resetChildTheme(): void {
 }
 
 // ── Barrierefreie Farbableitung (WCAG 2.x) ──────────────────────────────────
-// Feste Theme-Flächen aus variables.css, gegen die Text geprüft wird.
+// Feste Theme-Flächen aus palette.css, gegen die Text geprüft wird. Farbänderungen hier nachziehen.
 const THEME_SURFACES: {
   light: { bg: string; surfaces: string[]; inverse: string; heroInks: string[] };
   dark: { bg: string; surfaces: string[]; inverse: string; heroInk: string };

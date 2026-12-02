@@ -28,6 +28,7 @@ KidsWallet/
 │   ├── css/                      # Nur globale Styles (Import-Reihenfolge in app.ts!)
 │   │   ├── reset.css
 │   │   ├── variables.css         # Theme-unabhängige Design-Tokens
+│   │   ├── palette.css           # Grundfarben und Kinderpaletten
 │   │   ├── theme-light.css       # Helle Farben und Standard-Farbwerte
 │   │   ├── theme-dark.css        # Token-Overrides für [data-theme="dark"]
 │   │   ├── base.css              # Element-Defaults (body, h1–h6, hr …)

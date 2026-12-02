@@ -6,8 +6,10 @@ applyTo: "src/css/**"
 
 ## Design-Token-Hierarchie
 
-Theme-unabhängige Werte kommen aus `variables.css`. Farbwerte stehen in `theme-light.css`
-(Standard und explizites Hell) und `theme-dark.css` (Overrides für Dunkel/System).
+Theme-unabhängige Werte kommen aus `variables.css`. `palette.css` enthält die Grundfarben.
+`theme-light.css` und `theme-dark.css` ordnen sie semantischen Farbrollen zu; Komponenten
+verwenden diese Rollen statt direkter Palettenwerte. `theme-dark.css` überschreibt die
+hellen Standardwerte bei Dunkel/System.
 Niemals Hard-coded Farben, Abstände oder Größen in anderen CSS-Dateien!
 Ausnahme: Strukturelle Layout-Werte (z.B. `display: flex`).
 
@@ -19,7 +21,7 @@ Ausnahme: Strukturelle Layout-Werte (z.B. `display: flex`).
   Überschreibt eine Komponente globale Regeln, muss ihr Selektor spezifischer sein
   (z.B. `.btn.section-header__action` statt nur `.section-header__action`) – nie auf die Reihenfolge verlassen.
 
-## Farb-Tokens in `theme-light.css` und `theme-dark.css`
+## Farb-Tokens in `palette.css`, `theme-light.css` und `theme-dark.css`
 
 ### Farbpaletten (8 Stück, Index 0–7)
 
@@ -34,8 +36,8 @@ Ausnahme: Strukturelle Layout-Werte (z.B. `display: flex`).
 --palette-3-light: #fff8e1; /* Orange */
 --palette-4-primary: #ef476f;
 --palette-4-light: #fce4ec; /* Pink */
---palette-5-primary: #118ab2;
---palette-5-light: #e1f5fe; /* Blau */
+--palette-5-primary: var(--palette-brand-accent);
+--palette-5-light: var(--palette-brand-pastel); /* Blau */
 --palette-6-primary: #8ac926;
 --palette-6-light: #f1f8e9; /* Hellgrün */
 --palette-7-primary: #9b5de5;
@@ -45,27 +47,24 @@ Ausnahme: Strukturelle Layout-Werte (z.B. `display: flex`).
 ### Aktives Kind-Farbschema (wird per JS auf :root gesetzt)
 
 ```css
---child-primary: var(--palette-0-primary); /* Fallback */
---child-light: var(--palette-0-light);
+--child-primary: var(--palette-brand-accent); /* Fallback */
+--child-light: var(--palette-brand-pastel);
 ```
 
 ### Systemfarben
 
 ```css
---color-bg: #f4f6fb;
---color-surface: #ffffff;
---color-border: #e2e8f0;
---color-text: #1a202c;
---color-text-muted: #718096;
---color-text-inverse: #ffffff;
---color-success: #38a169;
---color-success-light: #f0fff4;
---color-danger: #e53e3e;
---color-danger-light: #fff5f5;
---color-warning: #d69e2e;
---color-warning-light: #fffff0;
---color-info: #3182ce;
---color-info-light: #ebf8ff;
+/* theme-light.css */
+--color-bg: var(--palette-neutral-white);
+--color-surface: var(--palette-neutral-50);
+--color-text: var(--palette-neutral-700);
+--color-success: var(--palette-green-600);
+
+/* theme-dark.css */
+--color-bg: var(--palette-neutral-900);
+--color-surface: var(--palette-neutral-850);
+--color-text: var(--palette-neutral-100);
+--color-success: var(--palette-green-400);
 ```
 
 ## Theme-unabhängige Tokens in `variables.css`

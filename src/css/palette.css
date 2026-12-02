@@ -1,0 +1,73 @@
+/* palette.css – Grundfarben für Themes und Kinderpaletten */
+:root {
+  /* Neutrale Farben */
+  --palette-neutral-white: #ffffff;
+  --palette-neutral-50: #f4f6fb;
+  --palette-neutral-100: #edf2f7;
+  --palette-neutral-200: #e2e8f0;
+  --palette-neutral-400: #a3b1bf;
+  --palette-neutral-600: #5a636d;
+  --palette-neutral-700: #4a5058;
+  --palette-neutral-750: #444c56;
+  --palette-neutral-800: #373e47;
+  --palette-neutral-850: #2d333b;
+  --palette-neutral-900: #22272e;
+  --palette-neutral-black: #000000;
+
+  /* Markenfarben und Farb-Fallbacks für den Standard-Akzent (siehe auch brand.ts) */
+  --palette-brand-blue: #107fa4;
+  --palette-brand-accent: #118ab2;
+  --palette-brand-pastel: #e1f5fe;
+  --palette-brand-text-light: #0d6d8d;
+  --palette-brand-text-dark: #7abdd4;
+  --palette-brand-fill-light: #1080a6;
+  --palette-brand-fill-dark: #2e98bb;
+  --palette-brand-hero-light: #1398c5;
+  --palette-brand-hero-dark: #1a7694;
+  --palette-brand-hero-dark-end: #145a71;
+
+  /* Kind-Farbpaletten (8 Stück, Index 0–7) */
+  --palette-0-primary: #6c63ff; --palette-0-light: #ede9ff; /* Lila */
+  --palette-1-primary: #ff6b6b; --palette-1-light: #fff0f0; /* Rot/Koralle */
+  --palette-2-primary: #43aa8b; --palette-2-light: #e8f8f1; /* Grün */
+  --palette-3-primary: #f9a826; --palette-3-light: #fff8e1; /* Orange/Gelb */
+  --palette-4-primary: #ef476f; --palette-4-light: #fce4ec; /* Pink */
+  --palette-5-primary: var(--palette-brand-accent); --palette-5-light: var(--palette-brand-pastel); /* Blau */
+  --palette-6-primary: #8ac926; --palette-6-light: #f1f8e9; /* Hellgrün */
+  --palette-7-primary: #9b5de5; --palette-7-light: #f3e5ff; /* Violett */
+
+  /* Statusfarben */
+  --palette-green-50: #f0fff4;
+  --palette-green-300: #68d391;
+  --palette-green-400: #48bb78;
+  --palette-green-500: #38a169;
+  --palette-green-600: #2f855a;
+  --palette-green-700: #276749;
+  --palette-green-800: #22543d;
+  --palette-green-900: #1e3a2a;
+  --palette-green-950: #0f2a1a;
+
+  --palette-red-50: #fff5f5;
+  --palette-red-300: #fea3a3;
+  --palette-red-400: #fc8181;
+  --palette-red-500: #f56565;
+  --palette-red-600: #c53030;
+  --palette-red-700: #b02a2a;
+  --palette-red-800: #9b2c2c;
+  --palette-red-850: #822727;
+  --palette-red-900: #3a1e1e;
+  --palette-red-950: #3b0d0d;
+
+  --palette-amber-50: #fffff0;
+  --palette-amber-300: #f6ad55;
+  --palette-amber-600: #b7791f;
+  --palette-amber-700: #8a5214;
+  --palette-amber-900: #3a341e;
+
+  --palette-blue-50: #ebf8ff;
+  --palette-blue-300: #90cdf4;
+  --palette-blue-400: #63b3ed;
+  --palette-blue-600: #2b6cb0;
+  --palette-blue-700: #245a94;
+  --palette-blue-900: #1e2e3a;
+}
