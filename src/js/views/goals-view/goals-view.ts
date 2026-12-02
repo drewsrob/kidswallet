@@ -1,21 +1,21 @@
 // views/goals-view/goals-view.ts – Logik & State-Verwaltung (Sparziele)
 import './goals-view.css';
 
-import { api } from '../../api.ts';
-import { getState, setState } from '../../state.ts';
-import { formatCurrency, applyChildTheme, escapeHtml, animateCountUp } from '../../utils.ts';
+import { api } from '../../data/api.ts';
+import { getState, setState } from '../../core/state.ts';
+import { formatCurrency, applyChildTheme, escapeHtml, animateCountUp } from '../../ui/utils.ts';
 import { Modal, confirm, rerenderKeepingFocus } from '../../components/modal/modal.ts';
 import { Toast } from '../../components/toast/toast.ts';
 import { openGoalForm } from '../../components/goal-form/goal-form.ts';
 import { renderChildNotFound } from '../../components/empty-state/empty-state.ts';
-import { getGoalStatus } from '../../status.ts';
-import { describeError } from '../../errors.ts';
-import { t } from '../../i18n.ts';
-import { getFinancialStatus, toCents } from '../../finance.ts';
-import { amountRule, parseAmount } from '../../validation.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { getGoalStatus } from '../../domain/status.ts';
+import { describeError } from '../../core/errors.ts';
+import { t } from '../../core/i18n.ts';
+import { getFinancialStatus, toCents } from '../../domain/finance.ts';
+import { amountRule, parseAmount } from '../../domain/validation.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import goalsHtml from './goals-view.html?raw';
-import type { ChildState, Goal } from '../../types.ts';
+import type { ChildState, Goal } from '../../domain/types.ts';
 import type { GoalFormOptions } from '../../components/goal-form/goal-form.ts';
 
 const blocks = parseBlocks(goalsHtml);

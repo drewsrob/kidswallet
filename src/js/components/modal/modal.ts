@@ -1,9 +1,9 @@
 // components/modal/modal.ts – Promise-basiertes Modal mit Fokusverwaltung und Inline-Fehlern
 
 import './modal.css';
-import { t } from '../../i18n.ts';
-import { isPinEnabled } from '../../security.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { t } from '../../core/i18n.ts';
+import { isPinEnabled } from '../../core/security.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import modalHtml from './modal.html?raw';
 
 const blocks = parseBlocks(modalHtml);

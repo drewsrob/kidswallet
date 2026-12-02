@@ -5,15 +5,15 @@
 // Sitzungsfreigabe – jede kritische Änderung wird einzeln bestätigt.
 // Der PIN-Schutz ist optional: Ohne PIN werden kritische Änderungen direkt gespeichert.
 
-import { api } from '../../api.ts';
+import { api } from '../../data/api.ts';
 import { Modal } from '../modal/modal.ts';
 import type { ModalContext } from '../modal/modal.ts';
 import { Toast } from '../toast/toast.ts';
-import { escapeHtml } from '../../utils.ts';
-import { t, hasKey } from '../../i18n.ts';
-import { describeError } from '../../errors.ts';
-import { setPinEnabled } from '../../security.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { escapeHtml } from '../../ui/utils.ts';
+import { t, hasKey } from '../../core/i18n.ts';
+import { describeError } from '../../core/errors.ts';
+import { setPinEnabled } from '../../core/security.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import pinPromptHtml from './pin-prompt.html?raw';
 
 const blocks = parseBlocks(pinPromptHtml);

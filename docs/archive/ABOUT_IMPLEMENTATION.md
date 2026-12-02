@@ -1,8 +1,11 @@
+> Archiv: Historischer Implementierungsbericht, keine aktuelle Projektdokumentation.
+> Aktueller Stand: [Projekt-README](../../README.md).
+
 # KidsWallet About-Dialog Implementierung
 
 > Historischer Implementierungsstand: Das Wasserzeichen wurde inzwischen entfernt,
 > die Version kommt aus `package.json` und Release Notes sind implementiert.
-> Aktueller Stand: [Projekt-README](./README.md#release-notes-und-neuerungen-nach-updates).
+> Aktueller Stand: [Projekt-README](../../README.md#release-notes-und-neuerungen-nach-updates).
 
 ## Überblick
 

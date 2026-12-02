@@ -1,12 +1,12 @@
 import { App } from '@capacitor/app';
 import { registerPlugin } from '@capacitor/core';
-import { api, onWalletDataSaved } from '../api-local.ts';
-import { getFinancialStatus } from '../finance.ts';
-import { onLanguageChange } from '../i18n.ts';
-import { getThemePreference } from '../theme.ts';
-import { formatCurrency, getPaletteColors } from '../utils.ts';
-import { cssColorToHex } from '../color.ts';
-import type { AppState, Child } from '../types.ts';
+import { api, onWalletDataSaved } from '../data/api-local.ts';
+import { getFinancialStatus } from '../domain/finance.ts';
+import { onLanguageChange } from '../core/i18n.ts';
+import { getThemePreference } from '../ui/theme.ts';
+import { formatCurrency, getPaletteColors } from '../ui/utils.ts';
+import { cssColorToHex } from '../ui/color.ts';
+import type { AppState, Child } from '../domain/types.ts';
 
 /** Anzeige eines Kindes im Android-Widget (Farben als CSS-Farbwerte) */
 interface WidgetChildSnapshot {

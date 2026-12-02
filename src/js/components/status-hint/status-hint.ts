@@ -1,9 +1,9 @@
 // components/status-hint/status-hint.ts – Dezente Statushinweise (Chips) für Dashboard & Cards
 import './status-hint.css';
-import { t } from '../../i18n.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { t } from '../../core/i18n.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import statusHintHtml from './status-hint.html?raw';
-import type { StatusTone } from '../../status.ts';
+import type { StatusTone } from '../../domain/status.ts';
 
 const blocks = parseBlocks(statusHintHtml);
 

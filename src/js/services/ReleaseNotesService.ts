@@ -1,4 +1,4 @@
-import { compareVersions, parseVersion } from '../version.ts';
+import { compareVersions, parseVersion } from '../core/version.ts';
 
 export const LAST_SEEN_VERSION_KEY = 'kidswallet-last-seen-version';
 

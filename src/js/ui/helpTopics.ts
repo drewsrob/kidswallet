@@ -1,6 +1,6 @@
 // helpTopics.ts – Kontexthilfe: Darstellung je Thema (Texte liegen in i18n unter help.<thema>)
 
-import { t, hasKey } from './i18n.ts';
+import { t, hasKey } from '../core/i18n.ts';
 
 export interface HelpTopicMeta {
   icon: string;

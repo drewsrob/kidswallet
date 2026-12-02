@@ -1,9 +1,9 @@
 // utils.ts – Hilfsfunktionen
 
-import { t, getLocale } from './i18n.ts';
+import { t, getLocale } from '../core/i18n.ts';
 import { BRAND_COLORS } from './brand.ts';
 import { cssColorToHex, rgbToHex, hexToHsl, hslToHex } from './color.ts';
-import type { Allowance } from './types.ts';
+import type { Allowance } from '../domain/types.ts';
 
 /**
  * Geldbetrag im Zahlenformat der aktuellen Sprache formatieren

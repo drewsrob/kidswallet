@@ -1,8 +1,8 @@
 // components/avatar-picker/avatar-picker.ts – SVG-Icon-Avatar-Auswahl
 
 import './avatar-picker.css';
-import { AVATAR_ICON_KEYS, iconLabel } from '../../icons.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { AVATAR_ICON_KEYS, iconLabel } from '../../ui/icons.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import pickerHtml from './avatar-picker.html?raw';
 
 const blocks = parseBlocks(pickerHtml);

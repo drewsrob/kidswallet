@@ -1,20 +1,20 @@
 // views/allowance-view/allowance-view.ts – Taschengeld-Regeln eines Kindes (Route: #/wallet/:id/allowances)
 import './allowance-view.css';
 
-import { api } from '../../api.ts';
-import { getState } from '../../state.ts';
-import { applyChildTheme, formatCurrency, formatAllowanceSchedule } from '../../utils.ts';
+import { api } from '../../data/api.ts';
+import { getState } from '../../core/state.ts';
+import { applyChildTheme, formatCurrency, formatAllowanceSchedule } from '../../ui/utils.ts';
 import { confirm, rerenderKeepingFocus } from '../../components/modal/modal.ts';
 import { Toast } from '../../components/toast/toast.ts';
 import { confirmWithPin } from '../../components/pin-prompt/pin-prompt.ts';
 import { openAllowanceForm } from '../../components/allowance-form/allowance-form.ts';
 import { renderChildNotFound } from '../../components/empty-state/empty-state.ts';
-import { getNextPayout } from '../../status.ts';
-import { describeError } from '../../errors.ts';
-import { t } from '../../i18n.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { getNextPayout } from '../../domain/status.ts';
+import { describeError } from '../../core/errors.ts';
+import { t } from '../../core/i18n.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import allowanceViewHtml from './allowance-view.html?raw';
-import type { Allowance, ChildState } from '../../types.ts';
+import type { Allowance, ChildState } from '../../domain/types.ts';
 
 const blocks = parseBlocks(allowanceViewHtml);
 

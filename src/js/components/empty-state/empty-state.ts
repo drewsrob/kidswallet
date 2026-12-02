@@ -1,8 +1,8 @@
 // components/empty-state/empty-state.ts – Einheitlicher leerer Zustand mit nächstem Schritt
 import './empty-state.css';
-import { escapeHtml } from '../../utils.ts';
-import { t } from '../../i18n.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { escapeHtml } from '../../ui/utils.ts';
+import { t } from '../../core/i18n.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import emptyStateHtml from './empty-state.html?raw';
 
 const blocks = parseBlocks(emptyStateHtml);

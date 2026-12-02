@@ -1,6 +1,6 @@
 // status.ts – Berechnung von Statusinformationen (nächste Auszahlung, Ziel-Status, Dashboard-Hinweise)
-import { calcPercent, formatCurrency } from './utils.ts';
-import { t, getLocale } from './i18n.ts';
+import { calcPercent, formatCurrency } from '../ui/utils.ts';
+import { t, getLocale } from '../core/i18n.ts';
 import type { Allowance, Goal } from './types.ts';
 
 /** Für die Auszahlungsberechnung benötigte Felder einer Taschengeld-Regel */

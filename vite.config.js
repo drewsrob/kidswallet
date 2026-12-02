@@ -2,8 +2,8 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath } from 'node:url';
 import { readPackage, readBuildInfo, readContact, collectLicenses } from './scripts/app-info.mjs';
-import { BRAND_COLORS, brandIconSvg } from './src/js/brand.ts';
-import { androidVersionCode } from './src/js/version.ts';
+import { BRAND_COLORS, brandIconSvg } from './src/js/ui/brand.ts';
+import { androidVersionCode } from './src/js/core/version.ts';
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
 const pkg = readPackage(rootDir);
@@ -25,7 +25,7 @@ function openSourceLicenses() {
 
 const isAndroid = process.env.BUILD_TARGET === 'android';
 
-// Ersetzt <!--brand-icon:css-klasse--> in index.html durch das Marken-Icon aus src/js/brand.ts
+// Ersetzt <!--brand-icon:css-klasse--> in index.html durch das Marken-Icon aus src/js/ui/brand.ts
 function brandIcon() {
   return {
     name: 'kidswallet-brand-icon',
@@ -84,7 +84,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       // Capacitor liefert die Dateien offline aus der APK. Alte Android-Worker müssen sich abmelden.
       selfDestroying: isAndroid,
-      injectRegister: isAndroid ? false : 'auto',
+      // Registrierung, Update-Prüfung und Reload übernimmt core/pwa.ts.
+      injectRegister: false,
       manifestFilename: 'manifest.json',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'],
       manifest: {
@@ -129,6 +130,9 @@ export default defineConfig({
       },
       workbox: {
         // Offline-First: App läuft vollständig ohne Netzwerk
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         navigateFallback: 'index.html',
         globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
         runtimeCaching: [],

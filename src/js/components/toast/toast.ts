@@ -1,7 +1,7 @@
 // components/toast/toast.ts – Toast-Benachrichtigungen (nicht modal, blenden sich selbst aus)
 
 import './toast.css';
-import { parseBlocks, render } from '../../template.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import toastHtml from './toast.html?raw';
 
 const blocks = parseBlocks(toastHtml);

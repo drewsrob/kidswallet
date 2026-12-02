@@ -1,8 +1,8 @@
-import { t, getLocale } from '../../../i18n.ts';
-import { APP_CONTACT } from '../../../appMetadata.ts';
+import { t, getLocale } from '../../../core/i18n.ts';
+import { APP_CONTACT } from '../../../core/appMetadata.ts';
 import policy from '../../../../data/privacyPolicy.json';
 import { aboutSubpage } from '../about-subpage/about-subpage.ts';
-import { parseBlocks, render } from '../../../template.ts';
+import { parseBlocks, render } from '../../../ui/template.ts';
 import privacyHtml from './admin-privacy-view.html?raw';
 
 const blocks = parseBlocks(privacyHtml);

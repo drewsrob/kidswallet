@@ -1,10 +1,10 @@
 import './hero-status-chips.css';
-import { getFinancialStatus, toCents } from '../../finance.ts';
-import { t } from '../../i18n.ts';
-import { formatCurrency } from '../../utils.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { getFinancialStatus, toCents } from '../../domain/finance.ts';
+import { t } from '../../core/i18n.ts';
+import { formatCurrency } from '../../ui/utils.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import chipsHtml from './hero-status-chips.html?raw';
-import type { Obligation } from '../../types.ts';
+import type { Obligation } from '../../domain/types.ts';
 
 const blocks = parseBlocks(chipsHtml);
 

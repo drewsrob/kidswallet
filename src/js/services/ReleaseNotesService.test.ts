@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { checkForReleaseUpdate, LAST_SEEN_VERSION_KEY, releaseChanges, releaseHeadline, sortReleases } from './ReleaseNotesService.ts';
 import type { Release, ReleaseNotesStorage } from './ReleaseNotesService.ts';
-import { compareVersions, parseVersion } from '../version.ts';
+import { compareVersions, parseVersion } from '../core/version.ts';
 
 const notes: Release[] = [
   { version: '1.0.0', date: '2026-11-29', changes: ['First release'] },

@@ -2,7 +2,7 @@
 // Reine Informationsseiten: Sie sind ohne PIN erreichbar und zeigen keine Familiendaten.
 
 import '../admin-about.css';
-import { parseBlocks, render } from '../../../template.ts';
+import { parseBlocks, render } from '../../../ui/template.ts';
 import subpageHtml from './about-subpage.html?raw';
 
 const blocks = parseBlocks(subpageHtml);

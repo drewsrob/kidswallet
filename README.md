@@ -10,12 +10,32 @@ npm run dev        # Dev-Server: http://localhost:5173/kidswallet/
 npm run build      # Typprüfung und Web-Build (PWA) nach dist/
 npm run typecheck  # Nur Typprüfung (tsc, strict)
 npm test          # Finanzregeln, Buchungen, Migration und Backups
-npm run icons      # App-Icons (PWA, iOS, Android) aus src/js/brand.ts neu erzeugen
+npm run icons      # App-Icons (PWA, iOS, Android) aus src/js/ui/brand.ts neu erzeugen
 ```
+
+## Projektstruktur und Dokumentation
+
+Unter `src/js/` bleiben nur `app.ts` (Start und Router) und `app.html` direkt liegen.
+Die übrigen Module sind nach Aufgabe gruppiert:
+
+| Ordner | Inhalt |
+|---|---|
+| `core/` | App-Metadaten, Version, Sprache, State, Sicherheit, Fehleranzeige und PWA-Updates |
+| `data/` | Lokale API und deren öffentlicher Einstieg |
+| `domain/` | Datenmodell, Finanzregeln, Validierung, Status und Auswertungen |
+| `ui/` | Gemeinsame Darstellung: Marke, Farben, Theme, Icons, Templates, Skeletons und Hilfe |
+| `services/` | Backups, Release Notes, Dateitransfer und Android-Widget |
+| `components/`, `views/` | Wiederverwendbare Komponenten bzw. Seiten, jeweils mit eigenem Template und CSS |
+
+Tests bleiben direkt neben dem zugehörigen Modul. Aktuelle Dokumentation steht in diesem
+README und unter [`docs/`](docs/). Frühere About-/UX-Implementierungsberichte und Mockups
+liegen gekennzeichnet unter [`docs/archive/`](docs/archive/). Sie sind nicht für Build oder
+Betrieb erforderlich und beschreiben teilweise überholte Stände; sie bleiben nur als
+historische Referenz erhalten.
 
 ## Markenidentität
 
-Markenfarben und Wallet-Bildmarke sind zentral in [`src/js/brand.ts`](src/js/brand.ts)
+Markenfarben und Wallet-Bildmarke sind zentral in [`src/js/ui/brand.ts`](src/js/ui/brand.ts)
 definiert. Daraus entstehen Favicon, PWA- und Apple-Touch-Icon, das Android-Launcher-Icon
 (inkl. monochromer Variante), der Splash-Screen und das Logo in Sidenav und „Über
 KidsWallet“. Nach Änderungen an `brand.ts` einmal `npm run icons` ausführen.
@@ -206,6 +226,26 @@ per Pull Request nach `main`:
 
 Die Live-Seite ist unter https://drewsrob.github.io/kidswallet/ erreichbar. Beide Workflows lassen sich
 außerdem im GitHub-Reiter **Actions** manuell starten.
+
+### Web-Updates und Offline-Cache
+
+Vite versieht JavaScript und CSS mit Inhalts-Hashes. Der Service Worker hält den vollständigen
+App-Build offline bereit. Die Registrierung in `src/js/core/pwa.ts` umgeht für Worker-Updates
+den HTTP-Cache und prüft beim Start, bei Rückkehr zur App, nach erneuter Netzwerkverbindung
+und stündlich, solange die App sichtbar und online ist.
+Sobald ein neuer Worker übernimmt, lädt eine bereits kontrollierte Seite einmal automatisch
+neu. Die Erstinstallation löst keinen zusätzlichen Reload aus. Alte App-Caches werden
+bereinigt; Kinderkonten, Buchungen und Einstellungen im lokalen Speicher bleiben erhalten.
+Ein automatischer Reload kann noch nicht gespeicherte Formulareingaben verwerfen.
+
+Nach einem erfolgreichen Pages-Deployment ist kein Cache-Leeren nötig. Bei der erstmaligen
+Umstellung von einer alten, bereits geöffneten App kann noch ein gewöhnliches Neuladen
+notwendig sein, bis auch die neue Update-Logik geladen ist. Offline bleibt bis zur nächsten
+Verbindung der zuletzt vollständig geladene Build verfügbar. Auf Android wird kein Web-Worker
+registriert; dort kommen Updates weiterhin mit der APK.
+
+`public/_headers` wird von GitHub Pages nicht ausgewertet. Das Update-Verhalten hängt deshalb
+nicht von diesen Header-Regeln ab.
 
 ## Android Build
 

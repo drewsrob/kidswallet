@@ -22,8 +22,8 @@ const routes = [
 ## View-Klassen-Muster (IMMER so aufbauen)
 
 ```ts
-import type { Goal } from '../../types.ts';
-import { parseBlocks, render } from '../../template.ts';
+import type { Goal } from '../../domain/types.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import exampleHtml from './example-view.html?raw';
 
 const blocks = parseBlocks(exampleHtml);
@@ -142,7 +142,7 @@ Toast.error(t('errors.generic'), { duration: 6000 });
 ## Kind-Farbthema setzen
 
 ```ts
-import { applyChildTheme, resetChildTheme } from './utils.ts';
+import { applyChildTheme, resetChildTheme } from './ui/utils.ts';
 
 applyChildTheme(2);
 resetChildTheme();

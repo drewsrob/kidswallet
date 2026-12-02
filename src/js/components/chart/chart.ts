@@ -4,7 +4,7 @@
 // Diagrammtypen gleich. Nur die Zeichenfläche (Plot) stammt vom jeweiligen Renderer.
 // Ein neuer Typ (z. B. 'bar') = eine Funktion in PLOT_RENDERERS; keine weitere Änderung nötig.
 import './chart.css';
-import { parseBlocks, render } from '../../template.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import chartHtml from './chart.html?raw';
 
 const blocks = parseBlocks(chartHtml);

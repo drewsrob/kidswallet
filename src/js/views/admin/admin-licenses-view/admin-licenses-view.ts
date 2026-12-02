@@ -1,8 +1,8 @@
 import licenses from 'virtual:licenses';
 import type { LicenseEntry } from 'virtual:licenses';
-import { t } from '../../../i18n.ts';
+import { t } from '../../../core/i18n.ts';
 import { aboutSubpage } from '../about-subpage/about-subpage.ts';
-import { parseBlocks, render } from '../../../template.ts';
+import { parseBlocks, render } from '../../../ui/template.ts';
 import licensesHtml from './admin-licenses-view.html?raw';
 
 const blocks = parseBlocks(licensesHtml);

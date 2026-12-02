@@ -35,8 +35,8 @@ globalThis.localStorage = {
   removeItem: k => values.delete(k),
 };
 
-const { api } = await import('../src/js/api-local.ts');
-const { DEFAULT_FINANCIAL_RULES } = await import('../src/js/finance.ts');
+const { api } = await import('../src/js/data/api-local.ts');
+const { DEFAULT_FINANCIAL_RULES } = await import('../src/js/domain/finance.ts');
 const { createBackup, parseBackup } = await import('../src/js/services/BackupService.ts');
 
 const PAYDAY = new RealDate(today.getFullYear(), today.getMonth(), today.getDate() - 2).getDay();

@@ -1,8 +1,8 @@
 import './custom-color-picker.css';
 import pickerHtml from './custom-color-picker.html?raw';
-import { cssColorToHex, hexToHsl, hslToHex } from '../../color.ts';
-import { t } from '../../i18n.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { cssColorToHex, hexToHsl, hslToHex } from '../../ui/color.ts';
+import { t } from '../../core/i18n.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import { clearFieldError, Modal, setFieldError } from '../modal/modal.ts';
 
 const blocks = parseBlocks(pickerHtml);

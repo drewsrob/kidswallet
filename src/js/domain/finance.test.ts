@@ -1,12 +1,12 @@
 import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { api, onWalletDataSaved } from './api-local.ts';
+import { api, onWalletDataSaved } from '../data/api-local.ts';
 import { DEFAULT_FINANCIAL_RULES, bookAllowance, getDebtProgress, getFinancialStatus, getRepaymentProgress, previewAllowanceRepayment, toCents, calculateObligationAmount, getOpenObligations } from './finance.ts';
 import { getTotals, groupByMonth, getActivitySeries } from './stats.ts';
-import { createBackup, parseBackup, restoreBackup } from './services/BackupService.ts';
+import { createBackup, parseBackup, restoreBackup } from '../services/BackupService.ts';
 import { readFileSync } from 'node:fs';
 import type { Allowance, Child, FeeModel, FinancialRules, Obligation, Transaction, WalletData } from './types.ts';
-import type { Backup, BackupData } from './services/BackupService.ts';
+import type { Backup, BackupData } from '../services/BackupService.ts';
 
 interface HelpSection { paragraphs: string[]; terms: { term: string; text: string }[] }
 interface Translation {
@@ -453,7 +453,7 @@ test('goal purchase books the actual price, uses advances when allowed and is re
 });
 
 test('all supported languages provide every new finance, help, and error key', () => {
-  const read = (language: string): Translation => JSON.parse(readFileSync(new URL(`../i18n/${language}.json`, import.meta.url), 'utf8'));
+  const read = (language: string): Translation => JSON.parse(readFileSync(new URL(`../../i18n/${language}.json`, import.meta.url), 'utf8'));
   const keys = (value: unknown, prefix = ''): string[] => Object.entries(value as Record<string, unknown>).flatMap(([key, item]) =>
     item && typeof item === 'object' && !Array.isArray(item) ? keys(item, `${prefix}${key}.`) : [`${prefix}${key}`]);
   const de = read('de');
@@ -476,7 +476,7 @@ test('all supported languages provide every new finance, help, and error key', (
 });
 
 test('advance wording: visible texts use family-friendly advance language instead of debt terms', () => {
-  const read = (language: string): Translation => JSON.parse(readFileSync(new URL(`../i18n/${language}.json`, import.meta.url), 'utf8'));
+  const read = (language: string): Translation => JSON.parse(readFileSync(new URL(`../../i18n/${language}.json`, import.meta.url), 'utf8'));
   const debtTerms = {
     de: /schuld|leihgeb|geliehen|nettostand/i, en: /debt|borrow|loan/i, fr: /dette|emprunt/i,
     es: /deuda|préstamo/i, pt: /dívida|empréstimo|emprestad/i,

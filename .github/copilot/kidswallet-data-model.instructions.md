@@ -106,7 +106,7 @@ nicht geöffnet wurde. Geprüft wird jeder Tag nach dem letzten Abrechnungsstand
 - Nachgeholte Buchungen erhalten das Datum des jeweiligen Zahltags (08:00 Uhr Ortszeit).
 - `lastExecuted` = Datum des zuletzt gebuchten Zahltags.
 
-Implementierung: `runProcessAllowances()` in `src/js/api-local.ts` bzw.
+Implementierung: `runProcessAllowances()` in `src/js/data/api-local.ts` bzw.
 `processAllowances()` in `server.js`.
 
 ```js

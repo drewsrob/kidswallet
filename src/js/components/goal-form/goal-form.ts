@@ -1,19 +1,19 @@
 // components/goal-form/goal-form.ts – Modal zum Erstellen und Bearbeiten eines Sparziels
 
-import { api } from '../../api.ts';
-import { getState } from '../../state.ts';
-import { escapeHtml } from '../../utils.ts';
+import { api } from '../../data/api.ts';
+import { getState } from '../../core/state.ts';
+import { escapeHtml } from '../../ui/utils.ts';
 import { Modal } from '../modal/modal.ts';
 import { Toast } from '../toast/toast.ts';
 import { renderSymbolPicker, mountSymbolPicker } from '../symbol-picker/symbol-picker.ts';
-import { t } from '../../i18n.ts';
-import { describeError } from '../../errors.ts';
-import { amountRule, requiredRule, parseAmount } from '../../validation.ts';
-import { getGoalSymbol, DEFAULT_GOAL_SYMBOL } from '../../goalSymbols.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { t } from '../../core/i18n.ts';
+import { describeError } from '../../core/errors.ts';
+import { amountRule, requiredRule, parseAmount } from '../../domain/validation.ts';
+import { getGoalSymbol, DEFAULT_GOAL_SYMBOL } from '../../ui/goalSymbols.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import goalFormHtml from './goal-form.html?raw';
-import type { Goal } from '../../types.ts';
-import type { GoalInput } from '../../api-local.ts';
+import type { Goal } from '../../domain/types.ts';
+import type { GoalInput } from '../../data/api-local.ts';
 
 const blocks = parseBlocks(goalFormHtml);
 

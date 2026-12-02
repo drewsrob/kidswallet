@@ -6,11 +6,11 @@
 
 import i18next from 'i18next';
 import type { TOptions } from 'i18next';
-import de from '../i18n/de.json';
-import en from '../i18n/en.json';
-import fr from '../i18n/fr.json';
-import es from '../i18n/es.json';
-import pt from '../i18n/pt.json';
+import de from '../../i18n/de.json';
+import en from '../../i18n/en.json';
+import fr from '../../i18n/fr.json';
+import es from '../../i18n/es.json';
+import pt from '../../i18n/pt.json';
 
 export const LANGUAGE_STORAGE_KEY = 'kidswallet-language';
 export const REFERENCE_LANGUAGE = 'de';

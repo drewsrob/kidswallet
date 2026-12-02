@@ -1,8 +1,11 @@
+> Archiv: Historischer Implementierungsbericht, keine aktuelle Projektdokumentation.
+> Aktueller Stand: [Projekt-README](../../README.md).
+
 # 📸 KidsWallet About-Dialog – Visual Demo
 
 > Diese ursprünglichen Mockups sind historisch. Das Wasserzeichen wurde entfernt,
 > Release Notes sind jetzt erreichbar. Aktueller Stand:
-> [Projekt-README](./README.md#release-notes-und-neuerungen-nach-updates).
+> [Projekt-README](../../README.md#release-notes-und-neuerungen-nach-updates).
 
 ## UI-Layout Übersicht
 

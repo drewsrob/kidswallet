@@ -1,17 +1,17 @@
 // views/admin/admin-children-view/admin-children-view.ts – Logik (Kinder-Liste mit Löschen im Admin)
 
 import '../admin.css';
-import { api } from '../../../api.ts';
-import { getState, setState } from '../../../state.ts';
-import { isAdminUnlocked } from '../../../security.ts';
-import { escapeHtml, getPaletteColors } from '../../../utils.ts';
+import { api } from '../../../data/api.ts';
+import { getState, setState } from '../../../core/state.ts';
+import { isAdminUnlocked } from '../../../core/security.ts';
+import { escapeHtml, getPaletteColors } from '../../../ui/utils.ts';
 import { Modal, rerenderKeepingFocus } from '../../../components/modal/modal.ts';
 import { Toast } from '../../../components/toast/toast.ts';
 import { openChildForm } from '../../../components/child-form/child-form.ts';
-import { describeError } from '../../../errors.ts';
-import { t } from '../../../i18n.ts';
-import { parseBlocks, render } from '../../../template.ts';
-import type { Child, ChildWithStatus } from '../../../types.ts';
+import { describeError } from '../../../core/errors.ts';
+import { t } from '../../../core/i18n.ts';
+import { parseBlocks, render } from '../../../ui/template.ts';
+import type { Child, ChildWithStatus } from '../../../domain/types.ts';
 import adminChildrenHtml from './admin-children-view.html?raw';
 
 const blocks = parseBlocks(adminChildrenHtml);

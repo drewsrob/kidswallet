@@ -1,11 +1,11 @@
 // components/transaction-list/transaction-list.ts – Wiederverwendbare Buchungsliste (Dashboard & Alle Buchungen)
 import './transaction-list.css';
-import { formatCurrency, formatRelativeDate, getDayNames } from '../../utils.ts';
-import { parseBlocks, render } from '../../template.ts';
-import { t, getLocale } from '../../i18n.ts';
-import { toCents, isEditableTransaction } from '../../finance.ts';
+import { formatCurrency, formatRelativeDate, getDayNames } from '../../ui/utils.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
+import { t, getLocale } from '../../core/i18n.ts';
+import { toCents, isEditableTransaction } from '../../domain/finance.ts';
 import html from './transaction-list.html?raw';
-import type { AllowanceSchedule, IsoDateTime, Obligation, Transaction } from '../../types.ts';
+import type { AllowanceSchedule, IsoDateTime, Obligation, Transaction } from '../../domain/types.ts';
 
 const blocks = parseBlocks(html);
 

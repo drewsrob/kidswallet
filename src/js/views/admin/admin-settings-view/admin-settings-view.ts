@@ -1,15 +1,15 @@
 // views/admin/admin-settings-view/admin-settings-view.ts – Logik (Einstellungen)
 
 import '../admin.css';
-import { api } from '../../../api.ts';
-import { getState, setState } from '../../../state.ts';
-import { isAdminUnlocked, isPinEnabled } from '../../../security.ts';
+import { api } from '../../../data/api.ts';
+import { getState, setState } from '../../../core/state.ts';
+import { isAdminUnlocked, isPinEnabled } from '../../../core/security.ts';
 import { Toast } from '../../../components/toast/toast.ts';
 import { setFieldError, clearFieldError } from '../../../components/modal/modal.ts';
 import { setupPin, disablePinProtection } from '../../../components/pin-prompt/pin-prompt.ts';
-import { describeError } from '../../../errors.ts';
-import { t } from '../../../i18n.ts';
-import { parseBlocks, render } from '../../../template.ts';
+import { describeError } from '../../../core/errors.ts';
+import { t } from '../../../core/i18n.ts';
+import { parseBlocks, render } from '../../../ui/template.ts';
 import settingsHtml from './admin-settings-view.html?raw';
 
 const blocks = parseBlocks(settingsHtml);

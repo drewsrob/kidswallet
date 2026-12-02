@@ -13,7 +13,7 @@
 // Neue Symbole: Eintrag in GOAL_SYMBOLS und Texte in den Sprachdateien ergänzen –
 // Auswahl, Suche und icon() übernehmen ihn automatisch.
 
-import { t, hasKey, getLanguage } from './i18n.ts';
+import { t, hasKey, getLanguage } from '../core/i18n.ts';
 
 /** Sparziel-Symbol der Bibliothek */
 export interface GoalSymbol {

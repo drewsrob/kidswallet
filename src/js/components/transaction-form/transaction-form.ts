@@ -1,18 +1,18 @@
 // components/transaction-form/transaction-form.ts – Modal für manuelle Einnahmen/Ausgaben
 
-import { api } from '../../api.ts';
-import { getState } from '../../state.ts';
-import { formatCurrency, escapeHtml } from '../../utils.ts';
+import { api } from '../../data/api.ts';
+import { getState } from '../../core/state.ts';
+import { formatCurrency, escapeHtml } from '../../ui/utils.ts';
 import { Modal } from '../modal/modal.ts';
 import { Toast } from '../toast/toast.ts';
-import { t } from '../../i18n.ts';
-import { describeError } from '../../errors.ts';
-import { amountRule, dateRule, parseAmount } from '../../validation.ts';
+import { t } from '../../core/i18n.ts';
+import { describeError } from '../../core/errors.ts';
+import { amountRule, dateRule, parseAmount } from '../../domain/validation.ts';
 import { confirmWithPin } from '../pin-prompt/pin-prompt.ts';
-import { getFinancialStatus, isEditableTransaction } from '../../finance.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { getFinancialStatus, isEditableTransaction } from '../../domain/finance.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import transactionFormHtml from './transaction-form.html?raw';
-import type { Transaction } from '../../types.ts';
+import type { Transaction } from '../../domain/types.ts';
 
 const blocks = parseBlocks(transactionFormHtml);
 

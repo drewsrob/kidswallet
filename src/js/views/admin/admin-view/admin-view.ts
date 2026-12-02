@@ -1,13 +1,13 @@
 // views/admin/admin-view/admin-view.ts – Verwaltung (PIN-Entsperrung + Navigation)
 import '../admin.css';
 
-import { api } from '../../../api.ts';
-import { setState } from '../../../state.ts';
-import { isAdminUnlocked, isPinEnabled } from '../../../security.ts';
+import { api } from '../../../data/api.ts';
+import { setState } from '../../../core/state.ts';
+import { isAdminUnlocked, isPinEnabled } from '../../../core/security.ts';
 import { Toast } from '../../../components/toast/toast.ts';
-import { describeError } from '../../../errors.ts';
-import { t } from '../../../i18n.ts';
-import { parseBlocks, render } from '../../../template.ts';
+import { describeError } from '../../../core/errors.ts';
+import { t } from '../../../core/i18n.ts';
+import { parseBlocks, render } from '../../../ui/template.ts';
 import adminViewHtml from './admin-view.html?raw';
 
 const blocks = parseBlocks(adminViewHtml);

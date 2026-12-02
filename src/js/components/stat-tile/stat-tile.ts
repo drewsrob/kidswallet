@@ -1,8 +1,8 @@
 // components/stat-tile/stat-tile.ts – Kompakte Kennzahlen (Wert + Beschriftung), z. B. Einnahmen / Ausgaben / Saldo
 import './stat-tile.css';
-import { formatCurrency } from '../../utils.ts';
-import { t } from '../../i18n.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { formatCurrency } from '../../ui/utils.ts';
+import { t } from '../../core/i18n.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import statTileHtml from './stat-tile.html?raw';
 
 const blocks = parseBlocks(statTileHtml);

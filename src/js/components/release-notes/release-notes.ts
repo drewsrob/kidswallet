@@ -1,12 +1,12 @@
 import './release-notes.css';
 import releases from '../../../data/releaseNotes.json';
-import { APP_VERSION } from '../../appMetadata.ts';
-import { t, getLanguage, getLocale } from '../../i18n.ts';
-import { escapeHtml } from '../../utils.ts';
+import { APP_VERSION } from '../../core/appMetadata.ts';
+import { t, getLanguage, getLocale } from '../../core/i18n.ts';
+import { escapeHtml } from '../../ui/utils.ts';
 import { Modal } from '../modal/modal.ts';
 import { checkForReleaseUpdate, releaseChanges, releaseHeadline, sortReleases } from '../../services/ReleaseNotesService.ts';
 import type { Release } from '../../services/ReleaseNotesService.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import releaseNotesHtml from './release-notes.html?raw';
 
 const blocks = parseBlocks(releaseNotesHtml);

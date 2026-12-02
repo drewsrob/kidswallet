@@ -1,3 +1,6 @@
+> Archiv: Historischer Implementierungsbericht, keine aktuelle Projektdokumentation.
+> Aktueller Stand: [Projekt-README](../../README.md).
+
 # 🎨 UX-Feinschliff: Stabile, hochwertige Formulare
 
 ## 📋 Zusammenfassung
@@ -164,9 +167,9 @@ npm run build
 
 - **[ABOUT_UX_REFINEMENT.md](./ABOUT_UX_REFINEMENT.md)** – Ausführliche Dokumentation
 - **[VISUAL_COMPARISON.md](./VISUAL_COMPARISON.md)** – Visuelle Vergleiche
-- **[SlideToggle.js](./src/js/components/slide-toggle/slide-toggle.ts)** – Komponente mit Kommentaren
-- **[FinancialRulesForm.js](./src/js/components/financial-rules-form/financial-rules-form.ts)** – Integrationscode
-- **[ObligationForm.js](./src/js/components/obligation-form/obligation-form.ts)** – Integrationscode
+- **[SlideToggle.ts](../../src/js/components/slide-toggle/slide-toggle.ts)** – Komponente mit Kommentaren
+- **[FinancialRulesForm.ts](../../src/js/components/financial-rules-form/financial-rules-form.ts)** – Integrationscode
+- **[ObligationForm.ts](../../src/js/components/obligation-form/obligation-form.ts)** – Integrationscode
 
 ---
 

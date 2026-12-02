@@ -1,19 +1,19 @@
 // components/child-form/child-form.ts – Modal zum Erstellen/Bearbeiten eines Kindes
 
 import './child-form.css';
-import { api } from '../../api.ts';
-import { getState, setState } from '../../state.ts';
-import { escapeHtml, formatCurrency } from '../../utils.ts';
-import { t } from '../../i18n.ts';
-import { describeError } from '../../errors.ts';
+import { api } from '../../data/api.ts';
+import { getState, setState } from '../../core/state.ts';
+import { escapeHtml, formatCurrency } from '../../ui/utils.ts';
+import { t } from '../../core/i18n.ts';
+import { describeError } from '../../core/errors.ts';
 import { Modal } from '../modal/modal.ts';
 import { confirmWithPin } from '../pin-prompt/pin-prompt.ts';
 import { Toast } from '../toast/toast.ts';
 import { mountAvatarPicker } from '../avatar-picker/avatar-picker.ts';
 import { mountColorPicker } from '../color-picker/color-picker.ts';
-import { parseBlocks, render } from '../../template.ts';
+import { parseBlocks, render } from '../../ui/template.ts';
 import childFormHtml from './child-form.html?raw';
-import type { Child } from '../../types.ts';
+import type { Child } from '../../domain/types.ts';
 
 const blocks = parseBlocks(childFormHtml);
 

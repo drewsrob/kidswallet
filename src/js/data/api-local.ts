@@ -2,17 +2,17 @@
 // Kein Server, kein Netzwerk – alle Daten liegen auf dem Gerät.
 // Gespeichert werden nur sprachneutrale Daten; Fehler tragen i18n-Codes (DomainError).
 
-import { DomainError } from './domain-error.ts';
+import { DomainError } from '../domain/domain-error.ts';
 import {
   DEFAULT_FINANCIAL_RULES, validateFinancialRules, migrateChildFinance,
   getFinancialStatus, bookFinanceTransaction, bookExpense, bookRepayment, bookAllowance, toCents,
   editManualTransaction, validateObligation, getOpenObligations,
-} from './finance.ts';
-import type { BookingDetails, ObligationInput } from './finance.ts';
+} from '../domain/finance.ts';
+import type { BookingDetails, ObligationInput } from '../domain/finance.ts';
 import type {
   Allowance, AllowanceFrequency, AppSettings, Child, ChildState, ChildWithStatus, FinancialRules,
   Goal, LocalDate, Obligation, StoredSettings, Transaction, WalletData,
-} from './types.ts';
+} from '../domain/types.ts';
 
 // ── Eingaben aus Formularen (Werte noch ungeprüft) ──────────────────────────
 
