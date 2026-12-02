@@ -1,4 +1,4 @@
-import{T as e,_ as t,a as n}from"./utils-C-4ao4BG.js";import{t as r}from"./security-C8XA576a.js";import{i,m as a,r as o}from"./empty-state-BiBYmN0y.js";import{c as s,l as c}from"./index-BmpMK3KP.js";/* empty css                    */import"./BackupService-BmR6MDQY.js";var l=o(`<!-- @block: layout -->\r
+import{T as e,_ as t,a as n}from"./utils-C-4ao4BG.js";import{t as r}from"./security-C8XA576a.js";import{i,m as a,r as o}from"./empty-state-BiBYmN0y.js";import{c as s,l as c}from"./index-DKVh4EQc.js";/* empty css                    */import"./BackupService-BmR6MDQY.js";var l=o(`<!-- @block: layout -->\r
 <section class="view-admin-about view-section" aria-labelledby="about-title">\r
   <header class="section-header section-header--h1">\r
     <div class="section-header__row">\r
@@ -74,4 +74,4 @@ import{T as e,_ as t,a as n}from"./utils-C-4ao4BG.js";import{t as r}from"./secur
     </div>\r
   </div>\r
 </section>\r
-`),u={"initial-development":`about.preRelease`,prerelease:`about.testBuild`},d=class{async render(){return r()?i(l.layout,{icon:a,brandIcon:t({size:64,attrs:`aria-hidden="true" focusable="false"`}),t:e,escapeHtml:n,version:s,build:`72`,stageNote:u[c]?e(u[c],{version:s}):``,dataFormatVersion:2}):(location.hash=`#/admin`,`<div></div>`)}};export{d as default};
+`),u={"initial-development":`about.preRelease`,prerelease:`about.testBuild`},d=class{async render(){return r()?i(l.layout,{icon:a,brandIcon:t({size:64,attrs:`aria-hidden="true" focusable="false"`}),t:e,escapeHtml:n,version:s,build:`76`,stageNote:u[c]?e(u[c],{version:s}):``,dataFormatVersion:2}):(location.hash=`#/admin`,`<div></div>`)}};export{d as default};

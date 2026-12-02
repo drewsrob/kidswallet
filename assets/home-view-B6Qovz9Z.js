@@ -1,4 +1,4 @@
-import{d as e,t}from"./utils-C-4ao4BG.js";import{t as n}from"./api-local-DAokPebY.js";import"./api-DNlN7OFn.js";import{a as r,i}from"./security-C8XA576a.js";import{i as a,r as o}from"./empty-state-BiBYmN0y.js";import"./errors-Dl9bl4dc.js";import{t as s}from"./child-form-BjsWSlB6.js";import{n as c,t as l}from"./hero-status-chips-6gb9y4hZ.js";var u=o(`<!-- @block: main -->\r
+import{d as e,t}from"./utils-C-4ao4BG.js";import{t as n}from"./api-local-DAokPebY.js";import"./api-DNlN7OFn.js";import{a as r,i}from"./security-C8XA576a.js";import{i as a,r as o}from"./empty-state-BiBYmN0y.js";import"./errors-Dl9bl4dc.js";import{t as s}from"./child-form-C-1o6hel.js";import{n as c,t as l}from"./hero-status-chips-6gb9y4hZ.js";var u=o(`<!-- @block: main -->\r
 <section class="view-home view-section" aria-label="\${t('home.label')}">\r
 \r
   \${children.length > 0\r

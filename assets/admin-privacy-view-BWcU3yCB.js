@@ -1,4 +1,4 @@
-import{T as e,b as t}from"./utils-C-4ao4BG.js";import{i as n,r}from"./empty-state-BiBYmN0y.js";import{s as i}from"./index-BmpMK3KP.js";import{t as a}from"./about-subpage-BGFnCR44.js";var o={reviewedVersion:`0.8.0`,reviewedDate:`2026-12-01`},s=r(`<!-- @block: content -->\r
+import{T as e,b as t}from"./utils-C-4ao4BG.js";import{i as n,r}from"./empty-state-BiBYmN0y.js";import{s as i}from"./index-DKVh4EQc.js";import{t as a}from"./about-subpage-BGFnCR44.js";var o={reviewedVersion:`0.8.0`,reviewedDate:`2026-12-01`},s=r(`<!-- @block: content -->\r
 <div class="card about-prose">\r
   <p>\${escapeHtml(t('privacy.intro'))}</p>\r
   <ul class="privacy-summary" aria-label="\${escapeHtml(t('privacy.summary.label'))}">\${summaryKeys.map(key => \`<li>\${icon('check', { size: 18, className: 'privacy-summary__icon' })}\r

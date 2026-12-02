@@ -1,4 +1,4 @@
-import{T as e,a as t,d as n}from"./utils-C-4ao4BG.js";import{t as r}from"./api-local-DAokPebY.js";import"./api-DNlN7OFn.js";import{a as i,i as a,t as o}from"./security-C8XA576a.js";import{i as s,r as c}from"./empty-state-BiBYmN0y.js";import{r as l,t as u}from"./errors-Dl9bl4dc.js";import{a as d,t as f}from"./modal-BGqbtEC1.js";/* empty css              */import{t as p}from"./child-form-BjsWSlB6.js";var m=c(`<!-- @block: childrenList -->\r
+import{T as e,a as t,d as n}from"./utils-C-4ao4BG.js";import{t as r}from"./api-local-DAokPebY.js";import"./api-DNlN7OFn.js";import{a as i,i as a,t as o}from"./security-C8XA576a.js";import{i as s,r as c}from"./empty-state-BiBYmN0y.js";import{r as l,t as u}from"./errors-Dl9bl4dc.js";import{a as d,t as f}from"./modal-BGqbtEC1.js";/* empty css              */import{t as p}from"./child-form-C-1o6hel.js";var m=c(`<!-- @block: childrenList -->\r
 <section class="view-section" aria-label="\${t('navigation.children')}">\r
   \${sectionHeader({\r
     level: 1, title: t('navigation.children'),\r

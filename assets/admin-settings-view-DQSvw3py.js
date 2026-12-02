@@ -1,4 +1,4 @@
-import{T as e}from"./utils-C-4ao4BG.js";import{t}from"./api-local-DAokPebY.js";import"./api-DNlN7OFn.js";import{a as n,i as r,n as i,t as a}from"./security-C8XA576a.js";import{i as o,r as s}from"./empty-state-BiBYmN0y.js";import{r as c,t as l}from"./errors-Dl9bl4dc.js";import{n as u,o as d}from"./modal-BGqbtEC1.js";import{d as f,f as p}from"./index-BmpMK3KP.js";/* empty css              */var m=s(`<!-- @block: main -->\r
+import{T as e}from"./utils-C-4ao4BG.js";import{t}from"./api-local-DAokPebY.js";import"./api-DNlN7OFn.js";import{a as n,i as r,n as i,t as a}from"./security-C8XA576a.js";import{i as o,r as s}from"./empty-state-BiBYmN0y.js";import{r as c,t as l}from"./errors-Dl9bl4dc.js";import{n as u,o as d}from"./modal-BGqbtEC1.js";import{d as f,f as p}from"./index-DKVh4EQc.js";/* empty css              */var m=s(`<!-- @block: main -->\r
 <section class="view-section" aria-label="\${t('navigation.settings')}">\r
   \${sectionHeader({ level: 1, title: t('navigation.settings') })}\r
 \r

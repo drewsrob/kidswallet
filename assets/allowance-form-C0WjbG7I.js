@@ -1,4 +1,4 @@
-import{T as e,a as t}from"./utils-C-4ao4BG.js";import{t as n}from"./api-local-DAokPebY.js";import"./api-DNlN7OFn.js";import{i as r}from"./security-C8XA576a.js";import{i,l as a,r as o,s,u as c}from"./empty-state-BiBYmN0y.js";import{r as l,t as u}from"./errors-Dl9bl4dc.js";import{t as d}from"./modal-BGqbtEC1.js";import{u as f}from"./index-BmpMK3KP.js";var p=o(`<!-- @block: allowanceForm -->\r
+import{T as e,a as t}from"./utils-C-4ao4BG.js";import{t as n}from"./api-local-DAokPebY.js";import"./api-DNlN7OFn.js";import{i as r}from"./security-C8XA576a.js";import{i,l as a,r as o,s,u as c}from"./empty-state-BiBYmN0y.js";import{r as l,t as u}from"./errors-Dl9bl4dc.js";import{t as d}from"./modal-BGqbtEC1.js";import{u as f}from"./index-DKVh4EQc.js";var p=o(`<!-- @block: allowanceForm -->\r
 <div class="form-group form-group--primary">\r
   <label class="form-label" for="allowance-amount">\${t('transaction.amountLabel', { currency: escapeHtml(currency) })}</label>\r
   <div class="input-affix">\r

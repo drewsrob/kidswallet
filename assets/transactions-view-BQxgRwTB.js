@@ -1,4 +1,4 @@
-import{T as e,b as t,n}from"./utils-C-4ao4BG.js";import{c as r,m as i}from"./finance-B1HQrOdM.js";import{t as a}from"./api-local-DAokPebY.js";import"./api-DNlN7OFn.js";import{i as o}from"./security-C8XA576a.js";import{i as s,r as c,t as l}from"./empty-state-BiBYmN0y.js";import{r as u}from"./errors-Dl9bl4dc.js";import{a as d}from"./modal-BGqbtEC1.js";import{a as f,c as p,i as m,o as h,r as g,s as _}from"./stats-gODG_7QY.js";var v=c(`<!-- @block: main -->\r
+import{T as e,b as t,n}from"./utils-C-4ao4BG.js";import{c as r,m as i}from"./finance-B1HQrOdM.js";import{t as a}from"./api-local-DAokPebY.js";import"./api-DNlN7OFn.js";import{i as o}from"./security-C8XA576a.js";import{i as s,r as c,t as l}from"./empty-state-BiBYmN0y.js";import{r as u}from"./errors-Dl9bl4dc.js";import{a as d}from"./modal-BGqbtEC1.js";import{a as f,c as p,i as m,o as h,r as g,s as _}from"./stats-D81ocCEa.js";var v=c(`<!-- @block: main -->\r
 <section class="view-transactions view-section" aria-labelledby="transactions-page-title">\r
   \${sectionHeader({\r
     level: 1, id: 'transactions-page-title', title: t('transaction.allTitle'),\r
