@@ -23,6 +23,13 @@
         "fr": "Les dialogues et notifications se chargent à la demande",
         "es": "Los diálogos y avisos se cargan solo cuando hacen falta",
         "pt": "Diálogos e avisos carregam apenas quando necessário"
+      },
+      {
+        "de": "Sanfter Übergang beim Wechsel des Farbschemas",
+        "en": "A smooth transition when switching themes",
+        "fr": "Transition en douceur entre les thèmes",
+        "es": "Transición suave al cambiar de tema",
+        "pt": "Transição suave ao mudar de tema"
       }
     ]
   },

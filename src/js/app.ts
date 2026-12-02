@@ -6,6 +6,7 @@ import '../css/variables.css';
 import '../css/palette.css';
 import '../css/theme-light.css';
 import '../css/theme-dark.css';
+import '../css/theme-transitions.css';
 import '../css/base.css';
 import '../css/layout.css';
 import '../css/utilities.css';

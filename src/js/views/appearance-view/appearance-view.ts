@@ -4,7 +4,7 @@ import { parseBlocks, render } from '../../template.ts';
 import { applyColorTokens } from '../../utils.ts';
 import { Toast } from '../../components/toast/toast.ts';
 import { isAdminUnlocked } from '../../security.ts';
-import { getThemePreference, setThemePreference, THEME_PREFERENCES } from '../../theme.ts';
+import { getThemePreference, setThemePreferenceWithTransition, THEME_PREFERENCES } from '../../theme.ts';
 import { describeError } from '../../errors.ts';
 import { t, getLanguage, setLanguage, SUPPORTED_LANGUAGES } from '../../i18n.ts';
 import { BRAND_COLORS } from '../../brand.ts';
@@ -54,15 +54,20 @@ export default class AppearanceView {
   mount(): void {
     if (this._blocked) return;
     const themeGroup = document.querySelector<HTMLElement>('.appearance-themes')!;
-    themeGroup.addEventListener('change', (e) => {
-      const preference = (e.target as HTMLElement).closest<HTMLInputElement>('input[name="app-theme"]')?.value;
-      if (!preference) return;
+    themeGroup.addEventListener('change', async (e) => {
+      const input = (e.target as HTMLElement).closest<HTMLInputElement>('input[name="app-theme"]');
+      if (!input) return;
+      const preference = input.value;
       themeGroup.querySelectorAll('.appearance-choice').forEach(choice => {
         choice.classList.toggle('active', choice.querySelector('input')!.value === preference);
       });
       // Das Schema wird auch dann übernommen, wenn das Speichern scheitert
       try {
-        setThemePreference(preference);
+        const bounds = input.getBoundingClientRect();
+        await setThemePreferenceWithTransition(preference, {
+          x: bounds.left + bounds.width / 2,
+          y: bounds.top + bounds.height / 2,
+        });
       } catch (err) {
         console.error(err);
         Toast.error(describeError(err, t('errors.saveFailed')));

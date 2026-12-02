@@ -31,6 +31,7 @@ KidsWallet/
 │   │   ├── palette.css           # Grundfarben und Kinderpaletten
 │   │   ├── theme-light.css       # Helle Farben und Standard-Farbwerte
 │   │   ├── theme-dark.css        # Token-Overrides für [data-theme="dark"]
+│   │   ├── theme-transitions.css # Animation bei bewusster Theme-Auswahl
 │   │   ├── base.css              # Element-Defaults (body, h1–h6, hr …)
 │   │   ├── layout.css            # App-Shell: Toolbar, Sidenav, Container
 │   │   ├── utilities.css         # Grid-/Flex-/Abstands-Helfer, .sr-only
