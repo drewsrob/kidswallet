@@ -6,9 +6,17 @@ applyTo: "public/css/**"
 
 ## Design-Token-Hierarchie
 
-Alle Werte kommen aus `variables.css` CSS Custom Properties.
+Alle Werte kommen aus `variables.css` CSS Custom Properties (Dark-Mode-Overrides in `theme-dark.css`).
 Niemals Hard-coded Farben, Abstände oder Größen in anderen CSS-Dateien!
 Ausnahme: Strukturelle Layout-Werte (z.B. `display: flex`).
+
+## Dateiaufteilung
+
+- Komponenten-/View-CSS liegt im Ordner der Komponente und wird dort per `import './<name>.css';` eingebunden.
+- Globale Bausteine ohne eigene TS-Komponente (Buttons, Cards, Formulare …) liegen in `src/css/ui/`.
+- Im Release-Build kann Komponenten-CSS **vor** dem globalen CSS laden (im Dev-Modus danach).
+  Überschreibt eine Komponente globale Regeln, muss ihr Selektor spezifischer sein
+  (z.B. `.btn.section-header__action` statt nur `.section-header__action`) – nie auf die Reihenfolge verlassen.
 
 ## variables.css – vollständige Token-Liste
 
