@@ -1,6 +1,7 @@
 // app.ts – Einstiegspunkt, Hash-Router, Lifecycle
 
-// Globale CSS-Styles in fester Reihenfolge (Kaskade!) – komponentenspezifisches CSS importiert die jeweilige Komponente selbst
+// Globale CSS-Styles – komponentenspezifisches CSS importiert die jeweilige Komponente selbst.
+// Die Kaskade regeln @layer-Ebenen (Reihenfolge in index.html), nicht die Import-Reihenfolge.
 import '../css/reset.css';
 import '../css/tokens/typography.css';
 import '../css/tokens/spacing.css';

@@ -3,6 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Reihenfolge der CSS-Kaskaden-Ebenen. Muss vor jedem Stylesheet stehen: Vite verlinkt gemeinsame
+       Chunks (z. B. modal.css) vor index.css, und die erste Nennung eines Layers legt seine Position fest.
+       Spätere Ebenen gewinnen unabhängig von Spezifität und Ladereihenfolge. Neue Styles immer in die
+       passende Ebene schreiben (@layer <name> { … }):
+         reset      – Browser-Normalisierung (src/css/reset.css)
+         tokens     – Design-Tokens und Palette (src/css/tokens/, palette.css)
+         theme      – Farbrollen Hell/Dunkel, Theme-Übergang (src/css/theme-*.css)
+         base       – Element-Grundstile (src/css/base.css)
+         layout     – App-Shell: Toolbar, Sidenav, Seitenrahmen (src/css/layout.css)
+         ui         – globale UI-Bausteine (src/css/ui/, skeleton.css)
+         motion     – Animationen (src/css/animations.css)
+         components – src/js/components/**
+         views      – src/js/views/**
+         utilities  – Hilfsklassen, gewinnen immer (src/css/utilities.css)
+       !important kehrt die Reihenfolge um: ein !important in „reset“ schlägt alle Ebenen. -->
+  <style>@layer reset, tokens, theme, base, layout, ui, motion, components, views, utilities;</style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">

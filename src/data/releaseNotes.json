@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.10.5",
+    "date": "2026-12-02",
+    "headline": {
+      "de": "Einheitliche Darstellung auf allen Ansichten",
+      "en": "A consistent look across all screens",
+      "fr": "Un affichage cohérent sur tous les écrans",
+      "es": "Un aspecto coherente en todas las pantallas",
+      "pt": "Um visual coerente em todos os ecrãs"
+    },
+    "changes": [
+      {
+        "de": "Darstellung bleibt beim Seitenwechsel konsistent",
+        "en": "The look stays consistent when switching screens",
+        "fr": "L’affichage reste cohérent d’un écran à l’autre",
+        "es": "El aspecto se mantiene al cambiar de pantalla",
+        "pt": "O visual mantém-se ao mudar de ecrã"
+      },
+      {
+        "de": "Neue Bereiche fügen sich in die Gestaltung ein",
+        "en": "New sections fit in with the app’s design",
+        "fr": "Les nouvelles sections s’intègrent au design",
+        "es": "Las nuevas secciones mantienen el mismo estilo",
+        "pt": "As novas áreas seguem o mesmo estilo"
+      }
+    ]
+  },
+  {
     "version": "0.10.4",
     "date": "2026-12-02",
     "headline": {

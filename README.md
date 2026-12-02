@@ -27,6 +27,12 @@ Die übrigen Module sind nach Aufgabe gruppiert:
 | `services/` | Backups, Release Notes, Dateitransfer und Android-Widget |
 | `components/`, `views/` | Wiederverwendbare Komponenten bzw. Seiten, jeweils mit eigenem Template und CSS |
 
+Die CSS-Kaskade ist über `@layer` geordnet: `reset → tokens → theme → base → layout → ui →
+motion → components → views → utilities`. Spätere Ebenen gewinnen unabhängig von Spezifität
+und Ladereihenfolge der nachgeladenen View-Chunks. Die Reihenfolge ist einmalig in
+[`index.html`](index.html) deklariert (vor allen Stylesheets); jede CSS-Datei schreibt ihre
+Regeln in genau eine Ebene, z. B. `@layer components { … }`.
+
 Tests bleiben direkt neben dem zugehörigen Modul. Aktuelle Dokumentation steht in diesem
 README und unter [`docs/`](docs/). Frühere About-/UX-Implementierungsberichte und Mockups
 liegen gekennzeichnet unter [`docs/archive/`](docs/archive/). Sie sind nicht für Build oder
