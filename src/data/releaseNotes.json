@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.10.4",
+    "date": "2026-12-02",
+    "headline": {
+      "de": "Einheitlichere Darstellung",
+      "en": "More consistent look",
+      "fr": "Affichage plus cohérent",
+      "es": "Aspecto más coherente",
+      "pt": "Aspeto mais coerente"
+    },
+    "changes": [
+      {
+        "de": "Leere Bereiche in Karten wirken kompakter",
+        "en": "Empty sections inside cards look more compact",
+        "fr": "Les zones vides dans les cartes sont plus compactes",
+        "es": "Las zonas vacías en las tarjetas son más compactas",
+        "pt": "As zonas vazias nos cartões são mais compactas"
+      },
+      {
+        "de": "Dialoge und Hinweise laden erst bei Bedarf",
+        "en": "Dialogs and notices load only when needed",
+        "fr": "Les dialogues et notifications se chargent à la demande",
+        "es": "Los diálogos y avisos se cargan solo cuando hacen falta",
+        "pt": "Diálogos e avisos carregam apenas quando necessário"
+      }
+    ]
+  },
+  {
     "version": "0.10.3",
     "date": "2026-12-01",
     "headline": {
@@ -30,7 +57,7 @@
     "version": "0.10.2",
     "date": "2026-12-01",
     "headline": {
-      "de": "Aufger?umt unter der Haube",
+      "de": "Aufgeräumt unter der Haube",
       "en": "Tidied up under the hood",
       "fr": "Rangement sous le capot",
       "es": "Ordenado por dentro",
@@ -40,16 +67,16 @@
       {
         "de": "Ansichten bauen sich schneller auf",
         "en": "Screens load faster",
-        "fr": "Les ?crans s?affichent plus vite",
-        "es": "Las pantallas cargan m?s r?pido",
-        "pt": "Os ecr?s carregam mais depressa"
+        "fr": "Les écrans s’affichent plus vite",
+        "es": "Las pantallas cargan más rápido",
+        "pt": "Os ecrãs carregam mais depressa"
       },
       {
-        "de": "Grundlage f?r kommende Funktionen gelegt",
+        "de": "Grundlage für kommende Funktionen gelegt",
         "en": "Groundwork laid for upcoming features",
-        "fr": "Bases pos?es pour les prochaines fonctions",
-        "es": "Base lista para pr?ximas funciones",
-        "pt": "Base preparada para novas fun??es"
+        "fr": "Bases posées pour les prochaines fonctions",
+        "es": "Base lista para próximas funciones",
+        "pt": "Base preparada para novas funções"
       }
     ]
   },
