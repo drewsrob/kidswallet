@@ -84,7 +84,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       // Capacitor liefert die Dateien offline aus der APK. Alte Android-Worker müssen sich abmelden.
       selfDestroying: isAndroid,
-      injectRegister: isAndroid ? false : 'auto',
+      // Registrierung, Update-Prüfung und Reload übernimmt core/pwa.ts.
+      injectRegister: false,
       manifestFilename: 'manifest.json',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'],
       manifest: {
@@ -129,6 +130,9 @@ export default defineConfig({
       },
       workbox: {
         // Offline-First: App läuft vollständig ohne Netzwerk
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         navigateFallback: 'index.html',
         globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
         runtimeCaching: [],

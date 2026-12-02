@@ -20,7 +20,7 @@ Die übrigen Module sind nach Aufgabe gruppiert:
 
 | Ordner | Inhalt |
 |---|---|
-| `core/` | App-Metadaten, Version, Sprache, State, Sicherheit und Fehleranzeige |
+| `core/` | App-Metadaten, Version, Sprache, State, Sicherheit, Fehleranzeige und PWA-Updates |
 | `data/` | Lokale API und deren öffentlicher Einstieg |
 | `domain/` | Datenmodell, Finanzregeln, Validierung, Status und Auswertungen |
 | `ui/` | Gemeinsame Darstellung: Marke, Farben, Theme, Icons, Templates, Skeletons und Hilfe |
@@ -226,6 +226,26 @@ per Pull Request nach `main`:
 
 Die Live-Seite ist unter https://drewsrob.github.io/kidswallet/ erreichbar. Beide Workflows lassen sich
 außerdem im GitHub-Reiter **Actions** manuell starten.
+
+### Web-Updates und Offline-Cache
+
+Vite versieht JavaScript und CSS mit Inhalts-Hashes. Der Service Worker hält den vollständigen
+App-Build offline bereit. Die Registrierung in `src/js/core/pwa.ts` umgeht für Worker-Updates
+den HTTP-Cache und prüft beim Start, bei Rückkehr zur App, nach erneuter Netzwerkverbindung
+und stündlich, solange die App sichtbar und online ist.
+Sobald ein neuer Worker übernimmt, lädt eine bereits kontrollierte Seite einmal automatisch
+neu. Die Erstinstallation löst keinen zusätzlichen Reload aus. Alte App-Caches werden
+bereinigt; Kinderkonten, Buchungen und Einstellungen im lokalen Speicher bleiben erhalten.
+Ein automatischer Reload kann noch nicht gespeicherte Formulareingaben verwerfen.
+
+Nach einem erfolgreichen Pages-Deployment ist kein Cache-Leeren nötig. Bei der erstmaligen
+Umstellung von einer alten, bereits geöffneten App kann noch ein gewöhnliches Neuladen
+notwendig sein, bis auch die neue Update-Logik geladen ist. Offline bleibt bis zur nächsten
+Verbindung der zuletzt vollständig geladene Build verfügbar. Auf Android wird kein Web-Worker
+registriert; dort kommen Updates weiterhin mit der APK.
+
+`public/_headers` wird von GitHub Pages nicht ausgewertet. Das Update-Verhalten hängt deshalb
+nicht von diesen Header-Regeln ab.
 
 ## Android Build
 

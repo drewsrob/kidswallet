@@ -41,11 +41,16 @@ import { dismissTopModal, rerenderKeepingFocus } from './components/modal/modal.
 import { resolvePinMigration } from './components/pin-prompt/pin-prompt.ts';
 import { showWhatsNew } from './components/release-notes/release-notes.ts';
 import { Capacitor } from '@capacitor/core';
+import { registerPwa } from './core/pwa.ts';
 import { skeletonHome, skeletonWallet, skeletonGoals, skeletonAdminList } from './ui/skeletons.ts';
 import { parseBlocks, render } from './ui/template.ts';
 import appHtml from './app.html?raw';
 
 const blocks = parseBlocks(appHtml);
+
+if (import.meta.env.PROD && !Capacitor.isNativePlatform()) {
+  void registerPwa(import.meta.env.BASE_URL);
+}
 
 // Gemeinsame Schnittstelle aller Views (Lifecycle: render → mount → unmount)
 interface View {
