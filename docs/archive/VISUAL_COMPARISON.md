@@ -1,3 +1,6 @@
+> Archiv: Historischer Implementierungsbericht, keine aktuelle Projektdokumentation.
+> Aktueller Stand: [Projekt-README](../../README.md).
+
 # Visual Comparison: Vorher & Nachher
 
 ## 1. Vorschussformular

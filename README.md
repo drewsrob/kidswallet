@@ -27,7 +27,11 @@ Die übrigen Module sind nach Aufgabe gruppiert:
 | `services/` | Backups, Release Notes, Dateitransfer und Android-Widget |
 | `components/`, `views/` | Wiederverwendbare Komponenten bzw. Seiten, jeweils mit eigenem Template und CSS |
 
-Tests bleiben direkt neben dem zugehörigen Modul.
+Tests bleiben direkt neben dem zugehörigen Modul. Aktuelle Dokumentation steht in diesem
+README und unter [`docs/`](docs/). Frühere About-/UX-Implementierungsberichte und Mockups
+liegen gekennzeichnet unter [`docs/archive/`](docs/archive/). Sie sind nicht für Build oder
+Betrieb erforderlich und beschreiben teilweise überholte Stände; sie bleiben nur als
+historische Referenz erhalten.
 
 ## Markenidentität
 

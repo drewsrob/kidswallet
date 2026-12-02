@@ -1,9 +1,12 @@
+> Archiv: Historischer Implementierungsbericht, keine aktuelle Projektdokumentation.
+> Aktueller Stand: [Projekt-README](../../README.md).
+
 # 🎉 About KidsWallet Dialog – Vollständige Implementierung
 
 > Aktualisierung: Das Wasserzeichen wurde entfernt. About und das neue What's-New-Sheet
 > verwenden jetzt die Version aus `package.json`. Release Notes sind implementiert.
 > Die folgenden Angaben dokumentieren den ursprünglichen Stand; aktuelle Pflegehinweise
-> stehen im [Projekt-README](./README.md#release-notes-und-neuerungen-nach-updates).
+> stehen im [Projekt-README](../../README.md#release-notes-und-neuerungen-nach-updates).
 
 ## ⚡ Quick Start
 

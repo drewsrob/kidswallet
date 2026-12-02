@@ -1,3 +1,6 @@
+> Archiv: Historischer Implementierungsbericht, keine aktuelle Projektdokumentation.
+> Aktueller Stand: [Projekt-README](../../README.md).
+
 # UX-Feinschliff: Formulare Vorschüsse & Verpflichtungen
 
 **Datum:** Dezember 2026  
@@ -226,15 +229,15 @@ Diese Komponenten sollten künftig auch für neue Bereiche verwendet werden:
 ## 🔗 Referenzen
 
 **Komponenten:**
-- [SlideToggle.js](../src/js/components/slide-toggle/slide-toggle.ts)
-- [SegmentedControl.js](../src/js/components/segmented-control/segmented-control.ts)
+- [SlideToggle.ts](../../src/js/components/slide-toggle/slide-toggle.ts)
+- [SegmentedControl.ts](../../src/js/components/segmented-control/segmented-control.ts)
 
 **Formulare:**
-- [FinancialRulesForm.js](../src/js/components/financial-rules-form/financial-rules-form.ts)
-- [ObligationForm.js](../src/js/components/obligation-form/obligation-form.ts)
+- [FinancialRulesForm.ts](../../src/js/components/financial-rules-form/financial-rules-form.ts)
+- [ObligationForm.ts](../../src/js/components/obligation-form/obligation-form.ts)
 
 **CSS:**
-- [components.css](../src/css/components.css)
+- [Gemeinsame Formular-Styles](../../src/css/ui/forms.css)
 
 ---
 

@@ -1,8 +1,11 @@
+> Archiv: Historischer Implementierungsbericht, keine aktuelle Projektdokumentation.
+> Aktueller Stand: [Projekt-README](../../README.md).
+
 # 🎉 KidsWallet About-Dialog – Implementation Summary
 
 > Historische Zusammenfassung: Wasserzeichen entfernt; Version zentral in `package.json`;
 > Release Notes und What's-New-Sheet inzwischen implementiert.
-> Siehe [Projekt-README](./README.md#release-notes-und-neuerungen-nach-updates).
+> Siehe [Projekt-README](../../README.md#release-notes-und-neuerungen-nach-updates).
 
 ## Was wurde implementiert?
 
@@ -128,7 +131,7 @@ with new features."
 6. **`src/js/app.ts`** – Route `#/admin/about` registriert
 7. **`src/i18n/de.json`** – Deutsche Texte
 8. **`src/i18n/en.json`** – Englische Texte
-9. **`src/js/icons.ts`** – Arrow-Right Icon hinzugefügt
+9. **`src/js/ui/icons.ts`** – Arrow-Right Icon hinzugefügt
 
 ---
 
