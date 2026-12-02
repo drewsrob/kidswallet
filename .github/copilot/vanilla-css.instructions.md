@@ -1,12 +1,13 @@
 ---
-applyTo: "public/css/**"
+applyTo: "src/css/**"
 ---
 
 # KidsWallet – Vanilla CSS Design-System
 
 ## Design-Token-Hierarchie
 
-Alle Werte kommen aus `variables.css` CSS Custom Properties (Dark-Mode-Overrides in `theme-dark.css`).
+Theme-unabhängige Werte kommen aus `variables.css`. Farbwerte stehen in `theme-light.css`
+(Standard und explizites Hell) und `theme-dark.css` (Overrides für Dunkel/System).
 Niemals Hard-coded Farben, Abstände oder Größen in anderen CSS-Dateien!
 Ausnahme: Strukturelle Layout-Werte (z.B. `display: flex`).
 
@@ -18,7 +19,7 @@ Ausnahme: Strukturelle Layout-Werte (z.B. `display: flex`).
   Überschreibt eine Komponente globale Regeln, muss ihr Selektor spezifischer sein
   (z.B. `.btn.section-header__action` statt nur `.section-header__action`) – nie auf die Reihenfolge verlassen.
 
-## variables.css – vollständige Token-Liste
+## Farb-Tokens in `theme-light.css` und `theme-dark.css`
 
 ### Farbpaletten (8 Stück, Index 0–7)
 
@@ -66,6 +67,8 @@ Ausnahme: Strukturelle Layout-Werte (z.B. `display: flex`).
 --color-info: #3182ce;
 --color-info-light: #ebf8ff;
 ```
+
+## Theme-unabhängige Tokens in `variables.css`
 
 ### Spacing (8pt System)
 

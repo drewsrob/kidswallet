@@ -1,0 +1,98 @@
+/* theme-light.css – Helles Farbschema und Standardwerte für Farben */
+:root {
+  /* Native Bedienelemente (Scrollbars, Formularfelder) passend zum Farbschema */
+  color-scheme: light;
+
+  /* ── Kind-Farbpaletten (8 Stück, Index 0–7) ──────────────────────────────── */
+  --palette-0-primary: #6c63ff; --palette-0-light: #ede9ff; /* Lila */
+  --palette-1-primary: #ff6b6b; --palette-1-light: #fff0f0; /* Rot/Koralle */
+  --palette-2-primary: #43aa8b; --palette-2-light: #e8f8f1; /* Grün */
+  --palette-3-primary: #f9a826; --palette-3-light: #fff8e1; /* Orange/Gelb */
+  --palette-4-primary: #ef476f; --palette-4-light: #fce4ec; /* Pink */
+  --palette-5-primary: #118ab2; --palette-5-light: #e1f5fe; /* Blau */
+  --palette-6-primary: #8ac926; --palette-6-light: #f1f8e9; /* Hellgrün */
+  --palette-7-primary: #9b5de5; --palette-7-light: #f3e5ff; /* Violett */
+
+  /* Aktives Kind-Farbschema (wird per JS auf :root gesetzt); Standard = KidsWallet-Blau (brand.js) */
+  --child-primary: #118ab2;
+  --child-light: #e1f5fe;
+
+  /* ── Barrierefreie Farbableitungen (WCAG AA) ─────────────────────────────────
+     Werden per JS aus der Basisfarbe berechnet (utils.js → applyColorTokens).
+     Die Werte hier sind die Fallbacks für das Standard-Blau.
+     *-text     : Farbe als Schrift/Icon auf Flächen (≥ 4.5:1)
+     *-fill     : Füllfarbe für Buttons, *-on-fill: Schrift darauf (≥ 4.5:1)        */
+  --child-text-l: #0d6d8d;   --child-text-d: #7abdd4;
+  --child-fill-l: #1080a6;   --child-on-fill-l: #ffffff;
+  --child-fill-d: #2e98bb;   --child-on-fill-d: #22272e;
+  --child-hero-ink-l: #000000;
+  --child-hero-start-l: #1398c5; --child-hero-end-l: #107fa4;
+  --child-hero-start-d: #1a7694; --child-hero-end-d: #145a71;
+  --accent-text-l: #0d6d8d;  --accent-text-d: #7abdd4;
+  --accent-fill-l: #1080a6;  --accent-on-fill-l: #ffffff;
+  --accent-fill-d: #2e98bb;  --accent-on-fill-d: #22272e;
+
+  --child-text:    var(--child-text-l);
+  --child-fill:    var(--child-fill-l);
+  --child-on-fill: var(--child-on-fill-l);
+  --accent-text:    var(--accent-text-l);
+  --accent-fill:    var(--accent-fill-l);
+  --accent-on-fill: var(--accent-on-fill-l);
+
+  /* Markenfarben (brand.js) – unabhängig von Nutzer-/Kinderfarbe, in beiden Themes gleich.
+     Weiß auf --brand-blue: 4.57:1 */
+  --brand-blue:    #107fa4;
+  --brand-on-blue: #ffffff;
+
+  /* Hero-Karte: subtiler tonaler Verlauf (Kinderfarbe → leicht dunkler; utils.js → heroGradient) */
+  --hero-start: var(--child-hero-start-l);
+  --hero-end:   var(--child-hero-end-l);
+  --hero-ink:   var(--child-hero-ink-l);
+
+  /* ── Systemfarben ─────────────────────────────────────────────────────────── */
+  --color-bg: #ffffff;
+  --color-surface: #f4f6fb;
+  --color-surface-raised: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-focus: var(--child-primary);
+  --color-text: #4a5058;
+  --color-text-muted: #5a636d;
+  --color-text-inverse: #ffffff;
+  /* Select-Pfeil: Strichfarbe = --color-text (Data-URLs können keine CSS-Variablen auflösen) */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a5058' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  /* Statusfarben: Basis = Flächen/Balken/Buttons, *-text = Schrift & Icons */
+  --color-success: #2f855a;
+  --color-success-text: #276749;
+  --color-success-light: #f0fff4;
+  --color-danger: #c53030;
+  --color-danger-text: #b02a2a;
+  --color-danger-light: #fff5f5;
+
+  /* Hauptaktionen „Einnahme“ / „Ausgabe“: gefüllte Buttons in Statusfarbe */
+  --action-earn-bg:        var(--color-success);
+  --action-earn-bg-hover:  #276749;
+  --action-earn-bg-active: #22543d;
+  --action-earn-ink:       #ffffff;
+  --action-spend-bg:        var(--color-danger);
+  --action-spend-bg-hover:  #9b2c2c;
+  --action-spend-bg-active: #822727;
+  --action-spend-ink:       #ffffff;
+  --action-focus-ring:      var(--color-text);
+
+  --color-warning: #b7791f;
+  --color-warning-text: #8a5214;
+  --color-warning-light: #fffff0;
+  --color-info: #2b6cb0;
+  --color-info-text: #245a94;
+  --color-info-light: #ebf8ff;
+
+  /* App-Primärfarbe */
+  --color-primary: #118ab2;
+
+  /* Schattenfarben sind themeabhängig */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg:  0 8px 24px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.08);
+  --shadow-xl:  0 16px 48px rgba(0,0,0,0.15);
+}
