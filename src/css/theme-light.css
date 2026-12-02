@@ -40,12 +40,17 @@
     --hero-start: var(--child-hero-start-l);
     --hero-end:   var(--child-hero-end-l);
     --hero-ink:   var(--child-hero-ink-l);
+    --hero-overlay: var(--child-hero-overlay-l, var(--palette-neutral-white));
 
     /* ── Systemfarben ─────────────────────────────────────────────────────────── */
-    --color-bg: var(--palette-neutral-white);
-    --color-surface: var(--palette-neutral-50);
+    /* Stufen wie im Dark Mode – Seite (und vertiefte Flächen in Cards) < Card.
+       Weiße Card auf --color-bg etwa 1.23 zu 1, damit Cards ohne Rahmen erkennbar bleiben. */
+    --color-bg: var(--palette-neutral-200);
+    --color-surface: var(--palette-neutral-white);
     --color-surface-raised: var(--palette-neutral-white);
-    --color-border: var(--palette-neutral-200);
+    --color-border: var(--palette-neutral-300);
+    /* Ränder/Tracks von Bedienelementen: ≥ 3:1 zu Seite, Card und weißem Schalterknopf (WCAG 1.4.11) */
+    --color-control-border: var(--palette-neutral-550);
     --color-border-focus: var(--child-primary);
     --color-text: var(--palette-neutral-700);
     --color-text-muted: var(--palette-neutral-600);
@@ -78,14 +83,36 @@
     --color-info: var(--palette-blue-600);
     --color-info-text: var(--palette-blue-700);
     --color-info-light: var(--palette-blue-50);
+    --color-on-success: var(--action-earn-ink);
+    --color-on-danger: var(--action-spend-ink);
+    --color-on-info: var(--color-text-inverse);
+    --color-on-warning: var(--color-text-inverse);
 
     /* App-Primärfarbe */
     --color-primary: var(--palette-brand-accent);
 
     /* Schattenfarben sind themeabhängig */
-    --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
-    --shadow-md:  0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-sm:  0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md:  0 4px 12px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.10);
+    /* Zusätzliche Kante für Cards: hell unsichtbar, dunkel ein feiner Lichtrand oben */
+    --surface-edge: 0 0 #0000;
+    /* Vertiefte Kacheln in Cards (Sparziele, Regeln, Kennzahlen): Fläche allein nur etwa 1.23 zu 1 */
+    --inset-edge: inset 0 0 0 1px var(--palette-neutral-350);
     --shadow-lg:  0 8px 24px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.08);
     --shadow-xl:  0 16px 48px rgba(0,0,0,0.15);
+  }
+
+  /* Nur opake Flächen ohne Hover-/Active-Farbwechsel: transparente Flächen, Verläufe und
+     --action-*-ink (eine Schrift für drei Flächen) behalten ihre kontrastgeprüften Farbpaare.
+     Diese Paare sind zugleich der Fallback für ältere Browser/WebViews. */
+  @supports (color: contrast-color(red)) {
+    :root {
+      --child-on-fill: contrast-color(var(--child-fill));
+      --accent-on-fill: contrast-color(var(--accent-fill));
+      --color-on-success: contrast-color(var(--color-success));
+      --color-on-danger: contrast-color(var(--color-danger));
+      --color-on-info: contrast-color(var(--color-info));
+      --color-on-warning: contrast-color(var(--color-warning-text));
+    }
   }
 }

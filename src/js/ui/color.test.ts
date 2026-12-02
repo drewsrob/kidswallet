@@ -20,6 +20,45 @@ function luminance(color: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
+function contrastRatio(a: string, b: string): number {
+  const x = luminance(a), y = luminance(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+/** Theme-Tokens (ohne @supports-/@media-Varianten) je Theme zu sRGB-Hex auflösen. */
+function themeTokens(): [string, (name: string) => string][] {
+  const declarations = (source: string): Map<string, string> =>
+    new Map([...source.matchAll(/(--[\w-]+):\s*([^;]+);/g)]
+      .map(([, name, value]) => [name, value.trim()]));
+  const base = (file: string): string =>
+    readFileSync(new URL(`../../css/${file}`, import.meta.url), 'utf8').split('@supports')[0];
+  const light = base('theme-light.css'), dark = base('theme-dark.css');
+  return [['light', light], ['dark', light + dark]].map(([theme, source]) => {
+    const tokens = new Map([...declarations(palette), ...declarations(source)]);
+    const resolve = (name: string): string => {
+      const value = tokens.get(name);
+      assert.ok(value, name);
+      const reference = /^var\((--[\w-]+)\)$/.exec(value);
+      return reference ? resolve(reference[1]) : cssColorToHex(value);
+    };
+    return [theme, resolve];
+  });
+}
+
+async function colorUtils() {
+  // utils imports i18n, which sets the document language when loaded.
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  Object.defineProperty(globalThis, 'document', {
+    configurable: true, value: { documentElement: { lang: 'de' } },
+  });
+  try {
+    return await import('./utils.ts');
+  } finally {
+    if (original) Object.defineProperty(globalThis, 'document', original);
+    else Reflect.deleteProperty(globalThis, 'document');
+  }
+}
+
 test('opaque palette colors convert to sRGB hex for contrast and native widgets', () => {
   assert.equal(cssColorToHex('#AbC'), '#aabbcc');
   assert.equal(cssColorToHex('#118ab2'), '#118ab2');
@@ -72,9 +111,9 @@ test('rounded theme colors retain WCAG AA text contrast', () => {
     ['neutral-white', 'brand-blue'],
     ['neutral-white', 'brand-fill-light'],
     ['neutral-900', 'brand-fill-dark'],
-    ['brand-text-light', 'neutral-50'],
+    ['brand-text-light', 'neutral-200'],
     ['brand-text-dark', 'neutral-800'],
-    ['neutral-600', 'neutral-50'],
+    ['neutral-600', 'neutral-200'],
     ['neutral-100', 'neutral-800'],
     ['neutral-white', 'green-600'],
     ['green-950', 'green-500'],
@@ -82,6 +121,7 @@ test('rounded theme colors retain WCAG AA text contrast', () => {
     ['red-700', 'red-50'],
     ['amber-700', 'amber-50'],
     ['blue-700', 'blue-50'],
+    ...['green-700', 'red-700', 'amber-700', 'blue-700'].map(text => [text, 'neutral-200']),
   ];
   for (const [foreground, background] of pairs) {
     const text = oklch.get(`--palette-${foreground}`);
@@ -90,5 +130,80 @@ test('rounded theme colors retain WCAG AA text contrast', () => {
     const a = luminance(text), b = luminance(surface);
     const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
     assert.ok(ratio >= 4.5, `${foreground} / ${background}: ${ratio.toFixed(2)}:1`);
+  }
+});
+
+test('black or white ink reaches AA even at the mid-tone contrast boundary', async () => {
+  const { inkOn } = await colorUtils();
+  for (const color of ['#777777', '#767676', '#808080', '#000000', '#ffffff', '#6d65fe']) {
+    assert.ok(contrastRatio(inkOn(color), color) >= 4.5, color);
+  }
+});
+
+test('hero gradients and translucent details retain AA for palettes and custom colors', async () => {
+  const { heroGradient } = await colorUtils();
+  const mix = (a: string, b: string, share: number): string => {
+    const channels = [1, 3, 5].map(index =>
+      Math.round(parseInt(a.slice(index, index + 2), 16) * share
+        + parseInt(b.slice(index, index + 2), 16) * (1 - share)));
+    return '#' + channels.map(channel => channel.toString(16).padStart(2, '0')).join('');
+  };
+  const samples = ['#000000', '#333333', '#777777', '#ffffff', '#0000ff', '#ff0000',
+    '#118ab2', ...[...oklch].filter(([name]) => /--palette-\d-primary/.test(name))
+      .map(([, color]) => cssColorToHex(color))];
+  for (const color of samples) {
+    const hero = heroGradient(color);
+    for (const [start, end, ink, overlay] of [
+      [hero.startL, hero.endL, hero.inkL, hero.overlayL],
+      [hero.startD, hero.endD, '#edf2f8', '#000000'],
+    ]) {
+      for (let step = 0; step <= 10; step++) {
+        const background = mix(start, end, step / 10);
+        for (const opacity of [0, 0.08, 0.25, 0.35]) {
+          const ratio = contrastRatio(ink, mix(overlay, background, opacity));
+          assert.ok(ratio >= 4.5, `${color}, ${ink}, detail ${opacity}: ${ratio.toFixed(2)}:1`);
+        }
+      }
+    }
+  }
+});
+
+test('filled status components keep AA fallback pairs in both themes and action states', () => {
+  for (const [theme, resolve] of themeTokens()) {
+    const pairs = [
+      ['--child-on-fill', '--child-fill'],
+      ['--accent-on-fill', '--accent-fill'],
+      ['--color-on-success', '--color-success'],
+      ['--color-on-danger', '--color-danger'],
+      ['--color-on-info', '--color-info'],
+      ['--color-on-warning', '--color-warning-text'],
+      ...['earn', 'spend'].flatMap(action => ['', '-hover', '-active']
+        .map(state => [`--action-${action}-ink`, `--action-${action}-bg${state}`])),
+    ];
+    for (const [ink, background] of pairs) {
+      const ratio = contrastRatio(resolve(ink), resolve(background));
+      assert.ok(ratio >= 4.5, `${theme} ${ink} / ${background}: ${ratio.toFixed(2)}:1`);
+    }
+  }
+});
+
+test('cards stand out from the page and controls reach 3:1 non-text contrast', () => {
+  for (const [theme, resolve] of themeTokens()) {
+    const card = contrastRatio(resolve('--color-surface'), resolve('--color-bg'));
+    assert.ok(card >= 1.2, `${theme} card / page: ${card.toFixed(2)}:1`);
+    // Schalterknöpfe sind weiß (toggle-switch) bzw. --color-surface (slide-toggle).
+    for (const background of ['--color-bg', '--color-surface', '--color-surface-raised', '--palette-neutral-white']) {
+      const ratio = contrastRatio(resolve('--color-control-border'), resolve(background));
+      assert.ok(ratio >= 3, `${theme} --color-control-border / ${background}: ${ratio.toFixed(2)}:1`);
+    }
+  }
+});
+
+test('contrast-color() only derives inks whose surface does not change on hover or press', () => {
+  for (const file of ['theme-light.css', 'theme-dark.css']) {
+    const supports = readFileSync(new URL(`../../css/${file}`, import.meta.url), 'utf8')
+      .split('@supports').slice(1).join('');
+    // contrast-color() sieht nur die Grundfläche; Hover/Active-Flächen bräuchten eine andere Schrift.
+    assert.doesNotMatch(supports, /--action-[\w-]*ink\s*:/, file);
   }
 });

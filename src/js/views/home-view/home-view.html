@@ -28,7 +28,7 @@
   role="button"
   tabindex="0"
   aria-label="${escapeHtml([t('home.cardLabel', { name: child.name, balance: formatCurrency(child.balance, currency) }), ...heroChips].join(', '))}"
-  style="--card-index: ${childIndex}; --card-primary: ${colors.primary}; --card-light: ${colors.light}; --card-start-l: ${colors.hero.startL}; --card-end-l: ${colors.hero.endL}; --card-start-d: ${colors.hero.startD}; --card-end-d: ${colors.hero.endD}; --card-ink-l: ${colors.hero.inkL}">
+  style="--card-index: ${childIndex}; --card-primary: ${colors.primary}; --card-light: ${colors.light}; --card-start-l: ${colors.hero.startL}; --card-end-l: ${colors.hero.endL}; --card-start-d: ${colors.hero.startD}; --card-end-d: ${colors.hero.endD}; --card-ink-l: ${colors.hero.inkL}; --card-overlay-l: ${colors.hero.overlayL}">
   <div class="child-card__avatar" aria-hidden="true">
     ${icon(child.avatar, { size: 36 })}
   </div>

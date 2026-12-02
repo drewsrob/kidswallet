@@ -62,6 +62,20 @@ beim Wechsel zu einem Farbvorschlag erhalten. Erneutes Speichern ersetzt diesen 
 eigenen Farbplatz. Die Farbauswahl öffnet bis 600 CSS-Pixel Breite als Bottom-Sheet,
 darüber als Dialog; **Abbrechen** übernimmt den Entwurf nicht.
 
+Text auf Farbflächen wird in beiden Themes auf WCAG-AA-Kontrast (mindestens 4,5:1)
+abgestimmt. Unterstützte Browser wählen mit CSS `contrast-color()` Schwarz oder Weiß
+für gefüllte Buttons und Toasts; ältere Browser und Android-WebViews behalten die
+kontrastgeprüften Farbpaare als Fallback. Verläufe, transparente Avatar-/Hinweisflächen und
+die Einnahme-/Ausgabe-Buttons (eine Schrift für Grund-, Hover- und Active-Fläche) nutzen
+weiterhin berechnete Farbpaare, da `contrast-color()` nur eine einzelne Fläche kennt.
+
+Flächen sind in beiden Themes gleich gestuft: Seite und vertiefte Flächen sind dunkler als
+Cards (hell etwa 1,23:1, dunkel etwa 1,36:1). Vertiefte Kacheln in Cards bekommen im hellen
+Theme zusätzlich eine feine Kante. Ränder von Eingabefeldern und Schaltern sowie die aktive
+Option von Umschaltern erreichen mindestens 3:1. Ist im Betriebssystem „Mehr Kontrast“ aktiv
+(`prefers-contrast: more`), werden Texte kräftiger und Trennlinien sowie Card-Kanten so
+deutlich wie Bedienelemente.
+
 ## Release Notes und Neuerungen nach Updates
 
 Unter **Verwaltung → Über KidsWallet → Release Notes** stehen die Neuerungen,

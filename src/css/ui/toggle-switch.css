@@ -5,7 +5,7 @@
     position: relative;
     width: 46px;
     height: 26px;
-    background: var(--color-border);
+    background: var(--color-control-border);
     border-radius: var(--radius-full);
     border: none;
     cursor: pointer;

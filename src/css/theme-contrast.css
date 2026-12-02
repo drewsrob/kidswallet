@@ -1,0 +1,20 @@
+/* theme-contrast.css – Systemeinstellung „Mehr Kontrast“ (prefers-contrast: more).
+   Wird nach theme-dark.css geladen: gleiche Spezifität, daher gewinnt die spätere Regel. */
+
+@layer theme {
+  @media (prefers-contrast: more) {
+    :root {
+      --color-text:       var(--palette-neutral-900);
+      --color-text-muted: var(--palette-neutral-700);
+      /* Trennlinien und Card-Kanten so deutlich wie Bedienelemente (≥ 3:1) */
+      --color-border: var(--color-control-border);
+      --surface-edge: 0 0 0 1px var(--color-control-border);
+      --inset-edge: inset 0 0 0 1px var(--color-control-border);
+    }
+
+    [data-theme="dark"] {
+      --color-text:       var(--palette-neutral-white);
+      --color-text-muted: var(--palette-neutral-200);
+    }
+  }
+}

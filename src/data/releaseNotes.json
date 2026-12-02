@@ -1,5 +1,46 @@
 [
   {
+    "version": "0.10.8",
+    "date": "2026-12-02",
+    "headline": {
+      "de": "Besser lesbar in hell und dunkel",
+      "en": "Easier to read in light and dark modes",
+      "fr": "Une meilleure lisibilité en mode clair et sombre",
+      "es": "Mejor lectura en modo claro y oscuro",
+      "pt": "Melhor leitura nos modos claro e escuro"
+    },
+    "changes": [
+      {
+        "de": "Karten und Eingabefelder sind besser zu erkennen",
+        "en": "Cards and input fields are easier to distinguish",
+        "fr": "Les cartes et les champs sont plus faciles à distinguer",
+        "es": "Tarjetas y campos más fáciles de distinguir",
+        "pt": "Cartões e campos mais fáceis de distinguir"
+      },
+      {
+        "de": "Der gewählte Zeitraum ist deutlicher markiert",
+        "en": "The selected time period is more clearly marked",
+        "fr": "La période choisie est mieux mise en évidence",
+        "es": "El período elegido se distingue mejor",
+        "pt": "O período escolhido destaca-se melhor"
+      },
+      {
+        "de": "Erreichte Sparziele fallen stärker auf",
+        "en": "Reached savings goals stand out more",
+        "fr": "Les objectifs d’épargne atteints ressortent mieux",
+        "es": "Los objetivos de ahorro alcanzados destacan más",
+        "pt": "Os objetivos de poupança atingidos destacam-se mais"
+      },
+      {
+        "de": "Mehr Kontrast auf Wunsch in den Geräteeinstellungen",
+        "en": "More contrast when enabled in device settings",
+        "fr": "Plus de contraste selon les réglages de l’appareil",
+        "es": "Más contraste según los ajustes del dispositivo",
+        "pt": "Mais contraste nas definições do dispositivo"
+      }
+    ]
+  },
+  {
     "version": "0.10.7",
     "date": "2026-12-02",
     "headline": {
