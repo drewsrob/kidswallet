@@ -1,20 +1,22 @@
 /* ui/progress.css – Fortschrittsbalken (Einblend-Animation: animations.css) */
 
-.progress-bar {
-  height: 12px;
-  background: var(--color-border);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-}
+@layer ui {
+  .progress-bar {
+    height: 12px;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
 
-.progress-fill {
-  height: 100%;
-  background: var(--child-primary);
-  border-radius: var(--radius-full);
-  transition: width var(--transition-slow) ease;
-  min-width: 4px;
-}
+  .progress-fill {
+    height: 100%;
+    background: var(--child-primary);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-slow) ease;
+    min-width: 4px;
+  }
 
-.progress-fill.complete {
-  background: var(--color-success);
+  .progress-fill.complete {
+    background: var(--color-success);
+  }
 }

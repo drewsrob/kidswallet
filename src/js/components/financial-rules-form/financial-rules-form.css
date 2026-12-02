@@ -1,4 +1,6 @@
 /* components/financial-rules-form/financial-rules-form.css – Schnellauswahl für die Tilgung */
 
-.repay-quick { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm); }
-.repay-quick .btn[aria-pressed="true"] { background: var(--child-fill); color: var(--child-on-fill); }
+@layer components {
+  .repay-quick { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm); }
+  .repay-quick .btn[aria-pressed="true"] { background: var(--child-fill); color: var(--child-on-fill); }
+}

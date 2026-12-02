@@ -1,28 +1,30 @@
-.hero-status-chips {
-  list-style: none;
-  margin: var(--space-xs) 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-xs);
-  max-width: 100%;
-  min-width: 0;
-  color: var(--hero-status-ink);
-}
+@layer components {
+  .hero-status-chips {
+    list-style: none;
+    margin: var(--space-xs) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xs);
+    max-width: 100%;
+    min-width: 0;
+    color: var(--hero-status-ink);
+  }
 
-.hero-status-chip {
-  min-width: 0;
-  max-width: 100%;
-  padding: 2px var(--space-sm);
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.35);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
+  .hero-status-chip {
+    min-width: 0;
+    max-width: 100%;
+    padding: 2px var(--space-sm);
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.35);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
 
-[data-theme="dark"] .hero-status-chip {
-  background: rgba(0, 0, 0, 0.25);
+  [data-theme="dark"] .hero-status-chip {
+    background: rgba(0, 0, 0, 0.25);
+  }
 }

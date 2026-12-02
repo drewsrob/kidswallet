@@ -1,88 +1,91 @@
 /* theme-light.css – Helle Farbrollen und Standardwerte aus der Palette */
-:root {
-  /* Native Bedienelemente (Scrollbars, Formularfelder) passend zum Farbschema */
-  color-scheme: light;
 
-  /* Aktives Kind-Farbschema (wird per JS auf :root gesetzt); Standard = KidsWallet-Blau (brand.ts) */
-  --child-primary: var(--palette-brand-accent);
-  --child-light: var(--palette-brand-pastel);
+@layer theme {
+  :root {
+    /* Native Bedienelemente (Scrollbars, Formularfelder) passend zum Farbschema */
+    color-scheme: light;
 
-  /* ── Barrierefreie Farbableitungen (WCAG AA) ─────────────────────────────────
-     Werden per JS aus der Basisfarbe berechnet (utils.ts → applyColorTokens).
-     Die Werte hier sind die Fallbacks für das Standard-Blau.
-     *-text     : Farbe als Schrift/Icon auf Flächen (≥ 4.5:1)
-     *-fill     : Füllfarbe für Buttons, *-on-fill: Schrift darauf (≥ 4.5:1)        */
-  --child-text-l: var(--palette-brand-text-light); --child-text-d: var(--palette-brand-text-dark);
-  --child-fill-l: var(--palette-brand-fill-light); --child-on-fill-l: var(--palette-neutral-white);
-  --child-fill-d: var(--palette-brand-fill-dark); --child-on-fill-d: var(--palette-neutral-900);
-  --child-hero-ink-l: var(--palette-neutral-black);
-  --child-hero-start-l: var(--palette-brand-hero-light); --child-hero-end-l: var(--palette-brand-blue);
-  --child-hero-start-d: var(--palette-brand-hero-dark); --child-hero-end-d: var(--palette-brand-hero-dark-end);
-  --accent-text-l: var(--palette-brand-text-light); --accent-text-d: var(--palette-brand-text-dark);
-  --accent-fill-l: var(--palette-brand-fill-light); --accent-on-fill-l: var(--palette-neutral-white);
-  --accent-fill-d: var(--palette-brand-fill-dark); --accent-on-fill-d: var(--palette-neutral-900);
+    /* Aktives Kind-Farbschema (wird per JS auf :root gesetzt); Standard = KidsWallet-Blau (brand.ts) */
+    --child-primary: var(--palette-brand-accent);
+    --child-light: var(--palette-brand-pastel);
 
-  --child-text:    var(--child-text-l);
-  --child-fill:    var(--child-fill-l);
-  --child-on-fill: var(--child-on-fill-l);
-  --accent-text:    var(--accent-text-l);
-  --accent-fill:    var(--accent-fill-l);
-  --accent-on-fill: var(--accent-on-fill-l);
+    /* ── Barrierefreie Farbableitungen (WCAG AA) ─────────────────────────────────
+       Werden per JS aus der Basisfarbe berechnet (utils.ts → applyColorTokens).
+       Die Werte hier sind die Fallbacks für das Standard-Blau.
+       *-text     : Farbe als Schrift/Icon auf Flächen (≥ 4.5:1)
+       *-fill     : Füllfarbe für Buttons, *-on-fill: Schrift darauf (≥ 4.5:1)        */
+    --child-text-l: var(--palette-brand-text-light); --child-text-d: var(--palette-brand-text-dark);
+    --child-fill-l: var(--palette-brand-fill-light); --child-on-fill-l: var(--palette-neutral-white);
+    --child-fill-d: var(--palette-brand-fill-dark); --child-on-fill-d: var(--palette-neutral-900);
+    --child-hero-ink-l: var(--palette-neutral-black);
+    --child-hero-start-l: var(--palette-brand-hero-light); --child-hero-end-l: var(--palette-brand-blue);
+    --child-hero-start-d: var(--palette-brand-hero-dark); --child-hero-end-d: var(--palette-brand-hero-dark-end);
+    --accent-text-l: var(--palette-brand-text-light); --accent-text-d: var(--palette-brand-text-dark);
+    --accent-fill-l: var(--palette-brand-fill-light); --accent-on-fill-l: var(--palette-neutral-white);
+    --accent-fill-d: var(--palette-brand-fill-dark); --accent-on-fill-d: var(--palette-neutral-900);
 
-  /* Markenfarben (brand.ts) – unabhängig von Nutzer-/Kinderfarbe, in beiden Themes gleich.
-     Weiß auf --brand-blue: 4.57:1 */
-  --brand-blue:    var(--palette-brand-blue);
-  --brand-on-blue: var(--palette-neutral-white);
+    --child-text:    var(--child-text-l);
+    --child-fill:    var(--child-fill-l);
+    --child-on-fill: var(--child-on-fill-l);
+    --accent-text:    var(--accent-text-l);
+    --accent-fill:    var(--accent-fill-l);
+    --accent-on-fill: var(--accent-on-fill-l);
 
-  /* Hero-Karte: subtiler tonaler Verlauf (Kinderfarbe → leicht dunkler; utils.ts → heroGradient) */
-  --hero-start: var(--child-hero-start-l);
-  --hero-end:   var(--child-hero-end-l);
-  --hero-ink:   var(--child-hero-ink-l);
+    /* Markenfarben (brand.ts) – unabhängig von Nutzer-/Kinderfarbe, in beiden Themes gleich.
+       Weiß auf --brand-blue: 4.57:1 */
+    --brand-blue:    var(--palette-brand-blue);
+    --brand-on-blue: var(--palette-neutral-white);
 
-  /* ── Systemfarben ─────────────────────────────────────────────────────────── */
-  --color-bg: var(--palette-neutral-white);
-  --color-surface: var(--palette-neutral-50);
-  --color-surface-raised: var(--palette-neutral-white);
-  --color-border: var(--palette-neutral-200);
-  --color-border-focus: var(--child-primary);
-  --color-text: var(--palette-neutral-700);
-  --color-text-muted: var(--palette-neutral-600);
-  --color-text-inverse: var(--palette-neutral-white);
-  /* Select-Pfeil: Strichfarbe = --color-text (Data-URLs können keine CSS-Variablen auflösen) */
-  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2349515b' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    /* Hero-Karte: subtiler tonaler Verlauf (Kinderfarbe → leicht dunkler; utils.ts → heroGradient) */
+    --hero-start: var(--child-hero-start-l);
+    --hero-end:   var(--child-hero-end-l);
+    --hero-ink:   var(--child-hero-ink-l);
 
-  /* Statusfarben: Basis = Flächen/Balken/Buttons, *-text = Schrift & Icons */
-  --color-success: var(--palette-green-600);
-  --color-success-text: var(--palette-green-700);
-  --color-success-light: var(--palette-green-50);
-  --color-danger: var(--palette-red-600);
-  --color-danger-text: var(--palette-red-700);
-  --color-danger-light: var(--palette-red-50);
+    /* ── Systemfarben ─────────────────────────────────────────────────────────── */
+    --color-bg: var(--palette-neutral-white);
+    --color-surface: var(--palette-neutral-50);
+    --color-surface-raised: var(--palette-neutral-white);
+    --color-border: var(--palette-neutral-200);
+    --color-border-focus: var(--child-primary);
+    --color-text: var(--palette-neutral-700);
+    --color-text-muted: var(--palette-neutral-600);
+    --color-text-inverse: var(--palette-neutral-white);
+    /* Select-Pfeil: Strichfarbe = --color-text (Data-URLs können keine CSS-Variablen auflösen) */
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2349515b' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
-  /* Hauptaktionen „Einnahme“ / „Ausgabe“: gefüllte Buttons in Statusfarbe */
-  --action-earn-bg:        var(--color-success);
-  --action-earn-bg-hover:  var(--palette-green-700);
-  --action-earn-bg-active: var(--palette-green-800);
-  --action-earn-ink:       var(--palette-neutral-white);
-  --action-spend-bg:        var(--color-danger);
-  --action-spend-bg-hover:  var(--palette-red-800);
-  --action-spend-bg-active: var(--palette-red-850);
-  --action-spend-ink:       var(--palette-neutral-white);
-  --action-focus-ring:      var(--color-text);
+    /* Statusfarben: Basis = Flächen/Balken/Buttons, *-text = Schrift & Icons */
+    --color-success: var(--palette-green-600);
+    --color-success-text: var(--palette-green-700);
+    --color-success-light: var(--palette-green-50);
+    --color-danger: var(--palette-red-600);
+    --color-danger-text: var(--palette-red-700);
+    --color-danger-light: var(--palette-red-50);
 
-  --color-warning: var(--palette-amber-600);
-  --color-warning-text: var(--palette-amber-700);
-  --color-warning-light: var(--palette-amber-50);
-  --color-info: var(--palette-blue-600);
-  --color-info-text: var(--palette-blue-700);
-  --color-info-light: var(--palette-blue-50);
+    /* Hauptaktionen „Einnahme“ / „Ausgabe“: gefüllte Buttons in Statusfarbe */
+    --action-earn-bg:        var(--color-success);
+    --action-earn-bg-hover:  var(--palette-green-700);
+    --action-earn-bg-active: var(--palette-green-800);
+    --action-earn-ink:       var(--palette-neutral-white);
+    --action-spend-bg:        var(--color-danger);
+    --action-spend-bg-hover:  var(--palette-red-800);
+    --action-spend-bg-active: var(--palette-red-850);
+    --action-spend-ink:       var(--palette-neutral-white);
+    --action-focus-ring:      var(--color-text);
 
-  /* App-Primärfarbe */
-  --color-primary: var(--palette-brand-accent);
+    --color-warning: var(--palette-amber-600);
+    --color-warning-text: var(--palette-amber-700);
+    --color-warning-light: var(--palette-amber-50);
+    --color-info: var(--palette-blue-600);
+    --color-info-text: var(--palette-blue-700);
+    --color-info-light: var(--palette-blue-50);
 
-  /* Schattenfarben sind themeabhängig */
-  --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
-  --shadow-md:  0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
-  --shadow-lg:  0 8px 24px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.08);
-  --shadow-xl:  0 16px 48px rgba(0,0,0,0.15);
+    /* App-Primärfarbe */
+    --color-primary: var(--palette-brand-accent);
+
+    /* Schattenfarben sind themeabhängig */
+    --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md:  0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-lg:  0 8px 24px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.08);
+    --shadow-xl:  0 16px 48px rgba(0,0,0,0.15);
+  }
 }
