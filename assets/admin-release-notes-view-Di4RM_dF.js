@@ -1,3 +1,0 @@
-import{T as e}from"./utils-C-4ao4BG.js";import{i as t,r as n}from"./empty-state-C-y2e3Sd.js";import{o as r}from"./index-BuFuq-3l.js";import{t as i}from"./about-subpage-Bf2Kfaus.js";var a=n(`<!-- @block: content -->\r
-<div class="release-archive">\${archive}</div>\r
-`),o=class{async render(){return i({id:`release-notes`,title:e(`about.releaseNotes`),content:t(a.content,{archive:r()})})}};export{o as default};

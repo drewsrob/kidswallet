@@ -1,0 +1,1 @@
+import{n as e,t}from"./state-BfvwiNnZ.js";function n(){return t().settings?.pinEnabled===!0}function r(){return!n()||t().adminAuthenticated}function i(n){e({settings:{...t().settings,pinEnabled:n,pinMigrationPending:!1}})}export{n,i as r,r as t};

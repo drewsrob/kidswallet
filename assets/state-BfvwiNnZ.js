@@ -1,0 +1,1 @@
+var e={children:[],settings:{currency:`€`},adminAuthenticated:!1},t={};function n(){return{...e}}function r(t){Object.assign(e,t);for(let e of Object.keys(t))i(e)}function i(n){t[n]?.forEach(t=>t(e[n]))}export{r as n,n as t};

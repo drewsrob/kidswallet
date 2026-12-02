@@ -1,0 +1,1 @@
+import{E as e}from"./utils-lCljdCG7.js";import{t}from"./domain-error-BRuslSme.js";function n(n,r){return n?.name===`QuotaExceededError`?`${r} ${e(`errors.storageFull`)}`:n instanceof t?e(`errors.withDetail`,{message:r,detail:e(`errors.${n.code}`,n.params).replace(/[.!]$/,``)}):r}export{n as t};
