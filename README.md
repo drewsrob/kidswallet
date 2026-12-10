@@ -34,6 +34,8 @@ Die übrigen Module sind nach Aufgabe gruppiert:
 | `services/` | Backups, Release Notes, Dateitransfer und Android-Widget |
 | `components/`, `views/` | Wiederverwendbare Komponenten bzw. Seiten, jeweils mit eigenem Template und CSS |
 
+Neben `src/js/` liegt `src/migrations/`: Schema-Versionierung und Migrationen der gespeicherten
+Daten (siehe [Datenschema und Migrationen](#datenschema-und-migrationen)).
 Die CSS-Kaskade ist über `@layer` geordnet: `reset → tokens → theme → base → layout → ui →
 motion → components → views → utilities`. Spätere Ebenen gewinnen unabhängig von Spezifität
 und Ladereihenfolge der nachgeladenen View-Chunks. Die Reihenfolge ist einmalig in
@@ -45,6 +47,18 @@ README und unter [`docs/`](docs/). Frühere About-/UX-Implementierungsberichte u
 liegen gekennzeichnet unter [`docs/archive/`](docs/archive/). Sie sind nicht für Build oder
 Betrieb erforderlich und beschreiben teilweise überholte Stände; sie bleiben nur als
 historische Referenz erhalten.
+
+## Datenschema und Migrationen
+
+Jeder gespeicherte Datenstand, jedes Backup und jeder Export enthält eine `schemaVersion`.
+Beim Start und beim Import eines Backups hebt `migrateToLatest()` ([src/migrations/](src/migrations/))
+ältere Daten schrittweise auf das aktuelle Schema (V1 → V2 → …, ein Schritt je Datei). Daten
+ohne Angabe gelten als Schema 1, damit auch sehr alte Backups importierbar bleiben.
+
+Schlägt eine Migration fehl, bleiben die vorhandenen Daten unverändert. Die App zeigt einen
+Hinweis und protokolliert den Fehler. Neue IDs tragen ein Typ-Präfix (`child_`, `txn_`, `goal_`,
+`advance_`, `obligation_`, …), Verknüpfungen laufen ausschließlich über IDs. Entitäten,
+Beziehungen und das Vorgehen für neue Migrationen beschreibt [docs/schema.md](docs/schema.md).
 
 ## Markenidentität
 
