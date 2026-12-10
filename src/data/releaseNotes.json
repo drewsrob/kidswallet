@@ -1,5 +1,46 @@
 [
   {
+    "version": "0.10.9",
+    "date": "2026-12-10",
+    "headline": {
+      "de": "Weniger Bewegung auf Wunsch",
+      "en": "Less motion when you want it",
+      "fr": "Moins d’animations si tu le souhaites",
+      "es": "Menos movimiento cuando lo prefieras",
+      "pt": "Menos movimento quando preferires"
+    },
+    "changes": [
+      {
+        "de": "Reduzierte Bewegung: System, An oder Aus",
+        "en": "Reduced motion: System, On or Off",
+        "fr": "Animations réduites : Système, Activé ou Désactivé",
+        "es": "Movimiento reducido: Sistema, Activado o Desactivado",
+        "pt": "Movimento reduzido: Sistema, Ativado ou Desativado"
+      },
+      {
+        "de": "Sparziele sind wieder auf der Startseite zu sehen",
+        "en": "Savings goals are shown on the home screen again",
+        "fr": "Les objectifs d’épargne s’affichent à nouveau sur l’accueil",
+        "es": "Los objetivos de ahorro vuelven a verse en el inicio",
+        "pt": "Os objetivos de poupança voltam a aparecer no início"
+      },
+      {
+        "de": "Bei offenem Vorschuss zeigt „Verwalten“ nur noch den Hinweis",
+        "en": "With an open advance, “Manage” only shows the notice",
+        "fr": "Avance en cours : « Gérer » n’affiche que l’information",
+        "es": "Con un anticipo abierto, «Gestionar» solo muestra el aviso",
+        "pt": "Com um adiantamento em aberto, «Gerir» mostra apenas o aviso"
+      },
+      {
+        "de": "Deaktivierte Eingabefelder sind besser zu erkennen",
+        "en": "Disabled input fields are easier to recognize",
+        "fr": "Les champs désactivés sont plus faciles à reconnaître",
+        "es": "Los campos desactivados se reconocen mejor",
+        "pt": "Os campos desativados reconhecem-se melhor"
+      }
+    ]
+  },
+  {
     "version": "0.10.8",
     "date": "2026-12-02",
     "headline": {
