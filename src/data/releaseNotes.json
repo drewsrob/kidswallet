@@ -1,5 +1,39 @@
 [
   {
+    "version": "0.11.0",
+    "date": "2026-12-10",
+    "headline": {
+      "de": "Deine Daten sicher für die Zukunft",
+      "en": "Your data, safe for the future",
+      "fr": "Tes données en sécurité pour l’avenir",
+      "es": "Tus datos, seguros para el futuro",
+      "pt": "Os teus dados seguros para o futuro"
+    },
+    "changes": [
+      {
+        "de": "Ältere Daten werden bei Updates automatisch übernommen",
+        "en": "Older data is carried over automatically on updates",
+        "fr": "Les anciennes données sont reprises à chaque mise à jour",
+        "es": "Los datos antiguos se conservan en cada actualización",
+        "pt": "Os dados antigos são mantidos em cada atualização"
+      },
+      {
+        "de": "Auch alte Backups lassen sich weiter importieren",
+        "en": "Old backups can still be imported",
+        "fr": "Les anciennes sauvegardes restent importables",
+        "es": "Las copias antiguas se pueden seguir importando",
+        "pt": "As cópias antigas continuam a poder ser importadas"
+      },
+      {
+        "de": "Bei einem Fehler bleiben deine Daten unverändert",
+        "en": "If something goes wrong, your data stays unchanged",
+        "fr": "En cas d’erreur, tes données restent inchangées",
+        "es": "Si algo falla, tus datos no se modifican",
+        "pt": "Se algo falhar, os teus dados ficam inalterados"
+      }
+    ]
+  },
+  {
     "version": "0.10.9",
     "date": "2026-12-10",
     "headline": {
