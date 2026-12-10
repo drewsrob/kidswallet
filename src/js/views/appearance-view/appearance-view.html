@@ -18,6 +18,21 @@
   </div>
 
   <div class="appearance-card card">
+    ${sectionHeader({ icon: 'wind', id: 'appearance-motion-title', title: t('appearance.motionTitle'), help: 'motion' })}
+    <div class="appearance-choices appearance-motion" role="radiogroup"
+      aria-labelledby="appearance-motion-title" aria-describedby="appearance-motion-hint">
+      ${motions.map(m => `
+        <label class="appearance-choice${m.value === motion ? ' active' : ''}">
+          <input type="radio" name="app-motion" id="appearance-motion-${m.value}"
+            value="${m.value}"${m.value === motion ? ' checked' : ''}>
+          <span>${m.label}</span>
+        </label>
+      `).join('')}
+    </div>
+    <p class="appearance-hint" id="appearance-motion-hint">${t('appearance.motionSystemHint')}</p>
+  </div>
+
+  <div class="appearance-card card">
     ${sectionHeader({
       icon: 'palette', title: t('appearance.accentTitle'), help: 'accentColor',
       subtitle: t('appearance.accentSubtitle'),

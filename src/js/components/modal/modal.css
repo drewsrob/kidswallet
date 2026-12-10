@@ -137,12 +137,10 @@
     to   { opacity: 0; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .modal-overlay--sheet,
-    .modal-overlay--sheet .modal,
-    .modal-overlay--sheet.modal-overlay--leaving,
-    .modal-overlay--sheet.modal-overlay--leaving .modal { animation: none; }
-  }
+  :where(:root[data-motion="reduce"]) .modal-overlay--sheet,
+  :where(:root[data-motion="reduce"]) .modal-overlay--sheet .modal,
+  :where(:root[data-motion="reduce"]) .modal-overlay--sheet.modal-overlay--leaving,
+  :where(:root[data-motion="reduce"]) .modal-overlay--sheet.modal-overlay--leaving .modal { animation: none; }
 
   /* Tonalität: Akzentfarben für Symbol, Fokus und Primäraktion */
   .modal {

@@ -5,6 +5,7 @@ import { applyColorTokens } from '../../ui/utils.ts';
 import { Toast } from '../../components/toast/toast.ts';
 import { isAdminUnlocked } from '../../core/security.ts';
 import { getThemePreference, setThemePreferenceWithTransition, THEME_PREFERENCES } from '../../ui/theme.ts';
+import { getMotionPreference, setMotionPreference, MOTION_PREFERENCES } from '../../ui/motion.ts';
 import { describeError } from '../../core/errors.ts';
 import { t, getLanguage, setLanguage, SUPPORTED_LANGUAGES } from '../../core/i18n.ts';
 import { openCustomColorPicker } from '../../components/custom-color-picker/custom-color-picker.ts';
@@ -42,6 +43,8 @@ export default class AppearanceView {
       custom: this._custom,
       themes: THEME_PREFERENCES.map(value => ({ value, label: t(`appearance.themes.${value}`) })),
       theme: getThemePreference(),
+      motions: MOTION_PREFERENCES.map(value => ({ value, label: t(`appearance.motions.${value}`) })),
+      motion: getMotionPreference(),
       languages: SUPPORTED_LANGUAGES,
       language: getLanguage(),
     });
@@ -64,6 +67,21 @@ export default class AppearanceView {
           x: bounds.left + bounds.width / 2,
           y: bounds.top + bounds.height / 2,
         });
+      } catch (err) {
+        console.error(err);
+        Toast.error(describeError(err, t('errors.saveFailed')));
+      }
+    });
+    const motionGroup = document.querySelector<HTMLElement>('.appearance-motion')!;
+    motionGroup.addEventListener('change', (e) => {
+      const input = (e.target as HTMLElement).closest<HTMLInputElement>('input[name="app-motion"]');
+      if (!input) return;
+      motionGroup.querySelectorAll('.appearance-choice').forEach(choice => {
+        choice.classList.toggle('active', choice.querySelector('input')!.value === input.value);
+      });
+      // Die Einstellung wird auch dann übernommen, wenn das Speichern scheitert
+      try {
+        setMotionPreference(input.value);
       } catch (err) {
         console.error(err);
         Toast.error(describeError(err, t('errors.saveFailed')));

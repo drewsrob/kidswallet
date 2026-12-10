@@ -13,7 +13,8 @@
 //   "data": {
 //     "children": [...], "allowances": [...], "transactions": [...], "goals": [...],
 //     "settings":    { "currency": "€", "adminPinHash": "<sha-256>" | null, "pinConfigured": true },
-//     "preferences": { "theme": "system" | "light" | "dark" | null, "accent": "#rrggbb" | null, "language": "de" | null }
+//     "preferences": { "theme": "system" | "light" | "dark" | null, "accent": "#rrggbb" | null, "language": "de" | null,
+//                      "motion": "system" | "on" | "off" | null }
 //   }
 // }
 
@@ -29,11 +30,12 @@ export const SUPPORTED_BACKUP_VERSIONS = [1, 2];
 
 const ENTITY_KEYS = ['children', 'allowances', 'transactions', 'goals'] as const;
 
-/** Geräteeinstellungen im Backup; `language` fehlt in älteren Backups */
+/** Geräteeinstellungen im Backup; `language` und `motion` fehlen in älteren Backups */
 export interface BackupPreferences {
   theme: string | null;
   accent: string | null;
   language?: string | null;
+  motion?: string | null;
 }
 
 /** Fachliche Daten eines Backups (Format siehe oben) */
@@ -85,6 +87,7 @@ const LS_KEYS = {
   theme: 'kidswallet-theme',
   accent: 'kidswallet-accent',
   language: 'kidswallet-language',
+  motion: 'kidswallet-motion',
   meta: 'kidswallet-backup-meta',
 };
 
@@ -103,6 +106,7 @@ export const localStorageAdapter: BackupStorageAdapter = {
       accent: localStorage.getItem(LS_KEYS.accent),
       // Nur der Sprachcode – Backups enthalten keine übersetzten Texte
       language: localStorage.getItem(LS_KEYS.language),
+      motion: localStorage.getItem(LS_KEYS.motion),
     };
     return data;
   },
@@ -110,7 +114,7 @@ export const localStorageAdapter: BackupStorageAdapter = {
   /** Datenbestand vollständig ersetzen – bei einem Fehler wird der alte Stand zurückgeschrieben */
   write(data) {
     const { preferences, ...appData } = data;
-    const keys = [LS_KEYS.data, LS_KEYS.theme, LS_KEYS.accent, LS_KEYS.language];
+    const keys = [LS_KEYS.data, LS_KEYS.theme, LS_KEYS.accent, LS_KEYS.language, LS_KEYS.motion];
     const previous = keys.map((k): [string, string | null] => [k, localStorage.getItem(k)]);
     try {
       localStorage.setItem(LS_KEYS.data, JSON.stringify(appData));
@@ -118,6 +122,7 @@ export const localStorageAdapter: BackupStorageAdapter = {
       setOrRemove(LS_KEYS.accent, preferences?.accent);
       // Ältere Backups ohne Sprache lassen die aktuelle Sprachwahl unverändert
       if (preferences && 'language' in preferences) setOrRemove(LS_KEYS.language, preferences.language);
+      if (preferences && 'motion' in preferences) setOrRemove(LS_KEYS.motion, preferences.motion);
     } catch (err) {
       previous.forEach(([k, v]) => setOrRemove(k, v));
       throw err;
@@ -301,7 +306,8 @@ export function validateBackup(backup: unknown): Backup {
   if (!isPlainObject(preferences)
     || !(preferences.theme == null || ['system', 'light', 'dark'].includes(preferences.theme))
     || !(preferences.accent == null || /^#[0-9a-f]{6}$/i.test(preferences.accent))
-    || !(preferences.language == null || /^[a-z]{2,3}$/.test(preferences.language))) {
+    || !(preferences.language == null || /^[a-z]{2,3}$/.test(preferences.language))
+    || !(preferences.motion == null || ['system', 'on', 'off'].includes(preferences.motion))) {
     throw new BackupError('corrupt', 'preferences');
   }
   return backup as unknown as Backup;

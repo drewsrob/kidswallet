@@ -814,6 +814,14 @@
         "“Light” and “Dark” fix the display regardless of the device."
       ]
     },
+    "motion": {
+      "title": "Reduced motion",
+      "paragraphs": [
+        "Reduced motion turns off animations, such as cards sliding in, highlighted amounts or the transition when changing the color scheme.",
+        "“System” automatically follows your device’s accessibility setting.",
+        "“On” always reduces motion, “Off” shows all animations regardless of the device."
+      ]
+    },
     "accentColor": {
       "title": "Accent colour",
       "paragraphs": [
@@ -892,7 +900,14 @@
       "light": "Light",
       "dark": "Dark"
     },
-    "themeSystemHint": "System automatically uses your device’s display setting."
+    "themeSystemHint": "System automatically uses your device’s display setting.",
+    "motionTitle": "Reduced motion",
+    "motions": {
+      "system": "System",
+      "on": "On",
+      "off": "Off"
+    },
+    "motionSystemHint": "System automatically uses your device’s motion setting."
   },
   "symbols": {
     "categories": {

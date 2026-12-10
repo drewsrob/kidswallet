@@ -732,6 +732,14 @@
         "«Claro» e «Escuro» fixam a apresentação independentemente do dispositivo."
       ]
     },
+    "motion": {
+      "title": "Movimento reduzido",
+      "paragraphs": [
+        "O movimento reduzido desativa as animações, por exemplo cartões a deslizar, valores destacados ou a transição ao mudar o esquema de cores.",
+        "«Sistema» segue automaticamente a definição de acessibilidade do teu dispositivo.",
+        "«Ativado» reduz sempre o movimento; «Desativado» mostra todas as animações independentemente do dispositivo."
+      ]
+    },
     "accentColor": {
       "title": "Cor de destaque",
       "paragraphs": [
@@ -810,7 +818,14 @@
       "light": "Claro",
       "dark": "Escuro"
     },
-    "themeSystemHint": "Sistema usa automaticamente a definição de visualização do teu dispositivo."
+    "themeSystemHint": "Sistema usa automaticamente a definição de visualização do teu dispositivo.",
+    "motionTitle": "Movimento reduzido",
+    "motions": {
+      "system": "Sistema",
+      "on": "Ativado",
+      "off": "Desativado"
+    },
+    "motionSystemHint": "Sistema usa automaticamente a definição de movimento do teu dispositivo."
   },
   "symbols": {
     "categories": {

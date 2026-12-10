@@ -83,14 +83,14 @@
   }
 
   /* ── Barrierefreiheit: Bewegungsreduzierung ──────────────────────────────── */
-  @media (prefers-reduced-motion: reduce) {
-    .child-card,
-    .view-section,
-    .transaction-item            { animation: none; opacity: 1; transform: none; }
-    .progress-fill               { animation: none; width: var(--target-width, 0%); }
-    .goal-card.reachable,
-    .wallet-goal-card--reached { animation: none; }
-    .wallet-balance--flash-pos,
-    .wallet-balance--flash-neg   { animation: none; }
-  }
+  /* Reduzierte Bewegung: data-motion="reduce" setzt ui/motion.ts (System, An oder Aus).
+     :where() hält die Spezifität der Regeln wie bei der früheren Media-Query. */
+  :where(:root[data-motion="reduce"]) .child-card,
+  :where(:root[data-motion="reduce"]) .view-section,
+  :where(:root[data-motion="reduce"]) .transaction-item            { animation: none; opacity: 1; transform: none; }
+  :where(:root[data-motion="reduce"]) .progress-fill               { animation: none; width: var(--target-width, 0%); }
+  :where(:root[data-motion="reduce"]) .goal-card.reachable,
+  :where(:root[data-motion="reduce"]) .wallet-goal-card--reached   { animation: none; }
+  :where(:root[data-motion="reduce"]) .wallet-balance--flash-pos,
+  :where(:root[data-motion="reduce"]) .wallet-balance--flash-neg   { animation: none; }
 }

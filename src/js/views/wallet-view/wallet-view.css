@@ -186,11 +186,9 @@
     font-weight: var(--font-bold);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .quick-action-btn,
-    .quick-action-btn:hover,
-    .quick-action-btn:active { transform: none; }
-  }
+  :where(:root[data-motion="reduce"]) .quick-action-btn,
+  :where(:root[data-motion="reduce"]) .quick-action-btn:hover,
+  :where(:root[data-motion="reduce"]) .quick-action-btn:active { transform: none; }
 
   /* ── Card-Fußzeile: „Verwalten“ bzw. Link zur vollständigen Ansicht ─────── */
   .dashboard-card__hint {

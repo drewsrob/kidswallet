@@ -31,6 +31,7 @@ import { t, translateDom, onLanguageChange, initializeLanguage, getLanguage } fr
 import { api } from './data/api.ts';
 import { getState, setState } from './core/state.ts';
 import { restoreTheme } from './ui/theme.ts';
+import { restoreMotion } from './ui/motion.ts';
 import { resetChildTheme, applyColorTokens } from './ui/utils.ts';
 import { BRAND_COLORS } from './ui/brand.ts';
 import { icon } from './ui/icons.ts';
@@ -265,6 +266,7 @@ function applyAccent(hex: string): void {
 }
 
 restoreTheme();
+restoreMotion();
 
 const _savedAccent = localStorage.getItem(ACCENT_KEY);
 if (_savedAccent) applyAccent(_savedAccent);

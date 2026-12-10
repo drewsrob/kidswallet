@@ -814,6 +814,14 @@
         "„Hell“ und „Dunkel“ legen die Darstellung unabhängig vom Gerät fest."
       ]
     },
+    "motion": {
+      "title": "Reduzierte Bewegung",
+      "paragraphs": [
+        "Reduzierte Bewegung schaltet Animationen ab, zum Beispiel einfliegende Karten, aufleuchtende Beträge oder den Übergang beim Wechsel des Farbschemas.",
+        "„System“ übernimmt automatisch die Barrierefreiheits-Einstellung deines Geräts.",
+        "„An“ reduziert Bewegungen immer, „Aus“ zeigt alle Animationen unabhängig vom Gerät."
+      ]
+    },
     "accentColor": {
       "title": "Akzentfarbe",
       "paragraphs": [
@@ -892,7 +900,14 @@
       "light": "Hell",
       "dark": "Dunkel"
     },
-    "themeSystemHint": "System verwendet automatisch die Darstellungs-Einstellung deines Geräts."
+    "themeSystemHint": "System verwendet automatisch die Darstellungs-Einstellung deines Geräts.",
+    "motionTitle": "Reduzierte Bewegung",
+    "motions": {
+      "system": "System",
+      "on": "An",
+      "off": "Aus"
+    },
+    "motionSystemHint": "System verwendet automatisch die Bewegungs-Einstellung deines Geräts."
   },
   "symbols": {
     "categories": {

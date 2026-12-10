@@ -732,6 +732,14 @@
         "«Claro» y «Oscuro» fijan la apariencia independientemente del dispositivo."
       ]
     },
+    "motion": {
+      "title": "Movimiento reducido",
+      "paragraphs": [
+        "El movimiento reducido desactiva las animaciones, por ejemplo las tarjetas que aparecen deslizándose, los importes resaltados o la transición al cambiar el esquema de colores.",
+        "«Sistema» sigue automáticamente el ajuste de accesibilidad de tu dispositivo.",
+        "«Activado» reduce siempre el movimiento; «Desactivado» muestra todas las animaciones independientemente del dispositivo."
+      ]
+    },
     "accentColor": {
       "title": "Color de acento",
       "paragraphs": [
@@ -810,7 +818,14 @@
       "light": "Claro",
       "dark": "Oscuro"
     },
-    "themeSystemHint": "Sistema usa automáticamente el ajuste de pantalla de tu dispositivo."
+    "themeSystemHint": "Sistema usa automáticamente el ajuste de pantalla de tu dispositivo.",
+    "motionTitle": "Movimiento reducido",
+    "motions": {
+      "system": "Sistema",
+      "on": "Activado",
+      "off": "Desactivado"
+    },
+    "motionSystemHint": "Sistema usa automáticamente el ajuste de movimiento de tu dispositivo."
   },
   "symbols": {
     "categories": {

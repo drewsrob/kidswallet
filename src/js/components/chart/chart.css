@@ -115,7 +115,5 @@
     border-radius: 3px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .chart { animation: none; }
-  }
+  :where(:root[data-motion="reduce"]) .chart { animation: none; }
 }

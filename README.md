@@ -62,6 +62,13 @@ beim Wechsel zu einem Farbvorschlag erhalten. Erneutes Speichern ersetzt diesen 
 eigenen Farbplatz. Die Farbauswahl öffnet bis 600 CSS-Pixel Breite als Bottom-Sheet,
 darüber als Dialog; **Abbrechen** übernimmt den Entwurf nicht.
 
+**Reduzierte Bewegung** (System / An / Aus) wird ebenfalls sofort übernommen und lokal
+gespeichert (`kidswallet-motion`, auch im Backup). `ui/motion.ts` setzt den wirksamen
+Zustand als `data-motion="reduce"` auf `<html>`; bei **System** folgt er live
+`prefers-reduced-motion`. CSS-Regeln für reduzierte Bewegung hängen deshalb an
+`:where(:root[data-motion="reduce"])` statt an der Media-Query, JavaScript-Animationen
+fragen `prefersReducedMotion()`.
+
 Text auf Farbflächen wird in beiden Themes auf WCAG-AA-Kontrast (mindestens 4,5:1)
 abgestimmt. Unterstützte Browser wählen mit CSS `contrast-color()` Schwarz oder Weiß
 für gefüllte Buttons und Toasts; ältere Browser und Android-WebViews behalten die

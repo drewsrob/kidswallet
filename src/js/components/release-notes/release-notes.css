@@ -94,12 +94,10 @@
     animation: sheetOut var(--sheet-duration-out) var(--sheet-ease-out) forwards;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .modal-overlay--sheet:has(.whats-new),
-    .modal-overlay--sheet:has(.whats-new) .modal,
-    .modal-overlay--sheet.modal-overlay--leaving:has(.whats-new),
-    .modal-overlay--sheet.modal-overlay--leaving:has(.whats-new) .modal {
-      animation: none;
-    }
+  :where(:root[data-motion="reduce"]) .modal-overlay--sheet:has(.whats-new),
+  :where(:root[data-motion="reduce"]) .modal-overlay--sheet:has(.whats-new) .modal,
+  :where(:root[data-motion="reduce"]) .modal-overlay--sheet.modal-overlay--leaving:has(.whats-new),
+  :where(:root[data-motion="reduce"]) .modal-overlay--sheet.modal-overlay--leaving:has(.whats-new) .modal {
+    animation: none;
   }
 }

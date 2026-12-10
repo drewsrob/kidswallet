@@ -30,6 +30,7 @@ export const HELP_TOPICS: Record<string, HelpTopicMeta> = {
   currency: { icon: 'exchange' },
   pin: { icon: 'key' },
   theme: { icon: 'moon' },
+  motion: { icon: 'wind' },
   accentColor: { icon: 'palette' },
   language: { icon: 'globe' },
   backup: { icon: 'shield' },

@@ -732,6 +732,14 @@
         "« Clair » et « Sombre » fixent l’affichage indépendamment de l’appareil."
       ]
     },
+    "motion": {
+      "title": "Animations réduites",
+      "paragraphs": [
+        "Les animations réduites désactivent les effets de mouvement, par exemple l’apparition des cartes, la mise en évidence des montants ou la transition lors du changement de thème.",
+        "« Système » suit automatiquement le réglage d’accessibilité de ton appareil.",
+        "« Activé » réduit toujours les mouvements, « Désactivé » affiche toutes les animations quel que soit l’appareil."
+      ]
+    },
     "accentColor": {
       "title": "Couleur d'accent",
       "paragraphs": [
@@ -810,7 +818,14 @@
       "light": "Clair",
       "dark": "Sombre"
     },
-    "themeSystemHint": "Système utilise automatiquement le réglage d’affichage de ton appareil."
+    "themeSystemHint": "Système utilise automatiquement le réglage d’affichage de ton appareil.",
+    "motionTitle": "Animations réduites",
+    "motions": {
+      "system": "Système",
+      "on": "Activé",
+      "off": "Désactivé"
+    },
+    "motionSystemHint": "Système utilise automatiquement le réglage de mouvement de ton appareil."
   },
   "symbols": {
     "categories": {

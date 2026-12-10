@@ -178,7 +178,5 @@
   .skeleton-admin-row:last-child { border-bottom: none; }
 
   /* ── Barrierefreiheit ────────────────────────────────────────────────────── */
-  @media (prefers-reduced-motion: reduce) {
-    .skel::after { animation: none; transform: none; }
-  }
+  :where(:root[data-motion="reduce"]) .skel::after { animation: none; transform: none; }
 }

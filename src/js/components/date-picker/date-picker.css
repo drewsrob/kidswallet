@@ -81,10 +81,8 @@
     from { opacity: 0; transform: translateY(var(--date-picker-shift, -6px)); }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .date-picker__panel { animation: none; }
-    .date-picker__chevron { transition: none; }
-  }
+  :where(:root[data-motion="reduce"]) .date-picker__panel { animation: none; }
+  :where(:root[data-motion="reduce"]) .date-picker__chevron { transition: none; }
 
   .date-picker__header {
     display: flex;
