@@ -134,6 +134,10 @@
     "offline": {
       "title": "Données inaccessibles",
       "text": "Les données n'ont pas pu être chargées. Recharge l'appli."
+    },
+    "migrationFailed": {
+      "title": "Impossible de mettre à jour les données",
+      "text": "Les données existantes n'ont pas pu être mises à jour vers la version actuelle. Tes données restent enregistrées sans modification."
     }
   },
   "child": {
@@ -505,7 +509,8 @@
     "errors": {
       "invalid": "Le fichier sélectionné n'est pas une sauvegarde KidsWallet valide.",
       "unsupportedVersion": "Cette version de sauvegarde n'est pas prise en charge.",
-      "corrupt": "Le fichier de sauvegarde est endommagé."
+      "corrupt": "Le fichier de sauvegarde est endommagé.",
+      "migrationFailed": "La sauvegarde n'a pas pu être mise à jour vers la version actuelle."
     }
   },
   "validation": {
@@ -537,6 +542,7 @@
     "invalidRepayment": "Le règlement ne peut dépasser ni le solde disponible ni l'avance en cours",
     "saveFailed": "Impossible d'enregistrer les modifications.",
     "loadFailed": "Impossible de charger les données.",
+    "dataMigrationFailed": "Les données existantes n'ont pas pu être mises à jour vers la version actuelle.",
     "storageFull": "La mémoire de l'appareil est pleine.",
     "withDetail": "{{message}} ({{detail}})",
     "nameMissing": "Nom manquant",

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { api, onWalletDataSaved } from '../data/api-local.ts';
 import { DEFAULT_FINANCIAL_RULES, bookAllowance, getDebtProgress, getFinancialStatus, getRepaymentProgress, previewAllowanceRepayment, toCents, calculateObligationAmount, getOpenObligations } from './finance.ts';
 import { getTotals, groupByMonth, getActivitySeries } from './stats.ts';
-import { createBackup, parseBackup, restoreBackup } from '../services/BackupService.ts';
+import { BACKUP_VERSION, createBackup, parseBackup, restoreBackup } from '../services/BackupService.ts';
+import { CURRENT_SCHEMA_VERSION } from '../../migrations/index.ts';
 import { readFileSync } from 'node:fs';
 import type { Allowance, Child, FeeModel, FinancialRules, Obligation, Transaction, WalletData } from './types.ts';
 import type { Backup, BackupData } from '../services/BackupService.ts';
@@ -393,12 +394,14 @@ test('journal reproduces cash and debt; statistics never count financing transfe
   }
 });
 
-test('version 2 backup round-trip retains financial history and rejects corrupted debt', async () => {
+test('backup round-trip retains financial history and rejects corrupted debt', async () => {
   const mila = await createMila(0);
   await api.updateFinancialRules(mila.id, rules({ feeModel: 'fixed' }));
   await api.addTransaction(mila.id, { amount: -5 });
   const backup = createBackup();
-  assert.equal(backup.version, 2);
+  assert.equal(backup.version, BACKUP_VERSION);
+  assert.equal(backup.schemaVersion, CURRENT_SCHEMA_VERSION);
+  assert.equal('schemaVersion' in backup.data, false);
   const parsed = parseBackup(JSON.stringify(backup));
   restoreBackup(parsed);
   assert.deepEqual(persistedChild(mila.id), backup.data.children[0]);
@@ -415,6 +418,7 @@ test('version 1 backup imports remain compatible and migrate negative balances w
   const mila = await createMila(0);
   const legacy = createBackup();
   legacy.version = 1;
+  delete (legacy as Partial<Backup>).schemaVersion;
   // Version-1-Kinder hatten weder Finanzregeln noch Vorschuss
   const legacyChild: Partial<Child> = legacy.data.children[0];
   delete legacyChild.financialRules;
@@ -425,6 +429,48 @@ test('version 1 backup imports remain compatible and migrate negative balances w
   assert.equal(state.children[0].financialStatus.netBalance, -3);
   assert.equal(state.children[0].financialRules.allowAdvances, false);
   assert.equal((await api.getTransactions(mila.id)).filter(tx => tx.type === 'advance').length, 1);
+});
+
+test('stored data without schemaVersion is migrated on load and saved with the current schema', async () => {
+  const legacy = { children: [], transactions: [], settings: { currency: '€', adminPinHash: null, pinConfigured: true } };
+  localStorage.setItem(key, JSON.stringify(legacy));
+  await api.getState();
+  const data = stored();
+  assert.equal(data.schemaVersion, CURRENT_SCHEMA_VERSION);
+  assert.deepEqual([data.allowances, data.goals, data.obligations], [[], [], []]);
+  const child = await api.createChild({ name: 'Mila' });
+  assert.match(child.id, /^child_/);
+});
+
+test('failed migrations leave stored data untouched and block all data access', async t => {
+  t.mock.method(console, 'error', () => {});
+  for (const raw of [JSON.stringify({ schemaVersion: CURRENT_SCHEMA_VERSION + 1, children: [] }), '{"children": [', '{"children": 1}']) {
+    localStorage.setItem(key, raw);
+    expectCode(() => api.getState(), 'dataMigrationFailed');
+    expectCode(() => api.createChild({ name: 'Mila' }), 'dataMigrationFailed');
+    assert.equal(localStorage.getItem(key), raw);
+  }
+});
+
+test('backups carry the schema version; older backups are migrated before import', async () => {
+  await createMila(3);
+  const backup = createBackup();
+  const legacy = structuredClone(backup);
+  legacy.version = 2;
+  delete (legacy as Partial<Backup>).schemaVersion;
+  delete (legacy.data as Partial<BackupData>).obligations;
+  const parsed = parseBackup(JSON.stringify(legacy));
+  assert.equal(parsed.schemaVersion, CURRENT_SCHEMA_VERSION);
+  assert.deepEqual(parsed.data.obligations, []);
+  restoreBackup(parsed);
+  assert.equal(stored().schemaVersion, CURRENT_SCHEMA_VERSION);
+  assert.deepEqual(stored().children, backup.data.children);
+
+  const tooNew = { ...structuredClone(backup), schemaVersion: CURRENT_SCHEMA_VERSION + 1 };
+  expectCode(() => parseBackup(JSON.stringify(tooNew)), 'unsupportedVersion');
+  const unversioned = structuredClone(backup) as Partial<Backup>;
+  delete unversioned.schemaVersion;
+  expectCode(() => parseBackup(JSON.stringify(unversioned)), 'corrupt');
 });
 
 test('goal purchase books the actual price, uses advances when allowed and is rejected without coverage', async () => {
@@ -678,6 +724,7 @@ test('obligation backup round-trip retains open and completed history and reject
   for (const version of [1, 2]) {
     const old = structuredClone(backup);
     old.version = version;
+    delete (old as Partial<Backup>).schemaVersion;
     delete (old.data as Partial<BackupData>).obligations;
     old.data.transactions = old.data.transactions.filter(t => t.type !== 'obligation_repayment');
     restoreBackup(parseBackup(JSON.stringify(old)));

@@ -5,28 +5,37 @@
 // entscheidet ein austauschbarer Storage-Adapter (heute localStorage, später
 // z. B. SQLite oder Cloud), ohne dass sich das Format ändern muss.
 //
-// Format (Version 2; Version 1 remains importable):
+// Format (Version 3; Versionen 1 und 2 bleiben importierbar):
 // {
-//   "version": 1,
+//   "version": 3,                 // Version des Backup-Containers (dieses Formats)
+//   "schemaVersion": 2,           // Version des Datenschemas (src/migrations, docs/schema.md)
 //   "createdAt": "2026-11-26T10:30:00.000Z",
 //   "app": "KidsWallet",
 //   "data": {
-//     "children": [...], "allowances": [...], "transactions": [...], "goals": [...],
+//     "children": [...], "allowances": [...], "transactions": [...], "goals": [...], "obligations": [...],
 //     "settings":    { "currency": "€", "adminPinHash": "<sha-256>" | null, "pinConfigured": true },
 //     "preferences": { "theme": "system" | "light" | "dark" | null, "accent": "#rrggbb" | null, "language": "de" | null,
 //                      "motion": "system" | "on" | "off" | null }
 //   }
 // }
+//
+// Backups ohne `schemaVersion` (Version 1 und 2) gelten als Schema 1. Beim Import wird jedes
+// Backup zuerst auf das aktuelle Schema migriert und erst danach geprüft und übernommen.
 
 export const BACKUP_APP = 'KidsWallet';
 import { validateFinancialRules, validateObligation, toCents } from '../domain/finance.ts';
 import { DomainError } from '../domain/domain-error.ts';
+import {
+  CURRENT_SCHEMA_VERSION, LEGACY_SCHEMA_VERSION, MigrationError, migrateToLatest,
+} from '../../migrations/index.ts';
 import type {
   Allowance, Child, Debt, Goal, Obligation, StoredSettings, Transaction,
 } from '../domain/types.ts';
 
-export const BACKUP_VERSION = 2;
-export const SUPPORTED_BACKUP_VERSIONS = [1, 2];
+export const BACKUP_VERSION = 3;
+export const SUPPORTED_BACKUP_VERSIONS = [1, 2, 3];
+/** Ab dieser Backup-Version ist `schemaVersion` Pflicht */
+const SCHEMA_VERSIONED_BACKUP = 3;
 
 const ENTITY_KEYS = ['children', 'allowances', 'transactions', 'goals'] as const;
 
@@ -51,10 +60,15 @@ export interface BackupData {
 
 export interface Backup {
   version: number;
+  /** Schema der Daten; nach dem Import (validateBackup) immer CURRENT_SCHEMA_VERSION */
+  schemaVersion: number;
   createdAt: string;
   app: string;
   data: BackupData;
 }
+
+/** Datenbestand, wie ihn der Storage-Adapter liest und schreibt – inklusive Schema-Version */
+export type StoredBackupData = BackupData & { schemaVersion: number };
 
 export interface BackupMeta {
   lastBackupAt?: string;
@@ -63,13 +77,13 @@ export interface BackupMeta {
 
 /** Austauschbare Speicherschicht für Export und Wiederherstellung */
 export interface BackupStorageAdapter {
-  read(): BackupData;
-  write(data: BackupData): void;
+  read(): StoredBackupData;
+  write(data: StoredBackupData): void;
   readMeta(): BackupMeta | null;
   writeMeta(meta: BackupMeta): void;
 }
 
-export type BackupErrorCode = 'invalid' | 'unsupportedVersion' | 'corrupt';
+export type BackupErrorCode = 'invalid' | 'unsupportedVersion' | 'corrupt' | 'migrationFailed';
 
 export class BackupError extends Error {
   declare code: BackupErrorCode;
@@ -97,7 +111,9 @@ export const localStorageAdapter: BackupStorageAdapter = {
     let stored: Record<string, unknown> = {};
     try { stored = JSON.parse(localStorage.getItem(LS_KEYS.data) ?? '{}') ?? {}; } catch { stored = {}; }
     // Ungeprüfte Speicherdaten – geprüft wird erst beim Import (validateBackup)
-    const data = { ...stored } as unknown as BackupData;
+    const data = { ...stored } as unknown as StoredBackupData;
+    // Der Export bildet den gespeicherten Stand unverändert ab; migriert wird beim Import
+    data.schemaVersion = Number.isInteger(stored.schemaVersion) ? stored.schemaVersion as number : LEGACY_SCHEMA_VERSION;
     for (const key of ENTITY_KEYS) data[key] = Array.isArray(stored[key]) ? stored[key] : [];
     data.obligations = (stored.obligations ?? []) as Obligation[];
     data.settings = (isPlainObject(stored.settings) ? stored.settings : {}) as unknown as StoredSettings;
@@ -147,11 +163,13 @@ function setOrRemove(key: string, value: string | null | undefined): void {
 
 /** Vollständiges Backup-Objekt aus dem aktuellen Datenbestand erzeugen */
 export function createBackup({ adapter = localStorageAdapter, now = new Date() }: { adapter?: BackupStorageAdapter; now?: Date } = {}): Backup {
+  const { schemaVersion, ...data } = adapter.read();
   return {
     version: BACKUP_VERSION,
+    schemaVersion,
     createdAt: now.toISOString(),
     app: BACKUP_APP,
-    data: adapter.read(),
+    data,
   };
 }
 
@@ -208,12 +226,22 @@ export function validateBackup(backup: unknown): Backup {
   }
 
   // Ab hier werden die Felder einzeln geprüft; der Typ beschreibt die erwartete Struktur
-  const { data } = backup as { data: BackupData };
-  if (!isPlainObject(data)) throw new BackupError('corrupt', 'data');
-
-  for (const key of ENTITY_KEYS) {
-    if (!Array.isArray(data[key])) throw new BackupError('corrupt', key);
+  if (!isPlainObject(backup.data)) throw new BackupError('corrupt', 'data');
+  if ((backup.version as number) >= SCHEMA_VERSIONED_BACKUP && backup.schemaVersion === undefined) {
+    throw new BackupError('corrupt', 'schemaVersion');
   }
+  // Grundstruktur vor der Migration prüfen: Ein beschädigtes Backup ist kein Migrationsfehler
+  for (const key of ENTITY_KEYS) {
+    if (!Array.isArray(backup.data[key])) throw new BackupError('corrupt', key);
+  }
+  if (backup.data.obligations !== undefined && !Array.isArray(backup.data.obligations)) {
+    throw new BackupError('corrupt', 'obligations');
+  }
+  if (!isPlainObject(backup.data.settings)) throw new BackupError('corrupt', 'settings');
+
+  const { schemaVersion, ...migrated } = migrateBackupData(backup.data, backup.schemaVersion);
+  const data = migrated as BackupData;
+
   const check = (list: readonly unknown[], name: string, fields: Record<string, (v: unknown) => boolean>) => {
     const ids = new Set<unknown>();
     for (const item of list) {
@@ -228,9 +256,6 @@ export function validateBackup(backup: unknown): Backup {
   check(data.allowances, 'allowances', { childId: isId, amount: isNumber });
   check(data.transactions, 'transactions', { childId: isId, amount: isNumber });
   check(data.goals, 'goals', { childId: isId, name: isString, targetAmount: isNumber });
-  if (data.obligations !== undefined && !Array.isArray(data.obligations)) {
-    throw new BackupError('corrupt', 'obligations');
-  }
   const obligations = data.obligations ?? [];
   check(obligations, 'obligations', { childId: isId });
   for (const obligation of obligations) {
@@ -310,16 +335,33 @@ export function validateBackup(backup: unknown): Backup {
     || !(preferences.motion == null || ['system', 'on', 'off'].includes(preferences.motion))) {
     throw new BackupError('corrupt', 'preferences');
   }
-  return backup as unknown as Backup;
+  data.obligations = obligations;
+  return { ...backup, schemaVersion, data } as unknown as Backup;
+}
+
+/**
+ * Backup-Daten auf das aktuelle Schema heben (ohne das Original zu verändern).
+ * @throws {BackupError}
+ */
+function migrateBackupData(data: Record<string, unknown>, schemaVersion: unknown): StoredBackupData {
+  try {
+    return migrateToLatest<StoredBackupData>({ ...data, schemaVersion }).data;
+  } catch (err) {
+    if (err instanceof MigrationError && err.reason === 'tooNew') throw new BackupError('unsupportedVersion');
+    if (err instanceof MigrationError && err.reason === 'invalid') throw new BackupError('corrupt', 'schemaVersion');
+    console.error('Backup konnte nicht auf die aktuelle Schema-Version migriert werden:', err);
+    throw new BackupError('migrationFailed', err instanceof Error ? err.message : undefined);
+  }
 }
 
 /**
  * Geprüftes Backup wiederherstellen – ersetzt den aktuellen Datenbestand vollständig.
+ * Ältere Backups werden dabei auf das aktuelle Schema migriert.
  * @throws {BackupError}
  */
 export function restoreBackup(backup: Backup, { adapter = localStorageAdapter }: { adapter?: BackupStorageAdapter } = {}): void {
-  validateBackup(backup);
-  adapter.write(backup.data);
+  const { schemaVersion, data } = validateBackup(backup);
+  adapter.write({ ...data, schemaVersion });
 }
 
 // ── Hilfsfunktionen ─────────────────────────────────────────────────────────

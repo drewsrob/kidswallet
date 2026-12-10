@@ -3,6 +3,8 @@
 // Gespeichert werden nur sprachneutrale Daten; Fehler tragen i18n-Codes (DomainError).
 
 import { DomainError } from '../domain/domain-error.ts';
+import { createId } from '../domain/ids.ts';
+import { CURRENT_SCHEMA_VERSION, migrateToLatest } from '../../migrations/index.ts';
 import {
   DEFAULT_FINANCIAL_RULES, validateFinancialRules, migrateChildFinance,
   getFinancialStatus, bookFinanceTransaction, bookExpense, bookRepayment, bookAllowance, toCents,
@@ -70,6 +72,7 @@ const LEGACY_DEFAULT_PIN_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b44
 
 function defaultData(): WalletData {
   return {
+    schemaVersion: CURRENT_SCHEMA_VERSION,
     children: [],
     allowances: [],
     transactions: [],
@@ -89,23 +92,24 @@ function childWithStatus(data: WalletData, child: Child): ChildWithStatus {
 }
 
 function loadData(): WalletData {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return defaultData();
+
+  // Vorhandene Daten werden nie verworfen: Ist der Stand unlesbar oder schlägt die Migration fehl,
+  // bleibt localStorage unangetastet und jede Datenoperation bricht mit dataMigrationFailed ab.
   let data: WalletData;
+  let migrated: boolean;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultData();
-    data = JSON.parse(raw);
-    // Migrations-Sicherheit: fehlende Arrays auffüllen
-    data.children    ??= [];
-    data.allowances  ??= [];
-    data.transactions ??= [];
-    data.goals       ??= [];
-    data.obligations ??= [];
-    data.settings    ??= { currency: '€' } as StoredSettings;
-    data.settings.adminPinHash ??= null;
-  } catch {
-    return defaultData();
+    const result = migrateToLatest<WalletData>(JSON.parse(raw));
+    data = result.data;
+    migrated = result.migrated;
+    if (migrated) console.info(`KidsWallet-Daten von Schema ${result.fromVersion} auf ${result.toVersion} migriert`);
+  } catch (err) {
+    console.error('Daten konnten nicht auf die aktuelle Schema-Version migriert werden:', err);
+    throw new DomainError('dataMigrationFailed');
   }
-  let migrated = false;
+
+  // Finanzregeln und Vorschuss für Kinder aus älteren Versionen ergänzen (idempotent)
   for (const child of data.children) {
     if (migrateChildFinance(data, child)) migrated = true;
   }
@@ -384,7 +388,7 @@ export const api = {
     const initialBalance = body.balance !== undefined ? +(Number(body.balance).toFixed(2)) : 0;
 
     const child: Child = {
-      id: crypto.randomUUID(),
+      id: createId('child'),
       name: sanitize(body.name),
       avatar: sanitize(body.avatar || '😊'),
       colorPaletteIndex: Number(body.colorPaletteIndex ?? 0),
@@ -397,7 +401,7 @@ export const api = {
 
     if (initialBalance > 0) {
       data.transactions.push({
-        id: crypto.randomUUID(),
+        id: createId('txn'),
         childId: child.id,
         amount: initialBalance,
         type: 'initial',
@@ -417,7 +421,7 @@ export const api = {
         };
         validateAllowance(aBody);
         data.allowances.push({
-          id: crypto.randomUUID(),
+          id: createId('allowance'),
           childId: child.id,
           ...aBody,
           lastExecuted: null,
@@ -479,7 +483,7 @@ export const api = {
     // Verpasste Zahltage gehören noch zum Zustand vor der neuen Vereinbarung.
     runProcessAllowances(data);
     const obligation: Obligation = {
-      ...validated, id: crypto.randomUUID(), childId,
+      ...validated, id: createId('obligation'), childId,
       openAmount: validated.originalAmount, createdAt: new Date().toISOString(), completedAt: null,
     };
     data.obligations.push(obligation);
@@ -593,7 +597,7 @@ export const api = {
     if (!data.children.find(c => c.id === childId)) throw new DomainError('childNotFound');
 
     const allowance: Allowance = {
-      id: crypto.randomUUID(),
+      id: createId('allowance'),
       childId,
       amount: +(Number(body.amount).toFixed(2)),
       frequency: body.frequency,
@@ -662,7 +666,7 @@ export const api = {
     if (!data.children.find(c => c.id === childId)) throw new DomainError('childNotFound');
 
     const goal: Goal = {
-      id: crypto.randomUUID(),
+      id: createId('goal'),
       childId,
       name: sanitize(body.name),
       targetAmount: +(Number(body.targetAmount).toFixed(2)),

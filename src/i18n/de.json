@@ -124,6 +124,10 @@
     "offline": {
       "title": "Daten nicht erreichbar",
       "text": "Die Daten konnten nicht geladen werden. Bitte lade die App neu."
+    },
+    "migrationFailed": {
+      "title": "Daten konnten nicht aktualisiert werden",
+      "text": "Die vorhandenen Daten konnten nicht auf die aktuelle Version aktualisiert werden. Deine Daten bleiben unverändert gespeichert."
     }
   },
   "child": {
@@ -587,7 +591,8 @@
     "errors": {
       "invalid": "Die ausgewählte Datei ist kein gültiges KidsWallet-Backup.",
       "unsupportedVersion": "Diese Backup-Version wird nicht unterstützt.",
-      "corrupt": "Die Sicherungsdatei ist beschädigt."
+      "corrupt": "Die Sicherungsdatei ist beschädigt.",
+      "migrationFailed": "Das Backup konnte nicht auf die aktuelle Version aktualisiert werden."
     }
   },
   "validation": {
@@ -619,6 +624,7 @@
     "invalidRepayment": "Der Ausgleich muss innerhalb des Guthabens und des offenen Vorschusses liegen",
     "saveFailed": "Die Änderungen konnten nicht gespeichert werden.",
     "loadFailed": "Die Daten konnten nicht geladen werden.",
+    "dataMigrationFailed": "Die vorhandenen Daten konnten nicht auf die aktuelle Version aktualisiert werden.",
     "storageFull": "Der Gerätespeicher ist voll.",
     "withDetail": "{{message}} ({{detail}})",
     "nameMissing": "Name fehlt",

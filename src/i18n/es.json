@@ -134,6 +134,10 @@
     "offline": {
       "title": "Datos no disponibles",
       "text": "No se han podido cargar los datos. Recarga la app."
+    },
+    "migrationFailed": {
+      "title": "No se pudieron actualizar los datos",
+      "text": "Los datos existentes no se pudieron actualizar a la versión actual. Tus datos se conservan sin cambios."
     }
   },
   "child": {
@@ -505,7 +509,8 @@
     "errors": {
       "invalid": "El archivo seleccionado no es una copia válida de KidsWallet.",
       "unsupportedVersion": "Esta versión de copia no es compatible.",
-      "corrupt": "El archivo de copia está dañado."
+      "corrupt": "El archivo de copia está dañado.",
+      "migrationFailed": "La copia no se pudo actualizar a la versión actual."
     }
   },
   "validation": {
@@ -537,6 +542,7 @@
     "invalidRepayment": "La devolución no puede superar el saldo disponible ni el anticipo pendiente",
     "saveFailed": "No se pudieron guardar los cambios.",
     "loadFailed": "No se pudieron cargar los datos.",
+    "dataMigrationFailed": "Los datos existentes no se pudieron actualizar a la versión actual.",
     "storageFull": "El almacenamiento del dispositivo está lleno.",
     "withDetail": "{{message}} ({{detail}})",
     "nameMissing": "Falta el nombre",

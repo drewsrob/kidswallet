@@ -143,8 +143,10 @@ export interface StoredSettings {
   pinConfigured?: boolean;
 }
 
-/** Gesamter Inhalt von localStorage['kidswallet-data'] */
+/** Gesamter Inhalt von localStorage['kidswallet-data'] – Aufbau siehe docs/schema.md */
 export interface WalletData {
+  /** Version des Datenschemas (src/migrations); fehlt nur in Daten vor der Versionierung */
+  schemaVersion: number;
   children: Child[];
   allowances: Allowance[];
   transactions: Transaction[];

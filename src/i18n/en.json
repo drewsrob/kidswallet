@@ -124,6 +124,10 @@
     "offline": {
       "title": "Data unavailable",
       "text": "The data couldn't be loaded. Please reload the app."
+    },
+    "migrationFailed": {
+      "title": "Data couldn't be updated",
+      "text": "The existing data couldn't be updated to the current version. Your data stays saved unchanged."
     }
   },
   "child": {
@@ -587,7 +591,8 @@
     "errors": {
       "invalid": "The selected file isn't a valid KidsWallet backup.",
       "unsupportedVersion": "This backup version isn't supported.",
-      "corrupt": "The backup file is damaged."
+      "corrupt": "The backup file is damaged.",
+      "migrationFailed": "The backup couldn't be updated to the current version."
     }
   },
   "validation": {
@@ -619,6 +624,7 @@
     "invalidRepayment": "Paying back must not exceed available funds or the outstanding advance",
     "saveFailed": "The changes couldn't be saved.",
     "loadFailed": "The data couldn't be loaded.",
+    "dataMigrationFailed": "The existing data couldn't be updated to the current version.",
     "storageFull": "The device storage is full.",
     "withDetail": "{{message}} ({{detail}})",
     "nameMissing": "Name missing",
