@@ -95,6 +95,69 @@
     color: var(--card-on-primary);
   }
 
+  /* Sparzielbereich: dezente, transparente Fläche statt eigener Box (keine „Card in Card“) */
+  .child-card__goals {
+    margin-top: var(--space-md);
+    padding: var(--space-sm) var(--space-ms);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--hero-overlay) 25%, transparent);
+    text-align: left;
+    color: var(--card-on-primary);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+  }
+
+  .child-card__goals-count {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+  }
+
+  .child-card__goals-count svg {
+    flex-shrink: 0;
+  }
+
+  .child-card__goals-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-size: var(--text-sm);
+    min-width: 0;
+  }
+
+  .child-card__goals-name {
+    font-weight: var(--font-medium);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .child-card__goals-pct {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    flex-shrink: 0;
+    font-weight: var(--font-bold);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .child-card__goals-bar {
+    height: 8px;
+    width: 100%;
+    margin-top: var(--space-xs);
+    background: color-mix(in srgb, var(--card-on-primary) 18%, transparent);
+  }
+
+  /* Füllung in Textfarbe: auf jeder Kartenfarbe sicher erkennbar */
+  .child-card__goals-bar .progress-fill {
+    background: var(--card-on-primary);
+  }
+
   /* â”€â”€ Kind-erstellen-Kachel â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   .child-card--add {
     background: transparent;

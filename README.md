@@ -179,8 +179,11 @@ zeigt nur Name und verfügbares Guthaben, offene Vorschüsse und Verpflichtungen
 kleine Status-Chips („Vorschuss: 4,48 €“, „Verpflichtungen: 13,50 €“). Startseite und Wallet
 verwenden dafür dieselbe Komponente: transparente Kapseln in der Schriftfarbe der Hero-Karte,
 nebeneinander mit flexiblem Zeilenumbruch. Fortschrittswerte und Zusatzinfos bleiben außerhalb
-der Hero-Karten. Regeln und
-Berechnungslogik stehen ausschließlich im Einstellungsdialog und in der Kontext-Hilfe. Der Dialog
+der Wallet-Hero-Karte; nur die Kinderkarte der Startseite zeigt zusätzlich die aktiven Sparziele
+(Anzahl, nächstgelegenes Ziel mit Fortschritt). Regeln und
+Berechnungslogik stehen ausschließlich im Einstellungsdialog und in der Kontext-Hilfe. Solange ein
+Vorschuss offen ist, zeigt **Vorschüsse verwalten** nur den Hinweis, dass die Regeln bis zum
+vollständigen Ausgleich gesperrt sind. Der Dialog
 **Vorschuss ausgleichen** bietet eine Schnellauswahl (1, 2, 5 €, „Vollständig“ = min(Guthaben, offener Vorschuss));
 freie Eingabe bleibt möglich.
 

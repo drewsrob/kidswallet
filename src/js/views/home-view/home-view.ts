@@ -7,6 +7,7 @@ import { t } from '../../core/i18n.ts';
 import { Toast } from '../../components/toast/toast.ts';
 import { getPaletteColors, animateCountUp } from '../../ui/utils.ts';
 import { getHeroStatusChips, renderHeroStatusChips } from '../../components/hero-status-chips/hero-status-chips.ts';
+import { getChildCardGoal } from '../../domain/status.ts';
 import { parseBlocks, render } from '../../ui/template.ts';
 import homeHtml from './home-view.html?raw';
 import type { ChildState } from '../../domain/types.ts';
@@ -44,7 +45,8 @@ export default class HomeView {
     const childCard = ({ child, currency: cur, childIndex = 0 }: { child: ChildState; currency: string; childIndex?: number }) => {
       const colors = getPaletteColors(child.colorPaletteIndex);
       const heroChips = getHeroStatusChips(child, cur);
-      return render(blocks.childCard, { child, currency: cur, colors, childIndex, heroChips, renderHeroStatusChips });
+      const cardGoal = getChildCardGoal(child.goals, child.balance, cur);
+      return render(blocks.childCard, { child, currency: cur, colors, childIndex, heroChips, renderHeroStatusChips, cardGoal });
     };
 
     return render(blocks.main, { children, currency, childCard });

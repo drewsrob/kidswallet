@@ -27,7 +27,7 @@
   data-child-id="${child.id}"
   role="button"
   tabindex="0"
-  aria-label="${escapeHtml([t('home.cardLabel', { name: child.name, balance: formatCurrency(child.balance, currency) }), ...heroChips].join(', '))}"
+  aria-label="${escapeHtml([t('home.cardLabel', { name: child.name, balance: formatCurrency(child.balance, currency) }), ...heroChips, ...(cardGoal ? [cardGoal.summary] : [])].join(', '))}"
   style="--card-index: ${childIndex}; --card-primary: ${colors.primary}; --card-light: ${colors.light}; --card-start-l: ${colors.hero.startL}; --card-end-l: ${colors.hero.endL}; --card-start-d: ${colors.hero.startD}; --card-end-d: ${colors.hero.endD}; --card-ink-l: ${colors.hero.inkL}; --card-overlay-l: ${colors.hero.overlayL}">
   <div class="child-card__avatar" aria-hidden="true">
     ${icon(child.avatar, { size: 36 })}
@@ -37,4 +37,15 @@
     ${formatCurrency(child.balance, currency)}
   </div>
   ${renderHeroStatusChips(heroChips)}
+  ${cardGoal ? `
+    <div class="child-card__goals" aria-hidden="true">
+      <div class="child-card__goals-count">${icon('target', { size: 14 })}<span>${cardGoal.countText}</span></div>
+      <div class="child-card__goals-row">
+        <span class="child-card__goals-name">${escapeHtml(cardGoal.goal.name)}</span>
+        <span class="child-card__goals-pct">${cardGoal.status.state === 'reached' ? icon('check-circle', { size: 14 }) : ''}${cardGoal.progressText}</span>
+      </div>
+      <div class="progress-bar child-card__goals-bar">
+        <div class="progress-fill" style="--target-width: ${cardGoal.status.pct}%;"></div>
+      </div>
+    </div>` : ''}
 </article>
