@@ -93,7 +93,7 @@ export async function openObligationForm(childId: string): Promise<boolean> {
     options: SHARE_OPTIONS.map(value => ({
       value,
       label: value === 'custom' ? t('obligations.custom') : `${value}%`,
-      ariaLabel: value === 'custom' ? t('obligations.custom') : `${value} ${t('common.percent')}`,
+      ariaLabel: value === 'custom' ? t('obligations.custom') : t('format.percent', { value }),
     })),
     selected: '50',
   });

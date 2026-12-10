@@ -317,4 +317,7 @@
   }
   .finance-options { border: 0; padding: 0; margin: 0; min-width: 0; }
   .finance-options:disabled { opacity: 0.6; }
+  /* Legend ist kein Flex-Item der Form-Gruppe – Abstände daher explizit */
+  .obligation-share { margin-bottom: var(--space-lg); }
+  .obligation-share > legend { margin-bottom: var(--space-sm); }
 }
