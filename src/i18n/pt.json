@@ -29,7 +29,8 @@
     "completedBooking": "Obrigação concluída",
     "detailOriginal": "Valor original",
     "detailOpen": "Em aberto",
-    "detailCreated": "Criada em"
+    "detailCreated": "Criada em",
+    "cardHint": "Danos em que a criança participa."
   },
   "finance": {
     "title": "Adiantamentos",
@@ -75,7 +76,8 @@
     "repaidOf": "{{repaid}} de {{total}} devolvido",
     "repayFull": "Tudo",
     "repayQuick": "Seleção rápida",
-    "manage": "Gerir adiantamentos"
+    "manage": "Gerir adiantamentos",
+    "cardHint": "Dinheiro adiantado e quanto já foi devolvido."
   },
   "releaseNotes": {
     "version": "Versão {{version}}",
@@ -208,7 +210,8 @@
     "deleteLabel": "Eliminar regra de mesada",
     "deleteTitle": "Eliminar regra de mesada?",
     "deleteMessage": "A regra ({{amount}}, {{schedule}}) será eliminada permanentemente.",
-    "activeBadge": "Ativa"
+    "activeBadge": "Ativa",
+    "cardHint": "Pagamentos automáticos regulares."
   },
   "goal": {
     "title": "Objetivos de poupança",
@@ -226,7 +229,6 @@
     "reachedCount_other": "{{count}} objetivos alcançados!",
     "firstCreated": "Primeiro objetivo criado – continua assim!",
     "saved": "{{saved}} de {{target}} poupados",
-    "cardSummary": "{{countText}}, {{name}}: {{progress}}",
     "activeCount_one": "{{count}} objetivo ativo",
     "activeCount_many": "{{count}} objetivos ativos",
     "activeCount_other": "{{count}} objetivos ativos",
@@ -283,7 +285,8 @@
     "adjustGoal": "Ajustar meta",
     "purchaseAdvance": "Destes, {{amount}} como adiantamento.",
     "purchaseAdvanceFee": "Destes, {{amount}} como adiantamento, mais {{fee}} de taxa.",
-    "plannedPriceDetail": "Previsto: {{amount}}"
+    "plannedPriceDetail": "Previsto: {{amount}}",
+    "cardHint": "Para que se poupa e quanto ainda falta."
   },
   "dashboard": {
     "activityTitle": "Atividade",
@@ -318,11 +321,12 @@
     "chartTransactions_other": "{{count}} movimentos",
     "chartNoTransactions": "Sem movimentos neste período",
     "chartAdvances": "Adiantamento {{amount}} (não conta como receita)",
-    "chartRepayments": "Devolução de adiantamento {{amount}} (não conta como despesa)"
+    "chartRepayments": "Devolução de adiantamento {{amount}} (não conta como despesa)",
+    "activityCardHint": "Receitas e despesas ao longo do tempo."
   },
   "transaction": {
     "recentTitle": "Últimos movimentos",
-    "recentHint": "Aqui vês os movimentos dos últimos 7 dias.",
+    "recentHint": "Movimentos dos últimos 7 dias.",
     "emptyTitle": "Ainda sem movimentos",
     "emptyText": "Ainda não foram registados movimentos para esta criança.",
     "earnTitle": "Registar receita",
@@ -382,9 +386,10 @@
     "countFor_many": "{{count}} movimentos de {{name}}",
     "countFor_other": "{{count}} movimentos de {{name}}",
     "totalTitle": "Total",
-    "totalSince": "Desde {{date}}",
+    "totalSince": "Todas as receitas e despesas desde {{date}}.",
     "details": "Detalhes",
-    "openLabel": "Em aberto atualmente"
+    "openLabel": "Em aberto atualmente",
+    "totalHint": "Todas as receitas e despesas."
   },
   "wallet": {
     "income": "Receita",
@@ -457,12 +462,14 @@
     "currentPin": "PIN atual",
     "newPin": "Novo PIN",
     "newPinHint": "4–12 algarismos",
-    "newPinConfirm": "Repetir novo PIN"
+    "newPinConfirm": "Repetir novo PIN",
+    "currencyHint": "Aparece junto a todos os valores da app.",
+    "changePinHint": "Substitui o teu PIN atual por um novo."
   },
   "security": {
     "title": "Segurança",
     "pinProtection": "Proteção por PIN",
-    "pinProtectionHint": "Pede o PIN antes de registos e de alterações a crianças ou regras de mesada, e bloqueia a gestão.",
+    "pinProtectionHint": "Protege registos, alterações e a gestão com um PIN.",
     "setPinTitle": "Definir PIN",
     "setPinHint": "A partir de agora, o PIN será pedido antes de alterações importantes e ao abrir a gestão.",
     "pin": "PIN",
@@ -490,10 +497,10 @@
     "never": "Ainda não há cópias de segurança",
     "version": "Versão da cópia",
     "exportTitle": "Criar cópia de segurança",
-    "exportText": "Guarda crianças, movimentos, objetivos de poupança, regras de mesada, definições, PIN e aspeto num ficheiro.",
+    "exportText": "Guarda todos os dados num ficheiro.",
     "create": "Criar cópia",
     "importTitle": "Restaurar cópia de segurança",
-    "importText": "Importa todos os dados de um ficheiro de cópia. Os dados atuais neste dispositivo serão substituídos.",
+    "importText": "Substitui os dados deste dispositivo por uma cópia.",
     "restore": "Restaurar cópia",
     "shareTitle": "Guardar cópia do KidsWallet",
     "confirmTitle": "Restaurar cópia de segurança?",
@@ -517,7 +524,8 @@
       "unsupportedVersion": "Esta versão de cópia de segurança não é suportada.",
       "corrupt": "O ficheiro de cópia está danificado.",
       "migrationFailed": "Não foi possível atualizar a cópia de segurança para a versão atual."
-    }
+    },
+    "statusHint": "Quando foi criada a última cópia de segurança."
   },
   "validation": {
     "nameRequired": "Introduz um nome.",
@@ -730,7 +738,7 @@
       ]
     },
     "pin": {
-      "title": "PIN",
+      "title": "Proteção por PIN",
       "paragraphs": [
         "A proteção por PIN é opcional. Quando está ativa, a app pede o PIN antes de alterações a saldos, crianças ou regras de mesada e bloqueia a gestão.",
         "As crianças podem ver a sua conta a qualquer momento, mas com a proteção por PIN não podem registar valores, alterar regras nem eliminar crianças.",
@@ -776,6 +784,46 @@
         "Todos os dados ficam apenas neste dispositivo. Com uma cópia de segurança, podem ser totalmente recuperados após uma troca de dispositivo, uma reinstalação ou uma eliminação acidental.",
         "O mais seguro é guardar o ficheiro fora do dispositivo, por exemplo num serviço de armazenamento na nuvem ou no computador."
       ]
+    },
+    "pinChange": {
+      "title": "Alterar PIN",
+      "paragraphs": [
+        "Aqui substituis o PIN atual por um novo.",
+        "Para confirmar, introduz primeiro o PIN atual. O novo PIN tem 4 a 12 algarismos e tem de ser introduzido duas vezes igual.",
+        "O novo PIN aplica-se de imediato a todas as ações protegidas e ao abrir a gestão."
+      ]
+    },
+    "backupStatus": {
+      "title": "Última cópia",
+      "paragraphs": [
+        "Aqui vês quando foi criada a última cópia de segurança neste dispositivo.",
+        "Cria cópias de segurança com regularidade, sobretudo antes de trocar de dispositivo ou reinstalar a app.",
+        "A versão da cópia descreve o formato do ficheiro."
+      ]
+    },
+    "backupExport": {
+      "title": "Criar cópia de segurança",
+      "paragraphs": [
+        "Uma cópia de segurança guarda todos os dados desta app num ficheiro: crianças, movimentos, objetivos de poupança, regras de mesada, definições, PIN e aspeto.",
+        "Todos os dados ficam apenas neste dispositivo. Com uma cópia de segurança, podem ser totalmente recuperados após uma troca de dispositivo, uma reinstalação ou uma eliminação acidental.",
+        "O mais seguro é guardar o ficheiro fora do dispositivo, por exemplo num serviço de armazenamento na nuvem ou no computador."
+      ]
+    },
+    "backupImport": {
+      "title": "Restaurar cópia de segurança",
+      "paragraphs": [
+        "Ao restaurar, todos os dados de um ficheiro de cópia são importados.",
+        "Os dados atuais neste dispositivo são totalmente substituídos. Antes disso, a app mostra a data da cópia e quantas crianças e movimentos contém.",
+        "O PIN, o aspeto e o idioma também são importados da cópia."
+      ]
+    },
+    "transactionsTotal": {
+      "title": "Total",
+      "paragraphs": [
+        "Este cartão resume todos os movimentos desde o primeiro.",
+        "As receitas e as despesas são somadas em separado; o saldo é a diferença. Os adiantamentos e as suas devoluções não contam como receitas nem despesas, porque apenas movimentam dinheiro.",
+        "Se houver um adiantamento ou obrigações em aberto, também são mostrados."
+      ]
     }
   },
   "navigation": {
@@ -796,9 +844,7 @@
   },
   "appearance": {
     "themeTitle": "Esquema de cores",
-    "instantHint": "Aplicado e guardado de imediato.",
     "accentTitle": "Cor de destaque",
-    "accentSubtitle": "A cor de destaque é usada em botões, ícones e barras de progresso em toda a app.",
     "presetsLabel": "Sugestões de cores",
     "colors": {
       "purple": "Roxo",
@@ -813,7 +859,7 @@
     "customColor": "Outra cor …",
     "savedCustomColor": "A minha cor",
     "customColorHint": "A tua seleção só é aplicada ao escolher Guardar.",
-    "accentHint": "As cores da lista são aplicadas de imediato. Uma cor personalizada só é aplicada ao escolher Guardar.",
+    "accentHint": "Cor de botões, ícones e barras de progresso.",
     "colorPickerLabel": "Seletor de cor",
     "hue": "Tonalidade",
     "saturation": "Saturação",
@@ -822,7 +868,7 @@
     "hexHint": "Por exemplo #118ab2 ou #123.",
     "hexError": "Introduz um código de cor hexadecimal válido, por exemplo #118ab2.",
     "preview": "Pré-visualização",
-    "previewButton": "Botão de exemplo",
+    "previewFill": "Superfície de destaque",
     "previewBadge": "Etiqueta",
     "languageTitle": "Idioma",
     "languageSaved": "Idioma guardado.",
@@ -831,14 +877,15 @@
       "light": "Claro",
       "dark": "Escuro"
     },
-    "themeSystemHint": "Sistema usa automaticamente a definição de visualização do teu dispositivo.",
     "motionTitle": "Movimento reduzido",
     "motions": {
       "system": "Sistema",
       "on": "Ativado",
       "off": "Desativado"
     },
-    "motionSystemHint": "Sistema usa automaticamente a definição de movimento do teu dispositivo."
+    "themeHint": "Aspeto claro ou escuro da app.",
+    "motionHint": "Reduzir as animações da app.",
+    "languageHint": "Idioma de todos os textos da app."
   },
   "symbols": {
     "categories": {
@@ -1064,7 +1111,7 @@
   "home": {
     "label": "Início",
     "childrenLabel": "Crianças",
-    "cardLabel": "{{name}}, saldo: {{balance}}",
-    "cardLabelWithGoal": "{{name}}, saldo: {{balance}}, {{goal}}"
+    "open": "Abrir",
+    "openLabel": "Abrir a conta de {{name}}"
   }
 }

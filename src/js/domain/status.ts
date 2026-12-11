@@ -106,7 +106,6 @@ export interface ChildCardGoal {
   goal: Pick<Goal, 'name' | 'targetAmount'>;
   status: GoalStatus;
   progressText: string;
-  summary: string;
 }
 
 /**
@@ -124,8 +123,7 @@ export function getChildCardGoal(
   const status = getGoalStatus(goal, balance, currency);
   const countText = t('goal.activeCount', { count: active.length });
   const progressText = status.state === 'reached' ? t('goal.reached') : t('format.percent', { value: status.pct });
-  const summary = t('goal.cardSummary', { countText, name: goal.name, progress: progressText });
-  return { count: active.length, countText, goal, status, progressText, summary };
+  return { count: active.length, countText, goal, status, progressText };
 }
 
 /**

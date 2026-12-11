@@ -6,8 +6,8 @@
     </${tag}>
     ${help ? helpButton(help) : ''}
   </div>
+  ${subtitle ? `<p class="section-header__subtitle"${subtitleId ? ` id="${subtitleId}"` : ''}>${escapeHtml(subtitle)}</p>` : ''}
   ${action || controls ? `<div class="section-header__actions">${controls ?? ''}${action ? renderAction(action) : ''}</div>` : ''}
-  ${subtitle ? `<p class="section-header__subtitle">${escapeHtml(subtitle)}</p>` : ''}
 </header>
 
 <!-- @block: action -->

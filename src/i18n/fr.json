@@ -29,7 +29,8 @@
     "completedBooking": "Obligation terminée",
     "detailOriginal": "Montant initial",
     "detailOpen": "Reste à rembourser",
-    "detailCreated": "Créée le"
+    "detailCreated": "Créée le",
+    "cardHint": "Dommages auxquels l'enfant participe."
   },
   "finance": {
     "title": "Avances",
@@ -75,7 +76,8 @@
     "repaidOf": "{{repaid}} sur {{total}} réglés",
     "repayFull": "Tout",
     "repayQuick": "Sélection rapide",
-    "manage": "Gérer les avances"
+    "manage": "Gérer les avances",
+    "cardHint": "Argent avancé et part déjà réglée."
   },
   "releaseNotes": {
     "version": "Version {{version}}",
@@ -208,7 +210,8 @@
     "deleteLabel": "Supprimer la règle d'argent de poche",
     "deleteTitle": "Supprimer la règle d'argent de poche ?",
     "deleteMessage": "La règle ({{amount}}, {{schedule}}) sera supprimée définitivement.",
-    "activeBadge": "Active"
+    "activeBadge": "Active",
+    "cardHint": "Versements automatiques réguliers."
   },
   "goal": {
     "title": "Objectifs d'épargne",
@@ -226,7 +229,6 @@
     "reachedCount_other": "{{count}} objectifs d'épargne atteints !",
     "firstCreated": "Premier objectif d'épargne créé – continue comme ça !",
     "saved": "{{saved}} sur {{target}} économisés",
-    "cardSummary": "{{countText}}, {{name}} : {{progress}}",
     "activeCount_one": "{{count}} objectif d'épargne actif",
     "activeCount_many": "{{count}} objectifs d'épargne actifs",
     "activeCount_other": "{{count}} objectifs d'épargne actifs",
@@ -283,7 +285,8 @@
     "adjustGoal": "Ajuster l’objectif",
     "purchaseAdvance": "Dont {{amount}} en avance.",
     "purchaseAdvanceFee": "Dont {{amount}} en avance, plus {{fee}} de frais d'avance.",
-    "plannedPriceDetail": "Prévu : {{amount}}"
+    "plannedPriceDetail": "Prévu : {{amount}}",
+    "cardHint": "Pour quoi on épargne et ce qui manque encore."
   },
   "dashboard": {
     "activityTitle": "Activité",
@@ -318,7 +321,8 @@
     "chartTransactions_other": "{{count}} opérations",
     "chartNoTransactions": "Aucune opération sur cette période",
     "chartAdvances": "Avance {{amount}} (pas comptée comme revenu)",
-    "chartRepayments": "Règlement d'avance {{amount}} (pas compté comme dépense)"
+    "chartRepayments": "Règlement d'avance {{amount}} (pas compté comme dépense)",
+    "activityCardHint": "Revenus et dépenses au fil du temps."
   },
   "transaction": {
     "recentTitle": "Dernières opérations",
@@ -382,9 +386,10 @@
     "countFor_many": "{{count}} opérations pour {{name}}",
     "countFor_other": "{{count}} opérations pour {{name}}",
     "totalTitle": "Total",
-    "totalSince": "Depuis {{date}}",
+    "totalSince": "Tous les revenus et dépenses depuis {{date}}.",
     "details": "Détails",
-    "openLabel": "Actuellement en cours"
+    "openLabel": "Actuellement en cours",
+    "totalHint": "Tous les revenus et dépenses."
   },
   "wallet": {
     "income": "Revenu",
@@ -457,12 +462,14 @@
     "currentPin": "PIN actuel",
     "newPin": "Nouveau PIN",
     "newPinHint": "4 à 12 chiffres",
-    "newPinConfirm": "Confirmer le nouveau PIN"
+    "newPinConfirm": "Confirmer le nouveau PIN",
+    "currencyHint": "S'affiche avec tous les montants de l'appli.",
+    "changePinHint": "Remplace ton PIN actuel par un nouveau."
   },
   "security": {
     "title": "Sécurité",
     "pinProtection": "Protection par PIN",
-    "pinProtectionHint": "Demande le PIN avant les opérations et les modifications des enfants ou des règles d’argent de poche, et verrouille la gestion.",
+    "pinProtectionHint": "Protège les opérations, les modifications et la gestion par un PIN.",
     "setPinTitle": "Définir le PIN",
     "setPinHint": "Le PIN sera désormais demandé avant les modifications importantes et à l’ouverture de la gestion.",
     "pin": "PIN",
@@ -490,10 +497,10 @@
     "never": "Aucune sauvegarde pour l'instant",
     "version": "Version de la sauvegarde",
     "exportTitle": "Créer une sauvegarde",
-    "exportText": "Enregistre les enfants, opérations, objectifs d'épargne, règles d'argent de poche, réglages, PIN et apparence dans un fichier.",
+    "exportText": "Enregistre toutes les données dans un fichier.",
     "create": "Créer une sauvegarde",
     "importTitle": "Restaurer une sauvegarde",
-    "importText": "Reprend toutes les données d'un fichier de sauvegarde. Les données actuelles de cet appareil seront remplacées.",
+    "importText": "Remplace les données de cet appareil par une sauvegarde.",
     "restore": "Restaurer la sauvegarde",
     "shareTitle": "Enregistrer la sauvegarde KidsWallet",
     "confirmTitle": "Restaurer la sauvegarde ?",
@@ -517,7 +524,8 @@
       "unsupportedVersion": "Cette version de sauvegarde n'est pas prise en charge.",
       "corrupt": "Le fichier de sauvegarde est endommagé.",
       "migrationFailed": "La sauvegarde n'a pas pu être mise à jour vers la version actuelle."
-    }
+    },
+    "statusHint": "Date de la dernière sauvegarde."
   },
   "validation": {
     "nameRequired": "Saisis un nom.",
@@ -730,7 +738,7 @@
       ]
     },
     "pin": {
-      "title": "PIN",
+      "title": "Protection par PIN",
       "paragraphs": [
         "La protection par PIN est facultative. Lorsqu’elle est activée, l’appli demande le PIN avant toute modification du solde, des enfants ou des règles d’argent de poche et verrouille la gestion.",
         "Les enfants peuvent consulter leur compte à tout moment, mais avec la protection par PIN ils ne peuvent pas enregistrer de montants, modifier des règles ni supprimer des enfants.",
@@ -776,6 +784,46 @@
         "Toutes les données sont stockées uniquement sur cet appareil. Avec une sauvegarde, tu peux tout récupérer après un changement d'appareil, une réinstallation ou une suppression accidentelle.",
         "Le plus sûr est de conserver le fichier en dehors de l'appareil, par exemple dans un stockage cloud ou sur un ordinateur."
       ]
+    },
+    "pinChange": {
+      "title": "Modifier le PIN",
+      "paragraphs": [
+        "Ici, tu remplaces le PIN actuel par un nouveau.",
+        "Pour confirmer, saisis d'abord le PIN actuel. Le nouveau PIN comporte 4 à 12 chiffres et doit être saisi deux fois à l'identique.",
+        "Le nouveau PIN s'applique immédiatement à toutes les actions protégées et à l'ouverture de la gestion."
+      ]
+    },
+    "backupStatus": {
+      "title": "Dernière sauvegarde",
+      "paragraphs": [
+        "Ici, tu vois quand la dernière sauvegarde a été créée sur cet appareil.",
+        "Crée régulièrement une sauvegarde, surtout avant de changer d'appareil ou de réinstaller l'appli.",
+        "La version de sauvegarde décrit le format du fichier."
+      ]
+    },
+    "backupExport": {
+      "title": "Créer une sauvegarde",
+      "paragraphs": [
+        "Une sauvegarde enregistre toutes les données de cette appli dans un fichier : enfants, opérations, objectifs d'épargne, règles d'argent de poche, réglages, PIN et apparence.",
+        "Toutes les données sont stockées uniquement sur cet appareil. Avec une sauvegarde, tu peux tout récupérer après un changement d'appareil, une réinstallation ou une suppression accidentelle.",
+        "Le plus sûr est de conserver le fichier en dehors de l'appareil, par exemple dans un stockage cloud ou sur un ordinateur."
+      ]
+    },
+    "backupImport": {
+      "title": "Restaurer une sauvegarde",
+      "paragraphs": [
+        "La restauration reprend toutes les données d'un fichier de sauvegarde.",
+        "Les données actuelles de cet appareil sont entièrement remplacées. Avant cela, l'appli indique la date de la sauvegarde et combien d'enfants et d'opérations elle contient.",
+        "Le PIN, l'apparence et la langue sont aussi repris de la sauvegarde."
+      ]
+    },
+    "transactionsTotal": {
+      "title": "Total",
+      "paragraphs": [
+        "Cette carte résume toutes les opérations depuis la première.",
+        "Les revenus et les dépenses sont additionnés séparément ; le solde est la différence. Les avances et leurs règlements ne comptent ni comme revenus ni comme dépenses, car ils ne font que déplacer de l'argent.",
+        "S'il y a une avance ou des obligations en cours, elles sont aussi affichées."
+      ]
     }
   },
   "navigation": {
@@ -796,9 +844,7 @@
   },
   "appearance": {
     "themeTitle": "Jeu de couleurs",
-    "instantHint": "Appliqué et enregistré immédiatement.",
     "accentTitle": "Couleur d'accent",
-    "accentSubtitle": "La couleur d'accent est utilisée pour les boutons, icônes et barres de progression dans toute l'appli.",
     "presetsLabel": "Suggestions de couleurs",
     "colors": {
       "purple": "Mauve",
@@ -813,7 +859,7 @@
     "customColor": "Autre couleur …",
     "savedCustomColor": "Ma couleur",
     "customColorHint": "Ta sélection ne sera appliquée qu'après avoir choisi Enregistrer.",
-    "accentHint": "Les couleurs de la liste s'appliquent immédiatement. Une couleur personnalisée ne s'applique qu'après avoir choisi Enregistrer.",
+    "accentHint": "Couleur des boutons, icônes et barres de progression.",
     "colorPickerLabel": "Sélecteur de couleur",
     "hue": "Teinte",
     "saturation": "Saturation",
@@ -822,7 +868,7 @@
     "hexHint": "Par exemple #118ab2 ou #123.",
     "hexError": "Saisis un code couleur hexadécimal valide, par exemple #118ab2.",
     "preview": "Aperçu",
-    "previewButton": "Bouton d'exemple",
+    "previewFill": "Surface d'accent",
     "previewBadge": "Badge",
     "languageTitle": "Langue",
     "languageSaved": "Langue enregistrée.",
@@ -831,14 +877,15 @@
       "light": "Clair",
       "dark": "Sombre"
     },
-    "themeSystemHint": "Système utilise automatiquement le réglage d’affichage de ton appareil.",
     "motionTitle": "Animations réduites",
     "motions": {
       "system": "Système",
       "on": "Activé",
       "off": "Désactivé"
     },
-    "motionSystemHint": "Système utilise automatiquement le réglage de mouvement de ton appareil."
+    "themeHint": "Affichage clair ou sombre de l'appli.",
+    "motionHint": "Réduire les animations de l'appli.",
+    "languageHint": "Langue de tous les textes de l'appli."
   },
   "symbols": {
     "categories": {
@@ -1064,7 +1111,7 @@
   "home": {
     "label": "Accueil",
     "childrenLabel": "Enfants",
-    "cardLabel": "{{name}}, solde : {{balance}}",
-    "cardLabelWithGoal": "{{name}}, solde : {{balance}}, {{goal}}"
+    "open": "Ouvrir",
+    "openLabel": "Ouvrir le compte de {{name}}"
   }
 }

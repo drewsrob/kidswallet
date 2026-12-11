@@ -2,83 +2,84 @@
 <section class="appearance-view view-section" aria-label="${t('navigation.appearance')}">
   ${sectionHeader({ level: 1, title: t('navigation.appearance') })}
 
-  <div class="appearance-card card">
-    ${sectionHeader({ icon: 'moon', id: 'appearance-theme-title', title: t('appearance.themeTitle'), help: 'theme' })}
-    <div class="appearance-choices appearance-themes" role="radiogroup"
-      aria-labelledby="appearance-theme-title" aria-describedby="appearance-theme-hint">
-      ${themes.map(th => `
-        <label class="appearance-choice${th.value === theme ? ' active' : ''}">
-          <input type="radio" name="app-theme" id="appearance-theme-${th.value}"
-            value="${th.value}"${th.value === theme ? ' checked' : ''}>
-          <span>${th.label}</span>
-        </label>
-      `).join('')}
-    </div>
-    <p class="appearance-hint" id="appearance-theme-hint">${t('appearance.themeSystemHint')}</p>
-  </div>
+  ${renderCard({
+    icon: 'moon', id: 'appearance-theme-title', title: t('appearance.themeTitle'), subtitle: t('appearance.themeHint'), subtitleId: 'appearance-theme-hint', help: 'theme',
+    className: 'appearance-card',
+    body: `
+      <div class="appearance-choices appearance-themes" role="radiogroup"
+        aria-labelledby="appearance-theme-title" aria-describedby="appearance-theme-hint">
+        ${themes.map(th => `
+          <label class="appearance-choice${th.value === theme ? ' active' : ''}">
+            <input type="radio" name="app-theme" id="appearance-theme-${th.value}"
+              value="${th.value}"${th.value === theme ? ' checked' : ''}>
+            <span>${th.label}</span>
+          </label>
+        `).join('')}
+      </div>`,
+  })}
 
-  <div class="appearance-card card">
-    ${sectionHeader({ icon: 'wind', id: 'appearance-motion-title', title: t('appearance.motionTitle'), help: 'motion' })}
-    <div class="appearance-choices appearance-motion" role="radiogroup"
-      aria-labelledby="appearance-motion-title" aria-describedby="appearance-motion-hint">
-      ${motions.map(m => `
-        <label class="appearance-choice${m.value === motion ? ' active' : ''}">
-          <input type="radio" name="app-motion" id="appearance-motion-${m.value}"
-            value="${m.value}"${m.value === motion ? ' checked' : ''}>
-          <span>${m.label}</span>
-        </label>
-      `).join('')}
-    </div>
-    <p class="appearance-hint" id="appearance-motion-hint">${t('appearance.motionSystemHint')}</p>
-  </div>
+  ${renderCard({
+    icon: 'wind', id: 'appearance-motion-title', title: t('appearance.motionTitle'), subtitle: t('appearance.motionHint'), subtitleId: 'appearance-motion-hint', help: 'motion',
+    className: 'appearance-card',
+    body: `
+      <div class="appearance-choices appearance-motion" role="radiogroup"
+        aria-labelledby="appearance-motion-title" aria-describedby="appearance-motion-hint">
+        ${motions.map(m => `
+          <label class="appearance-choice${m.value === motion ? ' active' : ''}">
+            <input type="radio" name="app-motion" id="appearance-motion-${m.value}"
+              value="${m.value}"${m.value === motion ? ' checked' : ''}>
+            <span>${m.label}</span>
+          </label>
+        `).join('')}
+      </div>`,
+  })}
 
-  <div class="appearance-card card">
-    ${sectionHeader({
-      icon: 'palette', title: t('appearance.accentTitle'), help: 'accentColor',
-      subtitle: t('appearance.accentSubtitle'),
-    })}
-
-    <!-- Preset swatches -->
-    <div class="appearance-presets" role="group" aria-label="${t('appearance.presetsLabel')}">
-      ${presetMarkup}
-    </div>
-
-    <button class="appearance-wheel-row" id="appearance-color-button" type="button" aria-haspopup="dialog">
-      <span class="appearance-wheel-swatch" id="appearance-wheel-swatch" style="background: ${custom ?? current}"></span>
-      <span class="appearance-wheel-text">${t('appearance.customColor')}</span>
-      <span class="appearance-wheel-arrow" aria-hidden="true">›</span>
-    </button>
-
-    <!-- Live-Vorschau -->
-    <div class="appearance-preview">
-      <span class="appearance-preview-label">${t('appearance.preview')}</span>
-      <div class="appearance-preview-row">
-        <button class="btn btn-primary" id="appearance-preview-btn" type="button" tabindex="-1" aria-hidden="true">${t('appearance.previewButton')}</button>
-        <div
-          class="appearance-preview-badge"
-          id="appearance-preview-badge"
-          style="background: color-mix(in srgb, ${current} 15%, transparent); color: var(--accent-text)"
-        >${t('appearance.previewBadge')}</div>
+  ${renderCard({
+    icon: 'palette', id: 'appearance-accent-title', title: t('appearance.accentTitle'), help: 'accentColor',
+    subtitle: t('appearance.accentHint'),
+    className: 'appearance-card',
+    body: `
+      <div class="appearance-card__body">
+      <div class="appearance-presets" role="group" aria-label="${t('appearance.presetsLabel')}">
+        ${presetMarkup}
       </div>
-    </div>
 
-    <p class="appearance-hint">${t('appearance.accentHint')}</p>
-  </div>
+      <button class="appearance-wheel-row" id="appearance-color-button" type="button" aria-haspopup="dialog">
+        <span class="appearance-wheel-swatch" id="appearance-wheel-swatch" style="background: ${custom ?? current}"></span>
+        <span class="appearance-wheel-text">${t('appearance.customColor')}</span>
+        <span class="appearance-wheel-arrow" aria-hidden="true">›</span>
+      </button>
 
-  <div class="appearance-card card">
-    ${sectionHeader({ icon: 'globe', id: 'appearance-language-title', title: t('appearance.languageTitle'), help: 'language' })}
-    <div class="appearance-choices appearance-languages" role="radiogroup"
-      aria-labelledby="appearance-language-title" aria-describedby="appearance-language-hint">
-      ${languages.map(l => `
-        <label class="appearance-choice${l.code === language ? ' active' : ''}" lang="${l.code}">
-          <input type="radio" name="app-language" id="appearance-language-${l.code}"
-            value="${l.code}"${l.code === language ? ' checked' : ''}>
-          <span>${l.label}</span>
-        </label>
-      `).join('')}
-    </div>
-    <p class="appearance-hint" id="appearance-language-hint">${t('appearance.instantHint')}</p>
-  </div>
+      <div class="appearance-preview">
+        <span class="appearance-preview-label">${t('appearance.preview')}</span>
+        <div class="appearance-preview-row">
+          <span class="appearance-preview-fill">${t('appearance.previewFill')}</span>
+          <div
+            class="appearance-preview-badge"
+            id="appearance-preview-badge"
+            style="background: color-mix(in srgb, ${current} 15%, transparent); color: var(--accent-text)"
+          >${t('appearance.previewBadge')}</div>
+        </div>
+      </div>
+
+      </div>`,
+  })}
+
+  ${renderCard({
+    icon: 'globe', id: 'appearance-language-title', title: t('appearance.languageTitle'), subtitle: t('appearance.languageHint'), subtitleId: 'appearance-language-hint', help: 'language',
+    className: 'appearance-card',
+    body: `
+      <div class="appearance-choices appearance-languages" role="radiogroup"
+        aria-labelledby="appearance-language-title" aria-describedby="appearance-language-hint">
+        ${languages.map(l => `
+          <label class="appearance-choice${l.code === language ? ' active' : ''}" lang="${l.code}">
+            <input type="radio" name="app-language" id="appearance-language-${l.code}"
+              value="${l.code}"${l.code === language ? ' checked' : ''}>
+            <span>${l.label}</span>
+          </label>
+        `).join('')}
+      </div>`,
+  })}
 </section>
 
 <!-- @block: presets -->

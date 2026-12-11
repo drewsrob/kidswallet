@@ -29,7 +29,8 @@
     "completedBooking": "Obligation completed",
     "detailOriginal": "Original amount",
     "detailOpen": "Still open",
-    "detailCreated": "Created on"
+    "detailCreated": "Created on",
+    "cardHint": "Damages the child is contributing to."
   },
   "finance": {
     "title": "Advances",
@@ -75,7 +76,8 @@
     "repaidOf": "{{repaid}} of {{total}} paid back",
     "repayFull": "In full",
     "repayQuick": "Quick select",
-    "manage": "Manage advances"
+    "manage": "Manage advances",
+    "cardHint": "Money advanced and how much of it has been paid back."
   },
   "common": {
     "appName": "KidsWallet",
@@ -198,7 +200,8 @@
     "deleteLabel": "Delete allowance rule",
     "deleteTitle": "Delete allowance rule?",
     "deleteMessage": "The rule ({{amount}}, {{schedule}}) will be permanently deleted.",
-    "activeBadge": "Active"
+    "activeBadge": "Active",
+    "cardHint": "Regular automatic payouts."
   },
   "goal": {
     "title": "Savings goals",
@@ -215,7 +218,6 @@
     "reachedCount_other": "{{count}} savings goals reached!",
     "firstCreated": "First savings goal created – keep it up!",
     "saved": "{{saved}} of {{target}} saved",
-    "cardSummary": "{{countText}}, {{name}}: {{progress}}",
     "activeCount_one": "{{count}} active savings goal",
     "activeCount_other": "{{count}} active savings goals",
     "titleCreate": "Create savings goal",
@@ -269,7 +271,8 @@
     "adjustGoal": "Adjust goal",
     "purchaseAdvance": "{{amount}} of it as an advance.",
     "purchaseAdvanceFee": "{{amount}} of it as an advance, plus a {{fee}} advance fee.",
-    "plannedPriceDetail": "Planned: {{amount}}"
+    "plannedPriceDetail": "Planned: {{amount}}",
+    "cardHint": "What's being saved for and how much is still missing."
   },
   "dashboard": {
     "activityTitle": "Activity",
@@ -302,11 +305,12 @@
     "chartTransactions_other": "{{count}} transactions",
     "chartNoTransactions": "No transactions in this period",
     "chartAdvances": "Advance {{amount}} (not counted as income)",
-    "chartRepayments": "Advance payback {{amount}} (not counted as an expense)"
+    "chartRepayments": "Advance payback {{amount}} (not counted as an expense)",
+    "activityCardHint": "Income and expenses over time."
   },
   "transaction": {
     "recentTitle": "Recent transactions",
-    "recentHint": "Showing transactions from the last 7 days.",
+    "recentHint": "Transactions from the last 7 days.",
     "emptyTitle": "No transactions yet",
     "emptyText": "No transactions have been recorded for this child yet.",
     "earnTitle": "Record income",
@@ -365,9 +369,10 @@
     "countFor_one": "{{count}} transaction for {{name}}",
     "countFor_other": "{{count}} transactions for {{name}}",
     "totalTitle": "Total",
-    "totalSince": "Since {{date}}",
+    "totalSince": "All income and expenses since {{date}}.",
     "details": "Details",
-    "openLabel": "Currently open"
+    "openLabel": "Currently open",
+    "totalHint": "All income and expenses."
   },
   "wallet": {
     "income": "Income",
@@ -540,12 +545,14 @@
     "currentPin": "Current PIN",
     "newPin": "New PIN",
     "newPinHint": "4–12 digits",
-    "newPinConfirm": "Repeat new PIN"
+    "newPinConfirm": "Repeat new PIN",
+    "currencyHint": "Shown with every amount in the app.",
+    "changePinHint": "Replaces your current PIN with a new one."
   },
   "security": {
     "title": "Security",
     "pinProtection": "PIN protection",
-    "pinProtectionHint": "Asks for the PIN before bookings and changes to children or allowance rules, and locks the management area.",
+    "pinProtectionHint": "Protects bookings, changes and the management area with a PIN.",
     "setPinTitle": "Set PIN",
     "setPinHint": "From now on, the PIN will be requested before critical changes and when opening the management area.",
     "pin": "PIN",
@@ -573,10 +580,10 @@
     "never": "No backup created yet",
     "version": "Backup version",
     "exportTitle": "Create backup",
-    "exportText": "Saves children, transactions, savings goals, allowance rules, settings, PIN and appearance in one file.",
+    "exportText": "Saves all data in one file.",
     "create": "Create backup",
     "importTitle": "Restore backup",
-    "importText": "Imports all data from a backup file. The current data on this device will be replaced.",
+    "importText": "Replaces the data on this device with a backup.",
     "restore": "Restore backup",
     "shareTitle": "Save KidsWallet backup",
     "confirmTitle": "Restore backup?",
@@ -598,7 +605,8 @@
       "unsupportedVersion": "This backup version isn't supported.",
       "corrupt": "The backup file is damaged.",
       "migrationFailed": "The backup couldn't be updated to the current version."
-    }
+    },
+    "statusHint": "When a backup was last created."
   },
   "validation": {
     "nameRequired": "Please enter a name.",
@@ -811,7 +819,7 @@
       ]
     },
     "pin": {
-      "title": "PIN",
+      "title": "PIN protection",
       "paragraphs": [
         "PIN protection is optional. When it is enabled, the app asks for the PIN before changes to balances, children or allowance rules and locks the management area.",
         "Children can view their account at any time, but with PIN protection they can’t record amounts, change rules or delete children.",
@@ -857,6 +865,46 @@
         "All data is stored only on this device. With a backup, everything can be fully restored after switching devices, reinstalling or accidental deletion.",
         "It's safest to keep the file outside the device, for example in cloud storage or on a computer."
       ]
+    },
+    "pinChange": {
+      "title": "Change PIN",
+      "paragraphs": [
+        "Here you replace the existing PIN with a new one.",
+        "First enter the current PIN to confirm. The new PIN has 4 to 12 digits and must be entered the same way twice.",
+        "The new PIN applies immediately to all protected actions and when opening the management area."
+      ]
+    },
+    "backupStatus": {
+      "title": "Last backup",
+      "paragraphs": [
+        "Here you can see when a backup was last created on this device.",
+        "Create backups regularly – especially before switching devices or reinstalling.",
+        "The backup version describes the file format of the backup."
+      ]
+    },
+    "backupExport": {
+      "title": "Create backup",
+      "paragraphs": [
+        "A backup saves all data of this app in one file: children, transactions, savings goals, allowance rules, settings, PIN and appearance.",
+        "All data is stored only on this device. With a backup, everything can be fully restored after switching devices, reinstalling or accidental deletion.",
+        "It's safest to keep the file outside the device, for example in cloud storage or on a computer."
+      ]
+    },
+    "backupImport": {
+      "title": "Restore backup",
+      "paragraphs": [
+        "Restoring imports all data from a backup file.",
+        "The current data on this device is completely replaced. Beforehand, the app shows when the backup was made and how many children and transactions it contains.",
+        "PIN, appearance and language are also restored from the backup."
+      ]
+    },
+    "transactionsTotal": {
+      "title": "Total",
+      "paragraphs": [
+        "This card sums up all transactions since the first one.",
+        "Income and expenses are added up separately; the balance is the difference. Advances and advance paybacks don't count as income or expenses because they only move money around.",
+        "If there is an open advance or open obligations, they are shown as well."
+      ]
     }
   },
   "navigation": {
@@ -877,9 +925,7 @@
   },
   "appearance": {
     "themeTitle": "Colour scheme",
-    "instantHint": "Applied and saved instantly.",
     "accentTitle": "Accent colour",
-    "accentSubtitle": "The accent colour is used for buttons, icons and progress bars throughout the app.",
     "presetsLabel": "Colour presets",
     "colors": {
       "purple": "Purple",
@@ -894,7 +940,7 @@
     "customColor": "Custom colour …",
     "savedCustomColor": "My colour",
     "customColorHint": "Your selection is only applied when you choose Save.",
-    "accentHint": "Colours from the list apply instantly. A custom colour is only applied when you choose Save.",
+    "accentHint": "Colour for buttons, icons and progress bars.",
     "colorPickerLabel": "Colour picker",
     "hue": "Hue",
     "saturation": "Saturation",
@@ -903,7 +949,7 @@
     "hexHint": "For example #118ab2 or #123.",
     "hexError": "Enter a valid hex colour code, for example #118ab2.",
     "preview": "Preview",
-    "previewButton": "Sample button",
+    "previewFill": "Accent surface",
     "previewBadge": "Badge",
     "languageTitle": "Language",
     "languageSaved": "Language saved.",
@@ -912,14 +958,15 @@
       "light": "Light",
       "dark": "Dark"
     },
-    "themeSystemHint": "System automatically uses your device’s display setting.",
     "motionTitle": "Reduced motion",
     "motions": {
       "system": "System",
       "on": "On",
       "off": "Off"
     },
-    "motionSystemHint": "System automatically uses your device’s motion setting."
+    "themeHint": "Light or dark look of the app.",
+    "motionHint": "Reduce animations in the app.",
+    "languageHint": "Language of all texts in the app."
   },
   "symbols": {
     "categories": {
@@ -1145,7 +1192,7 @@
   "home": {
     "label": "Home",
     "childrenLabel": "Children",
-    "cardLabel": "{{name}}, balance: {{balance}}",
-    "cardLabelWithGoal": "{{name}}, balance: {{balance}}, {{goal}}"
+    "open": "Open",
+    "openLabel": "Open {{name}}'s account"
   }
 }

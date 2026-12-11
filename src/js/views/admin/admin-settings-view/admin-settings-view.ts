@@ -18,7 +18,9 @@ const blocks = parseBlocks(settingsHtml);
 function guardSubmit(form: HTMLElement, fn: () => Promise<void>): (e: Event) => Promise<void> {
   return async (e) => {
     e.preventDefault();
-    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    // Der Absende-Button steht in der Card-Fußleiste und ist über form="…" mit dem Formular verbunden
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')
+      ?? document.querySelector<HTMLButtonElement>(`button[type="submit"][form="${form.id}"]`);
     if (btn?.disabled) return;
     if (btn) btn.disabled = true;
     try { await fn(); } finally { if (btn) btn.disabled = false; }

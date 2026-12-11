@@ -43,20 +43,17 @@
   }
 
   /* â”€â”€ Kind-Karte â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* Hero-Card (components/card) mit den Farben des jeweiligen Kindes;
+     die Farbstopps kommen per Inline-Style (heroGradient) */
   .child-card {
-    border-radius: var(--radius-xl);
-    padding: var(--space-xl) var(--space-lg);
-    box-shadow: var(--shadow-md);
-    cursor: pointer;
-    text-align: center;
-    transition: transform var(--transition), box-shadow var(--transition);
-    /* Subtiler tonaler Verlauf (Kinderfarbe → leicht dunkler); Stopps kommen per Inline-Style (heroGradient) */
-    --card-start: var(--card-start-l, var(--card-primary, var(--color-primary)));
-    --card-end: var(--card-end-l, var(--card-primary, var(--color-primary)));
-    --card-on-primary: var(--card-ink-l, #000000);
-    --hero-status-ink: var(--card-on-primary);
+    --hero-start: var(--card-start-l, var(--card-primary, var(--color-primary)));
+    --hero-end: var(--card-end-l, var(--card-primary, var(--color-primary)));
+    --hero-ink: var(--card-ink-l, #000000);
     --hero-overlay: var(--card-overlay-l, var(--palette-neutral-white));
-    background: radial-gradient(var(--hero-shape), var(--card-start) 0%, var(--card-end) 100%);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition);
   }
 
   .child-card:active {
@@ -65,34 +62,26 @@
   }
 
   [data-theme="dark"] .child-card {
-    --card-start: var(--card-start-d, var(--card-primary, var(--color-primary)));
-    --card-end: var(--card-end-d, var(--card-primary, var(--color-primary)));
-    --card-on-primary: var(--color-text);
+    --hero-start: var(--card-start-d, var(--card-primary, var(--color-primary)));
+    --hero-end: var(--card-end-d, var(--card-primary, var(--color-primary)));
+    --hero-ink: var(--color-text);
     --hero-overlay: var(--palette-neutral-black);
   }
 
-  .child-card__avatar {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--hero-overlay) 25%, transparent);
-    color: var(--card-on-primary);
-    display: grid;
-    place-items: center;
-    margin: 0 auto var(--space-md);
+  /* Footer bleibt bei unterschiedlich hohen Karten im Grid unten */
+  .child-card > .card-footer {
+    margin-top: auto;
   }
 
-  .child-card__name {
-    font-size: var(--text-xl);
-    font-weight: var(--font-bold);
-    margin-bottom: var(--space-xs);
-    color: var(--card-on-primary);
+  .child-card > :nth-last-child(2) {
+    margin-bottom: var(--space-md);
   }
 
   .child-card__balance {
-    font-size: var(--text-lg);
-    font-weight: var(--font-medium);
-    color: var(--card-on-primary);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 
   /* Sparzielbereich: dezente, transparente Fläche statt eigener Box (keine „Card in Card“) */
@@ -101,8 +90,7 @@
     padding: var(--space-sm) var(--space-ms);
     border-radius: var(--radius-md);
     background: color-mix(in srgb, var(--hero-overlay) 25%, transparent);
-    text-align: left;
-    color: var(--card-on-primary);
+    color: var(--hero-ink);
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
@@ -150,35 +138,46 @@
     height: 8px;
     width: 100%;
     margin-top: var(--space-xs);
-    background: color-mix(in srgb, var(--card-on-primary) 18%, transparent);
+    background: color-mix(in srgb, var(--hero-ink) 18%, transparent);
   }
 
   /* Füllung in Textfarbe: auf jeder Kartenfarbe sicher erkennbar */
   .child-card__goals-bar .progress-fill {
-    background: var(--card-on-primary);
+    background: var(--hero-ink);
   }
 
   /* â”€â”€ Kind-erstellen-Kachel â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  .child-card--add {
+  .child-card-add {
     background: transparent;
     /* Gestrichelte Kante ist die einzige Begrenzung: Bedienelement-Kontrast (≥ 3:1) */
     border: 2px dashed var(--color-control-border);
-    box-shadow: none;
+    border-radius: var(--hero-radius);
+    padding: var(--card-padding);
+    min-height: 160px;
     color: var(--color-text-muted);
     font-family: var(--font-family);
+    font-size: var(--card-title-size);
+    font-weight: var(--font-bold);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    --card-on-primary: var(--color-text-muted);
+    gap: var(--space-sm);
+    cursor: pointer;
+    transition: transform var(--transition);
   }
 
-  [data-theme="dark"] .child-card--add {
-    --card-on-primary: var(--color-text-muted);
+  .child-card-add:active {
+    transform: scale(0.97);
   }
 
-  .child-card--add .child-card__avatar {
+  .child-card-add__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
     background: var(--color-surface);
+    display: grid;
+    place-items: center;
   }
 
   /* â”€â”€ Verwaltungs-Zugang â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */

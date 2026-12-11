@@ -1,6 +1,7 @@
 // components/section-header/section-header.ts – Einheitlicher Kopf für Seiten, Cards und Bereiche
 //
 // Aufbau:  [Symbol] Titel                     [ⓘ]
+//          Beschreibung
 //                                        [Aktion]
 // Das Info-Icon gehört fest zur Titelzeile und steht rechts außen.
 // Die Aktion steht immer in einer eigenen Zeile darunter, rechtsbündig –
@@ -30,8 +31,10 @@ export interface SectionHeaderOptions {
   level?: 1 | 2 | 3;
   /** Symbol vor dem Titel */
   icon?: string;
-  /** Zusatzzeile unter dem Titel (Klartext) */
+  /** Zusatzzeile direkt unter dem Titel (Klartext) */
   subtitle?: string;
+  /** id der Zusatzzeile (z. B. für aria-describedby) */
+  subtitleId?: string;
   action?: SectionHeaderAction;
   /** fertiges HTML (z. B. Zeitraumfilter), steht in der Aktionszeile */
   controls?: string;
@@ -43,9 +46,9 @@ export interface SectionHeaderOptions {
 /**
  * @returns HTML
  */
-export function sectionHeader({ title, id, level = 2, icon, subtitle, action, controls, help, className = '' }: SectionHeaderOptions): string {
+export function sectionHeader({ title, id, level = 2, icon, subtitle, subtitleId, action, controls, help, className = '' }: SectionHeaderOptions): string {
   return render(blocks.header, {
-    title, id, level, subtitle, action, controls, help, className, renderAction,
+    title, id, level, subtitle, subtitleId, action, controls, help, className, renderAction,
     tag: `h${level}`,
     iconName: icon,
     iconSize: level === 1 ? 24 : 18,

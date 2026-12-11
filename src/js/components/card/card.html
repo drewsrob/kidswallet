@@ -1,0 +1,14 @@
+<!-- @block: card -->
+<${tag} class="card section-card${className ? ` ${className}` : ''}"${elementId ? ` id="${elementId}"` : ''}${labelledBy ? ` aria-labelledby="${labelledBy}"` : ''}${attrs}>
+  ${header}
+  ${body}
+  ${footer}
+</${tag}>
+
+<!-- @block: footer -->
+<footer class="card-footer${className ? ` ${className}` : ''}">${content}</footer>
+
+<!-- @block: action -->
+<${tag} class="btn btn-ghost card-footer__action${tone === 'danger' ? ' card-footer__action--danger' : ''}${className ? ` ${className}` : ''}"${id ? ` id="${id}"` : ''}${href ? ` href="${href}"` : ` type="${type}"`}${form ? ` form="${form}"` : ''}${ariaLabel ? ` aria-label="${ariaLabel}"` : ''}${attrs}${disabled ? ' disabled' : ''}>
+  ${iconName ? icon(iconName, { size: 18 }) : ''}<span>${label}</span>${iconEndName ? icon(iconEndName, { size: 18 }) : ''}
+</${tag}>

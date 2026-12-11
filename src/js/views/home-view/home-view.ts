@@ -69,23 +69,16 @@ export default class HomeView {
 
     const grid = document.getElementById('children-grid');
     if (grid) {
+      // Ganze Karte ist Klickfläche; Tastatur und Screenreader nutzen den Link im Footer
       const cardHandler = (e: Event) => {
-        const card = (e.target as HTMLElement).closest<HTMLElement>('[data-child-id]');
+        const target = e.target as HTMLElement;
+        if (target.closest('a, button')) return;
+        const card = target.closest<HTMLElement>('[data-child-id]');
         if (!card) return;
         location.hash = `#/wallet/${card.dataset.childId}`;
       };
       grid.addEventListener('click', cardHandler);
       this._handlers.push({ el: grid, type: 'click', fn: cardHandler });
-
-      const keyHandler = (e: KeyboardEvent) => {
-        if (e.key !== 'Enter' && e.key !== ' ') return;
-        const card = (e.target as HTMLElement).closest<HTMLElement>('[data-child-id]');
-        if (!card) return;
-        e.preventDefault();
-        location.hash = `#/wallet/${card.dataset.childId}`;
-      };
-      grid.addEventListener('keydown', keyHandler);
-      this._handlers.push({ el: grid, type: 'keydown', fn: keyHandler as EventListener });
     }
   }
 

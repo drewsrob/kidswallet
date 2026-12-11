@@ -1,61 +1,20 @@
-/* ui/cards.css – Cards mit optionaler Fußzeile für Aktionen */
+/* ui/cards.css – Card-Grundflächen; Kopf und Fußleiste: components/card */
 
 @layer ui {
   .card {
     background: var(--color-surface);
-    border-radius: var(--radius-lg);
+    border-radius: var(--card-radius);
     padding: var(--card-padding);
     box-shadow: var(--surface-edge), var(--shadow-md);
   }
 
   .card-sm {
     padding: var(--space-md);
-    border-radius: var(--radius-md);
+    border-radius: var(--card-radius);
   }
 
   .card-tinted {
     background: var(--child-light);
     border: 1px solid color-mix(in srgb, var(--child-primary) 20%, transparent);
   }
-
-  /* Fußzeile reicht bis an die Card-Unterkante: Buttons sitzen mittig zwischen Trennlinie und Rand */
-  .card-footer {
-    display: flex;
-    margin: var(--space-md) calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding));
-    border-top: 1px solid var(--color-border);
-  }
-
-  .card-footer__action {
-    flex: 1 1 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-xs);
-    min-width: 0;
-    min-height: 52px;
-    padding: var(--space-sm);
-    border-radius: 0;
-    color: var(--child-text);
-    font-weight: var(--font-medium);
-    line-height: 1.25;
-    text-align: center;
-    white-space: normal;
-    text-decoration: none;
-  }
-
-  .card-footer__action svg { flex-shrink: 0; }
-
-  .card-footer__action + .card-footer__action {
-    border-left: 1px solid var(--color-border);
-  }
-
-  /* Untere Ecken der Card übernehmen, damit Hover-/Fokusflächen nicht überstehen */
-  .card-footer__action:first-child { border-bottom-left-radius: var(--radius-lg); }
-  .card-footer__action:last-child { border-bottom-right-radius: var(--radius-lg); }
-
-  .card-footer__action:disabled {
-    color: var(--color-text-muted);
-  }
-
-  .card-footer__action--danger { color: var(--color-danger-text); }
 }

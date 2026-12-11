@@ -42,7 +42,8 @@
   }
 
   /* ── Kind-Kacheln: gestaffelt von links einblenden ──────────────────────── */
-  .child-card {
+  .child-card,
+  .child-card-add {
     animation: slideInLeft 380ms ease-out both;
     animation-delay: calc(var(--card-index, 0) * 80ms);
   }
@@ -86,6 +87,7 @@
   /* Reduzierte Bewegung: data-motion="reduce" setzt ui/motion.ts (System, An oder Aus).
      :where() hält die Spezifität der Regeln wie bei der früheren Media-Query. */
   :where(:root[data-motion="reduce"]) .child-card,
+  :where(:root[data-motion="reduce"]) .child-card-add,
   :where(:root[data-motion="reduce"]) .view-section,
   :where(:root[data-motion="reduce"]) .transaction-item            { animation: none; opacity: 1; transform: none; }
   :where(:root[data-motion="reduce"]) .progress-fill               { animation: none; width: var(--target-width, 0%); }

@@ -29,7 +29,8 @@
     "completedBooking": "Verpflichtung abgeschlossen",
     "detailOriginal": "Ursprünglicher Betrag",
     "detailOpen": "Noch offen",
-    "detailCreated": "Erstellt am"
+    "detailCreated": "Erstellt am",
+    "cardHint": "Schäden, an denen sich das Kind beteiligt."
   },
   "finance": {
     "title": "Vorschüsse",
@@ -75,7 +76,8 @@
     "repaidOf": "{{repaid}} von {{total}} ausgeglichen",
     "repayFull": "Vollständig",
     "repayQuick": "Schnellauswahl",
-    "manage": "Vorschüsse verwalten"
+    "manage": "Vorschüsse verwalten",
+    "cardHint": "Vorgestrecktes Geld und wie viel davon ausgeglichen ist."
   },
   "common": {
     "appName": "KidsWallet",
@@ -198,7 +200,8 @@
     "deleteLabel": "Taschengeld-Regel löschen",
     "deleteTitle": "Taschengeld-Regel löschen?",
     "deleteMessage": "Die Regel ({{amount}}, {{schedule}}) wird dauerhaft gelöscht.",
-    "activeBadge": "Aktiv"
+    "activeBadge": "Aktiv",
+    "cardHint": "Regelmäßige automatische Auszahlungen."
   },
   "goal": {
     "title": "Sparziele",
@@ -215,7 +218,6 @@
     "reachedCount_other": "{{count}} Sparziele erreicht!",
     "firstCreated": "Erstes Sparziel erstellt – weiter so!",
     "saved": "{{saved}} von {{target}} gespart",
-    "cardSummary": "{{countText}}, {{name}}: {{progress}}",
     "activeCount_one": "{{count}} Sparziel aktiv",
     "activeCount_other": "{{count}} Sparziele aktiv",
     "titleCreate": "Sparziel erstellen",
@@ -269,7 +271,8 @@
     "adjustGoal": "Ziel anpassen",
     "purchaseAdvance": "Davon {{amount}} als Vorschuss.",
     "purchaseAdvanceFee": "Davon {{amount}} als Vorschuss, zzgl. {{fee}} Vorschussgebühr.",
-    "plannedPriceDetail": "Geplant: {{amount}}"
+    "plannedPriceDetail": "Geplant: {{amount}}",
+    "cardHint": "Wofür gespart wird und wie viel noch fehlt."
   },
   "dashboard": {
     "activityTitle": "Aktivität",
@@ -302,11 +305,12 @@
     "chartTransactions_other": "{{count}} Buchungen",
     "chartNoTransactions": "Keine Buchungen in diesem Zeitraum",
     "chartAdvances": "Vorschuss {{amount}} (zählt nicht als Einnahme)",
-    "chartRepayments": "Vorschussausgleich {{amount}} (zählt nicht als Ausgabe)"
+    "chartRepayments": "Vorschussausgleich {{amount}} (zählt nicht als Ausgabe)",
+    "activityCardHint": "Einnahmen und Ausgaben im Zeitverlauf."
   },
   "transaction": {
     "recentTitle": "Letzte Buchungen",
-    "recentHint": "Hier siehst du die Buchungen der letzten 7 Tage.",
+    "recentHint": "Buchungen der letzten 7 Tage.",
     "emptyTitle": "Noch keine Buchungen",
     "emptyText": "Für dieses Kind wurden noch keine Buchungen erfasst.",
     "earnTitle": "Einnahme erfassen",
@@ -365,9 +369,10 @@
     "countFor_one": "{{count}} Buchung für {{name}}",
     "countFor_other": "{{count}} Buchungen für {{name}}",
     "totalTitle": "Gesamt",
-    "totalSince": "Seit {{date}}",
+    "totalSince": "Alle Einnahmen und Ausgaben seit {{date}}.",
     "details": "Details",
-    "openLabel": "Aktuell offen"
+    "openLabel": "Aktuell offen",
+    "totalHint": "Alle Einnahmen und Ausgaben."
   },
   "wallet": {
     "income": "Einnahme",
@@ -540,12 +545,14 @@
     "currentPin": "Aktuelle PIN",
     "newPin": "Neue PIN",
     "newPinHint": "4–12 Ziffern",
-    "newPinConfirm": "Neue PIN wiederholen"
+    "newPinConfirm": "Neue PIN wiederholen",
+    "currencyHint": "Erscheint bei allen Beträgen in der App.",
+    "changePinHint": "Ersetzt deine bisherige PIN durch eine neue."
   },
   "security": {
     "title": "Sicherheit",
     "pinProtection": "PIN-Schutz",
-    "pinProtectionHint": "Fragt vor Buchungen und Änderungen an Kindern oder Taschengeld-Regeln nach der PIN und sperrt die Verwaltung.",
+    "pinProtectionHint": "Schützt Buchungen, Änderungen und die Verwaltung mit einer PIN.",
     "setPinTitle": "PIN festlegen",
     "setPinHint": "Die PIN wird künftig vor kritischen Änderungen und beim Öffnen der Verwaltung abgefragt.",
     "pin": "PIN",
@@ -573,10 +580,10 @@
     "never": "Noch kein Backup erstellt",
     "version": "Backup-Version",
     "exportTitle": "Backup erstellen",
-    "exportText": "Sichert Kinder, Buchungen, Sparziele, Taschengeld-Regeln, Einstellungen, PIN und Darstellung in einer Datei.",
+    "exportText": "Speichert alle Daten in einer Datei.",
     "create": "Backup erstellen",
     "importTitle": "Backup wiederherstellen",
-    "importText": "Übernimmt alle Daten aus einer Sicherungsdatei. Die aktuellen Daten auf diesem Gerät werden dabei ersetzt.",
+    "importText": "Ersetzt die Daten auf diesem Gerät durch ein Backup.",
     "restore": "Backup wiederherstellen",
     "shareTitle": "KidsWallet-Backup speichern",
     "confirmTitle": "Backup wiederherstellen?",
@@ -598,7 +605,8 @@
       "unsupportedVersion": "Diese Backup-Version wird nicht unterstützt.",
       "corrupt": "Die Sicherungsdatei ist beschädigt.",
       "migrationFailed": "Das Backup konnte nicht auf die aktuelle Version aktualisiert werden."
-    }
+    },
+    "statusHint": "Wann zuletzt ein Backup erstellt wurde."
   },
   "validation": {
     "nameRequired": "Bitte gib einen Namen ein.",
@@ -811,7 +819,7 @@
       ]
     },
     "pin": {
-      "title": "PIN",
+      "title": "PIN-Schutz",
       "paragraphs": [
         "Der PIN-Schutz ist freiwillig. Ist er aktiviert, fragt die Anwendung vor Änderungen an Guthaben, Kindern oder Taschengeld-Regeln nach der PIN und sperrt die Verwaltung.",
         "Kinder können ihr Konto jederzeit ansehen, mit PIN-Schutz aber keine Beträge buchen, Regeln ändern oder Kinder löschen.",
@@ -857,6 +865,46 @@
         "Alle Daten liegen nur auf diesem Gerät. Mit einem Backup lassen sie sich nach einem Gerätewechsel, einer Neuinstallation oder versehentlichem Löschen vollständig zurückholen.",
         "Am sichersten ist die Datei außerhalb des Geräts aufgehoben, zum Beispiel in einem Cloud-Speicher oder auf dem Computer."
       ]
+    },
+    "pinChange": {
+      "title": "PIN ändern",
+      "paragraphs": [
+        "Hier ersetzt du die bestehende PIN durch eine neue.",
+        "Gib zur Bestätigung zuerst die aktuelle PIN ein. Die neue PIN besteht aus 4 bis 12 Ziffern und muss zweimal gleich eingegeben werden.",
+        "Die neue PIN gilt sofort für alle geschützten Aktionen und beim Öffnen der Verwaltung."
+      ]
+    },
+    "backupStatus": {
+      "title": "Letztes Backup",
+      "paragraphs": [
+        "Hier siehst du, wann auf diesem Gerät zuletzt ein Backup erstellt wurde.",
+        "Erstelle regelmäßig ein Backup – besonders vor einem Gerätewechsel oder einer Neuinstallation.",
+        "Die Backup-Version beschreibt das Dateiformat der Sicherung."
+      ]
+    },
+    "backupExport": {
+      "title": "Backup erstellen",
+      "paragraphs": [
+        "Ein Backup speichert alle Daten dieser App in einer Datei: Kinder, Buchungen, Sparziele, Taschengeld-Regeln, Einstellungen, PIN und Darstellung.",
+        "Alle Daten liegen nur auf diesem Gerät. Mit einem Backup lassen sie sich nach einem Gerätewechsel, einer Neuinstallation oder versehentlichem Löschen vollständig zurückholen.",
+        "Am sichersten ist die Datei außerhalb des Geräts aufgehoben, zum Beispiel in einem Cloud-Speicher oder auf dem Computer."
+      ]
+    },
+    "backupImport": {
+      "title": "Backup wiederherstellen",
+      "paragraphs": [
+        "Beim Wiederherstellen werden alle Daten aus einer Backup-Datei übernommen.",
+        "Die aktuellen Daten auf diesem Gerät werden dabei vollständig ersetzt. Vorher zeigt die App, von wann das Backup stammt und wie viele Kinder und Buchungen es enthält.",
+        "Auch PIN, Darstellung und Sprache werden aus dem Backup übernommen."
+      ]
+    },
+    "transactionsTotal": {
+      "title": "Gesamt",
+      "paragraphs": [
+        "Diese Karte fasst alle Buchungen seit der ersten Buchung zusammen.",
+        "Einnahmen und Ausgaben werden getrennt summiert, der Saldo ist die Differenz. Vorschüsse und Vorschussausgleiche zählen nicht als Einnahmen oder Ausgaben, weil dabei nur Geld verschoben wird.",
+        "Gibt es einen offenen Vorschuss oder offene Verpflichtungen, werden sie zusätzlich angezeigt."
+      ]
     }
   },
   "navigation": {
@@ -877,9 +925,7 @@
   },
   "appearance": {
     "themeTitle": "Farbschema",
-    "instantHint": "Wird sofort übernommen und gespeichert.",
     "accentTitle": "Akzentfarbe",
-    "accentSubtitle": "Die Akzentfarbe wird für Buttons, Icons und Fortschrittsbalken in der gesamten App verwendet.",
     "presetsLabel": "Farbvorschläge",
     "colors": {
       "purple": "Lila",
@@ -894,7 +940,7 @@
     "customColor": "Beliebige Farbe …",
     "savedCustomColor": "Eigene Farbe",
     "customColorHint": "Deine Auswahl wird erst mit „Speichern“ übernommen.",
-    "accentHint": "Farben aus der Auswahl werden sofort übernommen. Eine eigene Farbe erst mit „Speichern“.",
+    "accentHint": "Farbe für Buttons, Symbole und Fortschrittsbalken.",
     "colorPickerLabel": "Farbauswahl",
     "hue": "Farbton",
     "saturation": "Sättigung",
@@ -903,7 +949,7 @@
     "hexHint": "Zum Beispiel #118ab2 oder #123.",
     "hexError": "Gib einen gültigen Hex-Farbcode ein, zum Beispiel #118ab2.",
     "preview": "Vorschau",
-    "previewButton": "Beispiel-Button",
+    "previewFill": "Akzentfläche",
     "previewBadge": "Badge",
     "languageTitle": "Sprache",
     "languageSaved": "Sprache gespeichert.",
@@ -912,14 +958,15 @@
       "light": "Hell",
       "dark": "Dunkel"
     },
-    "themeSystemHint": "System verwendet automatisch die Darstellungs-Einstellung deines Geräts.",
     "motionTitle": "Reduzierte Bewegung",
     "motions": {
       "system": "System",
       "on": "An",
       "off": "Aus"
     },
-    "motionSystemHint": "System verwendet automatisch die Bewegungs-Einstellung deines Geräts."
+    "themeHint": "Helle oder dunkle Darstellung der App.",
+    "motionHint": "Animationen in der App reduzieren.",
+    "languageHint": "Sprache aller Texte in der App."
   },
   "symbols": {
     "categories": {
@@ -1145,7 +1192,7 @@
   "home": {
     "label": "Startseite",
     "childrenLabel": "Kinder",
-    "cardLabel": "{{name}}, Guthaben: {{balance}}",
-    "cardLabelWithGoal": "{{name}}, Guthaben: {{balance}}, {{goal}}"
+    "open": "Öffnen",
+    "openLabel": "Kinderkonto von {{name}} öffnen"
   }
 }

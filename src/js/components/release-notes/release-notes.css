@@ -71,7 +71,7 @@
 
   .modal-overlay--sheet:has(.whats-new) .modal {
     width: min(100%, 520px);
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-radius: var(--modal-radius) var(--modal-radius) 0 0;
     padding-bottom: calc(var(--modal-padding) + env(safe-area-inset-bottom, 0px));
     animation: sheetIn var(--sheet-duration-in) var(--sheet-ease-in) both;
   }

@@ -1,23 +1,18 @@
 <!-- @block: main -->
 <section class="view-wallet view-section" aria-label="${t('wallet.label', { name: escapeHtml(child.name) })}">
 
-  <div class="wallet-hero">
-    <div class="wallet-hero__top">
-      <div class="wallet-hero__identity">
-        <div class="wallet-avatar" aria-hidden="true">${icon(child.avatar, { size: 26 })}</div>
-        <div class="wallet-name">${escapeHtml(child.name)}</div>
-      </div>
-    </div>
-    <div>${t('finance.availableBalance')}</div>
-    <div class="wallet-balance" data-balance="${finance.availableBalance}">${formatCurrency(finance.availableBalance, currency)}</div>
-    ${renderHeroStatusChips(heroChips)}
-    <footer class="card-footer wallet-hero__footer">
-      <button class="btn btn-ghost card-footer__action" id="btn-edit-child" type="button"
-        aria-label="${t('child.titleEdit', { name: escapeHtml(child.name) })}">
-        ${icon('edit', { size: 18 })}<span>${t('common.edit')}</span>
-      </button>
-    </footer>
-  </div>
+  ${renderCard({
+    id: 'wallet-hero-title', icon: child.avatar, title: child.name,
+    subtitle: t('finance.availableBalance'),
+    className: 'wallet-hero hero-card',
+    body: `
+      <div class="wallet-balance" data-balance="${finance.availableBalance}">${formatCurrency(finance.availableBalance, currency)}</div>
+      ${renderHeroStatusChips(heroChips)}`,
+    footer: [{
+      id: 'btn-edit-child', label: t('common.edit'), icon: 'edit',
+      ariaLabel: t('child.titleEdit', { name: escapeHtml(child.name) }),
+    }],
+  })}
 
   ${renderStatusList(statuses, t('wallet.statusLabel'))}
 
@@ -34,64 +29,68 @@
     </button>
   </div>
 
-  <section class="card dashboard-card" aria-labelledby="finance-card-title">
-    ${sectionHeader({ id: 'finance-card-title', icon: 'shield', title: t('finance.title'), help: 'finance' })}
-    <dl class="finance-facts">
-      <div class="finance-facts__primary"><dt>${t('finance.openDebt')}</dt><dd>${finance.advanceActive
-        ? formatCurrency(finance.totalDebt, currency) : t('finance.noDebt')}</dd></div>
-      <div><dt>${t('finance.totalDebt')}</dt><dd>${formatCurrency(repayment.total, currency)}</dd></div>
-      <div><dt>${t('finance.debtLimit')}</dt><dd>${finance.allowAdvances
-        ? formatCurrency(finance.maxDebt, currency) : t('finance.notAllowed')}</dd></div>
-    </dl>
-    ${finance.advanceActive ? (label => `
-      <div class="finance-repaid">
-        <div class="progress-bar">
-          <div class="progress-fill" style="--target-width: ${repayment.percent}%;" role="progressbar"
-            aria-valuenow="${repayment.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${label}"></div>
-        </div>
-        <div class="finance-repaid__label" aria-hidden="true">${label}</div>
-      </div>`)(t('finance.repaidOf', { repaid: formatCurrency(repayment.repaid, currency), total: formatCurrency(repayment.total, currency) })) : ''}
-    ${manageFooter('btn-financial-rules', t('finance.manage'), finance.advanceActive
-      ? footerButton({ id: 'btn-repay-debt', label: t('finance.repay'), icon: 'coin', disabled: !(finance.availableBalance > 0) })
-      : '')}
-  </section>
+  ${renderCard({
+    id: 'finance-card-title', icon: 'shield', title: t('finance.title'), help: 'finance',
+    subtitle: t('finance.cardHint'),
+    body: `
+      <dl class="finance-facts">
+        <div class="finance-facts__primary"><dt>${t('finance.openDebt')}</dt><dd>${finance.advanceActive
+          ? formatCurrency(finance.totalDebt, currency) : t('finance.noDebt')}</dd></div>
+        <div><dt>${t('finance.totalDebt')}</dt><dd>${formatCurrency(repayment.total, currency)}</dd></div>
+        <div><dt>${t('finance.debtLimit')}</dt><dd>${finance.allowAdvances
+          ? formatCurrency(finance.maxDebt, currency) : t('finance.notAllowed')}</dd></div>
+      </dl>
+      ${finance.advanceActive ? (label => `
+        <div class="finance-repaid">
+          <div class="progress-bar">
+            <div class="progress-fill" style="--target-width: ${repayment.percent}%;" role="progressbar"
+              aria-valuenow="${repayment.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="${label}"></div>
+          </div>
+          <div class="finance-repaid__label" aria-hidden="true">${label}</div>
+        </div>`)(t('finance.repaidOf', { repaid: formatCurrency(repayment.repaid, currency), total: formatCurrency(repayment.total, currency) })) : ''}`,
+    footer: [
+      finance.advanceActive && { id: 'btn-repay-debt', label: t('finance.repay'), icon: 'coin', disabled: !(finance.availableBalance > 0) },
+      manageAction('btn-financial-rules', t('finance.manage')),
+    ],
+  })}
 
-  <section class="card dashboard-card" aria-labelledby="obligations-card-title">
-    ${sectionHeader({ id: 'obligations-card-title', icon: 'list', title: t('obligations.title'), help: 'obligations' })}
-    ${openObligations.length > 0 ? `
+  ${renderCard({
+    id: 'obligations-card-title', icon: 'list', title: t('obligations.title'), help: 'obligations',
+    subtitle: t('obligations.cardHint'),
+    body: openObligations.length > 0 ? `
       <dl class="finance-facts">
         <div class="finance-facts__primary"><dt>${t('obligations.openCount')}</dt><dd>${openObligations.length}</dd></div>
         <div><dt>${t('obligations.totalOpen')}</dt><dd>${formatCurrency(openObligationsTotal, currency)}</dd></div>
       </dl>
       <div class="obligation-list" role="list" aria-label="${t('obligations.listLabel')}">
         ${openObligations.map(o => `<div role="listitem">${obligationItem(o)}</div>`).join('')}
-      </div>
-      ${cardFooter(footerButton({ id: 'btn-create-obligation', label: t('obligations.create'), icon: 'plus' }))}`
-      : renderEmptyState({
-          variant: 'inline', icon: 'list', text: t('obligations.empty'),
-          actions: [{ id: 'btn-create-obligation', label: t('obligations.create'), icon: 'plus' }],
-        })}
-  </section>
+      </div>`
+      : renderEmptyState({ variant: 'inline', icon: 'list', text: t('obligations.empty') }),
+    footer: [{ id: 'btn-create-obligation', label: t('obligations.create'), icon: 'plus' }],
+  })}
 
-  <section class="card dashboard-card" aria-labelledby="allowance-card-title">
-    ${sectionHeader({ id: 'allowance-card-title', icon: 'clock', title: t('allowance.title'), help: 'allowances' })}
-    ${allowances.length > 0
+  ${renderCard({
+    id: 'allowance-card-title', icon: 'clock', title: t('allowance.title'), help: 'allowances',
+    subtitle: t('allowance.cardHint'),
+    body: allowances.length > 0
       ? `<ul class="allowance-list-compact">
           ${allowances.map(a => allowanceItem({ allowance: a, currency })).join('')}
         </ul>
-        ${allowanceStatus ? `<div class="dashboard-card__status">${renderStatusHint(allowanceStatus)}</div>` : ''}
-        ${manageFooter('btn-manage-allowances', t('allowance.manage'))}`
+        ${allowanceStatus ? `<div class="dashboard-card__status">${renderStatusHint(allowanceStatus)}</div>` : ''}`
       : renderEmptyState({
           variant: 'inline',
           icon: 'clock',
           text: t('allowance.emptyText'),
-          actions: [{ id: 'btn-create-allowance', label: t('allowance.create'), icon: 'plus' }],
-        })}
-  </section>
+        }),
+    footer: [allowances.length > 0
+      ? manageAction('btn-manage-allowances', t('allowance.manage'))
+      : { id: 'btn-create-allowance', label: t('allowance.create'), icon: 'plus' }],
+  })}
 
-  <section class="card dashboard-card" aria-labelledby="goals-card-title">
-    ${sectionHeader({ id: 'goals-card-title', icon: 'target', title: t('goal.title'), help: 'goals' })}
-    ${activeGoals.length > 0
+  ${renderCard({
+    id: 'goals-card-title', icon: 'target', title: t('goal.title'), help: 'goals',
+    subtitle: t('goal.cardHint'),
+    body: activeGoals.length > 0
       ? `<div class="dashboard-goal-list">
           ${activeGoals.map(g => goalItem({ goal: g, currency, balance: child.balance })).join('')}
         </div>`
@@ -99,50 +98,48 @@
           variant: 'inline',
           icon: goals.length > 0 ? 'trophy' : 'target',
           text: goals.length > 0 ? t('goal.allDoneText') : t('goal.emptyText'),
-          actions: [{ id: 'btn-create-goal', label: t('goal.create'), icon: 'plus' }],
-        })}
-    ${goals.length > 0 ? manageFooter('btn-manage-goals', t('goal.manage')) : ''}
-  </section>
+        }),
+    footer: [
+      activeGoals.length === 0 && { id: 'btn-create-goal', label: t('goal.create'), icon: 'plus' },
+      goals.length > 0 && manageAction('btn-manage-goals', t('goal.manage')),
+    ],
+  })}
 
-  <section class="card dashboard-card" aria-labelledby="activity-card-title">
-    ${sectionHeader({
-      id: 'activity-card-title', icon: 'trending-up', title: t('dashboard.activityTitle'), help: 'activity',
-      controls: transactions.length > 0 ? activityRangeControl : null,
-    })}
-    ${transactions.length > 0
+  ${renderCard({
+    id: 'activity-card-title', icon: 'trending-up', title: t('dashboard.activityTitle'), help: 'activity',
+    controls: transactions.length > 0 ? activityRangeControl : null,
+    subtitle: t('dashboard.activityCardHint'),
+    body: transactions.length > 0
       ? `<div class="activity-chart" id="activity-chart">${activityChart}</div>`
       : renderEmptyState({
           variant: 'inline',
           icon: 'trending-up',
           text: t('dashboard.activityEmpty'),
-        })}
-  </section>
+        }),
+  })}
 
-  <section class="card dashboard-card" aria-labelledby="transactions-title">
-    ${sectionHeader({
-      id: 'transactions-title', icon: 'list', title: t('transaction.recentTitle'), help: 'transactions',
-      subtitle: transactions.length > 0 ? t('transaction.recentHint') : null,
-    })}
-    ${transactions.length > 0
-      ? `${recentTransactions.length > 0
+  ${renderCard({
+    id: 'transactions-title', icon: 'list', title: t('transaction.recentTitle'), help: 'transactions',
+    subtitle: t('transaction.recentHint'),
+    body: transactions.length > 0
+      ? (recentTransactions.length > 0
           ? transactionList({ transactions: recentTransactions, currency })
-          : `<p class="dashboard-card__hint">${t('transaction.recentEmpty')}</p>`}
-        <div class="card-footer">
-          <a class="btn btn-ghost card-footer__action" id="link-all-transactions"
-            href="#/wallet/${child.id}/transactions">
-            ${t('transaction.showAll')} ${icon('chevron-right', { size: 18 })}
-          </a>
-        </div>`
+          : `<p class="dashboard-card__hint">${t('transaction.recentEmpty')}</p>`)
       : renderEmptyState({
           variant: 'inline',
           icon: 'list',
           text: t('transaction.emptyText'),
-          actions: [
-            { id: 'btn-empty-earn', label: t('transaction.earnTitle'), icon: 'plus-circle', variant: 'secondary' },
-            { id: 'btn-empty-spend', label: t('transaction.spendTitle'), icon: 'minus-circle', variant: 'secondary' },
-          ],
-        })}
-  </section>
+        }),
+    footer: transactions.length > 0
+      ? [{
+          id: 'link-all-transactions', label: t('transaction.showAll'), iconEnd: 'chevron-right',
+          href: `#/wallet/${child.id}/transactions`,
+        }]
+      : [
+          { id: 'btn-empty-earn', label: t('transaction.earnTitle'), icon: 'plus-circle' },
+          { id: 'btn-empty-spend', label: t('transaction.spendTitle'), icon: 'minus-circle' },
+        ],
+  })}
 
 </section>
 
@@ -190,11 +187,3 @@
     ${status.state === 'reached' ? '' : `<span class="wallet-goal-card__rest">${escapeHtml(status.text)}</span>`}
   </footer>
 </article>
-
-<!-- @block: footerButton -->
-<button class="btn btn-ghost card-footer__action" id="${id}" type="button"${ariaLabel ? ` aria-label="${ariaLabel}"` : ''}${disabled ? ' disabled' : ''}>
-  ${iconName ? icon(iconName, { size: 18 }) : ''}<span>${label}</span>
-</button>
-
-<!-- @block: cardFooter -->
-<div class="card-footer">${content}</div>
