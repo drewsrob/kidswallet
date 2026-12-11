@@ -10,8 +10,11 @@
     <div class="skeleton-child-grid">
       ${[0, 1, 2].map(i => `
         <div class="skeleton-child-card" style="--card-index:${i}">
-          <div class="skel skel-avatar"></div>
-          ${line('md')}
+          <div class="skel-row">
+            <div class="skel skel-avatar-sm"></div>
+            ${line('md')}
+          </div>
+          ${line('sm')}
           ${line('xl')}
         </div>`).join('')}
     </div>

@@ -100,6 +100,32 @@ export function getGoalStatus(goal: Pick<Goal, 'targetAmount'>, balance: number,
   return { state: 'progress', pct, rest, text: t('goal.remaining', { rest: restLabel }) };
 }
 
+export interface ChildCardGoal {
+  count: number;
+  countText: string;
+  goal: Pick<Goal, 'name' | 'targetAmount'>;
+  status: GoalStatus;
+  progressText: string;
+}
+
+/**
+ * Sparziel-Zusammenfassung für die Kinderkarte: Anzahl aktiver Ziele plus das wichtigste Ziel
+ * (kleinster Zielbetrag = am nächsten am Ziel).
+ */
+export function getChildCardGoal(
+  goals: Pick<Goal, 'name' | 'targetAmount'>[] | undefined,
+  balance: number,
+  currency: string = '€',
+): ChildCardGoal | null {
+  const active = (goals ?? []).filter(g => g.targetAmount > 0);
+  if (!active.length) return null;
+  const goal = active.reduce((min, g) => (g.targetAmount < min.targetAmount ? g : min));
+  const status = getGoalStatus(goal, balance, currency);
+  const countText = t('goal.activeCount', { count: active.length });
+  const progressText = status.state === 'reached' ? t('goal.reached') : t('format.percent', { value: status.pct });
+  return { count: active.length, countText, goal, status, progressText };
+}
+
 /**
  * Wichtigste Hinweise für das Dashboard eines Kindes (nach Priorität, begrenzt).
  */

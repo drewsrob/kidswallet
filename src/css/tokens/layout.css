@@ -26,6 +26,9 @@
     --app-padding:       var(--space-lg);
     --section-gap:       var(--space-lg);
     --card-padding:      var(--space-lg);
+    --card-radius:       var(--radius-sm);
+    --hero-radius:       var(--radius-md);
+    --modal-radius:      var(--radius-md);
     --modal-padding:     var(--space-xl);
     --list-item-padding: var(--space-md);
     --list-item-gap:     var(--space-md);

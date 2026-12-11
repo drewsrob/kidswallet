@@ -93,6 +93,14 @@ test('reduced motion never starts a View Transition', async (t) => {
   assert.equal(browser.pending.length, 0);
 });
 
+test('the app setting "on" skips the View Transition even without a device preference', async (t) => {
+  const browser = browserFixture(t, { supported: true });
+  browser.values.set('kidswallet-motion', 'on');
+  await setThemePreferenceWithTransition('dark', { x: 10, y: 20 });
+  assert.equal(browser.attributes.get('data-theme'), 'dark');
+  assert.equal(browser.pending.length, 0);
+});
+
 test('startup restoration never starts a View Transition', (t) => {
   const browser = browserFixture(t, { supported: true });
   browser.values.set('kidswallet-theme', 'dark');

@@ -3,6 +3,7 @@
 import { t, getLocale } from '../core/i18n.ts';
 import { BRAND_COLORS } from './brand.ts';
 import { cssColorToHex, rgbToHex, hexToHsl, hslToHex } from './color.ts';
+import { prefersReducedMotion } from './motion.ts';
 import type { Allowance } from '../domain/types.ts';
 
 /**
@@ -275,6 +276,10 @@ export function calcPercent(current: number, total: number): number {
  * @param duration in ms
  */
 export function animateCountUp(el: HTMLElement, from: number, to: number, currency: string, duration: number = 800): void {
+  if (prefersReducedMotion()) {
+    el.textContent = formatCurrency(to, currency);
+    return;
+  }
   const start = performance.now();
   function tick(now: number) {
     const progress = Math.min(Math.max((now - start) / duration, 0), 1);

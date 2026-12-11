@@ -30,6 +30,7 @@ import { t } from '../core/i18n.ts';
 import { formatAmountInput } from '../domain/validation.ts';
 import { helpButton } from '../components/help-button/help-button.ts';
 import { sectionHeader } from '../components/section-header/section-header.ts';
+import { renderCard, renderCardFooter } from '../components/card/card.ts';
 
 // Alle Hilfsfunktionen, die in Templates ohne expliziten Import verfügbar sind.
 // Sprachabhängige Werte sind Getter, damit sie bei jedem Rendern neu ermittelt werden.
@@ -55,6 +56,8 @@ const TEMPLATE_GLOBALS = {
   formatAmountInput,
   helpButton,
   sectionHeader,
+  renderCard,
+  renderCardFooter,
 };
 
 /**

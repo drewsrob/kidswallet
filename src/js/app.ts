@@ -29,8 +29,10 @@ import '../css/skeleton.css';
 // i18n zuerst initialisieren, damit alle Views und Komponenten übersetzte Texte erhalten
 import { t, translateDom, onLanguageChange, initializeLanguage, getLanguage } from './core/i18n.ts';
 import { api } from './data/api.ts';
+import { DomainError } from './domain/domain-error.ts';
 import { getState, setState } from './core/state.ts';
 import { restoreTheme } from './ui/theme.ts';
+import { restoreMotion } from './ui/motion.ts';
 import { resetChildTheme, applyColorTokens } from './ui/utils.ts';
 import { BRAND_COLORS } from './ui/brand.ts';
 import { icon } from './ui/icons.ts';
@@ -197,7 +199,8 @@ let currentView: View | null = null;
 let currentRoute: Route | null = null;
 let initialized = false;
 let initFailed = false;
-
+// Gespeicherte Daten ließen sich nicht migrieren – sie bleiben unverändert erhalten
+let dataMigrationFailed = false;
 const appEl = document.getElementById('app')!;
 const toolbarLeftBtn = document.getElementById('toolbar-left-btn')!;
 const toolbarTitle = document.getElementById('toolbar-title')!;
@@ -265,6 +268,7 @@ function applyAccent(hex: string): void {
 }
 
 restoreTheme();
+restoreMotion();
 
 const _savedAccent = localStorage.getItem(ACCENT_KEY);
 if (_savedAccent) applyAccent(_savedAccent);
@@ -454,17 +458,19 @@ async function init(): Promise<void> {
   } catch (err) {
     console.error('Initialisierungsfehler:', err);
     initFailed = true;
+    dataMigrationFailed = err instanceof DomainError && err.code === 'dataMigrationFailed';
     renderOfflineState();
     hideSplash();
   }
 }
 
 function renderOfflineState(): void {
+  const key = dataMigrationFailed ? 'empty.migrationFailed' : 'empty.offline';
   appEl.innerHTML = renderEmptyState({
     icon: 'alert-triangle',
     tone: 'danger',
-    title: t('empty.offline.title'),
-    text: t('empty.offline.text'),
+    title: t(`${key}.title`),
+    text: t(`${key}.text`),
     actions: [{ id: 'btn-reload', label: t('common.reload') }],
   });
   document.getElementById('btn-reload')?.addEventListener('click', () => location.reload());

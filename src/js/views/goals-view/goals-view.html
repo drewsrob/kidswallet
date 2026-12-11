@@ -70,23 +70,22 @@
     </div>
   ` : ''}
 
-  <footer class="card-footer">
-    ${!isPurchased && isReachable ? `
-      <button class="btn btn-ghost card-footer__action goal-footer__buy" data-action="purchase" data-goal-id="${goal.id}" type="button">
-        ${icon('shopping-bag', { size: 18 })}<span>${t('goal.buyWithAmount', { amount: formatCurrency(goal.targetAmount, currency) })}</span>
-      </button>
-    ` : ''}
-    ${!isPurchased ? `
-      <button class="btn btn-ghost card-footer__action" data-action="edit" data-goal-id="${goal.id}" type="button"
-        aria-label="${t(isReachable ? 'goal.adjustLabel' : 'goal.editLabel', { name: escapeHtml(goal.name) })}">
-        ${icon('edit', { size: 18 })}<span>${isReachable ? t('goal.adjust') : t('common.edit')}</span>
-      </button>
-    ` : ''}
-    <button class="btn btn-ghost card-footer__action card-footer__action--danger" data-action="delete" data-goal-id="${goal.id}" type="button"
-      aria-label="${t('goal.deleteLabel', { name: escapeHtml(goal.name) })}">
-      ${icon('trash', { size: 18 })}<span>${t('common.delete')}</span>
-    </button>
-  </footer>
+  ${renderCardFooter([
+    !isPurchased && isReachable && {
+      label: t('goal.buyWithAmount', { amount: formatCurrency(goal.targetAmount, currency) }), icon: 'shopping-bag',
+      className: 'goal-footer__buy', data: { action: 'purchase', 'goal-id': goal.id },
+    },
+    !isPurchased && {
+      label: isReachable ? t('goal.adjust') : t('common.edit'), icon: 'edit',
+      ariaLabel: t(isReachable ? 'goal.adjustLabel' : 'goal.editLabel', { name: escapeHtml(goal.name) }),
+      data: { action: 'edit', 'goal-id': goal.id },
+    },
+    {
+      label: t('common.delete'), icon: 'trash', tone: 'danger',
+      ariaLabel: t('goal.deleteLabel', { name: escapeHtml(goal.name) }),
+      data: { action: 'delete', 'goal-id': goal.id },
+    },
+  ])}
 </li>
 
 <!-- @block: purchaseContent -->

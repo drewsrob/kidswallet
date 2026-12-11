@@ -1,0 +1,85 @@
+/* components/card/card.css – Card mit Kopf, Inhalt und Fußleiste (siehe card.ts) */
+
+@layer components {
+  /* Einheitliche Form und Tiefe für alle Bereichs-Cards (Dashboard, Einstellungen, Darstellung …) */
+  .section-card {
+    border-radius: var(--card-radius);
+    box-shadow: var(--surface-edge), var(--shadow-sm);
+  }
+
+  /* Fußleiste reicht bis an die Card-Unterkante: Buttons sitzen mittig zwischen Trennlinie und Rand */
+  .card-footer {
+    display: flex;
+    margin: var(--space-md) calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding));
+    border-top: 1px solid var(--color-border);
+  }
+
+  .card-footer__action {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-width: 0;
+    min-height: 52px;
+    padding: var(--space-sm);
+    border-radius: 0;
+    color: var(--child-text);
+    font-weight: var(--font-medium);
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    text-decoration: none;
+  }
+
+  .card-footer__action svg { flex-shrink: 0; }
+
+  .card-footer__action + .card-footer__action {
+    border-left: 1px solid var(--color-border);
+  }
+
+  /* Untere Ecken der Card übernehmen, damit Hover-/Fokusflächen nicht überstehen */
+  .card-footer__action:first-child { border-bottom-left-radius: var(--card-radius); }
+  .card-footer__action:last-child { border-bottom-right-radius: var(--card-radius); }
+
+  .card-footer__action:disabled {
+    color: var(--color-text-muted);
+  }
+
+  .card-footer__action--danger { color: var(--color-danger-text); }
+
+  /* ── Hero-Card: farbige Variante (Kinderkonto, Übersicht) ──────────────────
+     Farben über --hero-start/-end/-ink/-overlay; Standard ist das aktive Kind (Theme),
+     die Übersicht setzt sie je Kind. */
+  .hero-card {
+    --card-radius: var(--hero-radius);
+    --hero-status-ink: var(--hero-ink);
+    color: var(--hero-ink);
+    background: radial-gradient(var(--hero-shape), var(--hero-start) 0%, var(--hero-end) 100%);
+  }
+
+  .hero-card .section-header__title {
+    color: var(--hero-ink);
+  }
+
+  .hero-card .section-header__subtitle,
+  .hero-card .help-btn {
+    color: color-mix(in srgb, var(--hero-ink) 80%, transparent);
+  }
+
+  .hero-card .hero-status-chips {
+    justify-content: flex-start;
+  }
+
+  .hero-card .card-footer {
+    border-top-color: color-mix(in srgb, var(--hero-ink) 20%, transparent);
+  }
+
+  .hero-card .card-footer__action {
+    color: var(--hero-ink);
+  }
+
+  .hero-card .card-footer__action:hover {
+    background: color-mix(in srgb, var(--hero-overlay) 8%, transparent);
+  }
+}

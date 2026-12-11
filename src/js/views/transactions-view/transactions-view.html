@@ -16,18 +16,18 @@
         ],
       })
     : `
-      <section class="card transactions-total" aria-labelledby="transactions-total-title">
-        ${sectionHeader({
-          id: 'transactions-total-title', icon: 'coin', title: t('transaction.totalTitle'),
-          subtitle: sinceLabel ? t('transaction.totalSince', { date: sinceLabel }) : '',
-        })}
-        ${renderPeriodStats(totals, null, currency)}
-        ${finance.advanceActive || openObligationsTotal > 0 ? `
-          <dl class="finance-facts transactions-total__finance" aria-label="${t('transaction.openLabel')}">
-            ${finance.advanceActive ? `<div><dt>${t('finance.openDebt')}</dt><dd>${formatCurrency(finance.totalDebt, currency)}</dd></div>` : ''}
-            ${openObligationsTotal > 0 ? `<div><dt>${t('obligations.openCount')}</dt><dd>${formatCurrency(openObligationsTotal, currency)}</dd></div>` : ''}
-          </dl>` : ''}
-      </section>
+      ${renderCard({
+        id: 'transactions-total-title', icon: 'coin',         title: t('transaction.totalTitle'), help: 'transactionsTotal',
+                subtitle: sinceLabel ? t('transaction.totalSince', { date: sinceLabel }) : t('transaction.totalHint'),
+        className: 'transactions-total',
+        body: `
+          ${renderPeriodStats(totals, null, currency)}
+          ${finance.advanceActive || openObligationsTotal > 0 ? `
+            <dl class="finance-facts transactions-total__finance" aria-label="${t('transaction.openLabel')}">
+              ${finance.advanceActive ? `<div><dt>${t('finance.openDebt')}</dt><dd>${formatCurrency(finance.totalDebt, currency)}</dd></div>` : ''}
+              ${openObligationsTotal > 0 ? `<div><dt>${t('obligations.openCount')}</dt><dd>${formatCurrency(openObligationsTotal, currency)}</dd></div>` : ''}
+            </dl>` : ''}`,
+      })}
       ${groups.map(g => `
         <section class="transactions-page__group" aria-labelledby="month-${g.key}">
           ${monthSummary(g)}

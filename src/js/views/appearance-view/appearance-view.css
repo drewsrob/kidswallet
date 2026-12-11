@@ -11,18 +11,11 @@
   }
 
   /* Abstände regelt hier das gap des Flex-Containers */
-  .appearance-view > .section-header,
-  .appearance-card > .section-header {
+  .appearance-view > .section-header {
     margin-bottom: 0;
   }
 
-  /* ── Hinweistexte ─────────────────────────────────────────────────────────── */
-  .appearance-hint {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-
-  .appearance-card {
+  .appearance-card__body {
     display: flex;
     flex-direction: column;
     gap: var(--space-lg);
@@ -214,6 +207,17 @@
     align-items: center;
     gap: var(--space-md);
     flex-wrap: wrap;
+  }
+
+  .appearance-preview-fill {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--child-fill);
+    color: var(--child-on-fill);
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
   }
 
   .appearance-preview-badge {

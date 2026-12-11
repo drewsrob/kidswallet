@@ -28,7 +28,7 @@
     gap: var(--space-xs);
     min-width: 0;
     padding: var(--space-sm) var(--space-xs);
-    border-radius: var(--radius-md);
+    border-radius: var(--card-radius);
     background: var(--color-bg);
     box-shadow: var(--inset-edge);
     text-align: center;

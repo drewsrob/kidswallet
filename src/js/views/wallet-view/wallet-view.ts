@@ -13,7 +13,7 @@ import { openObligationForm } from '../../components/obligation-form/obligation-
 import { getFinancialStatus, getRepaymentProgress, toCents } from '../../domain/finance.ts';
 import { renderTransactionList, withObligationMilestones } from '../../components/transaction-list/transaction-list.ts';
 import { renderChildNotFound } from '../../components/empty-state/empty-state.ts';
-import { renderActivityChart, renderActivityRangeControl } from '../../components/activity-chart/activity-chart.ts';
+import { bindActivityChart, renderActivityChart, renderActivityRangeControl } from '../../components/activity-chart/activity-chart.ts';
 import { bindSegmentedControl } from '../../components/segmented-control/segmented-control.ts';
 import { DEFAULT_RANGE_ID } from '../../domain/stats.ts';
 import { getDashboardStatuses, getGoalStatus, getNextPayout } from '../../domain/status.ts';
@@ -26,6 +26,7 @@ import walletHtml from './wallet-view.html?raw';
 import type { Allowance, ChildState, Goal, Obligation, Transaction } from '../../domain/types.ts';
 import type { TransactionKind } from '../../components/transaction-form/transaction-form.ts';
 import type { TransactionListEntry } from '../../components/transaction-list/transaction-list.ts';
+import type { CardFooterAction } from '../../components/card/card.ts';
 
 const blocks = parseBlocks(walletHtml);
 
@@ -33,14 +34,6 @@ interface BoundHandler {
   el: Element;
   type: string;
   fn: EventListener;
-}
-
-interface FooterButtonOptions {
-  id: string;
-  label: string;
-  ariaLabel?: string;
-  icon: string;
-  disabled?: boolean;
 }
 
 // Teildaten laden; Fehler werden gemerkt und nach dem Rendern gemeldet,
@@ -117,12 +110,9 @@ export default class WalletView {
     const transactionList = ({ transactions: txs, currency: cur }: { transactions: TransactionListEntry[]; currency: string }) =>
       renderTransactionList(txs, cur, t('transaction.recentTitle'), { variant: 'rows', obligations });
 
-    // Card-Fußzeile; aria-label nennt den Bereich, damit gleichlautende Buttons unterscheidbar sind
-    const footerButton = ({ id, label, ariaLabel, icon: iconName, disabled = false }: FooterButtonOptions) =>
-      render(blocks.footerButton, { id, label, ariaLabel, iconName, disabled });
-    const cardFooter = (...items: string[]) => render(blocks.cardFooter, { content: items.filter(Boolean).join('') });
-    const manageFooter = (id: string, ariaLabel: string, extra: string = '') => cardFooter(extra,
-      footerButton({ id, label: t('common.manage'), ariaLabel, icon: 'settings' }));
+    // Fußleisten-Aktion „Verwalten“; aria-label nennt den Bereich, damit gleichlautende Buttons unterscheidbar sind
+    const manageAction = (id: string, ariaLabel: string): CardFooterAction =>
+      ({ id, label: t('common.manage'), ariaLabel, icon: 'settings' });
 
     const activeAllowances = allowances.filter(a => a.isActive);
     const allowanceStatus = allowances.length === 0 ? null
@@ -158,9 +148,7 @@ export default class WalletView {
       allowanceItem,
       goalItem,
       transactionList,
-      manageFooter,
-      footerButton,
-      cardFooter,
+      manageAction,
       allowanceStatus,
       statuses,
       heroChips,
@@ -221,10 +209,12 @@ export default class WalletView {
     const rangeEl = document.getElementById('activity-range');
     const chartEl = document.getElementById('activity-chart');
     if (rangeEl && chartEl) {
-      this._unbindRange = bindSegmentedControl(rangeEl, (range) => {
+      const unbindRange = bindSegmentedControl(rangeEl, (range) => {
         this._activityRange = range;
         chartEl.innerHTML = renderActivityChart(this._transactions, range, this._currency!);
       });
+      const unbindChart = bindActivityChart(chartEl);
+      this._unbindRange = () => { unbindRange(); unbindChart(); };
     }
   }
 

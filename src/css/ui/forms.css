@@ -42,12 +42,19 @@
     opacity: 1;
   }
 
+  /* Deaktiviert: Originaldarstellung, aber deutlich abgeschwächt (Fläche, Rahmen, Text, Beschriftung) */
   .form-input:disabled,
   .form-select:disabled {
     background: var(--color-bg);
+    border-color: var(--color-border);
     color: var(--color-text-muted);
     cursor: not-allowed;
-    opacity: 0.65;
+    opacity: 0.5;
+  }
+
+  .form-group:has(.form-input:disabled, .form-select:disabled) > .form-label,
+  .input-affix:has(.form-input:disabled) .input-affix__unit {
+    color: var(--color-text-muted);
   }
 
   .form-hint {

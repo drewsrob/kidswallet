@@ -1,4 +1,5 @@
 import { DomainError } from './domain-error.ts';
+import { createId } from './ids.ts';
 import type {
   Child, Debt, FinancialRules, FinancialStatus, Obligation, Transaction, WalletData,
 } from './types.ts';
@@ -179,12 +180,12 @@ export type BookingDetails = Partial<Omit<Transaction, 'id' | 'childId' | 'amoun
 export type FinanceBooking = BookingDetails & Pick<Transaction, 'amount' | 'type'>;
 
 export function bookFinanceTransaction(data: Pick<WalletData, 'transactions'>, child: Child, {
-  amount, type, date = new Date().toISOString(), groupId = crypto.randomUUID(),
+  amount, type, date = new Date().toISOString(), groupId = createId('group'),
   principalChange = 0, feeChange = 0, cashChange = amount, ...details
 }: FinanceBooking): Transaction {
   const createdAt = new Date().toISOString();
   const tx: Transaction = {
-    ...details, id: crypto.randomUUID(), childId: child.id, type, amount,
+    ...details, id: createId('txn'), childId: child.id, type, amount,
     description: details.description ?? '', date, groupId, cashChange, principalChange, feeChange,
     createdAt, updatedAt: createdAt,
   };
@@ -256,7 +257,8 @@ export function migrateChildFinance(
     if (child.balance < 0) {
       const amount = money(-toCents(child.balance));
       bookFinanceTransaction(data, child as Child, {
-        amount, type: 'advance', principalChange: amount, migration: 'legacy_negative_balance',
+        amount, type: 'advance', principalChange: amount, groupId: createId('advance'),
+        migration: 'legacy_negative_balance',
       });
     }
     changed = true;
@@ -280,7 +282,7 @@ export function bookExpense(
       throw new DomainError('debtLimitExceeded');
     }
   }
-  const groupId = crypto.randomUUID();
+  const groupId = createId(shortfall > 0 ? 'advance' : 'group');
   const date = new Date().toISOString();
   if (shortfall > 0) {
     bookFinanceTransaction(data, child, {

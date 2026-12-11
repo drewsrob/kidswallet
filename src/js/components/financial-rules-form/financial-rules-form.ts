@@ -26,19 +26,27 @@ export async function openFinancialRulesForm(childId: string): Promise<boolean> 
   if (!child) return false;
   const rules = child.financialRules ?? DEFAULT_FINANCIAL_RULES;
   const status = getFinancialStatus(child);
-  const rulesLocked = status.advanceActive;
   const currency = settings.currency ?? '€';
+  if (status.advanceActive) {
+    // Solange ein Vorschuss läuft, sind die Regeln gesperrt – der Dialog zeigt nur den Hinweis
+    await new Modal({
+      title: t('finance.title'),
+      subtitle: escapeHtml(child.name),
+      icon: 'shield', help: 'finance', sheet: true,
+      content: render(blocks.rulesLocked),
+      actions: [{ label: t('common.close'), value: 'close', variant: 'secondary' }],
+    }).open();
+    return false;
+  }
   const numericField = (id: string, label: string, value: number, unit: string) => render(blocks.numericField, { id, label, value, unit });
   const modal = new Modal({
     title: t('finance.title'),
     subtitle: escapeHtml(child.name),
     icon: 'shield', help: 'finance', sheet: true,
     content: render(blocks.rulesForm, {
-      rulesLocked, rules, currency, numericField, advancesBlocked: status.advancesBlocked,
+      rules, currency, numericField, advancesBlocked: status.advancesBlocked,
     }),
-    actions: rulesLocked ? [
-      { label: t('common.close'), value: 'close', variant: 'secondary' },
-    ] : [
+    actions: [
       { label: t('common.cancel'), value: 'cancel', variant: 'secondary' },
       { label: t('common.save'), value: 'save', variant: 'primary', pin: true },
     ],
@@ -83,18 +91,14 @@ export async function openFinancialRulesForm(childId: string): Promise<boolean> 
     id: 'finance-enabled-toggle',
     label: t('finance.allowAdvances'),
     checked: rules.allowAdvances,
-    disabled: rulesLocked,
   });
-  if (rulesLocked) {
-    toggleContainer.insertAdjacentHTML('beforeend', render(blocks.lockIcon));
-  }
   
   const toggleElement = root.querySelector<HTMLElement>('#finance-enabled-toggle')!;
   // Felder bleiben immer sichtbar (kein Layout-Sprung); nicht zutreffende werden nur deaktiviert.
   const updateFieldStates = () => {
     const isEnabled = root.querySelector<HTMLInputElement>('#finance-toggle .slide-toggle__input')!.checked;
     const model = root.querySelector<HTMLSelectElement>('#finance-model')!.value;
-    root.querySelector<HTMLFieldSetElement>('#finance-options')!.disabled = rulesLocked || !isEnabled;
+    root.querySelector<HTMLFieldSetElement>('#finance-options')!.disabled = !isEnabled;
     root.querySelector<HTMLInputElement>('#finance-fee')!.disabled = model !== 'fixed';
     root.querySelector<HTMLInputElement>('#finance-percent')!.disabled = model !== 'interest';
   };

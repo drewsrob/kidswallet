@@ -45,18 +45,14 @@
       <span class="toggle-slider"></span>
     </span>
   </label>
-  <footer class="card-footer">
-    <button class="btn btn-ghost card-footer__action"
-      data-action="edit" data-allowance-id="${allowance.id}"
-      aria-label="${t('allowance.titleEdit')}"
-      type="button">
-      ${icon('edit', { size: 18 })}<span>${t('common.edit')}</span>
-    </button>
-    <button class="btn btn-ghost card-footer__action card-footer__action--danger"
-      data-action="delete" data-allowance-id="${allowance.id}"
-      aria-label="${t('allowance.deleteLabel')}"
-      type="button">
-      ${icon('trash', { size: 18 })}<span>${t('common.delete')}</span>
-    </button>
-  </footer>
+  ${renderCardFooter([
+    {
+      label: t('common.edit'), icon: 'edit', ariaLabel: t('allowance.titleEdit'),
+      data: { action: 'edit', 'allowance-id': allowance.id },
+    },
+    {
+      label: t('common.delete'), icon: 'trash', tone: 'danger', ariaLabel: t('allowance.deleteLabel'),
+      data: { action: 'delete', 'allowance-id': allowance.id },
+    },
+  ])}
 </li>

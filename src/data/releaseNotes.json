@@ -1,5 +1,148 @@
 [
   {
+    "version": "0.11.2",
+    "date": "2026-12-11",
+    "headline": {
+      "de": "Klarere App-Informationen",
+      "en": "Clearer app information",
+      "fr": "Informations de l'app plus claires",
+      "es": "Información de la app más clara",
+      "pt": "Informações da app mais claras"
+    },
+    "changes": [
+      {
+        "de": "Datenschutzerklärung zeigt das Datum der letzten Änderung",
+        "en": "Privacy policy shows the date of its last update",
+        "fr": "La politique de confidentialité indique sa mise à jour",
+        "es": "La política de privacidad muestra su última actualización",
+        "pt": "A política de privacidade mostra a última atualização"
+      },
+      {
+        "de": "Technische Informationen ohne interne Datenformat-Angabe",
+        "en": "Technical information without internal data format",
+        "fr": "Infos techniques sans format de données interne",
+        "es": "Información técnica sin formato de datos interno",
+        "pt": "Informações técnicas sem formato de dados interno"
+      }
+    ]
+  },
+  {
+    "version": "0.11.1",
+    "date": "2026-12-11",
+    "headline": {
+      "de": "Aufgeräumter und leichter verständlich",
+      "en": "Tidier and easier to understand",
+      "fr": "Plus clair et plus facile à comprendre",
+      "es": "Más ordenado y fácil de entender",
+      "pt": "Mais arrumado e fácil de entender"
+    },
+    "changes": [
+      {
+        "de": "Aktivität als Balken: Wochen bei 1M, Monate bei 3M/6M",
+        "en": "Activity as bars: weeks for 1M, months for 3M/6M",
+        "fr": "Activité en barres : semaines en 1M, mois en 3M/6M",
+        "es": "Actividad en barras: semanas en 1M, meses en 3M/6M",
+        "pt": "Atividade em barras: semanas em 1M, meses em 3M/6M"
+      },
+      {
+        "de": "Tippe auf einen Balken für die Details des Zeitraums",
+        "en": "Tap a bar to see the details of that period",
+        "fr": "Touche une barre pour voir les détails de la période",
+        "es": "Toca una barra para ver los detalles del periodo",
+        "pt": "Toca numa barra para veres os detalhes do período"
+      },
+      {
+        "de": "Einheitliche Karten mit Kurzinfo und eigener Hilfe",
+        "en": "Uniform cards with a short info and their own help",
+        "fr": "Cartes uniformes avec résumé et aide dédiée",
+        "es": "Tarjetas uniformes con resumen y ayuda propia",
+        "pt": "Cartões uniformes com resumo e ajuda própria"
+      },
+      {
+        "de": "Lange Dialoge scrollen jetzt innerhalb des Fensters",
+        "en": "Long dialogs now scroll inside the window",
+        "fr": "Les longues fenêtres défilent désormais à l’intérieur",
+        "es": "Los diálogos largos ahora se desplazan por dentro",
+        "pt": "Os diálogos longos agora deslizam por dentro"
+      }
+    ]
+  },
+  {
+    "version": "0.11.0",
+    "date": "2026-12-10",
+    "headline": {
+      "de": "Deine Daten sicher für die Zukunft",
+      "en": "Your data, safe for the future",
+      "fr": "Tes données en sécurité pour l’avenir",
+      "es": "Tus datos, seguros para el futuro",
+      "pt": "Os teus dados seguros para o futuro"
+    },
+    "changes": [
+      {
+        "de": "Ältere Daten werden bei Updates automatisch übernommen",
+        "en": "Older data is carried over automatically on updates",
+        "fr": "Les anciennes données sont reprises à chaque mise à jour",
+        "es": "Los datos antiguos se conservan en cada actualización",
+        "pt": "Os dados antigos são mantidos em cada atualização"
+      },
+      {
+        "de": "Auch alte Backups lassen sich weiter importieren",
+        "en": "Old backups can still be imported",
+        "fr": "Les anciennes sauvegardes restent importables",
+        "es": "Las copias antiguas se pueden seguir importando",
+        "pt": "As cópias antigas continuam a poder ser importadas"
+      },
+      {
+        "de": "Bei einem Fehler bleiben deine Daten unverändert",
+        "en": "If something goes wrong, your data stays unchanged",
+        "fr": "En cas d’erreur, tes données restent inchangées",
+        "es": "Si algo falla, tus datos no se modifican",
+        "pt": "Se algo falhar, os teus dados ficam inalterados"
+      }
+    ]
+  },
+  {
+    "version": "0.10.9",
+    "date": "2026-12-10",
+    "headline": {
+      "de": "Weniger Bewegung auf Wunsch",
+      "en": "Less motion when you want it",
+      "fr": "Moins d’animations si tu le souhaites",
+      "es": "Menos movimiento cuando lo prefieras",
+      "pt": "Menos movimento quando preferires"
+    },
+    "changes": [
+      {
+        "de": "Reduzierte Bewegung: System, An oder Aus",
+        "en": "Reduced motion: System, On or Off",
+        "fr": "Animations réduites : Système, Activé ou Désactivé",
+        "es": "Movimiento reducido: Sistema, Activado o Desactivado",
+        "pt": "Movimento reduzido: Sistema, Ativado ou Desativado"
+      },
+      {
+        "de": "Sparziele sind wieder auf der Startseite zu sehen",
+        "en": "Savings goals are shown on the home screen again",
+        "fr": "Les objectifs d’épargne s’affichent à nouveau sur l’accueil",
+        "es": "Los objetivos de ahorro vuelven a verse en el inicio",
+        "pt": "Os objetivos de poupança voltam a aparecer no início"
+      },
+      {
+        "de": "Bei offenem Vorschuss zeigt „Verwalten“ nur noch den Hinweis",
+        "en": "With an open advance, “Manage” only shows the notice",
+        "fr": "Avance en cours : « Gérer » n’affiche que l’information",
+        "es": "Con un anticipo abierto, «Gestionar» solo muestra el aviso",
+        "pt": "Com um adiantamento em aberto, «Gerir» mostra apenas o aviso"
+      },
+      {
+        "de": "Deaktivierte Eingabefelder sind besser zu erkennen",
+        "en": "Disabled input fields are easier to recognize",
+        "fr": "Les champs désactivés sont plus faciles à reconnaître",
+        "es": "Los campos desactivados se reconocen mejor",
+        "pt": "Os campos desativados reconhecem-se melhor"
+      }
+    ]
+  },
+  {
     "version": "0.10.8",
     "date": "2026-12-02",
     "headline": {

@@ -20,10 +20,8 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    :root.theme-transition::view-transition-old(root),
-    :root.theme-transition::view-transition-new(root) {
-      animation: none;
-    }
+  :root[data-motion="reduce"].theme-transition::view-transition-old(root),
+  :root[data-motion="reduce"].theme-transition::view-transition-new(root) {
+    animation: none;
   }
 }

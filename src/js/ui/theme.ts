@@ -4,6 +4,8 @@
 // ohne Attribut folgt die App über @media (prefers-color-scheme) live dem Betriebssystem.
 // JavaScript speichert die Auswahl und animiert nur den bewussten Wechsel in der Ansicht.
 
+import { prefersReducedMotion } from './motion.ts';
+
 const THEME_KEY = 'kidswallet-theme';
 
 export type ThemePreference = 'system' | 'light' | 'dark';
@@ -52,9 +54,7 @@ export async function setThemePreferenceWithTransition(
     if (changeId === themeChangeId) setThemePreference(preference);
   };
 
-  if (typeof document.startViewTransition !== 'function' ||
-      typeof window.matchMedia !== 'function' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (typeof document.startViewTransition !== 'function' || prefersReducedMotion()) {
     activeTransition?.skipTransition();
     activeTransition = undefined;
     clearTransitionStyles();

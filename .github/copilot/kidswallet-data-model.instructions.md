@@ -4,6 +4,17 @@ applyTo: "**"
 
 # KidsWallet – Datenmodell, API & Backend-Logik
 
+## Schema-Versionierung (verbindlich)
+
+Aktuelles Datenmodell und Migrationsprinzip: [docs/schema.md](../../docs/schema.md).
+
+- Jeder gespeicherte Stand, jedes Backup und jeder Export enthält `schemaVersion`.
+- Strukturänderungen an gespeicherten Daten nur über eine neue Migration
+  `src/migrations/migrateVnToVm.ts` (genau eine Version pro Schritt) und `CURRENT_SCHEMA_VERSION` erhöhen.
+- Neue IDs immer mit `createId(prefix)` aus `src/js/domain/ids.ts`; Verknüpfungen nur über IDs.
+
+Die folgende Struktur ist historisch (Server-Variante); maßgeblich sind `src/js/domain/types.ts` und docs/schema.md.
+
 ## data.json Vollstruktur
 
 ```json

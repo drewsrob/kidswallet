@@ -27,6 +27,7 @@ KidsWallet/
 ├── public/                      # Statische Icons und Hosting-Dateien
 ├── docs/                        # Aktuelle Dokumentation; archive/ für historische Berichte
 ├── src/
+│   ├── migrations/               # Schema-Versionierung: Runner (index.ts) + migrateVnToVm.ts (docs/schema.md)
 │   ├── css/                      # Nur globale Styles (Import-Reihenfolge in app.ts!)
 │   │   ├── reset.css
 │   │   ├── tokens/

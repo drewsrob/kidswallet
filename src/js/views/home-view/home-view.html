@@ -5,10 +5,10 @@
     ? `<section aria-label="${t('home.childrenLabel')}">
         <div class="children-grid" id="children-grid">
           ${children.map((child, i) => childCard({ child, currency, childIndex: i })).join('')}
-          <button class="child-card child-card--add" id="btn-home-add-child" type="button"
-            style="--card-index: ${children.length}" aria-label="${t('child.create')}">
-            <span class="child-card__avatar" aria-hidden="true">${icon('plus', { size: 36 })}</span>
-            <span class="child-card__name">${t('child.create')}</span>
+          <button class="child-card-add" id="btn-home-add-child" type="button"
+            style="--card-index: ${children.length}">
+            <span class="child-card-add__icon" aria-hidden="true">${icon('plus', { size: 28 })}</span>
+            <span>${t('child.create')}</span>
           </button>
         </div>
       </section>`
@@ -22,19 +22,29 @@
 </section>
 
 <!-- @block: childCard -->
-<article
-  class="child-card"
-  data-child-id="${child.id}"
-  role="button"
-  tabindex="0"
-  aria-label="${escapeHtml([t('home.cardLabel', { name: child.name, balance: formatCurrency(child.balance, currency) }), ...heroChips].join(', '))}"
-  style="--card-index: ${childIndex}; --card-primary: ${colors.primary}; --card-light: ${colors.light}; --card-start-l: ${colors.hero.startL}; --card-end-l: ${colors.hero.endL}; --card-start-d: ${colors.hero.startD}; --card-end-d: ${colors.hero.endD}; --card-ink-l: ${colors.hero.inkL}; --card-overlay-l: ${colors.hero.overlayL}">
-  <div class="child-card__avatar" aria-hidden="true">
-    ${icon(child.avatar, { size: 36 })}
-  </div>
-  <div class="child-card__name">${escapeHtml(child.name)}</div>
-  <div class="child-card__balance" data-balance="${child.balance}">
-    ${formatCurrency(child.balance, currency)}
-  </div>
-  ${renderHeroStatusChips(heroChips)}
-</article>
+${renderCard({
+  tag: 'article',
+  id: `child-card-title-${child.id}`, icon: child.avatar,   title: child.name,
+  subtitle: t('finance.availableBalance'),
+  className: 'child-card hero-card',
+  data: { 'child-id': child.id },
+  style: `--card-index: ${childIndex}; --card-primary: ${colors.primary}; --card-start-l: ${colors.hero.startL}; --card-end-l: ${colors.hero.endL}; --card-start-d: ${colors.hero.startD}; --card-end-d: ${colors.hero.endD}; --card-ink-l: ${colors.hero.inkL}; --card-overlay-l: ${colors.hero.overlayL}`,
+  body: `
+    <div class="child-card__balance" data-balance="${child.balance}">${formatCurrency(child.balance, currency)}</div>
+    ${renderHeroStatusChips(heroChips)}
+    ${cardGoal ? `
+      <div class="child-card__goals">
+        <div class="child-card__goals-count">${icon('target', { size: 14 })}<span>${cardGoal.countText}</span></div>
+        <div class="child-card__goals-row">
+          <span class="child-card__goals-name">${escapeHtml(cardGoal.goal.name)}</span>
+          <span class="child-card__goals-pct">${cardGoal.status.state === 'reached' ? icon('check-circle', { size: 14 }) : ''}${cardGoal.progressText}</span>
+        </div>
+        <div class="progress-bar child-card__goals-bar" aria-hidden="true">
+          <div class="progress-fill" style="--target-width: ${cardGoal.status.pct}%;"></div>
+        </div>
+      </div>` : ''}`,
+  footer: [{
+    label: t('home.open'), iconEnd: 'chevron-right', href: `#/wallet/${child.id}`,
+    ariaLabel: t('home.openLabel', { name: escapeHtml(child.name) }),
+  }],
+})}

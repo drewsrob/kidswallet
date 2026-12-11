@@ -19,6 +19,8 @@ export interface StatsRange {
   months: number;
   /** Auflösung der Diagrammpunkte */
   bucket: StatsBucket;
+  /** Anzahl der Kalenderwochen (aktuelle eingeschlossen) bei Wochenauflösung */
+  weeks?: number;
   premium?: boolean;
 }
 
@@ -52,7 +54,6 @@ export interface ActivitySeries {
   income: number;
   expense: number;
   count: number;
-  hasEnoughData: boolean;
 }
 
 /** Zwischensummen in Cent */
@@ -76,16 +77,12 @@ interface StatsIndex {
 }
 
 export const STATS_RANGES: StatsRange[] = [
-  { id: '1m', months: 1, bucket: 'week' },
-  { id: '3m', months: 3, bucket: 'week' },
+  { id: '1m', months: 1, bucket: 'week', weeks: 5 },
+  { id: '3m', months: 3, bucket: 'month' },
   { id: '6m', months: 6, bucket: 'month' },
 ];
 
 export const DEFAULT_RANGE_ID = '1m';
-
-// Mindestanzahl an Buchungen bzw. Diagrammpunkten, damit ein Verlauf aussagekräftig ist
-const MIN_TRANSACTIONS = 2;
-const MIN_BUCKETS = 2;
 
 /** Zeiträume, die angeboten werden (Premium-Zeiträume nur mit Freischaltung). */
 export function getAvailableRanges({ premium = false }: { premium?: boolean } = {}): StatsRange[] {
@@ -119,6 +116,13 @@ function addBucket(d: Date, bucket: StatsBucket): Date {
 }
 
 const startOfBucket = (d: Date, bucket: StatsBucket): Date => (bucket === 'week' ? startOfWeek(d) : startOfMonth(d));
+
+/** Kalenderwoche nach ISO 8601 (die Woche mit dem ersten Donnerstag des Jahres ist KW 1) */
+export function isoWeek(d: Date): number {
+  const thursday = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() + 3 - ((d.getDay() + 6) % 7)));
+  const firstOfYear = Date.UTC(thursday.getUTCFullYear(), 0, 1);
+  return Math.floor((thursday.getTime() - firstOfYear) / 86_400_000 / 7) + 1;
+}
 
 function periodOut({ income, expense, count, advances = 0, fees = 0, repayments = 0 }: {
   income: number; expense: number; count: number; advances?: number; fees?: number; repayments?: number;
@@ -210,8 +214,8 @@ export function groupByMonth<T extends StatsTransaction>(transactions: readonly 
 
 /**
  * Verlauf von Einnahmen und Ausgaben für einen Zeitraum (aggregiert je Woche bzw. Monat).
- * Der Zeitraum beginnt frühestens mit der ältesten Buchung – vor Bestehen des Kontos
- * werden keine leeren Punkte erzeugt.
+ * Der Zeitraum wird immer vollständig geliefert – Wochen bzw. Monate ohne Buchungen
+ * erscheinen mit Nullwerten, damit die Achse stets den gewählten Zeitraum zeigt.
  */
 export function getActivitySeries(transactions: readonly StatsTransaction[], rangeId: string, now: Date = new Date()): ActivitySeries {
   const range = getRange(rangeId);
@@ -221,18 +225,18 @@ export function getActivitySeries(transactions: readonly StatsTransaction[], ran
   const cached = entry.series.get(cacheKey);
   if (cached) return cached;
 
-  const { months, oldest } = indexFor(transactions);
+  const { months } = indexFor(transactions);
   const { bucket } = range;
-  // Monate: aktueller plus (months − 1) volle Vormonate; Wochen: alle Wochen der letzten `months` Monate
+  // Monate: aktueller plus (months − 1) Vormonate; Wochen: aktuelle plus (weeks − 1) Vorwochen
+  const currentWeek = startOfWeek(now);
   const rangeStart = bucket === 'month'
     ? new Date(now.getFullYear(), now.getMonth() - range.months + 1, 1)
-    : startOfWeek(new Date(now.getFullYear(), now.getMonth(), now.getDate() - Math.round(range.months * 30.44)));
-  const firstStart = oldest && startOfBucket(oldest, bucket) > rangeStart ? startOfBucket(oldest, bucket) : rangeStart;
+    : new Date(currentWeek.getFullYear(), currentWeek.getMonth(), currentWeek.getDate() - 7 * ((range.weeks ?? 5) - 1));
   const end = addBucket(startOfBucket(now, bucket), bucket);
 
   // Erst Cent-Summen, am Ende per periodOut() in Währungseinheiten umgerechnet
   const points: (PeriodCents & { start: Date })[] = [];
-  for (let d = firstStart; d < end; d = addBucket(d, bucket)) {
+  for (let d = rangeStart; d < end; d = addBucket(d, bucket)) {
     points.push({ start: d, ...emptyPeriod() });
   }
 
@@ -268,7 +272,6 @@ export function getActivitySeries(transactions: readonly StatsTransaction[], ran
     income: fromCents(income),
     expense: fromCents(expense),
     count,
-    hasEnoughData: points.length >= MIN_BUCKETS && count >= MIN_TRANSACTIONS,
   };
   entry.series.set(cacheKey, result);
   return result;

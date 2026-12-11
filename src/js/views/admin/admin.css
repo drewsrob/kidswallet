@@ -56,7 +56,7 @@
     gap: var(--space-sm);
     padding: var(--space-lg);
     background: var(--color-surface);
-    border-radius: var(--radius-lg);
+    border-radius: var(--hero-radius);
     box-shadow: var(--shadow-sm);
     cursor: pointer;
     transition: transform var(--transition-fast), box-shadow var(--transition-fast);
@@ -101,7 +101,7 @@
     gap: var(--list-item-gap);
     padding: var(--list-item-padding) var(--card-padding);
     background: var(--color-surface);
-    border-radius: var(--radius-lg);
+    border-radius: var(--hero-radius);
     box-shadow: var(--shadow-sm);
     border-left: 4px solid var(--child-color, var(--color-primary));
   }
@@ -154,17 +154,6 @@
     gap: var(--space-md);
   }
 
-  .settings-item {
-    background: var(--color-surface);
-    border-radius: var(--radius-lg);
-    padding: var(--space-lg);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .settings-item > .section-header {
-    margin-bottom: var(--space-md);
-  }
-
   /* Zeile mit Beschriftung links und Schalter rechts */
   .settings-switch-row {
     display: flex;
@@ -172,36 +161,15 @@
     gap: var(--space-md);
   }
 
-  .settings-switch-text {
+  .settings-switch-label {
     flex: 1;
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-  }
-
-  .settings-switch-label {
     font-size: var(--text-base);
     font-weight: var(--font-bold);
     color: var(--color-text);
   }
 
-  .settings-switch-hint {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-
   /* -- Datensicherung -------------------------------------------------------- */
-  .backup-text {
-    margin: 0 0 var(--space-md);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-
-  .view-backup .settings-item .btn {
-    min-height: 44px;
-  }
-
   .backup-status {
     display: grid;
     gap: var(--space-sm);

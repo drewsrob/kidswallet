@@ -33,71 +33,7 @@
     margin-top: var(--space-md);
   }
 
-  /* ── Wallet-Hero ─────────────────────────────────────────────────────────── */
-  .wallet-hero {
-    --hero-status-ink: var(--hero-ink);
-    position: relative;
-    border-radius: var(--radius-xl);
-    padding: var(--hero-padding-y) var(--hero-padding-x);
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-sm);
-    color: var(--hero-ink);
-    background: radial-gradient(var(--hero-shape), var(--hero-start) 0%, var(--hero-end) 100%);
-  }
-
-  .wallet-hero__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    width: 100%;
-  }
-
-  /* Footer im Hero: schlichte Trennlinie in Hero-Schriftfarbe, reicht bis an den Rand */
-  .wallet-hero__footer {
-    align-self: stretch;
-    margin: var(--space-sm) calc(-1 * var(--hero-padding-x)) calc(-1 * var(--hero-padding-y));
-    border-top-color: color-mix(in srgb, var(--hero-ink) 20%, transparent);
-  }
-  .wallet-hero__footer .card-footer__action {
-    color: var(--hero-ink);
-    border-bottom-left-radius: var(--radius-xl);
-    border-bottom-right-radius: var(--radius-xl);
-  }
-  .wallet-hero__footer .card-footer__action:hover {
-    background: color-mix(in srgb, var(--hero-overlay) 8%, transparent);
-  }
-
-  .wallet-hero__identity {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    min-width: 0;
-    text-align: left;
-  }
-
-  .wallet-avatar {
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--hero-overlay) 25%, transparent);
-    color: var(--hero-ink);
-    display: grid;
-    place-items: center;
-  }
-
-  .wallet-name {
-    font-size: var(--text-lg);
-    font-weight: var(--font-medium);
-    line-height: 1.2;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
+  /* ── Wallet-Hero (Optik: .hero-card in components/card) ──────────────────── */
   .wallet-balance {
     font-size: clamp(2.5rem, 8vw, 3.5rem);
     font-weight: var(--font-bold);
@@ -186,11 +122,9 @@
     font-weight: var(--font-bold);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .quick-action-btn,
-    .quick-action-btn:hover,
-    .quick-action-btn:active { transform: none; }
-  }
+  :where(:root[data-motion="reduce"]) .quick-action-btn,
+  :where(:root[data-motion="reduce"]) .quick-action-btn:hover,
+  :where(:root[data-motion="reduce"]) .quick-action-btn:active { transform: none; }
 
   /* ── Card-Fußzeile: „Verwalten“ bzw. Link zur vollständigen Ansicht ─────── */
   .dashboard-card__hint {
@@ -201,10 +135,6 @@
   }
 
   /* ── Dashboard-Cards (Taschengeld-Regel, Sparziele, Aktivität, Buchungen) ── */
-  .dashboard-card {
-    box-shadow: var(--shadow-sm);
-  }
-
   .dashboard-card__status {
     margin-top: var(--space-sm);
   }
@@ -317,4 +247,7 @@
   }
   .finance-options { border: 0; padding: 0; margin: 0; min-width: 0; }
   .finance-options:disabled { opacity: 0.6; }
+  /* Legend ist kein Flex-Item der Form-Gruppe – Abstände daher explizit */
+  .obligation-share { margin-bottom: var(--space-lg); }
+  .obligation-share > legend { margin-bottom: var(--space-sm); }
 }

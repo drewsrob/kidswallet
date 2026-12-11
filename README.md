@@ -34,6 +34,8 @@ Die übrigen Module sind nach Aufgabe gruppiert:
 | `services/` | Backups, Release Notes, Dateitransfer und Android-Widget |
 | `components/`, `views/` | Wiederverwendbare Komponenten bzw. Seiten, jeweils mit eigenem Template und CSS |
 
+Neben `src/js/` liegt `src/migrations/`: Schema-Versionierung und Migrationen der gespeicherten
+Daten (siehe [Datenschema und Migrationen](#datenschema-und-migrationen)).
 Die CSS-Kaskade ist über `@layer` geordnet: `reset → tokens → theme → base → layout → ui →
 motion → components → views → utilities`. Spätere Ebenen gewinnen unabhängig von Spezifität
 und Ladereihenfolge der nachgeladenen View-Chunks. Die Reihenfolge ist einmalig in
@@ -45,6 +47,18 @@ README und unter [`docs/`](docs/). Frühere About-/UX-Implementierungsberichte u
 liegen gekennzeichnet unter [`docs/archive/`](docs/archive/). Sie sind nicht für Build oder
 Betrieb erforderlich und beschreiben teilweise überholte Stände; sie bleiben nur als
 historische Referenz erhalten.
+
+## Datenschema und Migrationen
+
+Jeder gespeicherte Datenstand, jedes Backup und jeder Export enthält eine `schemaVersion`.
+Beim Start und beim Import eines Backups hebt `migrateToLatest()` ([src/migrations/](src/migrations/))
+ältere Daten schrittweise auf das aktuelle Schema (V1 → V2 → …, ein Schritt je Datei). Daten
+ohne Angabe gelten als Schema 1, damit auch sehr alte Backups importierbar bleiben.
+
+Schlägt eine Migration fehl, bleiben die vorhandenen Daten unverändert. Die App zeigt einen
+Hinweis und protokolliert den Fehler. Neue IDs tragen ein Typ-Präfix (`child_`, `txn_`, `goal_`,
+`advance_`, `obligation_`, …), Verknüpfungen laufen ausschließlich über IDs. Entitäten,
+Beziehungen und das Vorgehen für neue Migrationen beschreibt [docs/schema.md](docs/schema.md).
 
 ## Markenidentität
 
@@ -61,6 +75,13 @@ Sättigung und Helligkeit oder als Hex-Farbcode entwerfen und erst mit **Speiche
 beim Wechsel zu einem Farbvorschlag erhalten. Erneutes Speichern ersetzt diesen einen
 eigenen Farbplatz. Die Farbauswahl öffnet bis 600 CSS-Pixel Breite als Bottom-Sheet,
 darüber als Dialog; **Abbrechen** übernimmt den Entwurf nicht.
+
+**Reduzierte Bewegung** (System / An / Aus) wird ebenfalls sofort übernommen und lokal
+gespeichert (`kidswallet-motion`, auch im Backup). `ui/motion.ts` setzt den wirksamen
+Zustand als `data-motion="reduce"` auf `<html>`; bei **System** folgt er live
+`prefers-reduced-motion`. CSS-Regeln für reduzierte Bewegung hängen deshalb an
+`:where(:root[data-motion="reduce"])` statt an der Media-Query, JavaScript-Animationen
+fragen `prefersReducedMotion()`.
 
 Text auf Farbflächen wird in beiden Themes auf WCAG-AA-Kontrast (mindestens 4,5:1)
 abgestimmt. Unterstützte Browser wählen mit CSS `contrast-color()` Schwarz oder Weiß
@@ -179,8 +200,11 @@ zeigt nur Name und verfügbares Guthaben, offene Vorschüsse und Verpflichtungen
 kleine Status-Chips („Vorschuss: 4,48 €“, „Verpflichtungen: 13,50 €“). Startseite und Wallet
 verwenden dafür dieselbe Komponente: transparente Kapseln in der Schriftfarbe der Hero-Karte,
 nebeneinander mit flexiblem Zeilenumbruch. Fortschrittswerte und Zusatzinfos bleiben außerhalb
-der Hero-Karten. Regeln und
-Berechnungslogik stehen ausschließlich im Einstellungsdialog und in der Kontext-Hilfe. Der Dialog
+der Wallet-Hero-Karte; nur die Kinderkarte der Startseite zeigt zusätzlich die aktiven Sparziele
+(Anzahl, nächstgelegenes Ziel mit Fortschritt). Regeln und
+Berechnungslogik stehen ausschließlich im Einstellungsdialog und in der Kontext-Hilfe. Solange ein
+Vorschuss offen ist, zeigt **Vorschüsse verwalten** nur den Hinweis, dass die Regeln bis zum
+vollständigen Ausgleich gesperrt sind. Der Dialog
 **Vorschuss ausgleichen** bietet eine Schnellauswahl (1, 2, 5 €, „Vollständig“ = min(Guthaben, offener Vorschuss));
 freie Eingabe bleibt möglich.
 
@@ -284,7 +308,8 @@ für die tägliche Entwicklung nicht nötig.
 | `npm run android:sync` | Web-App für Android bauen und mit `npx cap sync android` ins Android-Projekt übernehmen |
 | `npm run android:build` | Sync und Debug-APK erstellen (`android/app/build/outputs/apk/debug/`) |
 | `npm run android:install` | Debug-APK bauen und auf dem angeschlossenen Smartphone **aktualisieren** (`adb install -r`), anschließend starten |
-| `npm run android:release` | Sync und Release-APK erstellen (`android/app/build/outputs/apk/release/`, unsigniert) |
+| `npm run android:release` | Sync und **signierte** Release-APK erstellen, Signatur prüfen und nach `releases/KidsWallet-<Version>.apk` kopieren |
+| `npm run android:keystore` | Einmalig den Release-Signaturschlüssel anlegen (siehe „Release-APK verteilen“) |
 | `npm run android:run` | `npx cap run android` – Auswahl von Gerät oder Emulator |
 
 Alle Befehle stehen auch als VS-Code-Tasks bereit: **Terminal → Run Task → Android …**
@@ -312,12 +337,33 @@ npm run android:install
   `PATH` liegen.
 - **Web-Build:** Die Android-Befehle bauen mit `npm run build:android` (Basis `/` statt `/kidswallet/`).
   `dist/` enthält danach den Android-Build; für die PWA vor dem Deployment erneut `npm run build` ausführen.
-- **Release:** Die Release-APK ist unsigniert. Für die Verteilung muss sie mit einem eigenen Keystore
-  signiert werden.
+- **Release:** Siehe „Release-APK verteilen“ unten.
 - **Maven Central:** `android/build.gradle` bezieht Maven-Central-Artefakte zuerst über `repo1.maven.org`,
   weil `repo.maven.apache.org` in manchen Netzen mit 403 antwortet.
 
 Die Logik liegt in [`scripts/android.mjs`](scripts/android.mjs).
+
+### Release-APK verteilen
+
+Für die Weitergabe an andere wird die Release-APK mit einem eigenen Schlüssel signiert.
+
+1. **Einmalig:** `npm run android:keystore` erzeugt den Schlüssel unter
+   `%USERPROFILE%\.android\kidswallet-release.jks` und die Zugangsdaten in `android/keystore.properties`.
+   Beide Dateien sind nicht im Repository. Das Skript überschreibt keinen vorhandenen Schlüssel.
+2. **Je Version:** `npm run android:release` baut die APK, prüft die Signatur und legt sie als
+   `releases/KidsWallet-<Version>.apk` ab (von Git ignoriert). Diese Datei verteilen.
+
+Wichtig:
+
+- **Schlüssel sichern:** Keystore und `keystore.properties` zusammen sicher aufbewahren (z. B. im
+  Passwortmanager). Updates lassen sich nur mit demselben Schlüssel installieren. Geht er verloren, müssen
+  alle Empfänger die App deinstallieren und verlieren dabei ihre Daten.
+- **Installation:** Empfänger müssen die Installation aus unbekannten Quellen erlauben. Neue Versionen
+  einfach über die vorhandene App installieren – die Daten bleiben erhalten. Dafür vor jeder Verteilung
+  die Version erhöhen, da Android keine gleiche oder ältere `versionCode` akzeptiert.
+- **Debug vs. Release:** `android:install` installiert weiterhin die Debug-APK (Debug-Schlüssel). Debug- und
+  Release-Build lassen sich nicht gegenseitig aktualisieren; ein Wechsel erfordert Deinstallation, also
+  vorher ein Backup in der App erstellen.
 
 ### Android-Startbildschirm-Widget
 

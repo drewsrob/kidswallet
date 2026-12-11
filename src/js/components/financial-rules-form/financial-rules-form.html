@@ -8,19 +8,20 @@
   </div>
 </div>
 
+<!-- @block: rulesLocked -->
+<aside class="card card-tinted help-info" aria-labelledby="finance-lock-title">
+  <p id="finance-lock-title"><strong>${t('finance.rulesLockedTitle')}</strong></p>
+  <p>${t('finance.rulesLockedHint')}</p>
+</aside>
+
 <!-- @block: rulesForm -->
-${rulesLocked ? `
-  <aside class="card card-tinted help-info form-group" aria-labelledby="finance-lock-title">
-    <p id="finance-lock-title"><strong>${t('finance.rulesLockedTitle')}</strong></p>
-    <p>${t('finance.rulesLockedHint')}</p>
-  </aside>` : ''}
 <div class="form-group">
   <label class="form-label">${t('finance.allowAdvances')}</label>
   <div id="finance-toggle" class="form-group-toggle"></div>
   <p class="form-hint">${t('finance.disabledHint')}</p>
   ${advancesBlocked ? `<p class="form-hint">${t('finance.blockedByObligations')}</p>` : ''}
 </div>
-<fieldset id="finance-options" class="finance-options" ${rulesLocked || !rules.allowAdvances ? 'disabled' : ''}>
+<fieldset id="finance-options" class="finance-options" ${!rules.allowAdvances ? 'disabled' : ''}>
   <legend class="sr-only">${t('finance.title')}</legend>
   ${numericField('finance-limit', t('finance.maxDebt'), rules.maxDebt, currency)}
   <p class="form-hint">${t('finance.limitHint')}</p>
@@ -40,9 +41,6 @@ ${rulesLocked ? `
   </div>
 </fieldset>
 <p class="form-hint">${t('finance.repaymentHint')}</p>
-
-<!-- @block: lockIcon -->
-<span class="form-hint" aria-hidden="true">${icon('lock', { size: 16 })}</span>
 
 <!-- @block: repaymentForm -->
 <div class="form-group">
