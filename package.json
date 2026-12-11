@@ -22,6 +22,7 @@
     "android:sync": "node scripts/android.mjs sync",
     "android:build": "node scripts/android.mjs build",
     "android:release": "node scripts/android.mjs release",
+    "android:keystore": "node scripts/android.mjs keystore",
     "android:install": "node scripts/android.mjs install",
     "android:run": "node scripts/android.mjs run",
     "preview": "vite preview",

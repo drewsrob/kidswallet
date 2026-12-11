@@ -13,6 +13,14 @@ def appChannelOffsets = [dev: 0, alpha: 10, beta: 30, rc: 60]
 def appVersionStage = appVersionMatch.group(4) ? appChannelOffsets[appVersionMatch.group(4)] + (appVersionMatch.group(5) ?: '0').toInteger() : 99
 def appVersionCode = appVersionMatch.group(1).toInteger() * 1000000 + appVersionMatch.group(2).toInteger() * 10000 + appVersionMatch.group(3).toInteger() * 100 + appVersionStage
 
+// Release-Signatur aus android/keystore.properties (nicht im Repo, angelegt mit „npm run android:keystore“).
+// Fehlt die Datei, bleibt die Release-APK unsigniert.
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
 android {
     namespace = "io.github.drewsrob.kidswallet"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -29,8 +37,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (keystorePropsFile.exists()) {
+            release {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
     buildTypes {
         release {
+            if (keystorePropsFile.exists()) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

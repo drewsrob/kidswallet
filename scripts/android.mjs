@@ -2,10 +2,11 @@
 // Android-Entwickler-Workflow ohne Android Studio: Web-Build, Capacitor-Sync, Gradle-Build
 // und Update-Installation per ADB.
 //
-// Aufruf: node scripts/android.mjs <sync|build|release|install|run>
+// Aufruf: node scripts/android.mjs <sync|build|release|keystore|install|run>
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,10 +14,15 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ANDROID_DIR = join(ROOT, 'android');
 const APK_DIR = join(ANDROID_DIR, 'app', 'build', 'outputs', 'apk');
+const RELEASES_DIR = join(ROOT, 'releases');
+const KEYSTORE_PROPS = join(ANDROID_DIR, 'keystore.properties');
+const DEFAULT_KEYSTORE = join(homedir(), '.android', 'kidswallet-release.jks');
+const KEY_ALIAS = 'kidswallet';
 const IS_WINDOWS = process.platform === 'win32';
 
 const capConfig = JSON.parse(readFileSync(join(ROOT, 'capacitor.config.json'), 'utf8'));
 const APP_ID = capConfig.appId;
+const APP_VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
 
 const color = (code) => (text) => (process.stdout.isTTY ? `\x1b[${code}m${text}\x1b[0m` : text);
 const bold = color('1');
@@ -96,6 +102,31 @@ function gradleEnv() {
   ].filter(Boolean);
   const jdk = studioJdks.find((dir) => existsSync(dir));
   return jdk ? { JAVA_HOME: jdk } : {};
+}
+
+function findKeytool() {
+  const exe = IS_WINDOWS ? 'keytool.exe' : 'keytool';
+  const javaHome = gradleEnv().JAVA_HOME ?? process.env.JAVA_HOME;
+  if (javaHome) {
+    const keytool = join(javaHome, 'bin', exe);
+    if (existsSync(keytool)) return keytool;
+  }
+  const onPath = spawnSync(exe, ['-help'], { encoding: 'utf8' });
+  if (!onPath.error) return exe;
+  throw new AndroidError('keytool wurde nicht gefunden. Bitte JAVA_HOME auf ein JDK 21 setzen.');
+}
+
+// apksigner liegt in den Android-SDK-Build-Tools; die neueste installierte Version verwenden
+function findApksigner() {
+  const sdkDir = findSdkDir();
+  const buildTools = sdkDir && join(sdkDir, 'build-tools');
+  if (!buildTools || !existsSync(buildTools)) return null;
+  const versions = readdirSync(buildTools).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+  for (const version of versions) {
+    const apksigner = join(buildTools, version, IS_WINDOWS ? 'apksigner.bat' : 'apksigner');
+    if (existsSync(apksigner)) return apksigner;
+  }
+  return null;
 }
 
 function checkProject() {
@@ -213,10 +244,86 @@ function reportApk(variant) {
   if (apk.endsWith('-unsigned.apk')) {
     console.log(yellow(
       '  Hinweis: Die Release-APK ist nicht signiert und lässt sich so nicht installieren.\n' +
-      '  Für die Verteilung muss sie mit einem eigenen Keystore signiert werden.',
+      '  Signaturschlüssel einmalig anlegen mit: npm run android:keystore',
     ));
   }
   return apk;
+}
+
+// ── Release-Signatur ─────────────────────────────────────────────
+
+function createKeystore() {
+  if (existsSync(KEYSTORE_PROPS)) {
+    throw new AndroidError(`${relative(ROOT, KEYSTORE_PROPS)} existiert bereits – der Release-Schlüssel ist eingerichtet.`);
+  }
+  if (existsSync(DEFAULT_KEYSTORE)) {
+    throw new AndroidError(
+      `${DEFAULT_KEYSTORE} existiert bereits, aber ${relative(ROOT, KEYSTORE_PROPS)} fehlt.\n` +
+      'Den vorhandenen Schlüssel nicht überschreiben – sonst lassen sich verteilte Apps nicht mehr aktualisieren.\n' +
+      `Stattdessen ${relative(ROOT, KEYSTORE_PROPS)} aus der Sicherung wiederherstellen.`,
+    );
+  }
+
+  step('Release-Schlüssel erzeugen');
+  mkdirSync(dirname(DEFAULT_KEYSTORE), { recursive: true });
+  const password = randomBytes(24).toString('base64url');
+  const keytool = findKeytool();
+  const args = [
+    '-genkeypair', '-keystore', DEFAULT_KEYSTORE, '-storetype', 'PKCS12', '-alias', KEY_ALIAS,
+    '-keyalg', 'RSA', '-keysize', '4096', '-validity', '10000', '-dname', 'CN=KidsWallet, O=drewsrob',
+    // Passwort über die Umgebung übergeben, damit es nicht in der Prozessliste steht
+    '-storepass:env', 'KIDSWALLET_KEYSTORE_PASSWORD', '-keypass:env', 'KIDSWALLET_KEYSTORE_PASSWORD',
+  ];
+  console.log(`  $ keytool -genkeypair -keystore ${DEFAULT_KEYSTORE} -alias ${KEY_ALIAS} …`);
+  const result = spawnSync(keytool, args, {
+    stdio: 'inherit',
+    env: { ...process.env, KIDSWALLET_KEYSTORE_PASSWORD: password },
+  });
+  if (result.error || result.status !== 0) throw new AndroidError('keytool konnte den Schlüssel nicht erzeugen.');
+
+  // PKCS12 verwendet dasselbe Passwort für Keystore und Schlüssel
+  writeFileSync(KEYSTORE_PROPS, [
+    '# Release-Signatur für KidsWallet – NICHT einchecken, zusammen mit dem Keystore sichern.',
+    `storeFile=${DEFAULT_KEYSTORE.replace(/\\/g, '/')}`,
+    `storePassword=${password}`,
+    `keyAlias=${KEY_ALIAS}`,
+    `keyPassword=${password}`,
+    '',
+  ].join('\n'));
+
+  console.log(`\n${green('✔ Release-Schlüssel erstellt.')}`);
+  console.log(`  Keystore:     ${DEFAULT_KEYSTORE}`);
+  console.log(`  Zugangsdaten: ${relative(ROOT, KEYSTORE_PROPS)}`);
+  console.log(yellow(
+    '  Wichtig: Beide Dateien sicher aufbewahren (z. B. Passwortmanager). Ohne sie lassen sich\n' +
+    '  verteilte Apps nicht mehr aktualisieren, sondern nur neu installieren – mit Datenverlust.',
+  ));
+}
+
+function verifySignature(apk) {
+  const apksigner = findApksigner();
+  if (!apksigner) {
+    console.log(yellow('  apksigner nicht gefunden – Signatur wurde nicht geprüft.'));
+    return;
+  }
+  step('Signatur prüfen');
+  // .bat lässt sich unter Windows nur über die Shell starten; Pfade deshalb selbst quoten
+  const quote = (value) => (IS_WINDOWS ? `"${value}"` : value);
+  const result = spawnSync(quote(apksigner), ['verify', '--print-certs', quote(apk)], { encoding: 'utf8', shell: IS_WINDOWS });
+  const output = `${result.stdout ?? ''}${result.stderr ?? ''}`;
+  if (result.status !== 0) throw new AndroidError(`Die Signatur der APK ist ungültig:\n${output}`);
+  const subject = output.match(/certificate DN: (.+)/)?.[1];
+  const sha256 = output.match(/certificate SHA-256 digest: (\w+)/)?.[1];
+  if (subject) console.log(`  Zertifikat: ${subject}`);
+  if (sha256) console.log(`  SHA-256:    ${sha256}`);
+}
+
+function publishRelease(apk) {
+  mkdirSync(RELEASES_DIR, { recursive: true });
+  const target = join(RELEASES_DIR, `KidsWallet-${APP_VERSION}.apk`);
+  copyFileSync(apk, target);
+  console.log(`\n${green('✔ Signierte Release-APK:')} ${relative(ROOT, target)}`);
+  return target;
 }
 
 function install(adb, serial, apk) {
@@ -279,9 +386,20 @@ const commands = {
   },
   release() {
     checkProject();
+    if (!existsSync(KEYSTORE_PROPS)) {
+      throw new AndroidError(
+        `Kein Release-Schlüssel eingerichtet (${relative(ROOT, KEYSTORE_PROPS)} fehlt).\n` +
+        'Einmalig anlegen mit: npm run android:keystore',
+      );
+    }
     sync();
     gradle('assembleRelease');
-    reportApk('release');
+    const apk = reportApk('release');
+    verifySignature(apk);
+    publishRelease(apk);
+  },
+  keystore() {
+    createKeystore();
   },
   install() {
     checkProject();

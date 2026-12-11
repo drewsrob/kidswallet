@@ -308,7 +308,8 @@ für die tägliche Entwicklung nicht nötig.
 | `npm run android:sync` | Web-App für Android bauen und mit `npx cap sync android` ins Android-Projekt übernehmen |
 | `npm run android:build` | Sync und Debug-APK erstellen (`android/app/build/outputs/apk/debug/`) |
 | `npm run android:install` | Debug-APK bauen und auf dem angeschlossenen Smartphone **aktualisieren** (`adb install -r`), anschließend starten |
-| `npm run android:release` | Sync und Release-APK erstellen (`android/app/build/outputs/apk/release/`, unsigniert) |
+| `npm run android:release` | Sync und **signierte** Release-APK erstellen, Signatur prüfen und nach `releases/KidsWallet-<Version>.apk` kopieren |
+| `npm run android:keystore` | Einmalig den Release-Signaturschlüssel anlegen (siehe „Release-APK verteilen“) |
 | `npm run android:run` | `npx cap run android` – Auswahl von Gerät oder Emulator |
 
 Alle Befehle stehen auch als VS-Code-Tasks bereit: **Terminal → Run Task → Android …**
@@ -336,12 +337,33 @@ npm run android:install
   `PATH` liegen.
 - **Web-Build:** Die Android-Befehle bauen mit `npm run build:android` (Basis `/` statt `/kidswallet/`).
   `dist/` enthält danach den Android-Build; für die PWA vor dem Deployment erneut `npm run build` ausführen.
-- **Release:** Die Release-APK ist unsigniert. Für die Verteilung muss sie mit einem eigenen Keystore
-  signiert werden.
+- **Release:** Siehe „Release-APK verteilen“ unten.
 - **Maven Central:** `android/build.gradle` bezieht Maven-Central-Artefakte zuerst über `repo1.maven.org`,
   weil `repo.maven.apache.org` in manchen Netzen mit 403 antwortet.
 
 Die Logik liegt in [`scripts/android.mjs`](scripts/android.mjs).
+
+### Release-APK verteilen
+
+Für die Weitergabe an andere wird die Release-APK mit einem eigenen Schlüssel signiert.
+
+1. **Einmalig:** `npm run android:keystore` erzeugt den Schlüssel unter
+   `%USERPROFILE%\.android\kidswallet-release.jks` und die Zugangsdaten in `android/keystore.properties`.
+   Beide Dateien sind nicht im Repository. Das Skript überschreibt keinen vorhandenen Schlüssel.
+2. **Je Version:** `npm run android:release` baut die APK, prüft die Signatur und legt sie als
+   `releases/KidsWallet-<Version>.apk` ab (von Git ignoriert). Diese Datei verteilen.
+
+Wichtig:
+
+- **Schlüssel sichern:** Keystore und `keystore.properties` zusammen sicher aufbewahren (z. B. im
+  Passwortmanager). Updates lassen sich nur mit demselben Schlüssel installieren. Geht er verloren, müssen
+  alle Empfänger die App deinstallieren und verlieren dabei ihre Daten.
+- **Installation:** Empfänger müssen die Installation aus unbekannten Quellen erlauben. Neue Versionen
+  einfach über die vorhandene App installieren – die Daten bleiben erhalten. Dafür vor jeder Verteilung
+  die Version erhöhen, da Android keine gleiche oder ältere `versionCode` akzeptiert.
+- **Debug vs. Release:** `android:install` installiert weiterhin die Debug-APK (Debug-Schlüssel). Debug- und
+  Release-Build lassen sich nicht gegenseitig aktualisieren; ein Wechsel erfordert Deinstallation, also
+  vorher ein Backup in der App erstellen.
 
 ### Android-Startbildschirm-Widget
 

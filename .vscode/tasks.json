@@ -29,7 +29,7 @@
     },
     {
       "label": "Android Release",
-      "detail": "Release-APK erstellen (unsigniert)",
+      "detail": "Signierte Release-APK erstellen (releases/KidsWallet-<Version>.apk)",
       "type": "npm",
       "script": "android:release",
       "group": "build",
