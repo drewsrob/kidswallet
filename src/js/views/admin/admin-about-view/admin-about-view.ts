@@ -8,7 +8,6 @@ import { icon } from '../../../ui/icons.ts';
 import { brandIconSvg } from '../../../ui/brand.ts';
 import { escapeHtml } from '../../../ui/utils.ts';
 import { APP_VERSION, APP_BUILD, RELEASE_STAGE } from '../../../core/appMetadata.ts';
-import { CURRENT_SCHEMA_VERSION } from '../../../../migrations/index.ts';
 import type { ReleaseStage } from '../../../core/version.ts';
 import aboutHtml from './admin-about-view.html?raw';
 
@@ -32,7 +31,6 @@ export default class AdminAboutView {
       version: APP_VERSION,
       build: APP_BUILD,
       stageNote: STAGE_NOTES[RELEASE_STAGE] ? t(STAGE_NOTES[RELEASE_STAGE]!, { version: APP_VERSION }) : '',
-      dataFormatVersion: CURRENT_SCHEMA_VERSION,
     });
   }
 }
