@@ -309,10 +309,16 @@
     "weekTransactions_one": "{{count}} opération cette semaine",
     "weekTransactions_many": "{{count}} opérations cette semaine",
     "weekTransactions_other": "{{count}} opérations cette semaine",
-    "activityNotEnoughData": "Il n'y a pas encore assez de données pour cette période.",
     "chartLabel": "Revenus et dépenses – {{range}}",
     "chartPeriod": "Période",
-    "chartWeekOf": "Semaine du {{date}}"
+    "chartWeek": "Semaine {{week}} · {{range}}",
+    "chartWeekShort": "Sem. {{week}}",
+    "chartTransactions_one": "{{count}} opération",
+    "chartTransactions_many": "{{count}} opérations",
+    "chartTransactions_other": "{{count}} opérations",
+    "chartNoTransactions": "Aucune opération sur cette période",
+    "chartAdvances": "Avance {{amount}} (pas comptée comme revenu)",
+    "chartRepayments": "Règlement d'avance {{amount}} (pas compté comme dépense)"
   },
   "transaction": {
     "recentTitle": "Dernières opérations",
@@ -653,9 +659,10 @@
     "activity": {
       "title": "Activité",
       "paragraphs": [
-        "L'activité montre comment le compte a évolué ces derniers temps.",
-        "La ligne verte représente les revenus, la rouge les dépenses. On repère ainsi les tendances : par exemple si plus d'argent arrive, si les dépenses augmentent ou à quels moments il y a eu beaucoup d'activité.",
-        "Avec 1M, 3M et 6M, tu choisis la période affichée."
+        "Les graphiques montrent l'évolution des revenus et des dépenses sur la période choisie. Les barres vertes représentent les revenus, les rouges les dépenses.",
+        "1M montre les dernières semaines calendaires (du lundi au dimanche), 3M les trois derniers mois et 6M les six derniers mois. Les semaines et les mois sans opérations apparaissent avec 0.",
+        "Touche une barre pour voir les détails de la semaine ou du mois sélectionné.",
+        "Les avances et leurs règlements ne comptent ni comme revenus ni comme dépenses, car ils ne font que déplacer de l'argent. Ils sont indiqués à part dans les détails."
       ]
     },
     "transactions": {

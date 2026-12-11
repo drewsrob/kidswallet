@@ -309,10 +309,16 @@
     "weekTransactions_one": "{{count}} movimento esta semana",
     "weekTransactions_many": "{{count}} movimentos esta semana",
     "weekTransactions_other": "{{count}} movimentos esta semana",
-    "activityNotEnoughData": "Ainda não há dados suficientes para este período.",
     "chartLabel": "Receitas e despesas – {{range}}",
     "chartPeriod": "Período",
-    "chartWeekOf": "Semana de {{date}}"
+    "chartWeek": "Semana {{week}} · {{range}}",
+    "chartWeekShort": "Sem. {{week}}",
+    "chartTransactions_one": "{{count}} movimento",
+    "chartTransactions_many": "{{count}} movimentos",
+    "chartTransactions_other": "{{count}} movimentos",
+    "chartNoTransactions": "Sem movimentos neste período",
+    "chartAdvances": "Adiantamento {{amount}} (não conta como receita)",
+    "chartRepayments": "Devolução de adiantamento {{amount}} (não conta como despesa)"
   },
   "transaction": {
     "recentTitle": "Últimos movimentos",
@@ -653,9 +659,10 @@
     "activity": {
       "title": "Atividade",
       "paragraphs": [
-        "A atividade mostra como a conta evoluiu nos últimos tempos.",
-        "A linha verde representa as receitas e a vermelha, as despesas. Assim reconhecem-se tendências: por exemplo, se entra mais dinheiro, se as despesas aumentam ou quando houve mais movimento.",
-        "Com 1M, 3M e 6M escolhes o período apresentado."
+        "Os gráficos mostram a evolução das receitas e despesas no período escolhido. As barras verdes representam as receitas e as vermelhas, as despesas.",
+        "1M mostra as últimas semanas do calendário (de segunda a domingo), 3M os últimos três meses e 6M os últimos seis meses. As semanas e os meses sem movimentos aparecem com 0.",
+        "Toca numa barra para veres os detalhes da semana ou do mês selecionado.",
+        "Os adiantamentos e as suas devoluções não contam como receitas nem despesas, porque apenas movimentam dinheiro. Aparecem à parte nos detalhes."
       ]
     },
     "transactions": {

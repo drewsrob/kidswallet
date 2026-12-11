@@ -294,10 +294,15 @@
     "activityEmpty": "Once transactions are recorded, you'll see how income and expenses develop here.",
     "weekTransactions_one": "{{count}} transaction this week",
     "weekTransactions_other": "{{count}} transactions this week",
-    "activityNotEnoughData": "There isn't enough data for this period yet.",
     "chartLabel": "Income and expenses – {{range}}",
     "chartPeriod": "Period",
-    "chartWeekOf": "Week of {{date}}"
+    "chartWeek": "Week {{week}} · {{range}}",
+    "chartWeekShort": "Wk {{week}}",
+    "chartTransactions_one": "{{count}} transaction",
+    "chartTransactions_other": "{{count}} transactions",
+    "chartNoTransactions": "No transactions in this period",
+    "chartAdvances": "Advance {{amount}} (not counted as income)",
+    "chartRepayments": "Advance payback {{amount}} (not counted as an expense)"
   },
   "transaction": {
     "recentTitle": "Recent transactions",
@@ -735,9 +740,10 @@
     "activity": {
       "title": "Activity",
       "paragraphs": [
-        "Activity shows how the account has developed recently.",
-        "The green line stands for income, the red line for expenses. This makes trends easy to spot – for example whether more money is coming in, whether spending is rising, or when there was a lot going on.",
-        "Use 1M, 3M and 6M to choose which period is shown."
+        "The charts show how income and expenses developed in the selected period. Green bars stand for income, red bars for expenses.",
+        "1M shows the last calendar weeks (Monday to Sunday), 3M the last three months and 6M the last six months. Weeks and months without transactions are shown with 0.",
+        "Tap a bar to see details for the selected week or month.",
+        "Advances and advance paybacks don't count as income or expenses because they only move money around. They are listed separately in the details."
       ]
     },
     "transactions": {

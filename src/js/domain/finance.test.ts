@@ -2,7 +2,7 @@ import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { api, onWalletDataSaved } from '../data/api-local.ts';
 import { DEFAULT_FINANCIAL_RULES, bookAllowance, getDebtProgress, getFinancialStatus, getRepaymentProgress, previewAllowanceRepayment, toCents, calculateObligationAmount, getOpenObligations } from './finance.ts';
-import { getTotals, groupByMonth, getActivitySeries } from './stats.ts';
+import { getTotals, groupByMonth, getActivitySeries, isoWeek } from './stats.ts';
 import { BACKUP_VERSION, createBackup, parseBackup, restoreBackup } from '../services/BackupService.ts';
 import { CURRENT_SCHEMA_VERSION } from '../../migrations/index.ts';
 import { readFileSync } from 'node:fs';
@@ -392,6 +392,34 @@ test('journal reproduces cash and debt; statistics never count financing transfe
     assert.equal(series.expense, totals.expense);
     assert.equal(series.points.reduce((sum, point) => sum + toCents(point.repayments), 0), 25);
   }
+});
+
+test('activity series always covers the full range, including periods without transactions', () => {
+  const now = new Date(2026, 11, 10);
+  const tx = (y: number, m: number, d: number, amount: number) => ({ amount, type: 'manual' as const, date: new Date(y, m, d, 12).toISOString() });
+  const txs = [tx(2026, 10, 20, 5), tx(2026, 11, 8, -2)];
+  const label = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+
+  const m3 = getActivitySeries(txs, '3m', now);
+  assert.deepEqual(m3.points.map(p => label(p.start)), ['2026-10-1', '2026-11-1', '2026-12-1']);
+  assert.deepEqual(m3.points.map(p => [p.income, p.expense]), [[0, 0], [5, 0], [0, 2]]);
+  assert.equal(getActivitySeries(txs, '6m', now).points.length, 6);
+
+  const w = getActivitySeries(txs, '1m', now);
+  assert.deepEqual(w.points.map(p => isoWeek(p.start)), [46, 47, 48, 49, 50]);
+  assert.deepEqual(w.points.map(p => p.count), [0, 1, 0, 0, 1]);
+
+  const empty = getActivitySeries([], '1m', now);
+  assert.equal(empty.points.length, 5);
+  assert.equal(empty.count, 0);
+});
+
+test('isoWeek follows ISO 8601 across year boundaries', () => {
+  assert.equal(isoWeek(new Date(2026, 10, 30)), 49);
+  assert.equal(isoWeek(new Date(2026, 11, 6)), 49);
+  assert.equal(isoWeek(new Date(2024, 11, 30)), 1);
+  assert.equal(isoWeek(new Date(2027, 0, 3)), 53);
+  assert.equal(isoWeek(new Date(2027, 0, 4)), 1);
 });
 
 test('backup round-trip retains financial history and rejects corrupted debt', async () => {

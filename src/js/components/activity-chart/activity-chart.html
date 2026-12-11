@@ -1,0 +1,7 @@
+<!-- @block: detail -->
+<div class="stat-group">
+  ${count > 0
+    ? renderPeriodStats(totals, title, currency)
+    : `<h3 class="stat-group__title">${escapeHtml(title)}</h3>`}
+  <p class="activity-detail__note">${escapeHtml(notes.join(' · '))}</p>
+</div>

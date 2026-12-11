@@ -294,10 +294,15 @@
     "activityEmpty": "Sobald Buchungen erfasst werden, siehst du hier, wie sich Einnahmen und Ausgaben entwickeln.",
     "weekTransactions_one": "{{count}} Buchung diese Woche",
     "weekTransactions_other": "{{count}} Buchungen diese Woche",
-    "activityNotEnoughData": "Für diesen Zeitraum sind noch nicht genügend Daten vorhanden.",
     "chartLabel": "Einnahmen und Ausgaben – {{range}}",
     "chartPeriod": "Zeitraum",
-    "chartWeekOf": "Woche ab {{date}}"
+    "chartWeek": "KW {{week}} · {{range}}",
+    "chartWeekShort": "KW {{week}}",
+    "chartTransactions_one": "{{count}} Buchung",
+    "chartTransactions_other": "{{count}} Buchungen",
+    "chartNoTransactions": "Keine Buchungen in diesem Zeitraum",
+    "chartAdvances": "Vorschuss {{amount}} (zählt nicht als Einnahme)",
+    "chartRepayments": "Vorschussausgleich {{amount}} (zählt nicht als Ausgabe)"
   },
   "transaction": {
     "recentTitle": "Letzte Buchungen",
@@ -735,9 +740,10 @@
     "activity": {
       "title": "Aktivität",
       "paragraphs": [
-        "Die Aktivität zeigt, wie sich das Konto in letzter Zeit entwickelt hat.",
-        "Die grüne Linie steht für Einnahmen, die rote für Ausgaben. So lassen sich Trends erkennen – etwa ob mehr Geld hinzukommt, ob die Ausgaben steigen oder wann besonders viel los war.",
-        "Über 1M, 3M und 6M wählst du, welcher Zeitraum angezeigt wird."
+        "Die Diagramme zeigen die Entwicklung von Einnahmen und Ausgaben im gewählten Zeitraum. Grüne Balken stehen für Einnahmen, rote für Ausgaben.",
+        "1M zeigt die letzten Kalenderwochen (Montag bis Sonntag), 3M die letzten drei Monate und 6M die letzten sechs Monate. Wochen und Monate ohne Buchungen erscheinen mit 0.",
+        "Tippe auf einen Balken, um Details zur ausgewählten Woche bzw. zum ausgewählten Monat anzuzeigen.",
+        "Vorschüsse und Vorschussausgleiche zählen nicht als Einnahmen oder Ausgaben, weil dabei nur Geld verschoben wird. Sie werden in den Details extra aufgeführt."
       ]
     },
     "transactions": {

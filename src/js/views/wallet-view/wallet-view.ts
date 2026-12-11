@@ -13,7 +13,7 @@ import { openObligationForm } from '../../components/obligation-form/obligation-
 import { getFinancialStatus, getRepaymentProgress, toCents } from '../../domain/finance.ts';
 import { renderTransactionList, withObligationMilestones } from '../../components/transaction-list/transaction-list.ts';
 import { renderChildNotFound } from '../../components/empty-state/empty-state.ts';
-import { renderActivityChart, renderActivityRangeControl } from '../../components/activity-chart/activity-chart.ts';
+import { bindActivityChart, renderActivityChart, renderActivityRangeControl } from '../../components/activity-chart/activity-chart.ts';
 import { bindSegmentedControl } from '../../components/segmented-control/segmented-control.ts';
 import { DEFAULT_RANGE_ID } from '../../domain/stats.ts';
 import { getDashboardStatuses, getGoalStatus, getNextPayout } from '../../domain/status.ts';
@@ -221,10 +221,12 @@ export default class WalletView {
     const rangeEl = document.getElementById('activity-range');
     const chartEl = document.getElementById('activity-chart');
     if (rangeEl && chartEl) {
-      this._unbindRange = bindSegmentedControl(rangeEl, (range) => {
+      const unbindRange = bindSegmentedControl(rangeEl, (range) => {
         this._activityRange = range;
         chartEl.innerHTML = renderActivityChart(this._transactions, range, this._currency!);
       });
+      const unbindChart = bindActivityChart(chartEl);
+      this._unbindRange = () => { unbindRange(); unbindChart(); };
     }
   }
 

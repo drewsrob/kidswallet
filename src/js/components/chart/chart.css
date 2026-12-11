@@ -9,17 +9,39 @@
     animation: pageFadeIn 220ms ease-out both;
   }
 
+  /* Links eine eigene Spalte für die y-Beschriftung, damit Balken/Linien sie nie verdecken */
   .chart__body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-xs);
+    row-gap: var(--space-xs);
+  }
+
+  .chart__y {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    margin-top: var(--space-md);
+    font-size: var(--text-xs);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Unsichtbarer Platzhalter: gibt der Spalte die Breite der längsten Beschriftung */
+  .chart__y-sizer {
+    display: block;
+    height: 0;
+    visibility: hidden;
+    white-space: nowrap;
   }
 
   /* Innenabstand, damit Punkte am Rand und die oberste Beschriftung nicht abgeschnitten werden */
   .chart__canvas {
+    grid-column: 2;
+    grid-row: 1;
     position: relative;
     height: 9.5rem;
-    margin: var(--space-md) var(--space-sm) 0;
+    margin: var(--space-md) var(--space-sm) 0 0;
   }
 
   .chart__svg {
@@ -40,14 +62,13 @@
     stroke-dasharray: none;
   }
 
+  /* Rechtsbündig in der Achsenspalte, vertikal mittig auf der zugehörigen Hilfslinie */
   .chart__y-label {
     position: absolute;
-    left: 0;
-    transform: translateY(calc(-100% - 2px));
-    font-size: var(--text-xs);
-    line-height: 1;
+    right: 0;
+    transform: translateY(-50%);
     color: var(--color-text-muted);
-    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
     pointer-events: none;
   }
 
@@ -73,10 +94,60 @@
   .chart__tone--neg    { stroke: var(--color-danger);  background: var(--color-danger); }
   .chart__tone--accent { stroke: var(--color-primary); background: var(--color-primary); }
 
+  /* Balken: je Zeitraum eine Spalte; antippbar, wenn Details vorhanden sind */
+  .chart__bands {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+
+  .chart__band {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+
+  button.chart__band {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 150ms ease;
+  }
+
+  button.chart__band:hover,
+  button.chart__band[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+
+  button.chart__band:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+
+  .chart__bar {
+    flex: 1 1 0;
+    max-width: 1rem;
+    min-height: 2px;
+    border-radius: 3px 3px 0 0;
+  }
+
+  .chart__bar--empty { visibility: hidden; }
+
   .chart__x {
+    grid-column: 2;
     position: relative;
     height: 1.25rem;
-    margin: 0 var(--space-sm);
+    margin: 0 var(--space-sm) 0 0;
   }
 
   .chart__x-label {
@@ -90,6 +161,28 @@
 
   .chart__x-label--start { transform: none; }
   .chart__x-label--end   { transform: translateX(-100%); }
+
+  /* Balken: Beschriftung mittig unter der Spalte; lange Datumsbereiche dürfen umbrechen */
+  .chart__x--bands {
+    display: grid;
+    height: auto;
+    min-height: 1.25rem;
+  }
+
+  .chart__x--bands .chart__x-label {
+    position: static;
+    grid-row: 1;
+    justify-self: center;
+    width: max-content;
+    transform: none;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .chart__details {
+    padding-top: var(--space-xs);
+  }
 
   .chart__legend {
     display: flex;
