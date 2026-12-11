@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.11.2",
+    "date": "2026-12-11",
+    "headline": {
+      "de": "Klarere App-Informationen",
+      "en": "Clearer app information",
+      "fr": "Informations de l'app plus claires",
+      "es": "Información de la app más clara",
+      "pt": "Informações da app mais claras"
+    },
+    "changes": [
+      {
+        "de": "Datenschutzerklärung zeigt das Datum der letzten Änderung",
+        "en": "Privacy policy shows the date of its last update",
+        "fr": "La politique de confidentialité indique sa mise à jour",
+        "es": "La política de privacidad muestra su última actualización",
+        "pt": "A política de privacidade mostra a última atualização"
+      },
+      {
+        "de": "Technische Informationen ohne interne Datenformat-Angabe",
+        "en": "Technical information without internal data format",
+        "fr": "Infos techniques sans format de données interne",
+        "es": "Información técnica sin formato de datos interno",
+        "pt": "Informações técnicas sem formato de dados interno"
+      }
+    ]
+  },
+  {
     "version": "0.11.1",
     "date": "2026-12-11",
     "headline": {
