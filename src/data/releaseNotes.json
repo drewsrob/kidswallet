@@ -1,5 +1,46 @@
 [
   {
+    "version": "0.11.1",
+    "date": "2026-12-11",
+    "headline": {
+      "de": "Aufgeräumter und leichter verständlich",
+      "en": "Tidier and easier to understand",
+      "fr": "Plus clair et plus facile à comprendre",
+      "es": "Más ordenado y fácil de entender",
+      "pt": "Mais arrumado e fácil de entender"
+    },
+    "changes": [
+      {
+        "de": "Aktivität als Balken: Wochen bei 1M, Monate bei 3M/6M",
+        "en": "Activity as bars: weeks for 1M, months for 3M/6M",
+        "fr": "Activité en barres : semaines en 1M, mois en 3M/6M",
+        "es": "Actividad en barras: semanas en 1M, meses en 3M/6M",
+        "pt": "Atividade em barras: semanas em 1M, meses em 3M/6M"
+      },
+      {
+        "de": "Tippe auf einen Balken für die Details des Zeitraums",
+        "en": "Tap a bar to see the details of that period",
+        "fr": "Touche une barre pour voir les détails de la période",
+        "es": "Toca una barra para ver los detalles del periodo",
+        "pt": "Toca numa barra para veres os detalhes do período"
+      },
+      {
+        "de": "Einheitliche Karten mit Kurzinfo und eigener Hilfe",
+        "en": "Uniform cards with a short info and their own help",
+        "fr": "Cartes uniformes avec résumé et aide dédiée",
+        "es": "Tarjetas uniformes con resumen y ayuda propia",
+        "pt": "Cartões uniformes com resumo e ajuda própria"
+      },
+      {
+        "de": "Lange Dialoge scrollen jetzt innerhalb des Fensters",
+        "en": "Long dialogs now scroll inside the window",
+        "fr": "Les longues fenêtres défilent désormais à l’intérieur",
+        "es": "Los diálogos largos ahora se desplazan por dentro",
+        "pt": "Os diálogos longos agora deslizam por dentro"
+      }
+    ]
+  },
+  {
     "version": "0.11.0",
     "date": "2026-12-10",
     "headline": {
