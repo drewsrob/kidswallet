@@ -497,7 +497,7 @@
       "unavailable": "Eine Kontaktmöglichkeit für Fragen und Hinweise zu KidsWallet wird hier ergänzt.",
       "repository": "Projekt auf GitHub"
     },
-    "asOf": "Stand: Version {{version}}"
+    "lastUpdated": "Zuletzt aktualisiert:"
   },
   "licenses": {
     "title": "Verwendete Open-Source-Komponenten",

@@ -9,7 +9,7 @@ ${sectionKeys.map(key => `<article class="card about-prose">
     ${paragraphs(t(`privacy.${key}.text`))}
   </article>`).join('')}
 ${contact}
-<p class="about-muted">${escapeHtml(t('privacy.asOf', { version: reviewedVersion }))}<br>
+<p class="about-muted">${escapeHtml(t('privacy.lastUpdated'))}
   <time datetime="${escapeHtml(reviewedDate)}">${escapeHtml(reviewed)}</time></p>
 
 <!-- @block: paragraphs -->

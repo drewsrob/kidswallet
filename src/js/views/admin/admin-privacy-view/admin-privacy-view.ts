@@ -34,7 +34,6 @@ export default class AdminPrivacyView {
         sectionKeys: SECTIONS,
         paragraphs,
         contact: renderContact(),
-        reviewedVersion: policy.reviewedVersion,
         reviewedDate: policy.reviewedDate,
         reviewed,
       }),
